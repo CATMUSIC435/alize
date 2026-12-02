@@ -6,19 +6,19 @@ import { Inter, Playfair_Display } from 'next/font/google';
  */
 export const playfair = Playfair_Display({
   subsets: ['latin', 'vietnamese'],
-  weight: ['400', '500', '600', '700'],
   display: 'swap',
   variable: '--font-playfair',
 });
 
 /**
  * Shared Playfair Display Italic serif font configuration.
+ * Loaded on demand (`preload: false`) so italic glyphs never block initial LCP preloads.
  */
 export const playfairItalic = Playfair_Display({
   subsets: ['latin', 'vietnamese'],
-  weight: ['400', '500', '600'],
   style: 'italic',
   display: 'swap',
+  preload: false,
   variable: '--font-playfair-italic',
 });
 
@@ -28,7 +28,6 @@ export const playfairItalic = Playfair_Display({
  */
 export const inter = Inter({
   subsets: ['latin', 'vietnamese'],
-  weight: ['300', '400', '500', '600', '700'],
   display: 'swap',
   variable: '--font-inter',
 });

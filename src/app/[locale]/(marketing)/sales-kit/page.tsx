@@ -7,13 +7,14 @@ import { SmoothScroll } from '@/components/landing/SmoothScroll';
 import { TenthSection } from '@/components/landing/TenthSection';
 import { SalesKitHero } from '@/components/sales/SalesKitHero';
 import { SalesKitViewer } from '@/components/sales/SalesKitViewer';
-import { getWpSalesKitItems } from '@/libs/wordpress/api';
-import { getBaseUrl, getI18nPath } from '@/utils/Helpers';
+import { getWpSalesKitItems, getWpSiteSettings } from '@/libs/wordpress/api';
 import {
+  buildApartmentComplexJsonLd,
+  buildBreadcrumbJsonLd,
   getI18nAlternates,
   getLocalizedKeywords,
+  getNormalizedPageUrl,
   getOpenGraphLocales,
-  LOCAL_BUSINESS_CONFIG,
 } from '@/utils/Seo';
 
 type SalesKitPageProps = {
@@ -88,50 +89,37 @@ export default async function SalesKitPage(props: SalesKitPageProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
 
-  const [t, items] = await Promise.all([
+  const [t, items, settings] = await Promise.all([
     getTranslations({ locale, namespace: 'SalesKitPage' }),
     getWpSalesKitItems(locale),
+    getWpSiteSettings(),
   ]);
-  const baseUrl = getBaseUrl();
-  const routePath = '/sales-kit';
+  const canonicalUrl = getNormalizedPageUrl('/sales-kit', locale);
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'WebPage',
-        '@id': `${baseUrl}${getI18nPath(routePath, locale)}#webpage`,
-        url: `${baseUrl}${getI18nPath(routePath, locale)}`,
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
         name: t('meta_title'),
         description: t('meta_description'),
         inLanguage: locale,
-        breadcrumb: {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: t('breadcrumb_home'),
-              item: `${baseUrl}${getI18nPath('', locale)}`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: t('breadcrumb_sales'),
-              item: `${baseUrl}${getI18nPath(routePath, locale)}`,
-            },
-          ],
+        breadcrumb: buildBreadcrumbJsonLd([
+          { name: t('breadcrumb_home'), item: getNormalizedPageUrl('', locale) },
+          { name: t('breadcrumb_sales'), item: canonicalUrl },
+        ]),
+      },
+      buildApartmentComplexJsonLd({
+        locale,
+        overrides: {
+          name: settings.name,
+          telephone: settings.telephone,
+          email: settings.email,
+          address: settings.address,
         },
-      },
-      {
-        '@type': 'ApartmentComplex',
-        '@id': `${baseUrl}/#organization`,
-        name: LOCAL_BUSINESS_CONFIG.name,
-        alternateName: LOCAL_BUSINESS_CONFIG.alternateName,
-        url: baseUrl,
-        telephone: LOCAL_BUSINESS_CONFIG.telephone,
-        address: LOCAL_BUSINESS_CONFIG.address,
-      },
+      }),
     ],
   };
 

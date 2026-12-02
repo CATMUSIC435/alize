@@ -7,13 +7,13 @@ import { Header } from '@/components/landing/Header';
 import { NinthSection } from '@/components/landing/NinthSection';
 import { SmoothScroll } from '@/components/landing/SmoothScroll';
 import { TenthSection } from '@/components/landing/TenthSection';
-import { getWpFloorLevels, getWpUnitTypologies } from '@/libs/wordpress/api';
-import { getBaseUrl, getI18nPath } from '@/utils/Helpers';
+import { getWpFloorLevels, getWpSiteSettings, getWpUnitTypologies } from '@/libs/wordpress/api';
 import {
+  buildApartmentComplexJsonLd,
   getI18nAlternates,
   getLocalizedKeywords,
+  getNormalizedPageUrl,
   getOpenGraphLocales,
-  LOCAL_BUSINESS_CONFIG,
 } from '@/utils/Seo';
 
 type FloorplansPageProps = {
@@ -67,13 +67,12 @@ export default async function FloorplansPage(props: FloorplansPageProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
 
-  const [t, levels, units] = await Promise.all([
+  const [t, levels, units, settings] = await Promise.all([
     getTranslations({ locale, namespace: 'FloorplansPage' }),
     getWpFloorLevels(locale),
     getWpUnitTypologies(locale),
+    getWpSiteSettings(),
   ]);
-  const baseUrl = getBaseUrl();
-  const routePath = '/floorplans';
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -81,17 +80,16 @@ export default async function FloorplansPage(props: FloorplansPageProps) {
     inLanguage: locale,
     name: t('meta_title'),
     description: t('meta_description'),
-    url: `${baseUrl}${getI18nPath(routePath, locale)}`,
-    containedInPlace: {
-      '@type': 'ApartmentComplex',
-      name: LOCAL_BUSINESS_CONFIG.name,
-      alternateName: LOCAL_BUSINESS_CONFIG.alternateName,
-      url: `${baseUrl}${getI18nPath('', locale)}`,
-      telephone: LOCAL_BUSINESS_CONFIG.telephone,
-      hasMap: LOCAL_BUSINESS_CONFIG.hasMap,
-      address: LOCAL_BUSINESS_CONFIG.address,
-      geo: LOCAL_BUSINESS_CONFIG.geo,
-    },
+    url: getNormalizedPageUrl('/floorplans', locale),
+    containedInPlace: buildApartmentComplexJsonLd({
+      locale,
+      overrides: {
+        name: settings.name,
+        telephone: settings.telephone,
+        email: settings.email,
+        address: settings.address,
+      },
+    }),
   };
 
   return (

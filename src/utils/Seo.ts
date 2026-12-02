@@ -398,7 +398,8 @@ export const LOCAL_BUSINESS_CONFIG = {
  * @returns Standardized ApartmentComplex JSON-LD entity.
  */
 export const getLocalBusinessJsonLd = (locale: string) => {
-  const baseUrl = getBaseUrl();
+  const baseUrl = getBaseUrl().replace(/\/+$/u, '');
+  const localePath = getI18nPath('', locale);
 
   return {
     '@context': 'https://schema.org',
@@ -407,7 +408,7 @@ export const getLocalBusinessJsonLd = (locale: string) => {
     inLanguage: locale,
     name: LOCAL_BUSINESS_CONFIG.name,
     alternateName: LOCAL_BUSINESS_CONFIG.alternateName,
-    url: `${baseUrl}${getI18nPath('', locale)}`,
+    url: localePath === '' ? `${baseUrl}/` : `${baseUrl}${localePath}`,
     telephone: LOCAL_BUSINESS_CONFIG.telephone,
     email: LOCAL_BUSINESS_CONFIG.email,
     priceRange: LOCAL_BUSINESS_CONFIG.priceRange,
@@ -420,3 +421,161 @@ export const getLocalBusinessJsonLd = (locale: string) => {
     openingHoursSpecification: LOCAL_BUSINESS_CONFIG.openingHoursSpecification,
   };
 };
+
+type LocalSeoOverrides = {
+  name?: string;
+  telephone?: string;
+  email?: string;
+  address?: string;
+  image?: string;
+  sameAs?: string[];
+};
+
+function buildPostalAddress(streetAddress?: string) {
+  return {
+    ...LOCAL_BUSINESS_CONFIG.address,
+    streetAddress: streetAddress ?? LOCAL_BUSINESS_CONFIG.address.streetAddress,
+  };
+}
+
+/**
+ * Formats a normalized canonical URL for a route and locale (trailing slash for default root).
+ * @param path Route path such as '' or '/news'.
+ * @param locale Active locale code.
+ * @returns Absolute normalized URL string.
+ */
+export const getNormalizedPageUrl = (path: string, locale: string): string => {
+  const baseUrl = getBaseUrl().replace(/\/+$/u, '');
+  const cleanPath = path === '/' ? '' : path;
+  const locPath = getI18nPath(cleanPath, locale);
+  return locPath === '' ? `${baseUrl}/` : `${baseUrl}${locPath}`;
+};
+
+/**
+ * Builds the canonical RealEstateAgent / Organization Knowledge Graph entity synced with WordPress NAP & socials.
+ * @param overrides Dynamic NAP, hero image, and social profile URLs from WordPress.
+ * @returns Standardized Schema.org RealEstateAgent JSON-LD object.
+ */
+export const buildOrganizationJsonLd = (overrides?: LocalSeoOverrides) => {
+  const baseUrl = getBaseUrl().replace(/\/+$/u, '');
+  const name = overrides?.name ?? LOCAL_BUSINESS_CONFIG.name;
+  const telephone = overrides?.telephone ?? LOCAL_BUSINESS_CONFIG.telephone;
+  const email = overrides?.email ?? LOCAL_BUSINESS_CONFIG.email;
+  const sameAs = overrides?.sameAs?.filter((url) => url.startsWith('http')) ?? [];
+
+  return {
+    '@type': 'RealEstateAgent',
+    '@id': `${baseUrl}/#organization`,
+    name,
+    alternateName: LOCAL_BUSINESS_CONFIG.alternateName,
+    url: `${baseUrl}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${baseUrl}/logo-alize.png`,
+      width: 280,
+      height: 345,
+    },
+    image:
+      overrides?.image ??
+      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1200',
+    telephone,
+    email,
+    priceRange: LOCAL_BUSINESS_CONFIG.priceRange,
+    currenciesAccepted: LOCAL_BUSINESS_CONFIG.currenciesAccepted,
+    paymentAccepted: LOCAL_BUSINESS_CONFIG.paymentAccepted,
+    areaServed: LOCAL_BUSINESS_CONFIG.areaServed,
+    hasMap: LOCAL_BUSINESS_CONFIG.hasMap,
+    address: buildPostalAddress(overrides?.address),
+    geo: LOCAL_BUSINESS_CONFIG.geo,
+    openingHoursSpecification: LOCAL_BUSINESS_CONFIG.openingHoursSpecification,
+    parentOrganization: {
+      '@type': 'Organization',
+      name: 'A&T Group & DXMD Vietnam',
+    },
+    knowsAbout: [
+      'Luxury Beachfront Condotel Da Nang',
+      'My Khe Beach Branded Residences',
+      'Mediterranean Aerodynamic Architecture by AEDAS',
+      'Vietnam Coastal Real Estate Investment',
+    ],
+    ...(sameAs.length > 0 ? { sameAs } : {}),
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone,
+      email,
+      contactType: 'sales',
+      areaServed: ['VN', 'International'],
+      availableLanguage: ['Vietnamese', 'English', 'Chinese'],
+    },
+  };
+};
+
+/**
+ * Builds the canonical ApartmentComplex Knowledge Graph entity synced with WordPress Local SEO NAP.
+ * @param options Locale, description, optional overrides, and optional contained apartments.
+ * @returns Standardized Schema.org ApartmentComplex JSON-LD object.
+ */
+export const buildApartmentComplexJsonLd = (options: {
+  locale: string;
+  description?: string;
+  overrides?: LocalSeoOverrides;
+  containsPlace?: Record<string, unknown>[];
+}) => {
+  const baseUrl = getBaseUrl().replace(/\/+$/u, '');
+  const name = options.overrides?.name ?? LOCAL_BUSINESS_CONFIG.name;
+  const telephone = options.overrides?.telephone ?? LOCAL_BUSINESS_CONFIG.telephone;
+  const email = options.overrides?.email ?? LOCAL_BUSINESS_CONFIG.email;
+
+  return {
+    '@type': 'ApartmentComplex',
+    '@id': `${baseUrl}/#apartment-complex`,
+    inLanguage: options.locale,
+    name,
+    alternateName: LOCAL_BUSINESS_CONFIG.alternateName,
+    ...(options.description ? { description: options.description } : {}),
+    url: getNormalizedPageUrl('', options.locale),
+    telephone,
+    email,
+    priceRange: LOCAL_BUSINESS_CONFIG.priceRange,
+    currenciesAccepted: LOCAL_BUSINESS_CONFIG.currenciesAccepted,
+    paymentAccepted: LOCAL_BUSINESS_CONFIG.paymentAccepted,
+    areaServed: LOCAL_BUSINESS_CONFIG.areaServed,
+    hasMap: LOCAL_BUSINESS_CONFIG.hasMap,
+    address: buildPostalAddress(options.overrides?.address),
+    geo: LOCAL_BUSINESS_CONFIG.geo,
+    openingHoursSpecification: LOCAL_BUSINESS_CONFIG.openingHoursSpecification,
+    ...(options.overrides?.image ? { image: options.overrides.image } : {}),
+    amenityFeature: [
+      { '@type': 'LocationFeatureSpecification', name: 'Rooftop Infinity Pool', value: true },
+      {
+        '@type': 'LocationFeatureSpecification',
+        name: 'Sky Oasis & Panoramic Lounge',
+        value: true,
+      },
+      { '@type': 'LocationFeatureSpecification', name: '5-Star Wellness Spa & Gym', value: true },
+      {
+        '@type': 'LocationFeatureSpecification',
+        name: 'Direct My Khe Beachfront Access',
+        value: true,
+      },
+    ],
+    ...(options.containsPlace ? { containsPlace: options.containsPlace } : {}),
+  };
+};
+
+/**
+ * Builds a valid Schema.org BreadcrumbList entity with normalized URLs.
+ * @param items Ordered breadcrumb name/url entries.
+ * @param id Optional JSON-LD `@id` identifier.
+ * @returns Schema.org BreadcrumbList JSON-LD object.
+ */
+export const buildBreadcrumbJsonLd = (items: { name: string; item: string }[], id?: string) => ({
+  '@type': 'BreadcrumbList',
+  ...(id ? { '@id': id } : {}),
+  itemListElement: items.map((entry, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: entry.name,
+    item: entry.item,
+  })),
+});

@@ -32,6 +32,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: [
           '/',
           '/llms.txt',
+          '/llms-full.txt',
           '/news/',
           '/apartments/',
           '/contact/',

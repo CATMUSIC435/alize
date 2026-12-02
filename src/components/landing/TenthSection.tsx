@@ -53,7 +53,7 @@ export function TenthSection() {
           >
             <Image
               src={media.tenthBgImage}
-              alt="Perfect Sea Views"
+              alt="Tầm nhìn toàn cảnh đại dương Mỹ Khê từ Alizé Residence Đà Nẵng"
               fill
               sizes="100vw"
               className="object-cover"

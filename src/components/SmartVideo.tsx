@@ -53,39 +53,48 @@ export function SmartVideo(
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !shouldLoad) {
-      return;
+    let removeListeners: (() => void) | undefined;
+
+    if (video && shouldLoad) {
+      // Force DOM muted property to ensure browser autoplay policy compliance
+      if (props.muted !== false) {
+        video.muted = true;
+        video.defaultMuted = true;
+      }
+
+      const tryPlay = async () => {
+        if (props.autoPlay === false) {
+          return;
+        }
+        const played = await safePlay(video);
+        if (!played) {
+          const handleInteraction = () => {
+            if (videoRef.current) {
+              videoRef.current.muted = true;
+              void safePlay(videoRef.current);
+            }
+          };
+          window.addEventListener('touchstart', handleInteraction, { once: true, passive: true });
+          window.addEventListener('click', handleInteraction, { once: true, passive: true });
+          window.addEventListener('scroll', handleInteraction, { once: true, passive: true });
+          removeListeners = () => {
+            window.removeEventListener('touchstart', handleInteraction);
+            window.removeEventListener('click', handleInteraction);
+            window.removeEventListener('scroll', handleInteraction);
+          };
+        }
+      };
+
+      if (isInView && !document.hidden) {
+        void tryPlay();
+      } else {
+        video.pause();
+      }
     }
 
-    // Force DOM muted property to ensure browser autoplay policy compliance
-    if (props.muted !== false) {
-      video.muted = true;
-      video.defaultMuted = true;
-    }
-
-    const tryPlay = async () => {
-      if (props.autoPlay === false) {
-        return;
-      }
-      const played = await safePlay(video);
-      if (!played) {
-        const handleInteraction = () => {
-          if (videoRef.current) {
-            videoRef.current.muted = true;
-            void safePlay(videoRef.current);
-          }
-        };
-        window.addEventListener('touchstart', handleInteraction, { once: true, passive: true });
-        window.addEventListener('click', handleInteraction, { once: true, passive: true });
-        window.addEventListener('scroll', handleInteraction, { once: true, passive: true });
-      }
+    return () => {
+      removeListeners?.();
     };
-
-    if (isInView && !document.hidden) {
-      void tryPlay();
-    } else {
-      video.pause();
-    }
   }, [shouldLoad, isInView, props.autoPlay, props.muted]);
 
   // Pause when browser tab is inactive to preserve CPU/GPU

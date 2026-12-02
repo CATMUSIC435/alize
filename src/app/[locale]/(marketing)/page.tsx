@@ -9,13 +9,16 @@ import { ScrollManager } from '@/components/landing/ScrollManager';
 import { SmoothScroll } from '@/components/landing/SmoothScroll';
 import { TypographyOverlay } from '@/components/landing/TypographyOverlay';
 import { HomeProvider } from '@/components/providers/HomeProvider';
+import { getWpSiteSettings } from '@/libs/wordpress/api';
 import { getWpHomeContent } from '@/libs/wordpress/home';
-import { getBaseUrl, getI18nPath } from '@/utils/Helpers';
+import { getWpNavigation } from '@/libs/wordpress/navigation';
+import { getBaseUrl } from '@/utils/Helpers';
 import {
+  buildApartmentComplexJsonLd,
+  buildOrganizationJsonLd,
   getI18nAlternates,
   getLocalizedKeywords,
   getOpenGraphLocales,
-  LOCAL_BUSINESS_CONFIG,
 } from '@/utils/Seo';
 
 export const revalidate = 3600;
@@ -115,75 +118,44 @@ export default async function EraResidencePage(props: { params: Promise<{ locale
   // Required by next-intl for SSR routing
   const { locale } = await props.params;
   setRequestLocale(locale);
-  const [t, home] = await Promise.all([
+  const [t, home, settings, navigation] = await Promise.all([
     getTranslations({ locale, namespace: 'Index' }),
     getWpHomeContent(locale),
+    getWpSiteSettings(),
+    getWpNavigation(locale),
   ]);
   const h = (key: string, fallback: string) => home.copy[key] ?? fallback;
 
-  const baseUrl = getBaseUrl();
+  const baseUrl = getBaseUrl().replace(/\/+$/u, '');
+  const sameAs = navigation.socials.filter((s) => s.enabled).map((s) => s.url);
+  const localSeoOverrides = {
+    name: settings.name,
+    telephone: settings.telephone,
+    email: settings.email,
+    address: settings.address,
+    image: home.media.ogImage,
+    sameAs,
+  };
 
-  // AIO & Local SEO Optimization: Unified Knowledge Graph JSON-LD
-  const pageUrl = `${baseUrl}${getI18nPath('', locale) || '/'}`;
+  // AIO & Local SEO Optimization: Unified Knowledge Graph JSON-LD synced with WordPress NAP
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'WebSite',
         '@id': `${baseUrl}/#website`,
-        url: baseUrl,
-        name: LOCAL_BUSINESS_CONFIG.name,
-        alternateName: LOCAL_BUSINESS_CONFIG.alternateName,
+        url: `${baseUrl}/`,
+        name: settings.name,
+        alternateName: 'Alizé Residence Da Nang',
         description: h('meta_description', t('meta_description')),
         inLanguage: ['vi', 'en', 'zh'],
         publisher: { '@id': `${baseUrl}/#organization` },
       },
-      {
-        '@type': 'RealEstateAgent',
-        '@id': `${baseUrl}/#organization`,
-        name: LOCAL_BUSINESS_CONFIG.name,
-        alternateName: LOCAL_BUSINESS_CONFIG.alternateName,
-        url: baseUrl,
-        logo: `${baseUrl}/logo-alize.png`,
-        image: home.media.ogImage,
-        telephone: LOCAL_BUSINESS_CONFIG.telephone,
-        email: LOCAL_BUSINESS_CONFIG.email,
-        priceRange: LOCAL_BUSINESS_CONFIG.priceRange,
-        currenciesAccepted: LOCAL_BUSINESS_CONFIG.currenciesAccepted,
-        paymentAccepted: LOCAL_BUSINESS_CONFIG.paymentAccepted,
-        areaServed: LOCAL_BUSINESS_CONFIG.areaServed,
-        hasMap: LOCAL_BUSINESS_CONFIG.hasMap,
-        address: LOCAL_BUSINESS_CONFIG.address,
-        geo: LOCAL_BUSINESS_CONFIG.geo,
-        openingHoursSpecification: LOCAL_BUSINESS_CONFIG.openingHoursSpecification,
-        contactPoint: {
-          '@type': 'ContactPoint',
-          telephone: LOCAL_BUSINESS_CONFIG.telephone,
-          email: LOCAL_BUSINESS_CONFIG.email,
-          contactType: 'sales',
-          areaServed: ['VN', 'International'],
-          availableLanguage: ['Vietnamese', 'English', 'Chinese'],
-        },
-      },
-      {
-        '@type': 'ApartmentComplex',
-        '@id': `${baseUrl}/#apartment-complex`,
-        inLanguage: locale,
-        name: LOCAL_BUSINESS_CONFIG.name,
-        alternateName: LOCAL_BUSINESS_CONFIG.alternateName,
+      buildOrganizationJsonLd(localSeoOverrides),
+      buildApartmentComplexJsonLd({
+        locale,
         description: h('meta_description', t('meta_description')),
-        url: pageUrl,
-        telephone: LOCAL_BUSINESS_CONFIG.telephone,
-        email: LOCAL_BUSINESS_CONFIG.email,
-        priceRange: LOCAL_BUSINESS_CONFIG.priceRange,
-        currenciesAccepted: LOCAL_BUSINESS_CONFIG.currenciesAccepted,
-        paymentAccepted: LOCAL_BUSINESS_CONFIG.paymentAccepted,
-        areaServed: LOCAL_BUSINESS_CONFIG.areaServed,
-        hasMap: LOCAL_BUSINESS_CONFIG.hasMap,
-        address: LOCAL_BUSINESS_CONFIG.address,
-        geo: LOCAL_BUSINESS_CONFIG.geo,
-        openingHoursSpecification: LOCAL_BUSINESS_CONFIG.openingHoursSpecification,
-        image: home.media.ogImage,
+        overrides: localSeoOverrides,
         containsPlace: [
           {
             '@type': 'Apartment',
@@ -219,7 +191,7 @@ export default async function EraResidencePage(props: { params: Promise<{ locale
             },
           },
         ],
-      },
+      }),
     ],
   };
 

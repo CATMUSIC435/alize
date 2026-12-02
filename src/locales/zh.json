@@ -11,7 +11,7 @@
     "sign_up_link": "Sign up"
   },
   "BaseTemplate": {
-    "description": "Starter code for your Nextjs Boilerplate with Tailwind CSS",
+    "description": "岘港 Alizé Residence — 美溪海滩一线奢华滨海酒店式公寓与顶层公馆",
     "footer_text": "© {year} {name}. Made with <author></author>.",
     "main_navigation_label": "Main navigation"
   },
@@ -23,8 +23,8 @@
     "meta_description": "探索岘港 Alizé Residence。坐落于美溪海滩一线，由 AEDAS 操刀设计、A&T Group 匠心打造的顶级奢华海景公寓与天际大平层。",
     "sponsors_title": "Sponsors",
     "zap_emoji_label": "Zap",
-    "costa": "阳光",
-    "del_sol": "海岸",
+    "costa": "美溪海滩",
+    "del_sol": "岘港",
     "a_place": "一个",
     "to_return_to": "回归的地方",
     "trade_wind_story": "曾指引大洋远航的信风，如今重返美溪海岸，融入繁华的都会律动，开启另一场艺术旅程：回归每个人专属的私密生活韵律。",
@@ -172,7 +172,7 @@
     "bed": "室",
     "terrace": "露台",
     "boutique_concept": "精品概念",
-    "boutique_desc": "位于太阳海岸的 25 栋住宅组成的精品封闭式社区，围绕隐私、健康和永恒的地中海生活方式而设计。",
+    "boutique_desc": "坐落于越南岘港美溪海滩一线的奢华滨海品牌公馆，由 A&T Group 与 AEDAS 联袂打造，围绕私密、康养与永恒滨海度假生活方式而设计。",
     "first_floor": "一层",
     "penthouse": "顶层公寓",
     "area_low_high": "面积 (由小到大)",
@@ -210,7 +210,7 @@
   },
   "Counter": {
     "meta_title": "Alizé Residence",
-    "meta_description": "Alizé Residence Estepona",
+    "meta_description": "岘港 Alizé Residence",
     "security_powered_by": "Security, bot detection and rate limiting powered by"
   },
   "CounterForm": {

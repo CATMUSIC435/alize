@@ -6,14 +6,16 @@ import { NinthSection } from '@/components/landing/NinthSection';
 import { SmoothScroll } from '@/components/landing/SmoothScroll';
 import { TenthSection } from '@/components/landing/TenthSection';
 import { Link } from '@/libs/I18nNavigation';
-import { getWpPolicyPage } from '@/libs/wordpress/api';
+import { getWpPolicyPage, getWpSiteSettings } from '@/libs/wordpress/api';
+import { getRankMathSeo, mergeRankMathMetadata } from '@/libs/wordpress/seo';
 import { inter, playfair } from '@/utils/Fonts';
-import { getBaseUrl, getI18nPath } from '@/utils/Helpers';
 import {
+  buildApartmentComplexJsonLd,
+  buildBreadcrumbJsonLd,
   getI18nAlternates,
   getLocalizedKeywords,
+  getNormalizedPageUrl,
   getOpenGraphLocales,
-  LOCAL_BUSINESS_CONFIG,
 } from '@/utils/Seo';
 
 const clipPathPolygon =
@@ -30,14 +32,17 @@ type RegulationsPageProps = {
  */
 export async function generateMetadata(props: RegulationsPageProps): Promise<Metadata> {
   const { locale } = await props.params;
-  const t = await getTranslations({ locale, namespace: 'RegulationsPage' });
+  const [t, wpPage] = await Promise.all([
+    getTranslations({ locale, namespace: 'RegulationsPage' }),
+    getWpPolicyPage('regulations', locale),
+  ]);
   const alternates = getI18nAlternates('/regulations', locale);
   const og = getOpenGraphLocales(locale);
 
   const title = t('meta_title');
   const description = t('meta_description');
 
-  return {
+  const fallbackMeta: Metadata = {
     title,
     description,
     keywords: getLocalizedKeywords('regulations', locale),
@@ -80,6 +85,13 @@ export async function generateMetadata(props: RegulationsPageProps): Promise<Met
       },
     },
   };
+
+  if (locale === 'vi' && wpPage?.wpLink) {
+    const rankMath = await getRankMathSeo(wpPage.wpLink, alternates.canonical);
+    return mergeRankMathMetadata(fallbackMeta, rankMath);
+  }
+
+  return fallbackMeta;
 }
 
 /**
@@ -91,9 +103,10 @@ export default async function RegulationsPage(props: RegulationsPageProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
 
-  const [t, wpPage] = await Promise.all([
+  const [t, wpPage, settings] = await Promise.all([
     getTranslations({ locale, namespace: 'RegulationsPage' }),
     getWpPolicyPage('regulations', locale),
+    getWpSiteSettings(),
   ]);
   const sections = wpPage?.sections ?? [
     { title: t('section_1_title'), content: t('section_1_content') },
@@ -101,46 +114,32 @@ export default async function RegulationsPage(props: RegulationsPageProps) {
     { title: t('section_3_title'), content: t('section_3_content') },
     { title: t('section_4_title'), content: t('section_4_content') },
   ];
-  const baseUrl = getBaseUrl();
-  const routePath = '/regulations';
+  const canonicalUrl = getNormalizedPageUrl('/regulations', locale);
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'WebPage',
-        '@id': `${baseUrl}${getI18nPath(routePath, locale)}#webpage`,
-        url: `${baseUrl}${getI18nPath(routePath, locale)}`,
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
         name: t('meta_title'),
         description: t('meta_description'),
         inLanguage: locale,
-        breadcrumb: {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: t('breadcrumb_home'),
-              item: `${baseUrl}${getI18nPath('', locale)}`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: t('breadcrumb_regulations'),
-              item: `${baseUrl}${getI18nPath(routePath, locale)}`,
-            },
-          ],
+        breadcrumb: buildBreadcrumbJsonLd([
+          { name: t('breadcrumb_home'), item: getNormalizedPageUrl('', locale) },
+          { name: t('breadcrumb_regulations'), item: canonicalUrl },
+        ]),
+      },
+      buildApartmentComplexJsonLd({
+        locale,
+        overrides: {
+          name: settings.name,
+          telephone: settings.telephone,
+          email: settings.email,
+          address: settings.address,
         },
-      },
-      {
-        '@type': 'ApartmentComplex',
-        '@id': `${baseUrl}/#organization`,
-        name: LOCAL_BUSINESS_CONFIG.name,
-        alternateName: LOCAL_BUSINESS_CONFIG.alternateName,
-        url: baseUrl,
-        telephone: LOCAL_BUSINESS_CONFIG.telephone,
-        address: LOCAL_BUSINESS_CONFIG.address,
-      },
+      }),
     ],
   };
 

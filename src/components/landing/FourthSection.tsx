@@ -299,7 +299,7 @@ export function FourthSection() {
               >
                 <Image
                   src={media.fourthParallaxImage}
-                  alt="Luxury Terrace"
+                  alt="Không gian ban công hướng biển Mỹ Khê tại Alizé Residence Đà Nẵng"
                   fill
                   className="object-cover"
                   sizes="(max-width: 768px) 100vw, 50vw"

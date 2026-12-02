@@ -7,13 +7,14 @@ import { SmoothScroll } from '@/components/landing/SmoothScroll';
 import { TenthSection } from '@/components/landing/TenthSection';
 import { LegalDossierViewer } from '@/components/legal/LegalDossierViewer';
 import { LegalHero } from '@/components/legal/LegalHero';
-import { getWpLegalDocs } from '@/libs/wordpress/api';
-import { getBaseUrl, getI18nPath } from '@/utils/Helpers';
+import { getWpLegalDocs, getWpSiteSettings } from '@/libs/wordpress/api';
 import {
+  buildApartmentComplexJsonLd,
+  buildBreadcrumbJsonLd,
   getI18nAlternates,
   getLocalizedKeywords,
+  getNormalizedPageUrl,
   getOpenGraphLocales,
-  LOCAL_BUSINESS_CONFIG,
 } from '@/utils/Seo';
 
 type LegalPageProps = {
@@ -88,50 +89,37 @@ export default async function LegalPage(props: LegalPageProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
 
-  const [t, documents] = await Promise.all([
+  const [t, documents, settings] = await Promise.all([
     getTranslations({ locale, namespace: 'LegalPage' }),
     getWpLegalDocs(locale),
+    getWpSiteSettings(),
   ]);
-  const baseUrl = getBaseUrl();
-  const routePath = '/legal';
+  const canonicalUrl = getNormalizedPageUrl('/legal', locale);
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'WebPage',
-        '@id': `${baseUrl}${getI18nPath(routePath, locale)}#webpage`,
-        url: `${baseUrl}${getI18nPath(routePath, locale)}`,
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
         name: t('meta_title'),
         description: t('meta_description'),
         inLanguage: locale,
-        breadcrumb: {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: t('breadcrumb_home'),
-              item: `${baseUrl}${getI18nPath('', locale)}`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: t('breadcrumb_legal'),
-              item: `${baseUrl}${getI18nPath(routePath, locale)}`,
-            },
-          ],
+        breadcrumb: buildBreadcrumbJsonLd([
+          { name: t('breadcrumb_home'), item: getNormalizedPageUrl('', locale) },
+          { name: t('breadcrumb_legal'), item: canonicalUrl },
+        ]),
+      },
+      buildApartmentComplexJsonLd({
+        locale,
+        overrides: {
+          name: settings.name,
+          telephone: settings.telephone,
+          email: settings.email,
+          address: settings.address,
         },
-      },
-      {
-        '@type': 'ApartmentComplex',
-        '@id': `${baseUrl}/#organization`,
-        name: LOCAL_BUSINESS_CONFIG.name,
-        alternateName: LOCAL_BUSINESS_CONFIG.alternateName,
-        url: baseUrl,
-        telephone: LOCAL_BUSINESS_CONFIG.telephone,
-        address: LOCAL_BUSINESS_CONFIG.address,
-      },
+      }),
     ],
   };
 

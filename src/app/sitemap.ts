@@ -1,15 +1,37 @@
+import { setTimeout as delay } from 'node:timers/promises';
 import type { MetadataRoute } from 'next';
+import { APARTMENTS_DATA } from '@/data/apartments';
+import { getLocalizedArticles } from '@/data/news';
 import { routing } from '@/libs/I18nRouting';
 import { getWpApartments, getWpNewsArticles } from '@/libs/wordpress/api';
 import { getBaseUrl, getI18nPath } from '@/utils/Helpers';
 
 export const revalidate = 3600;
 
+async function waitFallback<T>(fallback: T, timeoutMs: number, signal: AbortSignal): Promise<T> {
+  try {
+    return await delay(timeoutMs, fallback, { signal });
+  } catch {
+    return fallback;
+  }
+}
+
+async function withTimeout<T>(promise: Promise<T>, fallback: T, timeoutMs = 2500): Promise<T> {
+  const controller = new AbortController();
+  try {
+    return await Promise.race([promise, waitFallback(fallback, timeoutMs, controller.signal)]);
+  } catch {
+    return fallback;
+  } finally {
+    controller.abort();
+  }
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = getBaseUrl();
+  const baseUrl = getBaseUrl().replace(/\/+$/u, '');
   const [apartments, newsArticles] = await Promise.all([
-    getWpApartments(),
-    getWpNewsArticles('vi'),
+    withTimeout(getWpApartments(), APARTMENTS_DATA),
+    withTimeout(getWpNewsArticles('vi'), getLocalizedArticles('vi')),
   ]);
 
   const staticRoutes: {

@@ -9,10 +9,20 @@ import { TenthSection } from '@/components/landing/TenthSection';
 import { NewsDetail } from '@/components/news/NewsDetail';
 import { NewsSidebar } from '@/components/news/NewsSidebar';
 import { RelatedNews } from '@/components/news/RelatedNews';
-import { getWpNewsArticleBySlug, getWpNewsArticles, getWpNewsSlugs } from '@/libs/wordpress/api';
+import {
+  getWpNewsArticleBySlug,
+  getWpNewsArticles,
+  getWpNewsSlugs,
+  getWpSiteSettings,
+} from '@/libs/wordpress/api';
 import { getRankMathSeo, mergeRankMathMetadata } from '@/libs/wordpress/seo';
-import { getBaseUrl, getI18nPath } from '@/utils/Helpers';
-import { getI18nAlternates, getOpenGraphLocales } from '@/utils/Seo';
+import { getBaseUrl } from '@/utils/Helpers';
+import {
+  buildBreadcrumbJsonLd,
+  getI18nAlternates,
+  getNormalizedPageUrl,
+  getOpenGraphLocales,
+} from '@/utils/Seo';
 
 export const revalidate = 3600;
 
@@ -122,44 +132,46 @@ export default async function NewsDetailPage(props: NewsDetailPageProps) {
   const { locale, slug } = await props.params;
   setRequestLocale(locale);
 
-  const [article, allArticles, tNews] = await Promise.all([
+  const [article, allArticles, tNews, settings] = await Promise.all([
     getWpNewsArticleBySlug(slug, locale),
     getWpNewsArticles(locale),
     getTranslations({ locale, namespace: 'NewsPage' }),
+    getWpSiteSettings(),
   ]);
 
   if (!article) {
     notFound();
   }
 
-  const baseUrl = getBaseUrl();
+  const baseUrl = getBaseUrl().replace(/\/+$/u, '');
   const routePath = `/news/${article.slug}`;
-  const canonicalUrl = `${baseUrl}${getI18nPath(routePath, locale)}`;
+  const canonicalUrl = getNormalizedPageUrl(routePath, locale);
   const rankMath =
     locale === 'vi' && article.wpLink ? await getRankMathSeo(article.wpLink, canonicalUrl) : null;
 
+  const mergedKeywords = [...(rankMath?.focusKeywords ?? []), ...article.tags];
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'NewsArticle',
-        '@id': `${baseUrl}${getI18nPath(routePath, locale)}#article`,
+        '@id': `${canonicalUrl}#article`,
         isPartOf: {
           '@type': 'WebPage',
-          '@id': `${baseUrl}${getI18nPath(routePath, locale)}`,
-          url: `${baseUrl}${getI18nPath(routePath, locale)}`,
-          name: article.title,
+          '@id': canonicalUrl,
+          url: canonicalUrl,
+          name: rankMath?.title ?? article.title,
           inLanguage: locale,
         },
-        headline: article.title,
-        description: article.excerpt,
-        image: [article.coverImage],
-        datePublished: article.isoDate,
-        dateModified: article.modifiedDate,
+        headline: rankMath?.title ?? article.title,
+        description: rankMath?.description ?? article.excerpt,
+        image: [rankMath?.ogImage ?? article.coverImage],
+        datePublished: rankMath?.articlePublishedTime ?? article.isoDate,
+        dateModified: rankMath?.articleModifiedTime ?? article.modifiedDate,
         inLanguage: locale,
         articleSection: article.categoryLabel,
-        keywords: article.tags.join(', '),
-        mainEntityOfPage: `${baseUrl}${getI18nPath(routePath, locale)}`,
+        keywords: [...new Set(mergedKeywords)].join(', '),
+        mainEntityOfPage: canonicalUrl,
         author: {
           '@type': 'Person',
           name: article.author.name,
@@ -171,59 +183,37 @@ export default async function NewsDetailPage(props: NewsDetailPageProps) {
         },
         publisher: {
           '@type': 'Organization',
-          name: 'Alizé Residence',
-          url: baseUrl,
+          '@id': `${baseUrl}/#organization`,
+          name: settings.name,
+          url: `${baseUrl}/`,
           logo: {
             '@type': 'ImageObject',
             url: `${baseUrl}/logo-alize.png`,
-            width: 200,
-            height: 60,
+            width: 280,
+            height: 345,
           },
         },
       },
-      {
-        '@type': 'BreadcrumbList',
-        '@id': `${baseUrl}${getI18nPath(routePath, locale)}#breadcrumb`,
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: tNews('breadcrumb_home'),
-            item: `${baseUrl}${getI18nPath('', locale)}`,
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: tNews('breadcrumb_journal'),
-            item: `${baseUrl}${getI18nPath('/news', locale)}`,
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: article.title,
-            item: `${baseUrl}${getI18nPath(routePath, locale)}`,
-          },
+      buildBreadcrumbJsonLd(
+        [
+          { name: tNews('breadcrumb_home'), item: getNormalizedPageUrl('', locale) },
+          { name: tNews('breadcrumb_journal'), item: getNormalizedPageUrl('/news', locale) },
+          { name: article.title, item: canonicalUrl },
         ],
-      },
+        `${canonicalUrl}#breadcrumb`,
+      ),
     ],
   };
 
   return (
     <SmoothScroll>
-      {rankMath && rankMath.jsonLdScripts.length > 0 ? (
-        rankMath.jsonLdScripts.map((schema, idx) => (
-          <script
-            key={idx}
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: schema }}
-          />
-        ))
-      ) : (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      )}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      {rankMath?.customJsonLdScripts.map((schema, idx) => (
+        <script key={idx} type="application/ld+json" dangerouslySetInnerHTML={{ __html: schema }} />
+      ))}
       <main className="bg-textured-sand relative min-h-screen w-full">
         {/* Fixed Top Header */}
         <Header alwaysDark={true} />

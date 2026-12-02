@@ -297,7 +297,7 @@ export function BackgroundAnimation() {
               {/* Image fallback is ALWAYS rendered behind video so hero is never blank/black */}
               <Image
                 src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=70&w=1920"
-                alt="Mediterranean Villa - Day"
+                alt="Alizé Residence Đà Nẵng — Căn hộ biển Mỹ Khê ban ngày"
                 fill
                 priority
                 fetchPriority="high"
@@ -352,7 +352,7 @@ export function BackgroundAnimation() {
               {(hasRequestedNight || heroMode === 'night') && (
                 <Image
                   src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=70&w=1920"
-                  alt="Mediterranean Villa - Night"
+                  alt="Alizé Residence Đà Nẵng — Căn hộ biển Mỹ Khê ban đêm"
                   fill
                   sizes="100vw"
                   className="object-cover object-center"

@@ -8,9 +8,15 @@ import { TenthSection } from '@/components/landing/TenthSection';
 import { NewsHero } from '@/components/news/NewsHero';
 import { NewsList } from '@/components/news/NewsList';
 import { NewsSidebar } from '@/components/news/NewsSidebar';
-import { getWpNewsArticles } from '@/libs/wordpress/api';
-import { getBaseUrl, getI18nPath } from '@/utils/Helpers';
-import { getI18nAlternates, getLocalizedKeywords, getOpenGraphLocales } from '@/utils/Seo';
+import { getWpNewsArticles, getWpSiteSettings } from '@/libs/wordpress/api';
+import { getBaseUrl } from '@/utils/Helpers';
+import {
+  buildBreadcrumbJsonLd,
+  getI18nAlternates,
+  getLocalizedKeywords,
+  getNormalizedPageUrl,
+  getOpenGraphLocales,
+} from '@/utils/Seo';
 
 type NewsPageProps = {
   params: Promise<{ locale: string }>;
@@ -74,12 +80,15 @@ export default async function NewsPage(props: NewsPageProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
 
-  const tNews = await getTranslations({ locale, namespace: 'NewsPage' });
-  const articles = await getWpNewsArticles(locale);
+  const [tNews, articles, settings] = await Promise.all([
+    getTranslations({ locale, namespace: 'NewsPage' }),
+    getWpNewsArticles(locale),
+    getWpSiteSettings(),
+  ]);
   const featuredArticle = articles.find((a) => a.featured) ?? articles[0];
 
-  const baseUrl = getBaseUrl();
-  const routePath = '/news';
+  const baseUrl = getBaseUrl().replace(/\/+$/u, '');
+  const canonicalUrl = getNormalizedPageUrl('/news', locale);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -87,36 +96,23 @@ export default async function NewsPage(props: NewsPageProps) {
       {
         '@type': 'WebSite',
         '@id': `${baseUrl}/#website`,
-        url: baseUrl,
-        name: 'Alizé Residence Đà Nẵng',
+        url: `${baseUrl}/`,
+        name: settings.name,
         description:
           'Tổ hợp căn hộ khách sạn và dinh thự biển đẳng cấp quốc tế tại bờ biển Mỹ Khê, Đà Nẵng.',
         inLanguage: locale,
       },
       {
         '@type': 'CollectionPage',
-        '@id': `${baseUrl}${getI18nPath(routePath, locale)}#webpage`,
-        url: `${baseUrl}${getI18nPath(routePath, locale)}`,
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
         name: `${tNews('editorial_journal')} - Alizé Residence`,
         isPartOf: { '@id': `${baseUrl}/#website` },
         description: tNews('journal_subtitle'),
-        breadcrumb: {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: tNews('breadcrumb_home'),
-              item: `${baseUrl}${getI18nPath('', locale)}`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: tNews('breadcrumb_journal'),
-              item: `${baseUrl}${getI18nPath(routePath, locale)}`,
-            },
-          ],
-        },
+        breadcrumb: buildBreadcrumbJsonLd([
+          { name: tNews('breadcrumb_home'), item: getNormalizedPageUrl('', locale) },
+          { name: tNews('breadcrumb_journal'), item: canonicalUrl },
+        ]),
         hasPart: articles.map((article) => ({
           '@type': 'NewsArticle',
           headline: article.title,
@@ -124,7 +120,7 @@ export default async function NewsPage(props: NewsPageProps) {
           image: [article.coverImage],
           datePublished: article.isoDate,
           dateModified: article.modifiedDate,
-          url: `${baseUrl}${getI18nPath(`/news/${article.slug}`, locale)}`,
+          url: getNormalizedPageUrl(`/news/${article.slug}`, locale),
           articleSection: article.categoryLabel,
           inLanguage: locale,
           author: {
@@ -134,8 +130,9 @@ export default async function NewsPage(props: NewsPageProps) {
           },
           publisher: {
             '@type': 'Organization',
-            name: 'Alizé Residence',
-            url: baseUrl,
+            '@id': `${baseUrl}/#organization`,
+            name: settings.name,
+            url: `${baseUrl}/`,
             logo: {
               '@type': 'ImageObject',
               url: `${baseUrl}/logo-alize.png`,

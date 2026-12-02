@@ -128,6 +128,7 @@ export default async function RootLayout(props: {
         <meta name="color-scheme" content="light" />
         <meta name="supported-color-schemes" content="light" />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
+        <link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLMs Full Context" />
         <link rel="preconnect" href="https://images.unsplash.com" />
         <link rel="dns-prefetch" href="https://images.unsplash.com" />
         <link rel="dns-prefetch" href="https://atservice.com.vn" />

@@ -11,7 +11,7 @@
     "sign_up_link": "Sign up"
   },
   "BaseTemplate": {
-    "description": "Starter code for your Nextjs Boilerplate with Tailwind CSS",
+    "description": "Alizé Residence Da Nang — Luxury beachfront hotel residences and penthouses on My Khe Beach",
     "footer_text": "© {year} {name}. Made with <author></author>.",
     "main_navigation_label": "Main navigation"
   },
@@ -23,8 +23,8 @@
     "meta_description": "Discover Alizé Residence Da Nang. Exclusive luxury beachfront condominiums and penthouses on My Khe Beach, designed by AEDAS, developed by A&T Group.",
     "sponsors_title": "Sponsors",
     "zap_emoji_label": "Zap",
-    "costa": "COSTA",
-    "del_sol": "DEL SOL",
+    "costa": "MY KHE",
+    "del_sol": "DA NANG",
     "a_place": "A PLACE",
     "to_return_to": "TO RETURN TO",
     "trade_wind_story": "Trade Winds once guided legendary voyages across the ocean. Today, they return to the shores of My Khe, blending with the city's pulse. Alizé invites you to an artistic journey: returning home to your own private sanctuary.",
@@ -172,7 +172,7 @@
     "bed": "BED",
     "terrace": "TERRACE",
     "boutique_concept": "BOUTIQUE CONCEPT",
-    "boutique_desc": "A boutique gated community of 25 residences on Costa del Sol, designed around privacy, wellbeing and timeless Mediterranean living.",
+    "boutique_desc": "An exclusive beachfront luxury condotel and residences sanctuary on My Khe Beach, Da Nang — crafted by A&T Group and AEDAS around privacy, wellbeing, and timeless coastal living.",
     "first_floor": "FIRST FLOOR",
     "penthouse": "PENTHOUSE",
     "area_low_high": "AREA (LOW TO HIGH)",
@@ -210,7 +210,7 @@
   },
   "Counter": {
     "meta_title": "Alizé Residence",
-    "meta_description": "Alizé Residence Estepona",
+    "meta_description": "Alizé Residence Da Nang",
     "security_powered_by": "Security, bot detection and rate limiting powered by"
   },
   "CounterForm": {

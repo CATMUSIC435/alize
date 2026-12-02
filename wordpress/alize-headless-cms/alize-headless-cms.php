@@ -3,7 +3,7 @@
  * Plugin Name: Alizé Residence Headless CMS
  * Plugin URI: https://alize-residence.com
  * Description: Luxury Admin Control Center, Custom Post Types, Visual Menu Builder (VI/EN/ZH + Live Preview + Media Picker), Visual Meta Editor, Lead Capture API, Site Settings, and Next.js ISR + Upstash Redis On-Demand Revalidation for Alizé Residence Đà Nẵng.
- * Version: 2.1.0
+ * Version: 2.2.0
  * Author: Alizé Residence Dev Team
  * License: GPLv2 or later
  * Text Domain: alize-headless-cms
@@ -37,6 +37,7 @@ final class Alize_Headless_CMS {
         add_action('admin_menu', [self::class, 'register_admin_menus']);
         add_action('admin_init', [self::class, 'register_settings']);
         add_action('admin_enqueue_scripts', [self::class, 'enqueue_admin_assets']);
+        add_action('admin_head', [self::class, 'render_global_admin_theme']);
         add_action('admin_post_alize_sync_cache', [self::class, 'handle_manual_sync_cache']);
         add_action('wp_dashboard_setup', [self::class, 'register_dashboard_widget']);
         add_action('add_meta_boxes', [self::class, 'register_meta_boxes']);
@@ -64,6 +65,230 @@ final class Alize_Headless_CMS {
         if ($is_alize_page) {
             wp_enqueue_media();
         }
+    }
+
+    public static function render_global_admin_theme(): void {
+        $page = isset($_GET['page']) ? sanitize_text_field(wp_unslash($_GET['page'])) : '';
+        $is_alize_screen = strpos($page, 'alize-') === 0;
+        ?>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+        <style id="alize-global-admin-theme">
+            :root {
+                --alize-navy: #121622;
+                --alize-navy-soft: #1b2234;
+                --alize-gold: #8B7043;
+                --alize-gold-hover: #745c35;
+                --alize-champagne: #E0AC87;
+                --alize-linen: #F6F4EF;
+                --alize-sand: #F0EBE1;
+                --alize-surface: #FFFFFF;
+                --alize-border: #E5E0D5;
+                --alize-ink: #151926;
+                --alize-muted: #666B7A;
+            }
+
+            /* Global Warm Canvas & Typography */
+            html.wp-toolbar, body.wp-admin, #wpcontent, #wpbody {
+                background: var(--alize-linen) !important;
+                font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                color: var(--alize-ink);
+                -webkit-font-smoothing: antialiased;
+            }
+
+            /* Top Admin Bar */
+            #wpadminbar {
+                background: var(--alize-navy) !important;
+                border-bottom: 1px solid rgba(224, 172, 135, 0.14);
+                box-shadow: 0 2px 12px rgba(18, 22, 34, 0.14);
+            }
+            #wpadminbar .ab-item, #wpadminbar a.ab-item, #wpadminbar > #wp-toolbar span.ab-label {
+                color: rgba(244, 243, 237, 0.86) !important;
+                font-family: 'Inter', sans-serif !important;
+            }
+            #wpadminbar .ab-top-menu > li:hover > .ab-item,
+            #wpadminbar .ab-top-menu > li.hover > .ab-item,
+            #wpadminbar .menupop .ab-sub-wrapper {
+                background: var(--alize-navy-soft) !important;
+                color: var(--alize-champagne) !important;
+            }
+
+            /* Luxury Midnight Navy Sidebar */
+            #adminmenuback, #adminmenuwrap, #adminmenu {
+                background: var(--alize-navy) !important;
+            }
+            #adminmenu {
+                padding: 10px 0 24px !important;
+            }
+            #adminmenu li.menu-top {
+                margin: 2px 8px !important;
+                border-radius: 8px;
+            }
+            #adminmenu a {
+                color: rgba(244, 243, 237, 0.78) !important;
+                font-size: 13px !important;
+                font-weight: 500 !important;
+                border-radius: 8px;
+                transition: background 0.15s ease, color 0.15s ease;
+            }
+            #adminmenu div.wp-menu-image:before {
+                color: rgba(224, 172, 135, 0.72) !important;
+            }
+            #adminmenu li.menu-top:hover,
+            #adminmenu li.opensub > a.menu-top,
+            #adminmenu li > a.menu-top:focus {
+                background: rgba(255, 255, 255, 0.06) !important;
+                color: #FFFFFF !important;
+                border-radius: 8px;
+            }
+            #adminmenu li.wp-has-current-submenu a.wp-has-current-submenu,
+            #adminmenu li.current a.menu-top,
+            .folded #adminmenu li.wp-has-current-submenu,
+            .folded #adminmenu li.current.menu-top {
+                background: linear-gradient(90deg, var(--alize-gold) 0%, #9f814e 100%) !important;
+                color: #FFFFFF !important;
+                font-weight: 600 !important;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(139, 112, 67, 0.28);
+            }
+            #adminmenu li.wp-has-current-submenu div.wp-menu-image:before,
+            #adminmenu li.current a.menu-top div.wp-menu-image:before {
+                color: #FFFFFF !important;
+            }
+            #adminmenu .wp-submenu {
+                background: var(--alize-navy-soft) !important;
+                border-radius: 8px;
+                margin-top: 4px !important;
+                padding: 6px 0 !important;
+            }
+            #adminmenu .wp-submenu a {
+                padding: 7px 14px !important;
+                font-size: 12.5px !important;
+                color: rgba(244, 243, 237, 0.72) !important;
+            }
+            #adminmenu .wp-submenu li.current a,
+            #adminmenu .wp-submenu a:hover {
+                color: var(--alize-champagne) !important;
+                font-weight: 600 !important;
+            }
+            ul#adminmenu a.wp-has-current-submenu:after,
+            ul#adminmenu > li.current > a.current:after {
+                display: none !important;
+            }
+            #adminmenu li.wp-menu-separator {
+                height: 1px !important;
+                margin: 10px 14px !important;
+                background: rgba(224, 172, 135, 0.12) !important;
+            }
+
+            /* Unified Modern Buttons across ALL WP Screens (Zero WP Blue Clash) */
+            .wp-core-ui .button-primary {
+                background: var(--alize-ink) !important;
+                border-color: var(--alize-ink) !important;
+                color: #FFFFFF !important;
+                border-radius: 8px !important;
+                font-weight: 600 !important;
+                font-size: 13px !important;
+                min-height: 36px !important;
+                line-height: 34px !important;
+                padding: 0 16px !important;
+                box-shadow: 0 2px 6px rgba(21, 25, 38, 0.12) !important;
+                transition: all 0.16s ease !important;
+            }
+            .wp-core-ui .button-primary:hover,
+            .wp-core-ui .button-primary:focus {
+                background: var(--alize-gold) !important;
+                border-color: var(--alize-gold) !important;
+                color: #FFFFFF !important;
+                box-shadow: 0 4px 12px rgba(139, 112, 67, 0.28) !important;
+            }
+            .wp-core-ui .button,
+            .wp-core-ui .button-secondary {
+                background: #FFFFFF !important;
+                border: 1px solid #DCD6C8 !important;
+                color: var(--alize-ink) !important;
+                border-radius: 8px !important;
+                font-weight: 500 !important;
+                font-size: 13px !important;
+                min-height: 36px !important;
+                line-height: 34px !important;
+                padding: 0 14px !important;
+                transition: all 0.16s ease !important;
+            }
+            .wp-core-ui .button:hover,
+            .wp-core-ui .button-secondary:hover {
+                border-color: var(--alize-gold) !important;
+                color: var(--alize-gold) !important;
+                background: #FCFBF8 !important;
+            }
+            .wp-core-ui .button-small {
+                min-height: 28px !important;
+                line-height: 26px !important;
+                padding: 0 10px !important;
+                font-size: 12px !important;
+            }
+
+            /* Unified Inputs, Tables & Metaboxes */
+            .wp-admin input[type="text"],
+            .wp-admin input[type="url"],
+            .wp-admin input[type="email"],
+            .wp-admin input[type="number"],
+            .wp-admin input[type="search"],
+            .wp-admin select,
+            .wp-admin textarea {
+                border: 1px solid #DCD6C8 !important;
+                border-radius: 8px !important;
+                background: #FFFFFF;
+                color: var(--alize-ink);
+                transition: border-color 0.15s ease, box-shadow 0.15s ease;
+            }
+            .wp-admin input:focus,
+            .wp-admin select:focus,
+            .wp-admin textarea:focus {
+                border-color: var(--alize-gold) !important;
+                box-shadow: 0 0 0 3px rgba(139, 112, 67, 0.14) !important;
+                outline: none !important;
+            }
+            .wp-list-table {
+                border: 1px solid var(--alize-border) !important;
+                border-radius: 12px !important;
+                overflow: hidden;
+                box-shadow: 0 2px 10px rgba(21, 25, 38, 0.03) !important;
+            }
+            .wp-list-table thead th, .wp-list-table tfoot th {
+                background: #FAF8F3 !important;
+                border-bottom: 1px solid var(--alize-border) !important;
+                font-weight: 600 !important;
+                color: var(--alize-ink) !important;
+            }
+            .postbox {
+                border: 1px solid var(--alize-border) !important;
+                border-radius: 12px !important;
+                box-shadow: 0 2px 10px rgba(21, 25, 38, 0.03) !important;
+                overflow: hidden;
+            }
+            .postbox .postbox-header {
+                border-bottom: 1px solid #F0ECE2 !important;
+                background: #FAF8F3;
+            }
+            a { color: var(--alize-gold); }
+            a:hover { color: var(--alize-ink); }
+            #wpfooter { color: var(--alize-muted); font-size: 12px; }
+
+            <?php if ($is_alize_screen): ?>
+            /* Clean distraction-free canvas on Alizé Studio pages (suppress noisy WP/RankMath banners) */
+            #wpbody-content > .notice,
+            #wpbody-content > .updated,
+            #wpbody-content > .error,
+            .rank-math-notice,
+            .notice.notice-warning,
+            .notice.notice-info {
+                display: none !important;
+            }
+            <?php endif; ?>
+        </style>
+        <?php
     }
 
     public static function register_post_types(): void {
@@ -120,7 +345,14 @@ final class Alize_Headless_CMS {
                 },
             ]);
 
-            foreach (['rank_math_focus_keyword', 'rank_math_description', 'rank_math_title'] as $rm_key) {
+            foreach ([
+                'rank_math_focus_keyword',
+                'rank_math_description',
+                'rank_math_title',
+                'rank_math_facebook_title',
+                'rank_math_facebook_description',
+                'rank_math_facebook_image',
+            ] as $rm_key) {
                 register_post_meta($post_type, $rm_key, [
                     'type'              => 'string',
                     'single'            => true,
@@ -1025,38 +1257,54 @@ final class Alize_Headless_CMS {
         $sync_state = isset($_GET['alize_sync']) ? sanitize_text_field(wp_unslash($_GET['alize_sync'])) : '';
         $tabs = [
             'alize-hub'          => ['label' => 'Tổng quan',          'icon' => 'dashicons-dashboard'],
-            'alize-home'         => ['label' => 'Trang chủ (Home)',   'icon' => 'dashicons-admin-home'],
+            'alize-home'         => ['label' => 'Trang chủ',          'icon' => 'dashicons-admin-home'],
             'alize-navigation'   => ['label' => 'Menu & Giao diện',   'icon' => 'dashicons-menu-alt3'],
             'alize-headless-cms' => ['label' => 'Cài đặt & Cache',    'icon' => 'dashicons-admin-generic'],
-            'alize-guide'        => ['label' => 'Hướng dẫn sử dụng',  'icon' => 'dashicons-book-alt'],
+            'alize-guide'        => ['label' => 'Hướng dẫn',          'icon' => 'dashicons-book-alt'],
         ];
         ?>
         <style>
-            .alize-wrap { max-width:1320px; margin:18px 20px 40px 0; font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:#151926; }
-            .alize-hero { background:linear-gradient(135deg, #151926 0%, #22293e 100%); color:#F4F3ED; border-radius:12px; padding:22px 26px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; box-shadow:0 8px 24px rgba(21,25,38,0.12); }
-            .alize-hero-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(224,172,135,0.16); border:1px solid rgba(224,172,135,0.4); color:#E0AC87; font-size:10px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin-bottom:8px; }
-            .alize-hero h1 { color:#F4F3ED; font-size:22px; margin:0 0 4px; font-weight:700; padding:0; }
-            .alize-hero p { color:rgba(244,243,237,0.75); margin:0; font-size:13px; }
-            .alize-hero-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
-            .alize-btn-gold { background:#8B7043 !important; border-color:#8B7043 !important; color:#fff !important; font-weight:600 !important; border-radius:6px !important; padding:4px 14px !important; height:auto !important; line-height:28px !important; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
-            .alize-btn-gold:hover { background:#735b34 !important; border-color:#735b34 !important; color:#fff !important; }
-            .alize-btn-outline { background:rgba(255,255,255,0.08) !important; border:1px solid rgba(244,243,237,0.28) !important; color:#F4F3ED !important; font-weight:600 !important; border-radius:6px !important; padding:4px 14px !important; height:auto !important; line-height:28px !important; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
-            .alize-btn-outline:hover { background:rgba(255,255,255,0.16) !important; color:#fff !important; }
-            .alize-top-nav { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 20px; border-bottom:1px solid #dcdcde; padding-bottom:12px; }
-            .alize-top-nav a { display:inline-flex; align-items:center; gap:6px; padding:8px 16px; border-radius:8px; text-decoration:none; font-weight:600; font-size:13px; color:#3c434a; background:#fff; border:1px solid #dcdcde; transition:all 0.15s ease; }
-            .alize-top-nav a:hover { border-color:#8B7043; color:#8B7043; }
-            .alize-top-nav a.active { background:#151926; color:#F4F3ED; border-color:#151926; }
-            .alize-card { background:#fff; border:1px solid #e2e0d8; border-radius:10px; padding:20px 22px; margin-bottom:18px; box-shadow:0 2px 6px rgba(21,25,38,0.03); }
-            .alize-card h2 { margin:0 0 6px; font-size:16px; color:#151926; }
-            .alize-card-sub { margin:0 0 16px; color:#646970; font-size:13px; }
-            .alize-banner-ok { background:#edfaef; border-left:4px solid #00a32a; padding:10px 14px; border-radius:6px; margin-bottom:14px; font-weight:600; color:#0c5323; }
-            .alize-banner-warn { background:#fcf9e8; border-left:4px solid #dba617; padding:10px 14px; border-radius:6px; margin-bottom:14px; color:#6e4f00; }
-            .alize-banner-err { background:#fcf0f1; border-left:4px solid #d63638; padding:10px 14px; border-radius:6px; margin-bottom:14px; color:#8a1c1e; }
+            .alize-wrap { max-width:1520px; width:100%; margin:0; padding:22px 28px 64px 8px; box-sizing:border-box; color:#151926; }
+            .alize-hero { position:relative; overflow:hidden; background:linear-gradient(135deg, #111521 0%, #1c2336 60%, #242b40 100%); color:#F4F3ED; border-radius:16px; padding:28px 32px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px; box-shadow:0 14px 36px rgba(17,21,33,0.14); border:1px solid rgba(224,172,135,0.18); }
+            .alize-hero::after { content:''; position:absolute; top:-60px; right:-40px; width:340px; height:340px; background:radial-gradient(circle, rgba(224,172,135,0.2) 0%, rgba(224,172,135,0) 70%); pointer-events:none; }
+            .alize-hero-badge { display:inline-flex; align-items:center; gap:7px; background:rgba(224,172,135,0.14); border:1px solid rgba(224,172,135,0.35); color:#E0AC87; font-size:10px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; padding:5px 12px; border-radius:999px; margin-bottom:10px; }
+            .alize-hero h1 { font-family:'Playfair Display', Georgia, serif; color:#F8F6F0; font-size:28px; line-height:1.2; margin:0 0 6px; font-weight:600; padding:0; letter-spacing:-0.01em; }
+            .alize-hero p { color:rgba(244,243,237,0.72); margin:0; font-size:13.5px; max-width:680px; line-height:1.55; }
+            .alize-hero-actions { position:relative; z-index:2; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+            .alize-btn-gold { background:linear-gradient(135deg, #8B7043 0%, #a58652 100%) !important; border:1px solid rgba(224,172,135,0.35) !important; color:#fff !important; font-weight:600 !important; font-size:13px !important; border-radius:9px !important; padding:0 18px !important; height:40px !important; line-height:38px !important; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px; box-shadow:0 4px 14px rgba(139,112,67,0.32); transition:all 0.16s ease; }
+            .alize-btn-gold:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(139,112,67,0.42); color:#fff !important; }
+            .alize-btn-outline { background:rgba(255,255,255,0.07) !important; border:1px solid rgba(244,243,237,0.24) !important; color:#F4F3ED !important; font-weight:500 !important; font-size:13px !important; border-radius:9px !important; padding:0 16px !important; height:40px !important; line-height:38px !important; text-decoration:none; display:inline-flex; align-items:center; gap:7px; backdrop-filter:blur(8px); transition:all 0.16s ease; }
+            .alize-btn-outline:hover { background:rgba(255,255,255,0.14) !important; border-color:rgba(224,172,135,0.5) !important; color:#fff !important; }
+
+            /* Unified Segmented Pill Top Navigation */
+            .alize-top-nav-wrap { margin:20px 0 24px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+            .alize-top-nav { display:inline-flex; flex-wrap:wrap; gap:4px; padding:5px; background:#FFFFFF; border:1px solid #E5E0D5; border-radius:12px; box-shadow:0 2px 8px rgba(21,25,38,0.04); }
+            .alize-top-nav a { display:inline-flex; align-items:center; gap:7px; padding:9px 18px; border-radius:8px; text-decoration:none; font-weight:600; font-size:13px; color:#5A6070; background:transparent; transition:all 0.16s ease; }
+            .alize-top-nav a:hover { color:#151926; background:#F6F4EF; }
+            .alize-top-nav a.active { background:#151926; color:#F8F6F0; box-shadow:0 3px 10px rgba(21,25,38,0.16); }
+            .alize-top-nav a.active .dashicons { color:#E0AC87; }
+
+            /* Elevated Editorial Cards */
+            .alize-card { background:#FFFFFF; border:1px solid #E5E0D5; border-radius:14px; padding:24px 28px; margin-bottom:20px; box-shadow:0 4px 18px rgba(21,25,38,0.035); }
+            .alize-card h2 { font-family:'Playfair Display', Georgia, serif; margin:0 0 6px; font-size:19px; font-weight:600; color:#151926; }
+            .alize-card-sub { margin:0 0 20px; color:#666B7A; font-size:13.5px; line-height:1.5; }
+
+            /* Refined Toast Banners */
+            .alize-banner-ok { background:#FFFFFF; border:1px solid #B7E4C7; border-left:4px solid #1B8A5A; padding:13px 18px; border-radius:10px; margin-bottom:18px; font-weight:600; font-size:13.5px; color:#115E3C; box-shadow:0 4px 12px rgba(27,138,90,0.08); }
+            .alize-banner-warn { background:#FFFFFF; border:1px solid #F3D9A4; border-left:4px solid #C68B17; padding:13px 18px; border-radius:10px; margin-bottom:18px; font-size:13.5px; color:#7A5300; }
+            .alize-banner-err { background:#FFFFFF; border:1px solid #F5C2C7; border-left:4px solid #C92A2A; padding:13px 18px; border-radius:10px; margin-bottom:18px; font-size:13.5px; color:#8A1C1E; }
+
+            @media (max-width: 782px) {
+                .alize-wrap { padding:14px 12px 48px 0; }
+                .alize-hero { padding:20px; }
+                .alize-hero h1 { font-size:22px; }
+                .alize-card { padding:18px; }
+            }
         </style>
         <div class="alize-wrap">
             <div class="alize-hero">
-                <div>
-                    <div class="alize-hero-badge">● ALIZÉ RESIDENCE HEADLESS CMS v2.1</div>
+                <div style="position:relative;z-index:2;">
+                    <div class="alize-hero-badge">● ALIZÉ STUDIO CMS v2.2</div>
                     <h1><?php echo esc_html($title); ?></h1>
                     <p><?php echo esc_html($subtitle); ?></p>
                 </div>
@@ -1070,32 +1318,33 @@ final class Alize_Headless_CMS {
                         <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" style="margin:0;">
                             <input type="hidden" name="action" value="alize_sync_cache" />
                             <?php wp_nonce_field('alize_sync_cache_action'); ?>
-                            <button type="submit" class="alize-btn-gold">↻ Đồng bộ &amp; Xóa Cache Next.js</button>
+                            <button type="submit" class="alize-btn-gold">↻ Đồng bộ &amp; Xóa Cache</button>
                         </form>
                     <?php endif; ?>
                 </div>
             </div>
 
-            <nav class="alize-top-nav" aria-label="Alizé CMS Navigation">
-                <?php foreach ($tabs as $slug => $tab): ?>
-                    <a href="<?php echo esc_url(admin_url('admin.php?page=' . $slug)); ?>" class="<?php echo $active_slug === $slug ? 'active' : ''; ?>">
-                        <span class="dashicons <?php echo esc_attr($tab['icon']); ?>" style="font-size:16px;width:16px;height:16px;"></span>
-                        <?php echo esc_html($tab['label']); ?>
-                    </a>
-                <?php endforeach; ?>
-            </nav>
+            <div class="alize-top-nav-wrap">
+                <nav class="alize-top-nav" aria-label="Alizé CMS Navigation">
+                    <?php foreach ($tabs as $slug => $tab): ?>
+                        <a href="<?php echo esc_url(admin_url('admin.php?page=' . $slug)); ?>" class="<?php echo $active_slug === $slug ? 'active' : ''; ?>">
+                            <span class="dashicons <?php echo esc_attr($tab['icon']); ?>" style="font-size:16px;width:16px;height:16px;"></span>
+                            <?php echo esc_html($tab['label']); ?>
+                        </a>
+                    <?php endforeach; ?>
+                </nav>
+            </div>
 
             <?php
-            settings_errors();
             if (isset($_GET['settings-updated']) && $_GET['settings-updated'] === 'true') {
-                echo '<div class="alize-banner-ok">✓ Đã lưu thay đổi thành công và gửi tín hiệu làm mới Cache (ISR + Upstash Redis) tới Next.js!</div>';
+                echo '<div class="alize-banner-ok">✓ Đã lưu thay đổi thành công và đồng bộ làm mới Cache (Next.js ISR + Upstash Redis)!</div>';
             }
             if ($sync_state === 'ok') {
                 echo '<div class="alize-banner-ok">✓ Đã kết nối Next.js và xóa sạch Cache ISR + Upstash Redis thành công!</div>';
             } elseif ($sync_state === 'missing') {
                 echo '<div class="alize-banner-warn">⚠ Chưa cấu hình Frontend URL hoặc Revalidate Secret. Vui lòng kiểm tra trong mục <strong>Cài đặt &amp; Cache</strong>.</div>';
             } elseif ($sync_state === 'error') {
-                echo '<div class="alize-banner-err">✕ Không thể gọi webhook <code>/api/revalidate</code> của Next.js (kiểm tra lại Next.js đã deploy đúng domain trong Frontend URL và khớp Revalidate Secret chưa).</div>';
+                echo '<div class="alize-banner-err">✕ Không thể gọi webhook <code>/api/revalidate</code> của Next.js (kiểm tra lại domain Frontend URL và Revalidate Secret).</div>';
             }
     }
 
@@ -1122,20 +1371,75 @@ final class Alize_Headless_CMS {
             ['type' => 'page',          'title' => 'Trang Chính sách',     'desc' => 'Chính sách bảo mật (/privacy), Điều khoản (/terms), Quy chế.',           'icon' => 'dashicons-admin-page',     'route' => '/privacy'],
             ['type' => 'alize_lead',    'title' => 'Khách hàng (Leads)',   'desc' => 'Danh sách khách đăng ký tư vấn từ form liên hệ trên website Next.js.',   'icon' => 'dashicons-email-alt',      'route' => '/contact'],
         ];
+        $home_data = self::get_home();
+        $nav_data = self::get_navigation();
+        $total_records = 0;
+        foreach ($collections as $col_c) {
+            if ($col_c['type'] === 'alize_lead') {
+                continue;
+            }
+            $cnt = wp_count_posts($col_c['type']);
+            $total_records += isset($cnt->publish) ? (int) $cnt->publish : 0;
+        }
+        $home_keys_total = count($home_data['copy']['vi']) + count($home_data['copy']['en']) + count($home_data['copy']['zh']);
+        $menu_active_count = count(array_filter($nav_data['items'], static fn($it) => !empty($it['enabled'])));
         ?>
         <style>
-            .alize-hub-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:16px; }
-            .alize-hub-tile { background:#fff; border:1px solid #e2e0d8; border-radius:10px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; transition:transform 0.15s ease, border-color 0.15s ease; }
-            .alize-hub-tile:hover { border-color:#8B7043; transform:translateY(-2px); box-shadow:0 6px 16px rgba(21,25,38,0.06); }
-            .alize-tile-top { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:8px; }
-            .alize-tile-icon { width:38px; height:38px; border-radius:8px; background:#F4F3ED; color:#8B7043; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-            .alize-tile-count { font-size:22px; font-weight:700; color:#151926; line-height:1; }
-            .alize-tile-route { font-size:11px; font-family:monospace; color:#8B7043; background:#F4F3ED; padding:2px 7px; border-radius:4px; display:inline-block; margin-bottom:8px; }
-            .alize-tile-actions { display:flex; gap:8px; margin-top:14px; padding-top:12px; border-top:1px solid #f0eee7; }
-            .alize-api-pills { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
-            .alize-api-pill { font-family:monospace; font-size:12px; background:#F4F3ED; border:1px solid #e2e0d8; padding:6px 10px; border-radius:6px; text-decoration:none; color:#151926; }
-            .alize-api-pill:hover { border-color:#8B7043; color:#8B7043; }
+            .alize-kpi-strip { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; margin-bottom:24px; }
+            .alize-kpi-card { background:#FFFFFF; border:1px solid #E5E0D5; border-radius:14px; padding:18px 22px; display:flex; align-items:center; justify-content:space-between; box-shadow:0 3px 12px rgba(21,25,38,0.03); }
+            .alize-kpi-label { font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#8B7043; margin-bottom:6px; }
+            .alize-kpi-val { font-family:'Playfair Display', Georgia, serif; font-size:28px; font-weight:600; color:#151926; line-height:1.1; }
+            .alize-kpi-sub { font-size:12px; color:#666B7A; margin-top:4px; }
+            .alize-hub-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(310px, 1fr)); gap:18px; }
+            .alize-hub-tile { background:#FFFFFF; border:1px solid #E5E0D5; border-radius:14px; padding:22px; display:flex; flex-direction:column; justify-content:space-between; transition:transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; }
+            .alize-hub-tile:hover { border-color:#8B7043; transform:translateY(-3px); box-shadow:0 12px 26px rgba(21,25,38,0.07); }
+            .alize-tile-top { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:12px; }
+            .alize-tile-icon { width:44px; height:44px; border-radius:11px; background:#F6F4EF; border:1px solid #EAE5D9; color:#8B7043; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+            .alize-tile-count { font-family:'Playfair Display', Georgia, serif; font-size:28px; font-weight:600; color:#151926; line-height:1; }
+            .alize-tile-route { font-size:11px; font-family:monospace; color:#8B7043; background:#F6F4EF; border:1px solid #EAE5D9; padding:3px 9px; border-radius:999px; display:inline-block; margin-bottom:10px; }
+            .alize-tile-actions { display:flex; gap:10px; margin-top:18px; padding-top:14px; border-top:1px solid #F2EFE8; }
+            .alize-api-pills { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+            .alize-api-pill { font-family:monospace; font-size:12px; background:#FAF8F3; border:1px solid #E5E0D5; padding:8px 14px; border-radius:9px; text-decoration:none; color:#151926; transition:all 0.15s ease; display:inline-flex; align-items:center; gap:6px; }
+            .alize-api-pill::before { content:''; width:7px; height:7px; border-radius:999px; background:#1B8A5A; }
+            .alize-api-pill:hover { border-color:#8B7043; color:#8B7043; background:#FFFFFF; }
+            @media (max-width: 1100px) { .alize-kpi-strip { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+            @media (max-width: 640px) { .alize-kpi-strip { grid-template-columns:1fr; } }
         </style>
+
+        <div class="alize-kpi-strip">
+            <div class="alize-kpi-card">
+                <div>
+                    <div class="alize-kpi-label">Nội dung xuất bản</div>
+                    <div class="alize-kpi-val"><?php echo esc_html((string) $total_records); ?></div>
+                    <div class="alize-kpi-sub">9 danh mục trang con</div>
+                </div>
+                <div class="alize-tile-icon"><span class="dashicons dashicons-database"></span></div>
+            </div>
+            <div class="alize-kpi-card">
+                <div>
+                    <div class="alize-kpi-label">Trường Trang chủ</div>
+                    <div class="alize-kpi-val"><?php echo esc_html((string) $home_keys_total); ?></div>
+                    <div class="alize-kpi-sub">3 ngôn ngữ VI / EN / ZH</div>
+                </div>
+                <a href="<?php echo esc_url(admin_url('admin.php?page=alize-home')); ?>" class="button button-small">Chỉnh sửa</a>
+            </div>
+            <div class="alize-kpi-card">
+                <div>
+                    <div class="alize-kpi-label">Mục Menu Next.js</div>
+                    <div class="alize-kpi-val"><?php echo esc_html((string) $menu_active_count); ?></div>
+                    <div class="alize-kpi-sub">Đồng bộ Header &amp; Footer</div>
+                </div>
+                <a href="<?php echo esc_url(admin_url('admin.php?page=alize-navigation')); ?>" class="button button-small">Tùy chỉnh</a>
+            </div>
+            <div class="alize-kpi-card">
+                <div>
+                    <div class="alize-kpi-label">Kiến trúc Cache</div>
+                    <div class="alize-kpi-val" style="font-size:20px;color:#1B8A5A;">● Đang hoạt động</div>
+                    <div class="alize-kpi-sub">Next.js ISR + Upstash Redis</div>
+                </div>
+                <div class="alize-tile-icon" style="color:#1B8A5A;"><span class="dashicons dashicons-performance"></span></div>
+            </div>
+        </div>
 
         <div class="alize-hub-grid">
             <?php foreach ($collections as $col):
@@ -1152,12 +1456,12 @@ final class Alize_Headless_CMS {
                             </div>
                             <div style="text-align:right;">
                                 <div class="alize-tile-count"><?php echo esc_html((string) $published); ?></div>
-                                <div style="font-size:11px;color:#646970;">đang hiển thị</div>
+                                <div style="font-size:11px;color:#666B7A;margin-top:2px;">đang hiển thị</div>
                             </div>
                         </div>
-                        <h3 style="margin:6px 0 4px;font-size:15px;"><?php echo esc_html($col['title']); ?></h3>
+                        <h3 style="margin:4px 0 6px;font-size:16px;font-weight:600;color:#151926;"><?php echo esc_html($col['title']); ?></h3>
                         <span class="alize-tile-route"><?php echo esc_html($col['route']); ?></span>
-                        <p style="margin:0;font-size:12.5px;color:#50575e;line-height:1.5;"><?php echo esc_html($col['desc']); ?></p>
+                        <p style="margin:0;font-size:13px;color:#5A6070;line-height:1.55;"><?php echo esc_html($col['desc']); ?></p>
                     </div>
                     <div class="alize-tile-actions">
                         <a href="<?php echo esc_url($list_url); ?>" class="button button-primary" style="flex:1;text-align:center;">Quản lý</a>
@@ -1169,9 +1473,9 @@ final class Alize_Headless_CMS {
             <?php endforeach; ?>
         </div>
 
-        <div class="alize-card" style="margin-top:20px;">
+        <div class="alize-card" style="margin-top:24px;">
             <h2>Trạng thái REST API kết nối với Next.js &amp; Upstash Redis</h2>
-            <p class="alize-card-sub">Bấm vào từng đường dẫn để kiểm tra dữ liệu JSON trực tiếp mà Next.js đang đọc:</p>
+            <p class="alize-card-sub">Bấm vào từng endpoint để kiểm tra trực tiếp dữ liệu JSON mà website Next.js đang đồng bộ:</p>
             <div class="alize-api-pills">
                 <a class="alize-api-pill" href="<?php echo esc_url(rest_url('alize/v1/home')); ?>" target="_blank" rel="noreferrer">GET /alize/v1/home</a>
                 <a class="alize-api-pill" href="<?php echo esc_url(rest_url('alize/v1/navigation')); ?>" target="_blank" rel="noreferrer">GET /alize/v1/navigation</a>
@@ -1211,31 +1515,31 @@ final class Alize_Headless_CMS {
         );
         ?>
         <style>
-            .alize-subtabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
-            .alize-subtab { border:1px solid #dcdcde; background:#fff; color:#151926; padding:9px 16px; border-radius:8px; font-weight:600; font-size:13px; cursor:pointer; transition:all 0.15s ease; }
-            .alize-subtab:hover { border-color:#8B7043; color:#8B7043; }
-            .alize-subtab.active { background:#8B7043; color:#fff; border-color:#8B7043; }
-            .alize-acc-item { border:1px solid #e2e0d8; border-radius:10px; margin-bottom:10px; background:#fff; overflow:hidden; transition:border-color 0.15s ease; }
-            .alize-acc-item.open { border-color:#8B7043; box-shadow:0 4px 14px rgba(139,112,67,0.1); }
-            .alize-acc-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; background:#faf9f5; cursor:pointer; user-select:none; }
-            .alize-acc-left { display:flex; align-items:center; gap:12px; min-width:0; flex:1; }
-            .alize-num-pill { background:#151926; color:#E0AC87; font-weight:700; font-size:12px; padding:4px 9px; border-radius:6px; letter-spacing:0.1em; flex-shrink:0; }
-            .alize-mini-thumb { width:48px; height:32px; object-fit:cover; border-radius:5px; border:1px solid #d8d5cc; background:#f0ebe1; flex-shrink:0; }
-            .alize-acc-title { font-weight:700; font-size:14px; color:#151926; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-            .alize-acc-href { font-family:monospace; font-size:11.5px; color:#8B7043; background:#F0EBE1; padding:2px 7px; border-radius:4px; }
-            .alize-acc-right { display:flex; align-items:center; gap:10px; flex-shrink:0; }
-            .alize-toggle-pill { display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:600; background:#fff; border:1px solid #dcdcde; padding:4px 8px; border-radius:6px; }
-            .alize-acc-body { display:none; padding:16px 18px 18px; border-top:1px solid #eeeae0; background:#fff; }
+            .alize-subtabs { display:inline-flex; flex-wrap:wrap; gap:4px; padding:5px; background:#FFFFFF; border:1px solid #E5E0D5; border-radius:12px; margin-bottom:20px; box-shadow:0 2px 8px rgba(21,25,38,0.04); }
+            .alize-subtab { border:none; background:transparent; color:#5A6070; padding:9px 16px; border-radius:8px; font-weight:600; font-size:13px; cursor:pointer; transition:all 0.15s ease; }
+            .alize-subtab:hover { color:#151926; background:#F6F4EF; }
+            .alize-subtab.active { background:#8B7043; color:#FFFFFF; box-shadow:0 3px 10px rgba(139,112,67,0.28); }
+            .alize-acc-item { border:1px solid #E5E0D5; border-radius:12px; margin-bottom:12px; background:#FFFFFF; overflow:hidden; transition:border-color 0.16s ease, box-shadow 0.16s ease; }
+            .alize-acc-item.open { border-color:#8B7043; box-shadow:0 8px 22px rgba(139,112,67,0.1); }
+            .alize-acc-head { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:14px 18px; background:#FAF8F3; cursor:pointer; user-select:none; }
+            .alize-acc-left { display:flex; align-items:center; gap:14px; min-width:0; flex:1; }
+            .alize-num-pill { background:#151926; color:#E0AC87; font-weight:700; font-size:12px; padding:5px 10px; border-radius:7px; letter-spacing:0.1em; flex-shrink:0; }
+            .alize-mini-thumb { width:62px; height:40px; object-fit:cover; border-radius:7px; border:1px solid #DCD6C8; background:#F0EBE1; flex-shrink:0; }
+            .alize-acc-title { font-weight:600; font-size:14.5px; color:#151926; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+            .alize-acc-href { font-family:monospace; font-size:11.5px; color:#8B7043; background:#F0EBE1; padding:2px 8px; border-radius:999px; display:inline-block; margin-top:3px; }
+            .alize-acc-right { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+            .alize-toggle-pill { display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:600; background:#FFFFFF; border:1px solid #DCD6C8; padding:5px 10px; border-radius:999px; color:#151926; }
+            .alize-acc-body { display:none; padding:20px 22px; border-top:1px solid #EFECE3; background:#FFFFFF; }
             .alize-acc-item.open .alize-acc-body { display:block; }
-            .alize-grid-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; }
-            .alize-grid-2 { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; }
-            .alize-field { margin-bottom:10px; }
-            .alize-field label { display:block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#646970; margin-bottom:4px; }
-            .alize-field input[type="text"], .alize-field input[type="url"], .alize-field input[type="email"], .alize-field select { width:100%; padding:6px 10px; border-radius:6px; border:1px solid #c3c4c7; }
-            .alize-lang-box { background:#faf9f5; border:1px solid #ebe8df; border-radius:8px; padding:12px; }
-            .alize-lang-box h4 { margin:0 0 10px; font-size:12px; color:#8B7043; text-transform:uppercase; letter-spacing:0.08em; }
-            .alize-img-picker-row { display:flex; gap:8px; align-items:center; }
-            .alize-sticky-save { position:sticky; bottom:16px; z-index:40; background:#151926; color:#F4F3ED; padding:12px 18px; border-radius:10px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; box-shadow:0 10px 28px rgba(21,25,38,0.22); margin-top:20px; }
+            .alize-grid-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
+            .alize-grid-2 { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px; }
+            .alize-field { margin-bottom:12px; }
+            .alize-field label { display:block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#666B7A; margin-bottom:5px; }
+            .alize-field input[type="text"], .alize-field input[type="url"], .alize-field input[type="email"], .alize-field select { width:100%; padding:8px 12px; font-size:13.5px; }
+            .alize-lang-box { background:#FAF8F3; border:1px solid #EAE5D9; border-radius:11px; padding:15px; }
+            .alize-lang-box h4 { margin:0 0 12px; font-size:11.5px; color:#8B7043; text-transform:uppercase; letter-spacing:0.1em; }
+            .alize-img-picker-row { display:flex; gap:10px; align-items:center; }
+            .alize-sticky-save { position:sticky; bottom:18px; z-index:40; background:rgba(18,22,34,0.94); backdrop-filter:blur(12px); color:#F4F3ED; padding:14px 22px; border-radius:14px; border:1px solid rgba(224,172,135,0.22); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; box-shadow:0 14px 32px rgba(18,22,34,0.26); margin-top:22px; }
             /* Live Preview */
             .alize-preview-stage { background:#F0EBE1; color:#151926; border:1px solid #d6d3c8; border-radius:12px; overflow:hidden; }
             .alize-preview-top { display:flex; align-items:center; justify-content:space-between; padding:12px 20px; border-bottom:1px solid rgba(21,25,38,0.1); background:#F0EBE1; }
@@ -1710,59 +2014,71 @@ final class Alize_Headless_CMS {
             'Cấu hình tên miền Next.js, khóa bảo mật Revalidate (ISR + Upstash Redis), thông tin doanh nghiệp (Local SEO NAP) và mô tả AI (llms.txt).'
         );
         ?>
+        <style>
+            .alize-set-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:18px; }
+            .alize-set-field { display:flex; flex-direction:column; gap:6px; }
+            .alize-set-field label { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#666B7A; }
+            .alize-set-field input[type="text"], .alize-set-field input[type="url"], .alize-set-field input[type="email"], .alize-set-field textarea { width:100%; padding:10px 12px; font-size:13.5px; }
+            .alize-set-full { grid-column:1 / -1; }
+            .alize-switch-box { display:flex; align-items:center; gap:12px; background:#FAF8F3; border:1px solid #E5E0D5; padding:14px 16px; border-radius:10px; }
+            @media (max-width: 900px) { .alize-set-grid { grid-template-columns:1fr; } }
+        </style>
         <form method="post" action="options.php">
             <?php settings_fields('alize_headless_group'); ?>
             <div class="alize-card">
                 <h2>1. Kết nối Headless Next.js &amp; Bảo vệ SEO CMS</h2>
-                <p class="alize-card-sub">Khi bạn lưu bài viết hoặc menu, WordPress tự động gửi tín hiệu xóa Cache tới Next.js bằng khóa bí mật dưới đây.</p>
-                <table class="form-table" role="presentation">
-                    <tr>
-                        <th scope="row"><label for="frontend_url">Next.js Frontend URL</label></th>
-                        <td><input name="<?php echo esc_attr(self::OPTION_KEY); ?>[frontend_url]" id="frontend_url" type="url" value="<?php echo esc_attr($s['frontend_url']); ?>" class="regular-text" /></td>
-                    </tr>
-                    <tr>
-                        <th scope="row"><label for="revalidate_secret">Revalidate Secret</label></th>
-                        <td><input name="<?php echo esc_attr(self::OPTION_KEY); ?>[revalidate_secret]" id="revalidate_secret" type="text" value="<?php echo esc_attr($s['revalidate_secret']); ?>" class="regular-text" />
-                        <p class="description">Phải khớp chính xác với biến <code>REVALIDATE_SECRET</code> trong <code>.env.local</code> của Next.js.</p></td>
-                    </tr>
-                    <tr>
-                        <th scope="row">Chuyển hướng CMS công khai</th>
-                        <td><label><input name="<?php echo esc_attr(self::OPTION_KEY); ?>[redirect_frontend]" type="checkbox" value="1" <?php checked(1, (int) $s['redirect_frontend']); ?> /> Tự chuyển khách truy cập domain WordPress sang website Next.js (vẫn giữ nguyên <code>/wp-admin</code> và <code>/wp-json</code>)</label></td>
-                    </tr>
-                </table>
+                <p class="alize-card-sub">Mỗi khi bạn cập nhật bài viết, Trang chủ hoặc Menu, WordPress tự động gửi webhook xóa Cache tới Next.js &amp; Upstash Redis.</p>
+                <div class="alize-set-grid">
+                    <div class="alize-set-field">
+                        <label for="frontend_url">Next.js Frontend URL</label>
+                        <input name="<?php echo esc_attr(self::OPTION_KEY); ?>[frontend_url]" id="frontend_url" type="url" value="<?php echo esc_attr($s['frontend_url']); ?>" />
+                    </div>
+                    <div class="alize-set-field">
+                        <label for="revalidate_secret">Revalidate Secret</label>
+                        <input name="<?php echo esc_attr(self::OPTION_KEY); ?>[revalidate_secret]" id="revalidate_secret" type="text" value="<?php echo esc_attr($s['revalidate_secret']); ?>" />
+                        <span style="font-size:12px;color:#666B7A;">Khớp chính xác với biến <code>REVALIDATE_SECRET</code> trong <code>.env.local</code> của Next.js.</span>
+                    </div>
+                    <div class="alize-set-field alize-set-full">
+                        <label class="alize-switch-box" style="text-transform:none;letter-spacing:0;font-weight:500;color:#151926;cursor:pointer;">
+                            <input name="<?php echo esc_attr(self::OPTION_KEY); ?>[redirect_frontend]" type="checkbox" value="1" <?php checked(1, (int) $s['redirect_frontend']); ?> />
+                            <span><strong>Chuyển hướng CMS công khai:</strong> Tự chuyển khách truy cập domain WordPress sang website Next.js (vẫn giữ nguyên <code>/wp-admin</code> và <code>/wp-json</code>).</span>
+                        </label>
+                    </div>
+                </div>
             </div>
 
             <div class="alize-card">
                 <h2>2. Thông tin Doanh nghiệp (Local SEO NAP) &amp; AI Search (llms.txt)</h2>
-                <table class="form-table" role="presentation">
-                    <tr>
-                        <th scope="row"><label for="nap_name">Tên dự án (NAP)</label></th>
-                        <td><input name="<?php echo esc_attr(self::OPTION_KEY); ?>[nap_name]" id="nap_name" type="text" value="<?php echo esc_attr($s['nap_name']); ?>" class="regular-text" /></td>
-                    </tr>
-                    <tr>
-                        <th scope="row"><label for="nap_phone">Hotline (E.164)</label></th>
-                        <td><input name="<?php echo esc_attr(self::OPTION_KEY); ?>[nap_phone]" id="nap_phone" type="text" value="<?php echo esc_attr($s['nap_phone']); ?>" class="regular-text" /></td>
-                    </tr>
-                    <tr>
-                        <th scope="row"><label for="nap_display_phone">Hotline hiển thị</label></th>
-                        <td><input name="<?php echo esc_attr(self::OPTION_KEY); ?>[nap_display_phone]" id="nap_display_phone" type="text" value="<?php echo esc_attr($s['nap_display_phone']); ?>" class="regular-text" /></td>
-                    </tr>
-                    <tr>
-                        <th scope="row"><label for="nap_email">Email liên hệ</label></th>
-                        <td><input name="<?php echo esc_attr(self::OPTION_KEY); ?>[nap_email]" id="nap_email" type="email" value="<?php echo esc_attr($s['nap_email']); ?>" class="regular-text" /></td>
-                    </tr>
-                    <tr>
-                        <th scope="row"><label for="nap_address">Địa chỉ dự án</label></th>
-                        <td><input name="<?php echo esc_attr(self::OPTION_KEY); ?>[nap_address]" id="nap_address" type="text" value="<?php echo esc_attr($s['nap_address']); ?>" class="large-text" /></td>
-                    </tr>
-                    <tr>
-                        <th scope="row"><label for="llms_intro">Mô tả cho AI Search (llms.txt)</label></th>
-                        <td><textarea name="<?php echo esc_attr(self::OPTION_KEY); ?>[llms_intro]" id="llms_intro" rows="4" class="large-text"><?php echo esc_textarea($s['llms_intro']); ?></textarea></td>
-                    </tr>
-                </table>
-                <p style="margin-top:16px;">
+                <p class="alize-card-sub">Nguồn dữ liệu chuẩn xác duy nhất cho Google Local SEO, Schema.org và trí tuệ nhân tạo đọc qua <code>/llms.txt</code>.</p>
+                <div class="alize-set-grid">
+                    <div class="alize-set-field">
+                        <label for="nap_name">Tên dự án (NAP)</label>
+                        <input name="<?php echo esc_attr(self::OPTION_KEY); ?>[nap_name]" id="nap_name" type="text" value="<?php echo esc_attr($s['nap_name']); ?>" />
+                    </div>
+                    <div class="alize-set-field">
+                        <label for="nap_email">Email liên hệ</label>
+                        <input name="<?php echo esc_attr(self::OPTION_KEY); ?>[nap_email]" id="nap_email" type="email" value="<?php echo esc_attr($s['nap_email']); ?>" />
+                    </div>
+                    <div class="alize-set-field">
+                        <label for="nap_phone">Hotline (Chuẩn E.164)</label>
+                        <input name="<?php echo esc_attr(self::OPTION_KEY); ?>[nap_phone]" id="nap_phone" type="text" value="<?php echo esc_attr($s['nap_phone']); ?>" />
+                    </div>
+                    <div class="alize-set-field">
+                        <label for="nap_display_phone">Hotline hiển thị</label>
+                        <input name="<?php echo esc_attr(self::OPTION_KEY); ?>[nap_display_phone]" id="nap_display_phone" type="text" value="<?php echo esc_attr($s['nap_display_phone']); ?>" />
+                    </div>
+                    <div class="alize-set-field alize-set-full">
+                        <label for="nap_address">Địa chỉ dự án</label>
+                        <input name="<?php echo esc_attr(self::OPTION_KEY); ?>[nap_address]" id="nap_address" type="text" value="<?php echo esc_attr($s['nap_address']); ?>" />
+                    </div>
+                    <div class="alize-set-field alize-set-full">
+                        <label for="llms_intro">Mô tả cho AI Search (llms.txt)</label>
+                        <textarea name="<?php echo esc_attr(self::OPTION_KEY); ?>[llms_intro]" id="llms_intro" rows="4"><?php echo esc_textarea($s['llms_intro']); ?></textarea>
+                    </div>
+                </div>
+                <div style="margin-top:22px;display:flex;justify-content:flex-end;">
                     <button type="submit" class="alize-btn-gold">✓ Lưu cấu hình &amp; Đồng bộ Next.js</button>
-                </p>
+                </div>
             </div>
         </form>
         <?php
@@ -2216,46 +2532,59 @@ final class Alize_Headless_CMS {
         );
         ?>
         <style>
-            .alize-home-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; background:#fff; border:1px solid #e2e0d8; border-radius:10px; padding:12px 16px; }
-            .alize-lang-pills { display:flex; gap:6px; align-items:center; }
-            .alize-lang-pill { border:1px solid #dcdcde; background:#faf9f5; color:#151926; padding:6px 14px; border-radius:999px; font-weight:700; font-size:12px; cursor:pointer; }
-            .alize-lang-pill.active { background:#151926; color:#E0AC87; border-color:#151926; }
-            .alize-subtabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
-            .alize-subtab { border:1px solid #dcdcde; background:#fff; color:#151926; padding:8px 14px; border-radius:8px; font-weight:600; font-size:12.5px; cursor:pointer; }
-            .alize-subtab.active { background:#8B7043; color:#fff; border-color:#8B7043; }
-            .alize-grid-2 { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; }
-            .alize-grid-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; }
-            .alize-field { margin-bottom:10px; }
-            .alize-field label { display:block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#646970; margin-bottom:4px; }
-            .alize-field input[type="text"], .alize-field input[type="url"], .alize-field textarea { width:100%; padding:7px 10px; border-radius:6px; border:1px solid #c3c4c7; }
-            .alize-media-box { background:#faf9f5; border:1px solid #ebe8df; border-radius:8px; padding:14px 16px; margin-bottom:16px; }
-            .alize-media-box h3 { margin:0 0 12px; font-size:13px; color:#8B7043; text-transform:uppercase; letter-spacing:0.08em; }
-            .alize-sticky-save { position:sticky; bottom:16px; z-index:40; background:#151926; color:#F4F3ED; padding:12px 18px; border-radius:10px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; box-shadow:0 10px 28px rgba(21,25,38,0.22); margin-top:20px; }
-            @media (max-width: 1024px) { .alize-grid-2, .alize-grid-3 { grid-template-columns:1fr; } }
+            .alize-home-shell { display:grid; grid-template-columns:270px minmax(0, 1fr); gap:22px; align-items:start; }
+            .alize-home-rail { position:sticky; top:48px; background:#FFFFFF; border:1px solid #E5E0D5; border-radius:14px; padding:14px; box-shadow:0 4px 16px rgba(21,25,38,0.035); }
+            .alize-home-rail-title { font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.14em; color:#8B7043; padding:6px 10px 10px; border-bottom:1px solid #F0ECE2; margin-bottom:8px; }
+            .alize-subtabs { display:flex; flex-direction:column; gap:4px; }
+            .alize-subtab { border:none; background:transparent; color:#5A6070; padding:11px 12px; border-radius:9px; font-weight:600; font-size:13px; cursor:pointer; text-align:left; transition:all 0.15s ease; display:flex; align-items:center; justify-content:space-between; }
+            .alize-subtab:hover { background:#F6F4EF; color:#151926; }
+            .alize-subtab.active { background:#151926; color:#F8F6F0; box-shadow:0 4px 12px rgba(21,25,38,0.16); }
+            .alize-subtab.active::after { content:'→'; color:#E0AC87; font-size:12px; }
+            .alize-home-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; background:#FFFFFF; border:1px solid #E5E0D5; border-radius:14px; padding:14px 20px; box-shadow:0 3px 12px rgba(21,25,38,0.03); }
+            .alize-lang-pills { display:inline-flex; gap:4px; padding:4px; background:#F6F4EF; border:1px solid #E5E0D5; border-radius:10px; }
+            .alize-lang-pill { border:none; background:transparent; color:#5A6070; padding:7px 14px; border-radius:7px; font-weight:600; font-size:12.5px; cursor:pointer; transition:all 0.15s ease; }
+            .alize-lang-pill:hover { color:#151926; }
+            .alize-lang-pill.active { background:#151926; color:#E0AC87; box-shadow:0 2px 8px rgba(21,25,38,0.14); }
+            .alize-grid-2 { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:18px; }
+            .alize-grid-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
+            .alize-field { margin-bottom:0; }
+            .alize-field label { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:11.5px; font-weight:600; color:#383D4C; margin-bottom:6px; }
+            .alize-field input[type="text"], .alize-field input[type="url"], .alize-field textarea { width:100%; padding:9px 12px; font-size:13.5px; line-height:1.5; }
+            .alize-home-thumb { width:72px !important; height:46px !important; border-radius:8px !important; }
+            .alize-media-box { background:#FAF8F3; border:1px solid #EAE5D9; border-radius:12px; padding:18px 20px; margin-bottom:22px; }
+            .alize-media-box h3 { margin:0 0 14px; font-size:11.5px; font-weight:700; color:#8B7043; text-transform:uppercase; letter-spacing:0.12em; }
+            .alize-sticky-save { position:sticky; bottom:18px; z-index:40; background:rgba(18,22,34,0.94); backdrop-filter:blur(12px); color:#F4F3ED; padding:14px 22px; border-radius:14px; border:1px solid rgba(224,172,135,0.22); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; box-shadow:0 14px 32px rgba(18,22,34,0.26); margin-top:22px; }
+            @media (max-width: 1120px) { .alize-home-shell { grid-template-columns:1fr; } .alize-home-rail { position:static; } .alize-subtabs { flex-direction:row; flex-wrap:wrap; } .alize-subtab.active::after { display:none; } }
+            @media (max-width: 860px) { .alize-grid-2, .alize-grid-3 { grid-template-columns:1fr; } }
         </style>
-
-        <div class="alize-home-toolbar">
-            <div>
-                <strong>Ngôn ngữ đang chỉnh sửa:</strong>
-                <span style="font-size:12px;color:#646970;margin-left:6px;">(Đổi tab ngôn ngữ để sửa chữ VI / EN / ZH — bấm Lưu sẽ cập nhật đồng thời cả 3 ngôn ngữ)</span>
-            </div>
-            <div class="alize-lang-pills">
-                <button type="button" class="alize-lang-pill active" data-home-lang="vi">🇻🇳 Tiếng Việt (<?php echo count($home['copy']['vi']); ?>)</button>
-                <button type="button" class="alize-lang-pill" data-home-lang="en">🇬🇧 English (<?php echo count($home['copy']['en']); ?>)</button>
-                <button type="button" class="alize-lang-pill" data-home-lang="zh">🇨🇳 中文 (<?php echo count($home['copy']['zh']); ?>)</button>
-            </div>
-        </div>
-
-        <div class="alize-subtabs" role="tablist">
-            <?php $g_i = 0; foreach ($groups as $g_key => $g_def): ?>
-                <button type="button" class="alize-subtab <?php echo $g_i === 0 ? 'active' : ''; ?>" data-home-tab="<?php echo esc_attr($g_key); ?>">
-                    <?php echo esc_html($g_def['label']); ?>
-                </button>
-            <?php $g_i++; endforeach; ?>
-        </div>
 
         <form method="post" action="options.php" id="alize-home-form">
             <?php settings_fields('alize_home_group'); ?>
+
+            <div class="alize-home-shell">
+                <aside class="alize-home-rail">
+                    <div class="alize-home-rail-title">Khu vực Trang chủ (11 Sections)</div>
+                    <div class="alize-subtabs" role="tablist">
+                        <?php $g_i = 0; foreach ($groups as $g_key => $g_def): ?>
+                            <button type="button" class="alize-subtab <?php echo $g_i === 0 ? 'active' : ''; ?>" data-home-tab="<?php echo esc_attr($g_key); ?>">
+                                <?php echo esc_html($g_def['label']); ?>
+                            </button>
+                        <?php $g_i++; endforeach; ?>
+                    </div>
+                </aside>
+
+                <div>
+                    <div class="alize-home-toolbar">
+                        <div>
+                            <strong style="font-size:14px;color:#151926;">Ngôn ngữ biên tập</strong>
+                            <div style="font-size:12px;color:#666B7A;margin-top:2px;">Đổi qua lại giữa VI / EN / ZH — bấm Lưu sẽ đồng bộ cả 3 ngôn ngữ cùng lúc.</div>
+                        </div>
+                        <div class="alize-lang-pills">
+                            <button type="button" class="alize-lang-pill active" data-home-lang="vi">Tiếng Việt · <?php echo count($home['copy']['vi']); ?></button>
+                            <button type="button" class="alize-lang-pill" data-home-lang="en">English · <?php echo count($home['copy']['en']); ?></button>
+                            <button type="button" class="alize-lang-pill" data-home-lang="zh">中文 · <?php echo count($home['copy']['zh']); ?></button>
+                        </div>
+                    </div>
 
             <?php $p_i = 0; foreach ($groups as $g_key => $g_def): ?>
                 <div class="alize-card" data-home-panel="<?php echo esc_attr($g_key); ?>" style="<?php echo $p_i === 0 ? '' : 'display:none;'; ?>">
@@ -2360,6 +2689,8 @@ final class Alize_Headless_CMS {
                     <strong>Lưu Trang chủ:</strong> Cập nhật đồng thời cả 3 ngôn ngữ (VI / EN / ZH) + hình ảnh và xóa Cache Next.js + Upstash Redis ngay lập tức.
                 </div>
                 <button type="submit" class="alize-btn-gold">✓ Lưu Trang chủ &amp; Đồng bộ Next.js</button>
+            </div>
+                </div>
             </div>
         </form>
 

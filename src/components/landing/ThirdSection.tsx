@@ -17,7 +17,7 @@ export function ThirdSection() {
       <div className="absolute inset-0 h-full w-full">
         <Image
           src={media.thirdBgImage}
-          alt="Alize Residence Pool"
+          alt="Hồ bơi vô cực tầm nhìn biển Mỹ Khê tại Alizé Residence Đà Nẵng"
           fill
           className="object-cover object-center"
           sizes="100vw"

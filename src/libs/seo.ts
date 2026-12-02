@@ -22,7 +22,7 @@ export function generatePageMetadata(props: GenerateMetadataProps): Metadata {
   const image =
     props.image ??
     'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2070&auto=format&fit=crop';
-  const imageAlt = props.imageAlt ?? 'Alizé Residence Estepona';
+  const imageAlt = props.imageAlt ?? 'Alizé Residence Đà Nẵng';
 
   return {
     title: props.title,

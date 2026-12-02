@@ -73,7 +73,7 @@ export function EighthSection() {
               >
                 <Image
                   src={media.eighthTerraceImage}
-                  alt="Sunken terrace"
+                  alt="Sân hiên nghỉ dưỡng ven biển Alizé Residence Đà Nẵng"
                   fill
                   sizes="(max-width: 768px) 80vw, 35vw"
                   className="object-cover"
@@ -125,7 +125,7 @@ export function EighthSection() {
             >
               <Image
                 src={media.eighthBalconyImage}
-                alt="Luxury balcony"
+                alt="Ban công toàn cảnh biển Mỹ Khê tại Alizé Residence Đà Nẵng"
                 fill
                 sizes="(max-width: 768px) 100vw, 55vw"
                 className="object-cover object-center"

@@ -134,7 +134,7 @@ export function FifthSection() {
         <div className="flex w-[100vw] items-start justify-between px-[5vw]">
           <Image
             src="/6a0fa3c6c9c3c584d9d78d85_img_clouds_02.avif"
-            alt="Cloud"
+            alt=""
             width={800}
             height={500}
             style={{ height: 'auto' }}
@@ -142,7 +142,7 @@ export function FifthSection() {
           />
           <Image
             src="/6a0fa3c60405a99c8530535e_img_clouds_33.avif"
-            alt="Cloud"
+            alt=""
             width={1000}
             height={600}
             style={{ height: 'auto' }}
@@ -153,7 +153,7 @@ export function FifthSection() {
         <div className="flex w-[100vw] items-start justify-between px-[5vw]">
           <Image
             src="/6a0fa3c6c9c3c584d9d78d85_img_clouds_02.avif"
-            alt="Cloud"
+            alt=""
             width={800}
             height={500}
             style={{ height: 'auto' }}
@@ -161,7 +161,7 @@ export function FifthSection() {
           />
           <Image
             src="/6a0fa3c60405a99c8530535e_img_clouds_33.avif"
-            alt="Cloud"
+            alt=""
             width={1000}
             height={600}
             style={{ height: 'auto' }}
@@ -181,7 +181,7 @@ export function FifthSection() {
         <div className="flex w-[100vw] items-start justify-around">
           <Image
             src="/6a0fa3c6685d7bb04792137a_img_clouds_47.avif"
-            alt="Cloud"
+            alt=""
             width={900}
             height={550}
             style={{ height: 'auto' }}
@@ -189,7 +189,7 @@ export function FifthSection() {
           />
           <Image
             src="/6a0fa3c6c9c3c584d9d78d85_img_clouds_02.avif"
-            alt="Cloud"
+            alt=""
             width={600}
             height={400}
             style={{ height: 'auto' }}
@@ -200,7 +200,7 @@ export function FifthSection() {
         <div className="flex w-[100vw] items-start justify-around">
           <Image
             src="/6a0fa3c6685d7bb04792137a_img_clouds_47.avif"
-            alt="Cloud"
+            alt=""
             width={900}
             height={550}
             style={{ height: 'auto' }}
@@ -208,7 +208,7 @@ export function FifthSection() {
           />
           <Image
             src="/6a0fa3c6c9c3c584d9d78d85_img_clouds_02.avif"
-            alt="Cloud"
+            alt=""
             width={600}
             height={400}
             style={{ height: 'auto' }}

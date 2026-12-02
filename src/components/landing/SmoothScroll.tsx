@@ -35,49 +35,66 @@ export function SmoothScroll(props: { children: React.ReactNode }) {
       window.history.scrollRestoration = 'manual';
     }
 
-    const lenis = new Lenis({
-      lerp: 0.085,
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 1,
-      syncTouch: false,
-      autoRaf: true,
-    });
+    // Use native hardware-accelerated momentum scroll on touch/mobile or reduced-motion devices
+    // to eliminate continuous JS RAF overhead and forced reflows while preserving Lenis on desktop
+    const isTouchOrReducedMotion =
+      typeof window !== 'undefined' &&
+      (window.matchMedia('(pointer: coarse)').matches ||
+        window.matchMedia('(max-width: 767px)').matches ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-    lenisRef.current = lenis;
-    if (typeof window !== 'undefined') {
-      Reflect.set(window, '__lenis', lenis);
-    }
+    let cleanup: (() => void) | undefined;
 
-    // Only lock scroll initially if on home page AND intro is not yet completed
-    const currentIsHome =
-      typeof window === 'undefined' ? isHome : isHomePage(window.location.pathname);
-    if (currentIsHome && !useUIStore.getState().isIntroComplete) {
-      lenis.stop();
-      document.documentElement.style.overflow = 'hidden';
-      document.body.style.overflow = 'hidden';
+    if (isTouchOrReducedMotion) {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
     } else {
-      document.documentElement.style.overflow = '';
-      document.body.style.overflow = '';
-      lenis.start();
+      const lenis = new Lenis({
+        lerp: 0.085,
+        orientation: 'vertical',
+        gestureOrientation: 'vertical',
+        smoothWheel: true,
+        wheelMultiplier: 1,
+        touchMultiplier: 1,
+        syncTouch: false,
+        autoRaf: true,
+      });
+
+      lenisRef.current = lenis;
+      if (typeof window !== 'undefined') {
+        Reflect.set(window, '__lenis', lenis);
+      }
+
+      // Only lock scroll initially if on home page AND intro is not yet completed
+      const currentIsHome =
+        typeof window === 'undefined' ? isHome : isHomePage(window.location.pathname);
+      if (currentIsHome && !useUIStore.getState().isIntroComplete) {
+        lenis.stop();
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.overflow = 'hidden';
+      } else {
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+        lenis.start();
+      }
+
+      const resizeFrame = requestAnimationFrame(() => {
+        lenisRef.current?.resize();
+      });
+
+      cleanup = () => {
+        cancelAnimationFrame(resizeFrame);
+        if (typeof window !== 'undefined') {
+          Reflect.deleteProperty(window, '__lenis');
+        }
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+        lenis.destroy();
+        lenisRef.current = null;
+      };
     }
 
-    const resizeTimer = setTimeout(() => {
-      lenisRef.current?.resize();
-    }, 300);
-
-    return () => {
-      clearTimeout(resizeTimer);
-      if (typeof window !== 'undefined') {
-        Reflect.deleteProperty(window, '__lenis');
-      }
-      document.documentElement.style.overflow = '';
-      document.body.style.overflow = '';
-      lenis.destroy();
-      lenisRef.current = null;
-    };
+    return cleanup;
   }, [isHome]);
 
   // Sync scroll lock with home intro state

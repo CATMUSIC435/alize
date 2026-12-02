@@ -71,7 +71,7 @@ export function ArchitectureSplit() {
             <motion.div style={{ width: containerWidth }} className="absolute top-0 left-0 h-full">
               <Image
                 src={media.architectureSplitImage}
-                alt="Architecture Left"
+                alt="Kiến trúc đón gió Tín Phong AEDAS — Alizé Residence Đà Nẵng"
                 fill
                 sizes="100vw"
                 className="object-cover object-center"
@@ -88,7 +88,7 @@ export function ArchitectureSplit() {
             <motion.div style={{ width: containerWidth }} className="absolute top-0 right-0 h-full">
               <Image
                 src={media.architectureSplitImage}
-                alt="Architecture Right"
+                alt="Mặt đứng gợn sóng biển Mỹ Khê — Alizé Residence Đà Nẵng"
                 fill
                 sizes="100vw"
                 className="object-cover object-center"

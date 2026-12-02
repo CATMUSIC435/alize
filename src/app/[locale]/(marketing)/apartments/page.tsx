@@ -8,13 +8,13 @@ import { Header } from '@/components/landing/Header';
 import { NinthSection } from '@/components/landing/NinthSection';
 import { SmoothScroll } from '@/components/landing/SmoothScroll';
 import { TenthSection } from '@/components/landing/TenthSection';
-import { getWpApartments } from '@/libs/wordpress/api';
-import { getBaseUrl, getI18nPath } from '@/utils/Helpers';
+import { getWpApartments, getWpSiteSettings } from '@/libs/wordpress/api';
 import {
+  buildOrganizationJsonLd,
   getI18nAlternates,
   getLocalizedKeywords,
+  getNormalizedPageUrl,
   getOpenGraphLocales,
-  LOCAL_BUSINESS_CONFIG,
 } from '@/utils/Seo';
 
 export async function generateMetadata(props: {
@@ -66,37 +66,27 @@ export default async function ApartmentsPage(props: { params: Promise<{ locale: 
   // Required by next-intl for SSR routing
   const { locale } = await props.params;
   setRequestLocale(locale);
-  const [t, apartments] = await Promise.all([
+  const [t, apartments, settings] = await Promise.all([
     getTranslations({ locale, namespace: 'ApartmentsPage' }),
     getWpApartments(locale),
+    getWpSiteSettings(),
   ]);
 
-  const baseUrl = getBaseUrl();
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     inLanguage: locale,
     name: t('meta_title'),
     description: t('meta_description'),
-    url: `${baseUrl}${getI18nPath('/apartments', locale)}`,
-    mainEntity: {
-      '@type': 'RealEstateAgent',
-      name: LOCAL_BUSINESS_CONFIG.name,
-      alternateName: LOCAL_BUSINESS_CONFIG.alternateName,
-      telephone: LOCAL_BUSINESS_CONFIG.telephone,
-      email: LOCAL_BUSINESS_CONFIG.email,
-      url: baseUrl,
+    url: getNormalizedPageUrl('/apartments', locale),
+    mainEntity: buildOrganizationJsonLd({
+      name: settings.name,
+      telephone: settings.telephone,
+      email: settings.email,
+      address: settings.address,
       image:
         'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200',
-      priceRange: LOCAL_BUSINESS_CONFIG.priceRange,
-      currenciesAccepted: LOCAL_BUSINESS_CONFIG.currenciesAccepted,
-      paymentAccepted: LOCAL_BUSINESS_CONFIG.paymentAccepted,
-      areaServed: LOCAL_BUSINESS_CONFIG.areaServed,
-      hasMap: LOCAL_BUSINESS_CONFIG.hasMap,
-      address: LOCAL_BUSINESS_CONFIG.address,
-      geo: LOCAL_BUSINESS_CONFIG.geo,
-      openingHoursSpecification: LOCAL_BUSINESS_CONFIG.openingHoursSpecification,
-    },
+    }),
   };
 
   return (

@@ -7,13 +7,14 @@ import { Header } from '@/components/landing/Header';
 import { NinthSection } from '@/components/landing/NinthSection';
 import { SmoothScroll } from '@/components/landing/SmoothScroll';
 import { TenthSection } from '@/components/landing/TenthSection';
-import { getWpFaqItems } from '@/libs/wordpress/api';
-import { getBaseUrl, getI18nPath } from '@/utils/Helpers';
+import { getWpFaqItems, getWpSiteSettings } from '@/libs/wordpress/api';
 import {
+  buildApartmentComplexJsonLd,
+  buildBreadcrumbJsonLd,
   getI18nAlternates,
   getLocalizedKeywords,
+  getNormalizedPageUrl,
   getOpenGraphLocales,
-  LOCAL_BUSINESS_CONFIG,
 } from '@/utils/Seo';
 
 type FaqPageProps = {
@@ -88,20 +89,20 @@ export default async function FaqPage(props: FaqPageProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
 
-  const [t, faqItems] = await Promise.all([
+  const [t, faqItems, settings] = await Promise.all([
     getTranslations({ locale, namespace: 'FaqPage' }),
     getWpFaqItems(locale),
+    getWpSiteSettings(),
   ]);
-  const baseUrl = getBaseUrl();
-  const routePath = '/faq';
+  const canonicalUrl = getNormalizedPageUrl('/faq', locale);
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'FAQPage',
-        '@id': `${baseUrl}${getI18nPath(routePath, locale)}#faqpage`,
-        url: `${baseUrl}${getI18nPath(routePath, locale)}`,
+        '@id': `${canonicalUrl}#faqpage`,
+        url: canonicalUrl,
         name: t('meta_title'),
         description: t('meta_description'),
         inLanguage: locale,
@@ -113,33 +114,20 @@ export default async function FaqPage(props: FaqPageProps) {
             text: item.answer,
           },
         })),
-        breadcrumb: {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: t('breadcrumb_home'),
-              item: `${baseUrl}${getI18nPath('', locale)}`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: t('breadcrumb_faq'),
-              item: `${baseUrl}${getI18nPath(routePath, locale)}`,
-            },
-          ],
+        breadcrumb: buildBreadcrumbJsonLd([
+          { name: t('breadcrumb_home'), item: getNormalizedPageUrl('', locale) },
+          { name: t('breadcrumb_faq'), item: canonicalUrl },
+        ]),
+      },
+      buildApartmentComplexJsonLd({
+        locale,
+        overrides: {
+          name: settings.name,
+          telephone: settings.telephone,
+          email: settings.email,
+          address: settings.address,
         },
-      },
-      {
-        '@type': 'ApartmentComplex',
-        '@id': `${baseUrl}/#organization`,
-        name: LOCAL_BUSINESS_CONFIG.name,
-        alternateName: LOCAL_BUSINESS_CONFIG.alternateName,
-        url: baseUrl,
-        telephone: LOCAL_BUSINESS_CONFIG.telephone,
-        address: LOCAL_BUSINESS_CONFIG.address,
-      },
+      }),
     ],
   };
 

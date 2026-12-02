@@ -306,9 +306,9 @@ export function SixthSection() {
               <AnimatePresence mode="wait">
                 <motion.h3
                   key={selectedIndex}
-                  initial={{ opacity: 0, y: 10, filter: 'blur(4px)' }}
-                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  exit={{ opacity: 0, y: -10, filter: 'blur(4px)' }}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                   className={`text-2xl font-medium tracking-tight whitespace-nowrap text-[#151926] uppercase ${playfair.className}`}
                   style={{ transform: 'scaleY(1.15)' }}

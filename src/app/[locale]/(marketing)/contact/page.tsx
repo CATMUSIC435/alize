@@ -9,12 +9,16 @@ import { Header } from '@/components/landing/Header';
 import { NinthSection } from '@/components/landing/NinthSection';
 import { SmoothScroll } from '@/components/landing/SmoothScroll';
 import { TenthSection } from '@/components/landing/TenthSection';
-import { getBaseUrl, getI18nPath } from '@/utils/Helpers';
+import { getWpSiteSettings } from '@/libs/wordpress/api';
+import { getWpNavigation } from '@/libs/wordpress/navigation';
+import { getBaseUrl } from '@/utils/Helpers';
 import {
+  buildBreadcrumbJsonLd,
+  buildOrganizationJsonLd,
   getI18nAlternates,
   getLocalizedKeywords,
+  getNormalizedPageUrl,
   getOpenGraphLocales,
-  LOCAL_BUSINESS_CONFIG,
 } from '@/utils/Seo';
 
 type ContactPageProps = {
@@ -89,9 +93,14 @@ export default async function ContactPage(props: ContactPageProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
 
-  const t = await getTranslations({ locale, namespace: 'ContactPage' });
-  const baseUrl = getBaseUrl();
-  const routePath = '/contact';
+  const [t, settings, navigation] = await Promise.all([
+    getTranslations({ locale, namespace: 'ContactPage' }),
+    getWpSiteSettings(),
+    getWpNavigation(locale),
+  ]);
+  const baseUrl = getBaseUrl().replace(/\/+$/u, '');
+  const canonicalUrl = getNormalizedPageUrl('/contact', locale);
+  const sameAs = navigation.socials.filter((s) => s.enabled).map((s) => s.url);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -99,57 +108,31 @@ export default async function ContactPage(props: ContactPageProps) {
       {
         '@type': 'WebSite',
         '@id': `${baseUrl}/#website`,
-        url: baseUrl,
-        name: 'Alizé Residence Đà Nẵng',
+        url: `${baseUrl}/`,
+        name: settings.name,
         description:
           'Tổ hợp căn hộ khách sạn và dinh thự biển đẳng cấp quốc tế tại bờ biển Mỹ Khê, Đà Nẵng.',
         inLanguage: locale,
       },
       {
         '@type': 'ContactPage',
-        '@id': `${baseUrl}${getI18nPath(routePath, locale)}#webpage`,
-        url: `${baseUrl}${getI18nPath(routePath, locale)}`,
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
         name: `${t('hero_title')} - Alizé Residence`,
         isPartOf: { '@id': `${baseUrl}/#website` },
         description: t('meta_description'),
-        breadcrumb: {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: t('breadcrumb_home'),
-              item: `${baseUrl}${getI18nPath('', locale)}`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: t('breadcrumb_contact'),
-              item: `${baseUrl}${getI18nPath(routePath, locale)}`,
-            },
-          ],
-        },
+        breadcrumb: buildBreadcrumbJsonLd([
+          { name: t('breadcrumb_home'), item: getNormalizedPageUrl('', locale) },
+          { name: t('breadcrumb_contact'), item: canonicalUrl },
+        ]),
       },
-      {
-        '@type': 'RealEstateAgent',
-        '@id': `${baseUrl}/#organization`,
-        name: LOCAL_BUSINESS_CONFIG.name,
-        alternateName: LOCAL_BUSINESS_CONFIG.alternateName,
-        url: baseUrl,
-        logo: `${baseUrl}/apple-touch-icon.png`,
-        image:
-          'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1200',
-        telephone: LOCAL_BUSINESS_CONFIG.telephone,
-        email: LOCAL_BUSINESS_CONFIG.email,
-        priceRange: LOCAL_BUSINESS_CONFIG.priceRange,
-        currenciesAccepted: LOCAL_BUSINESS_CONFIG.currenciesAccepted,
-        paymentAccepted: LOCAL_BUSINESS_CONFIG.paymentAccepted,
-        areaServed: LOCAL_BUSINESS_CONFIG.areaServed,
-        hasMap: LOCAL_BUSINESS_CONFIG.hasMap,
-        address: LOCAL_BUSINESS_CONFIG.address,
-        geo: LOCAL_BUSINESS_CONFIG.geo,
-        openingHoursSpecification: LOCAL_BUSINESS_CONFIG.openingHoursSpecification,
-      },
+      buildOrganizationJsonLd({
+        name: settings.name,
+        telephone: settings.telephone,
+        email: settings.email,
+        address: settings.address,
+        sameAs,
+      }),
     ],
   };
 

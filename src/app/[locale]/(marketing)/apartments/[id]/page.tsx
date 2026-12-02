@@ -9,10 +9,21 @@ import { NinthSection } from '@/components/landing/NinthSection';
 import { SeventhSection } from '@/components/landing/SeventhSection';
 import { SmoothScroll } from '@/components/landing/SmoothScroll';
 import { TenthSection } from '@/components/landing/TenthSection';
-import { getWpApartmentById, getWpApartmentIds, getWpApartments } from '@/libs/wordpress/api';
+import {
+  getWpApartmentById,
+  getWpApartmentIds,
+  getWpApartments,
+  getWpSiteSettings,
+} from '@/libs/wordpress/api';
 import { getRankMathSeo, mergeRankMathMetadata } from '@/libs/wordpress/seo';
-import { getBaseUrl, getI18nPath } from '@/utils/Helpers';
-import { getI18nAlternates, getOpenGraphLocales, LOCAL_BUSINESS_CONFIG } from '@/utils/Seo';
+import {
+  buildApartmentComplexJsonLd,
+  buildBreadcrumbJsonLd,
+  getI18nAlternates,
+  getNormalizedPageUrl,
+  getOpenGraphLocales,
+  LOCAL_BUSINESS_CONFIG,
+} from '@/utils/Seo';
 
 export const revalidate = 3600;
 
@@ -117,9 +128,10 @@ export default async function ApartmentDetailPage(props: ApartmentDetailPageProp
   const { locale, id } = await props.params;
   setRequestLocale(locale);
 
-  const [apartment, allApartments] = await Promise.all([
+  const [apartment, allApartments, settings] = await Promise.all([
     getWpApartmentById(id, locale),
     getWpApartments(locale),
+    getWpSiteSettings(),
   ]);
 
   if (!apartment) {
@@ -134,68 +146,76 @@ export default async function ApartmentDetailPage(props: ApartmentDetailPageProp
     area: apartment.area,
   });
 
-  const baseUrl = getBaseUrl();
   const routePath = `/apartments/${id}`;
+  const canonicalUrl = getNormalizedPageUrl(routePath, locale);
+  const rankMath =
+    locale === 'vi' && apartment.wpLink
+      ? await getRankMathSeo(apartment.wpLink, canonicalUrl)
+      : null;
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Apartment',
-    inLanguage: locale,
-    name: pageTitle,
-    description: pageDescription,
-    url: `${baseUrl}${getI18nPath(routePath, locale)}`,
-    numberOfRooms: apartment.bedrooms,
-    floorSize: {
-      '@type': 'QuantitativeValue',
-      value: apartment.area,
-      unitCode: 'MTK',
-    },
-    address: LOCAL_BUSINESS_CONFIG.address,
-    geo: LOCAL_BUSINESS_CONFIG.geo,
-    containedInPlace: {
-      '@type': 'ApartmentComplex',
-      name: LOCAL_BUSINESS_CONFIG.name,
-      alternateName: LOCAL_BUSINESS_CONFIG.alternateName,
-      url: `${baseUrl}${getI18nPath('', locale)}`,
-      hasMap: LOCAL_BUSINESS_CONFIG.hasMap,
-      telephone: LOCAL_BUSINESS_CONFIG.telephone,
-    },
-    breadcrumb: {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: t('breadcrumb_home'),
-          item: `${baseUrl}${getI18nPath('', locale)}`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: t('breadcrumb_apartments'),
-          item: `${baseUrl}${getI18nPath('/apartments', locale)}`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
-          name: `No. ${apartment.number}`,
-          item: `${baseUrl}${getI18nPath(routePath, locale)}`,
-        },
-      ],
-    },
-    amenityFeature: [
+    '@graph': [
       {
-        '@type': 'LocationFeatureSpecification',
-        name: 'Terrace',
-        value: apartment.terrace ? 'Yes' : 'No',
+        '@type': 'WebPage',
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: rankMath?.title ?? pageTitle,
+        description: rankMath?.description ?? pageDescription,
+        inLanguage: locale,
+        breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
       },
       {
-        '@type': 'LocationFeatureSpecification',
-        name: 'Garden',
-        value: apartment.garden ? 'Yes' : 'No',
+        '@type': 'Apartment',
+        '@id': `${canonicalUrl}#apartment`,
+        inLanguage: locale,
+        name: rankMath?.title ?? pageTitle,
+        description: rankMath?.description ?? pageDescription,
+        url: canonicalUrl,
+        numberOfBedrooms: apartment.bedrooms,
+        numberOfRooms: apartment.bedrooms + 1,
+        floorSize: {
+          '@type': 'QuantitativeValue',
+          value: apartment.area,
+          unitCode: 'MTK',
+        },
+        address: {
+          ...LOCAL_BUSINESS_CONFIG.address,
+          streetAddress: settings.address,
+        },
+        geo: LOCAL_BUSINESS_CONFIG.geo,
+        containedInPlace: buildApartmentComplexJsonLd({
+          locale,
+          overrides: {
+            name: settings.name,
+            telephone: settings.telephone,
+            email: settings.email,
+            address: settings.address,
+          },
+        }),
+        amenityFeature: [
+          {
+            '@type': 'LocationFeatureSpecification',
+            name: 'Terrace',
+            value: Boolean(apartment.terrace),
+          },
+          {
+            '@type': 'LocationFeatureSpecification',
+            name: 'Garden',
+            value: Boolean(apartment.garden),
+          },
+        ],
+        image: apartment.gallery?.length ? apartment.gallery : [apartment.image],
       },
+      buildBreadcrumbJsonLd(
+        [
+          { name: t('breadcrumb_home'), item: getNormalizedPageUrl('', locale) },
+          { name: t('breadcrumb_apartments'), item: getNormalizedPageUrl('/apartments', locale) },
+          { name: `No. ${apartment.number}`, item: canonicalUrl },
+        ],
+        `${canonicalUrl}#breadcrumb`,
+      ),
     ],
-    image: apartment.image,
   };
 
   return (
@@ -204,6 +224,9 @@ export default async function ApartmentDetailPage(props: ApartmentDetailPageProp
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      {rankMath?.customJsonLdScripts.map((schema, idx) => (
+        <script key={idx} type="application/ld+json" dangerouslySetInnerHTML={{ __html: schema }} />
+      ))}
       <Header alwaysDark={true} />
       <ApartmentSidebar apartmentId={apartment.id} />
       <ApartmentDetail data={apartment} />

@@ -43,7 +43,14 @@ Ngay khi bấm vào **Alizé CMS**, bạn sẽ thấy toàn bộ 10 khối nội
 | **Trang Chính sách** (`page`) | `/privacy`, `/terms`, `/regulations` | Chính sách bảo mật, Điều khoản sử dụng, Quy chế hoạt động |
 | **Khách hàng (Leads)** (`alize_lead`) | Nhận từ `/contact` | Họ tên, SĐT, Email, loại căn quan tâm, thời gian liên hệ |
 
-## 2. Chỉnh Sửa Menu, Header & Footer (`Alizé CMS → Menu & Giao diện`)
+## 2. Chỉnh Sửa Trang Chủ (`Alizé CMS → Trang chủ (Home)`)
+Toàn bộ **11 Section Trang chủ** (137 trường chữ × 3 ngôn ngữ **VI / EN / ZH** + 13 nhóm hình ảnh WebGL/Parallax/Slide) đều quản lý trực tiếp tại `Alizé CMS → Trang chủ (Home)`:
+- Chọn ngôn ngữ đang sửa bằng thanh nút **🇻🇳 Tiếng Việt | 🇬🇧 English | 🇨🇳 中文** trên cùng.
+- Chuyển qua **6 Tab khu vực**: `1. SEO & Hero`, `2. Vị trí & Hồ bơi (Sec 2–3)`, `3. Ý tưởng, Timeline & Kỳ quan (Sec 4–5)`, `4. Căn hộ & Tiện ích (Sec 6–7)`, `5. Không gian & Kiến trúc (Sec 8 & Split)`, `6. Đối tác & Tầm nhìn (Sec 9–10)`.
+- Bấm nút **Chọn ảnh** cạnh mỗi URL hình ảnh để chọn/upload trực tiếp từ Thư viện Media WordPress.
+- Nhấn **✓ Lưu Trang chủ & Đồng bộ Next.js** để cập nhật đồng thời cả 3 ngôn ngữ và xóa Cache ISR + Upstash Redis tức thì.
+
+## 3. Chỉnh Sửa Menu, Header & Footer (`Alizé CMS → Menu & Giao diện`)
 Giao diện được chia làm **5 Tab trực quan**, không cần biết lập trình:
 
 1. **Tab 1 — Danh sách Menu:**

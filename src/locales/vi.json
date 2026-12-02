@@ -11,7 +11,7 @@
     "sign_up_link": "Sign up"
   },
   "BaseTemplate": {
-    "description": "Starter code for your Nextjs Boilerplate with Tailwind CSS",
+    "description": "Alizé Residence Đà Nẵng — Tổ hợp căn hộ khách sạn và dinh thự biển cao cấp mặt biển Mỹ Khê",
     "footer_text": "© {year} {name}. Made with <author></author>.",
     "main_navigation_label": "Main navigation"
   },
@@ -23,8 +23,8 @@
     "meta_description": "Khám phá Alizé Residence Đà Nẵng. Tổ hợp căn hộ khách sạn và dinh thự biển cao cấp tại bãi biển Mỹ Khê, thiết kế bởi AEDAS, phát triển bởi A&T Group.",
     "sponsors_title": "Sponsors",
     "zap_emoji_label": "Zap",
-    "costa": "COSTA",
-    "del_sol": "DEL SOL",
+    "costa": "MỸ KHÊ",
+    "del_sol": "ĐÀ NẴNG",
     "a_place": "MỘT NƠI",
     "to_return_to": "ĐỂ TRỞ VỀ",
     "trade_wind_story": "Làn gió Tín Phong từng dẫn lối những hải trình huyền thoại. Nay ngọn gió ấy trở về bên bờ Mỹ Khê, hòa cùng nhịp sống phồn hoa. Alizé mở ra một hành trình nghệ thuật mới: trở về với miền an trú riêng tư của chính bạn.",
@@ -172,7 +172,7 @@
     "bed": "PN",
     "terrace": "SÂN THƯỢNG",
     "boutique_concept": "Ý TƯỞNG BOUTIQUE",
-    "boutique_desc": "Khu dân cư khép kín mang phong cách boutique gồm 25 căn hộ tại Costa del Sol, được thiết kế chú trọng vào sự riêng tư, sức khỏe và phong cách sống Địa Trung Hải vượt thời gian.",
+    "boutique_desc": "Tổ hợp căn hộ khách sạn và dinh thự biển cao cấp bên bờ biển Mỹ Khê, Đà Nẵng, được kiến tạo bởi A&T Group và AEDAS cho phong cách sống riêng tư, nghỉ dưỡng thượng lưu.",
     "first_floor": "LẦU 1",
     "penthouse": "PENTHOUSE",
     "area_low_high": "DIỆN TÍCH (THẤP - CAO)",
@@ -210,7 +210,7 @@
   },
   "Counter": {
     "meta_title": "Alizé Residence",
-    "meta_description": "Alizé Residence Estepona",
+    "meta_description": "Alizé Residence Đà Nẵng",
     "security_powered_by": "Security, bot detection and rate limiting powered by"
   },
   "CounterForm": {

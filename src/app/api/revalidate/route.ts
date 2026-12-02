@@ -135,7 +135,8 @@ export async function POST(request: Request) {
 
   revalidatePath('/sitemap.xml');
   revalidatePath('/llms.txt');
-  revalidatedPaths.push('/sitemap.xml', '/llms.txt');
+  revalidatePath('/llms-full.txt');
+  revalidatedPaths.push('/sitemap.xml', '/llms.txt', '/llms-full.txt');
 
   return NextResponse.json({
     ok: true,

@@ -2,8 +2,26 @@
 
 import { useInView } from 'framer-motion';
 import dynamic from 'next/dynamic';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useSyncExternalStore } from 'react';
 import { SimpleSlider } from './SimpleSlider';
+
+const DESKTOP_QUERY = '(min-width: 768px)';
+
+function subscribeDesktop(onStoreChange: () => void) {
+  const mql = window.matchMedia(DESKTOP_QUERY);
+  mql.addEventListener('change', onStoreChange);
+  return () => {
+    mql.removeEventListener('change', onStoreChange);
+  };
+}
+
+function getDesktopSnapshot() {
+  return window.matchMedia(DESKTOP_QUERY).matches;
+}
+
+function getDesktopServerSnapshot() {
+  return false;
+}
 
 const DynamicWebGLSlider = dynamic(
   async () => {
@@ -38,18 +56,11 @@ export function LazyWebGLSlider(props: {
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { margin: '1200px', once: true });
-  const [isDesktop, setIsDesktop] = useState(false);
-
-  useEffect(() => {
-    const checkIsDesktop = () => {
-      setIsDesktop(typeof window !== 'undefined' && window.innerWidth >= 768);
-    };
-    checkIsDesktop();
-    window.addEventListener('resize', checkIsDesktop, { passive: true });
-    return () => {
-      window.removeEventListener('resize', checkIsDesktop);
-    };
-  }, []);
+  const isDesktop = useSyncExternalStore(
+    subscribeDesktop,
+    getDesktopSnapshot,
+    getDesktopServerSnapshot,
+  );
 
   const wrapperClass = props.absoluteFill ? 'absolute inset-0 h-full w-full' : 'w-full';
 
