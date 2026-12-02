@@ -1,3 +1,7 @@
+import { setTimeout as delay } from 'node:timers/promises';
+import { APARTMENTS_DATA } from '@/data/apartments';
+import { getLocalizedFaqItems } from '@/data/faq';
+import { getLocalizedArticles } from '@/data/news';
 import {
   getWpApartments,
   getWpFaqItems,
@@ -5,21 +9,51 @@ import {
   getWpSiteSettings,
 } from '@/libs/wordpress/api';
 import { getBaseUrl } from '@/utils/Helpers';
+import { LOCAL_BUSINESS_CONFIG } from '@/utils/Seo';
 
+export const dynamic = 'force-static';
 export const revalidate = 3600;
 
+async function waitFallback<T>(fallback: T, timeoutMs: number, signal: AbortSignal): Promise<T> {
+  try {
+    return await delay(timeoutMs, fallback, { signal });
+  } catch {
+    return fallback;
+  }
+}
+
+async function withTimeout<T>(promise: Promise<T>, fallback: T, timeoutMs = 2000): Promise<T> {
+  const controller = new AbortController();
+  try {
+    return await Promise.race([promise, waitFallback(fallback, timeoutMs, controller.signal)]);
+  } catch {
+    return fallback;
+  } finally {
+    controller.abort();
+  }
+}
+
 /**
- * Dynamically generates `/llms.txt` (AI Optimization / GEO standard) from Headless WordPress data
- * so AI crawlers (GPTBot, PerplexityBot, ClaudeBot) always read up-to-date project facts, listings, FAQs, and articles.
+ * Generates `/llms.txt` (AI Optimization / GEO standard) statically with ISR revalidation
+ * so AI crawlers (GPTBot, PerplexityBot, ClaudeBot) receive instant responses without timeouts.
  * @returns Plain-text Markdown response formatted according to the llms.txt specification.
  */
 export async function GET() {
   const baseUrl = getBaseUrl().replace(/\/+$/u, '');
+  const fallbackSettings = {
+    name: LOCAL_BUSINESS_CONFIG.name,
+    telephone: LOCAL_BUSINESS_CONFIG.telephone,
+    displayPhone: LOCAL_BUSINESS_CONFIG.displayPhone,
+    email: LOCAL_BUSINESS_CONFIG.email,
+    address: `${LOCAL_BUSINESS_CONFIG.address.streetAddress}, ${LOCAL_BUSINESS_CONFIG.address.addressLocality}, ${LOCAL_BUSINESS_CONFIG.address.addressRegion}`,
+    llmsIntro:
+      'Alizé Residence is a luxury oceanfront condotel and penthouse complex situated directly on My Khe Beach in Da Nang, Vietnam. Developed by A&T Group with aerodynamic architectural design by AEDAS, the project features 39 above-ground floors and 3 basements.',
+  };
   const [settings, articles, apartments, faqs] = await Promise.all([
-    getWpSiteSettings(),
-    getWpNewsArticles('vi'),
-    getWpApartments(),
-    getWpFaqItems('vi'),
+    withTimeout(getWpSiteSettings(), fallbackSettings),
+    withTimeout(getWpNewsArticles('vi'), getLocalizedArticles('vi')),
+    withTimeout(getWpApartments(), APARTMENTS_DATA),
+    withTimeout(getWpFaqItems('vi'), getLocalizedFaqItems('vi')),
   ]);
 
   const apartmentLines = apartments

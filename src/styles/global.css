@@ -113,7 +113,3 @@ video::-webkit-media-controls-fullscreen-button {
   pointer-events: none !important;
   visibility: hidden !important;
 }
-
-video::-internal-media-controls-overlay-cast-button {
-  display: none !important;
-}

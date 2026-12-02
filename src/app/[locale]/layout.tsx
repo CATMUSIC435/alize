@@ -130,7 +130,6 @@ export default async function RootLayout(props: {
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
         <link rel="preconnect" href="https://images.unsplash.com" />
         <link rel="dns-prefetch" href="https://images.unsplash.com" />
-        <link rel="preconnect" href="https://atservice.com.vn" />
         <link rel="dns-prefetch" href="https://atservice.com.vn" />
       </head>
       <body

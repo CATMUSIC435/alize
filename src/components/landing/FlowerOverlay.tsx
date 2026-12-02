@@ -64,6 +64,7 @@ export function FlowerOverlay() {
         loop
         muted
         playsInline
+        aria-hidden="true"
         className="safari-video-hide absolute bottom-[2%] left-0 w-[50vw] max-w-[700px] -translate-x-[20%] -scale-y-100 rotate-180 rotate-y-[-180deg] rotate-z-[-25deg] object-contain"
         src="/bougainvillea-flowers_03.webm"
       />

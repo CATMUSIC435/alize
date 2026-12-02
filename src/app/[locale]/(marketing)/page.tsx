@@ -18,6 +18,8 @@ import {
   LOCAL_BUSINESS_CONFIG,
 } from '@/utils/Seo';
 
+export const revalidate = 3600;
+
 // Dynamically import below-the-fold heavy Client Components
 const ArchitectureSplit = dynamic(async () => {
   const mod = await import('@/components/landing/ArchitectureSplit');

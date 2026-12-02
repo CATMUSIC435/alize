@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
 import Image from 'next/image';
-import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Env } from '@/libs/Env';
 import { useUIStore } from '@/store/useUIStore';
 
@@ -79,11 +79,50 @@ export function BackgroundAnimation() {
   const setIsIntroComplete = useUIStore((state) => state.setIsIntroComplete);
   const heroMode = useUIStore((state) => state.heroMode);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+  const [hasRequestedNight, setHasRequestedNight] = useState(false);
   const canPlayVideo = useSyncExternalStore(
     subscribeVideoEligibility,
     getVideoSnapshot,
     getServerSnapshot,
   );
+
+  // Defer downloading the 4MB hero video until after initial load so LCP and Speed Index stay fast
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let cleanup: (() => void) | undefined;
+
+    if (canPlayVideo) {
+      const activateVideo = () => {
+        timer = setTimeout(() => {
+          setShouldLoadVideo(true);
+        }, 300);
+      };
+
+      if (document.readyState === 'complete') {
+        activateVideo();
+      } else {
+        window.addEventListener('load', activateVideo, { once: true });
+        cleanup = () => {
+          window.removeEventListener('load', activateVideo);
+        };
+      }
+    }
+
+    return () => {
+      cleanup?.();
+      if (timer) {
+        clearTimeout(timer);
+      }
+    };
+  }, [canPlayVideo]);
+
+  useEffect(() => {
+    if (heroMode === 'night') {
+      setHasRequestedNight(true);
+    }
+  }, [heroMode]);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -100,7 +139,7 @@ export function BackgroundAnimation() {
     let cleanup: (() => void) | undefined;
     const video = videoRef.current;
 
-    if (canPlayVideo && video) {
+    if (canPlayVideo && shouldLoadVideo && video) {
       video.muted = true;
       video.defaultMuted = true;
       video.playsInline = true;
@@ -156,7 +195,7 @@ export function BackgroundAnimation() {
     return () => {
       cleanup?.();
     };
-  }, [canPlayVideo]);
+  }, [canPlayVideo, shouldLoadVideo]);
 
   const { scrollY } = useScroll();
 
@@ -178,7 +217,7 @@ export function BackgroundAnimation() {
   useEffect(() => {
     let unsubscribe: (() => void) | undefined;
 
-    if (canPlayVideo) {
+    if (canPlayVideo && shouldLoadVideo) {
       const handleResume = async () => {
         if (videoRef.current && useUIStore.getState().heroMode === 'day') {
           videoRef.current.muted = true;
@@ -221,7 +260,7 @@ export function BackgroundAnimation() {
     return () => {
       unsubscribe?.();
     };
-  }, [scrollY, canPlayVideo, heroMode]);
+  }, [scrollY, canPlayVideo, shouldLoadVideo, heroMode]);
 
   // Direct numeric range transforms to avoid layout queries during scroll
   const y = useTransform(scrollY, [0, 1000], ['0%', '-15%']);
@@ -261,14 +300,14 @@ export function BackgroundAnimation() {
                 alt="Mediterranean Villa - Day"
                 fill
                 priority
+                fetchPriority="high"
                 sizes="100vw"
                 className="pointer-events-none block h-full w-full object-cover object-center brightness-[1.05] contrast-[1.02] select-none"
               />
-              {canPlayVideo && (
+              {canPlayVideo && shouldLoadVideo && (
                 <video
                   ref={videoRef}
                   src="/Continuum-South-Tower.mp4"
-                  poster="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=70&w=1920"
                   autoPlay
                   loop
                   muted
@@ -277,6 +316,9 @@ export function BackgroundAnimation() {
                   controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
                   tabIndex={-1}
                   aria-hidden="true"
+                  onPlaying={() => {
+                    setIsVideoPlaying(true);
+                  }}
                   {...({
                     'webkit-playsinline': 'true',
                     'x5-playsinline': 'true',
@@ -285,7 +327,7 @@ export function BackgroundAnimation() {
                   } as Record<string, string>)}
                   disablePictureInPicture
                   disableRemotePlayback
-                  preload="auto"
+                  preload="metadata"
                   style={{
                     width: '100%',
                     height: '100%',
@@ -294,7 +336,7 @@ export function BackgroundAnimation() {
                     objectFit: 'cover',
                     pointerEvents: 'none',
                   }}
-                  className="pointer-events-none absolute inset-0 block h-full max-h-full w-full max-w-full object-cover object-center brightness-[1.05] contrast-[1.02] select-none"
+                  className={`pointer-events-none absolute inset-0 block h-full max-h-full w-full max-w-full object-cover object-center brightness-[1.05] contrast-[1.02] transition-opacity duration-500 select-none ${isVideoPlaying ? 'opacity-100' : 'opacity-0'}`}
                 />
               )}
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/30 md:from-black/40 md:to-black/20" />
@@ -307,13 +349,15 @@ export function BackgroundAnimation() {
               animate={{ opacity: heroMode === 'night' ? 1 : 0 }}
               transition={{ duration: 2.2, ease: 'easeInOut' }}
             >
-              <Image
-                src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=70&w=1920"
-                alt="Mediterranean Villa - Night"
-                fill
-                sizes="100vw"
-                className="object-cover object-center"
-              />
+              {(hasRequestedNight || heroMode === 'night') && (
+                <Image
+                  src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=70&w=1920"
+                  alt="Mediterranean Villa - Night"
+                  fill
+                  sizes="100vw"
+                  className="object-cover object-center"
+                />
+              )}
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D2D40]/80 via-transparent to-black/50 md:from-[#0D2D40]/60 md:to-black/40" />
             </motion.div>
           </motion.div>
@@ -401,9 +445,9 @@ export function BackgroundAnimation() {
             {/* Opening Intro Logos (ATG on left, Alizé project in center, DXMD on right) */}
             <motion.div
               className="pointer-events-none absolute inset-x-0 top-[10vh] z-30 px-6 sm:top-[12vh] sm:px-10 md:top-[13vh] md:px-16 lg:top-[15vh] lg:px-24"
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0.01, y: 14 }}
               animate={{
-                opacity: [0, 1, 1, 0],
+                opacity: [0.01, 1, 1, 0],
                 y: [14, 0, 0, -14],
               }}
               transition={{
@@ -435,6 +479,7 @@ export function BackgroundAnimation() {
                     width={280}
                     height={345}
                     priority
+                    fetchPriority="high"
                     loading="eager"
                     style={{ width: 'auto' }}
                     className="h-20 max-h-20 w-auto max-w-[130px] object-contain brightness-0 drop-shadow-[0_6px_20px_rgba(255,255,255,0.3)] invert sm:h-24 sm:max-h-24 sm:max-w-[150px] md:h-28 md:max-h-28 md:max-w-[190px] lg:h-36 lg:max-h-36 lg:max-w-[230px] xl:h-40 xl:max-h-40 xl:max-w-[260px]"

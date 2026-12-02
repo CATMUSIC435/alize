@@ -87,7 +87,7 @@ export function SecondSection() {
                 src="/map.png"
                 alt="Bản đồ dự án"
                 fill
-                sizes="(max-width: 768px) 100vw, 1500px"
+                sizes="(max-width: 768px) 100vw, (max-width: 1280px) 100vw, 1200px"
                 className="object-contain object-top"
               />
             </div>

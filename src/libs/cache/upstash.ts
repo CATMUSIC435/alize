@@ -79,7 +79,6 @@ async function execRedisCommand(command: string[], timeoutMs = 1500): Promise<un
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(command),
-      cache: 'no-store',
       signal: AbortSignal.timeout(timeoutMs),
     });
 
@@ -116,7 +115,6 @@ async function execRedisPipeline(
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(commands),
-      cache: 'no-store',
       signal: AbortSignal.timeout(timeoutMs),
     });
 

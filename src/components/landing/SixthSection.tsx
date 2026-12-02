@@ -422,7 +422,7 @@ export function SixthSection() {
             </button>
 
             {/* Sharp Indicators */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-0">
               {slides.map((_, idx) => {
                 const isActive = idx === selectedIndex;
                 return (
@@ -433,10 +433,16 @@ export function SixthSection() {
                       scrollTo(idx);
                     }}
                     aria-label={`Go to slide ${idx + 1}`}
-                    className={`h-[2px] transition-all duration-300 ${
-                      isActive ? 'w-7 bg-[#151926]' : 'w-2.5 bg-[#151926]/25 hover:bg-[#151926]/40'
-                    }`}
-                  />
+                    className="flex min-h-[24px] min-w-[24px] cursor-pointer items-center justify-center px-1"
+                  >
+                    <span
+                      className={`block h-[2px] transition-all duration-300 ${
+                        isActive
+                          ? 'w-7 bg-[#151926]'
+                          : 'w-2.5 bg-[#151926]/25 hover:bg-[#151926]/40'
+                      }`}
+                    />
+                  </button>
                 );
               })}
             </div>
@@ -735,7 +741,7 @@ export function SixthSection() {
 
               {/* Total Slides Count */}
               <span
-                className={`text-[11px] font-light tracking-widest text-[#151926]/50 ${inter.className}`}
+                className={`text-[11px] font-light tracking-widest text-[#151926]/80 ${inter.className}`}
               >
                 / {String(slides.length).padStart(2, '0')}
               </span>
