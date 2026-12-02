@@ -2,14 +2,13 @@
 
 import { motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
-import { Inter, Playfair_Display } from 'next/font/google';
 import { SmartVideo } from '@/components/SmartVideo';
-
-const playfair = Playfair_Display({ subsets: ['latin'], weight: ['400', '500', '600', '700'] });
-const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600', '700'] });
+import { inter, playfair } from '@/utils/Fonts';
 
 /**
  * Hero header section for the Contact & Inquiry page.
+ *
+ * @returns The contact hero header section.
  */
 export function ContactHero() {
   const t = useTranslations('ContactPage');
@@ -74,7 +73,7 @@ export function ContactHero() {
         {/* Subtitle */}
         <motion.div variants={itemVariants}>
           <p
-            className={`mt-6 max-w-2xl text-sm font-normal leading-relaxed text-[#151926]/75 sm:text-base md:text-lg ${inter.className}`}
+            className={`mt-6 max-w-2xl text-sm leading-relaxed font-normal text-[#151926]/75 sm:text-base md:text-lg ${inter.className}`}
           >
             {t('hero_subtitle')}
           </p>

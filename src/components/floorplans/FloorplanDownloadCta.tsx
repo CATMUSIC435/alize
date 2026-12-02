@@ -24,10 +24,7 @@ export function FloorplanDownloadCta() {
 
   return (
     <section className="relative z-10 mx-auto w-full max-w-[1400px] px-6 pb-24 md:px-12 md:pb-32">
-      <div
-        className="bg-[#D6D3C8] p-[1px] shadow-2xl"
-        style={{ clipPath: ctaPolygon }}
-      >
+      <div className="bg-[#D6D3C8] p-[1px] shadow-2xl" style={{ clipPath: ctaPolygon }}>
         <div
           className="relative overflow-hidden bg-[#151926] p-8 text-white sm:p-12 md:p-16"
           style={{ clipPath: ctaPolygon }}
@@ -46,7 +43,9 @@ export function FloorplanDownloadCta() {
             >
               {t('cta_title')}
             </h3>
-            <p className={`mt-4 text-sm leading-relaxed text-white/75 sm:text-base ${inter.className}`}>
+            <p
+              className={`mt-4 text-sm leading-relaxed text-white/75 sm:text-base ${inter.className}`}
+            >
               {t('cta_description')}
             </p>
 

@@ -1,18 +1,42 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { useNavigation } from '@/components/providers/NavigationProvider';
 import { Link } from '@/libs/I18nNavigation';
 import { inter, playfair } from '@/utils/Fonts';
 import { LOCAL_BUSINESS_CONFIG } from '@/utils/Seo';
 import { RevealHeading, RevealLabel } from './RevealText';
 
+function isLenisScrollable(
+  value: unknown,
+): value is { scrollTo: (target: number, opts?: { duration?: number }) => void } {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'scrollTo' in value &&
+    typeof value.scrollTo === 'function'
+  );
+}
+
+function handleScrollTop() {
+  if ('__lenis' in window && isLenisScrollable(window.__lenis)) {
+    window.__lenis.scrollTo(0, { duration: 1.2 });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
 export function Footer() {
   const t = useTranslations('Index');
-  const tMenu = useTranslations('Menu');
+  const locale = useLocale();
+  const navigation = useNavigation(locale);
 
   return (
-    <footer id="contact" className="bg-textured-sand relative z-10 flex min-h-[80vh] w-full flex-col items-center justify-between overflow-hidden  px-6 py-12 text-[#F4F3ED] md:px-12 md:py-20">
+    <footer
+      id="contact"
+      className="bg-textured-sand relative z-10 flex min-h-[80vh] w-full flex-col items-center justify-between overflow-hidden px-6 py-12 text-[#F4F3ED] md:px-12 md:py-20"
+    >
       <motion.div
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -59,13 +83,19 @@ export function Footer() {
             </svg>
           </div>
 
-          {/* Large Phone Number */}
-          <RevealHeading
-            as="h2"
-            text="+84 (965) 355-355"
-            className={`text-[12vw] leading-none tracking-tighter md:text-[10vw] lg:text-[8vw] ${playfair.className}`}
-            style={{ transform: 'scaleY(1.3)' }}
-          />
+          {/* Large Phone Number (Clickable tel: link for Local SEO & mobile conversion) */}
+          <a
+            href={`tel:${navigation.contact.phone}`}
+            aria-label={`Call ${LOCAL_BUSINESS_CONFIG.name} Hotline ${navigation.contact.displayPhone}`}
+            className="transition-opacity hover:opacity-85"
+          >
+            <RevealHeading
+              as="h2"
+              text={navigation.contact.displayPhone}
+              className={`text-[12vw] leading-none tracking-tighter md:text-[10vw] lg:text-[8vw] ${playfair.className}`}
+              style={{ transform: 'scaleY(1.3)' }}
+            />
+          </a>
 
           {/* Sales Office Info with External Google Maps Citation */}
           <div
@@ -73,7 +103,7 @@ export function Footer() {
           >
             <RevealLabel text={t('sales_office')} className="mb-3 tracking-[0.2em]" />
             <a
-              href={LOCAL_BUSINESS_CONFIG.hasMap}
+              href={navigation.contact.mapUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex flex-col items-center transition-opacity hover:opacity-75"
@@ -82,34 +112,38 @@ export function Footer() {
               <p>{t('address_line_1')}</p>
               <p className="inline-flex items-center gap-1">
                 <span>{t('address_line_2')}</span>
-                <span className="opacity-60 text-[8px] md:text-[9px]">↗</span>
+                <span className="text-[8px] opacity-60 md:text-[9px]">↗</span>
               </p>
             </a>
           </div>
 
-          {/* Footer Navigation Links for Internal Crawlability and SEO */}
+          {/* Footer Navigation Links synchronized with WordPress Menu settings */}
           <nav
             aria-label="Footer navigation"
-            className={`mt-12 flex flex-wrap items-center justify-center gap-5 text-[9px] font-bold tracking-[0.2em] uppercase md:mt-16 md:gap-8 md:text-[10px] ${inter.className}`}
+            className={`mt-12 flex max-w-4xl flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[9px] font-bold tracking-[0.2em] uppercase md:mt-16 md:gap-x-8 md:text-[10px] ${inter.className}`}
           >
-            <Link href="/apartments" prefetch={false} className="transition-opacity hover:opacity-70">
-              {tMenu('apartments')}
-            </Link>
-            <Link href="/floorplans" prefetch={false} className="transition-opacity hover:opacity-70">
-              {tMenu('floorplans')}
-            </Link>
-            <Link href="/gallery" prefetch={false} className="transition-opacity hover:opacity-70">
-              {tMenu('gallery')}
-            </Link>
-            <Link href="/news" prefetch={false} className="transition-opacity hover:opacity-70">
-              {tMenu('news')}
-            </Link>
-            <Link href="/legal" prefetch={false} className="transition-opacity hover:opacity-70">
-              {tMenu('legal')}
-            </Link>
-            <Link href="/contact" prefetch={false} className="transition-opacity hover:opacity-70">
-              {tMenu('contact')}
-            </Link>
+            {navigation.footerItems.map((item) =>
+              item.isExternal ? (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-opacity hover:opacity-70"
+                >
+                  {item.title}
+                </a>
+              ) : (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  prefetch={false}
+                  className="transition-opacity hover:opacity-70"
+                >
+                  {item.title}
+                </Link>
+              ),
+            )}
           </nav>
         </div>
 
@@ -127,7 +161,7 @@ export function Footer() {
               <Link
                 href="/privacy"
                 prefetch={false}
-                className="cursor-pointer opacity-80 transition-opacity hover:opacity-100 hover:text-[#E0AC87]"
+                className="cursor-pointer opacity-80 transition-opacity hover:text-[#E0AC87] hover:opacity-100"
               >
                 {t('privacy_policy')}
               </Link>
@@ -135,7 +169,7 @@ export function Footer() {
               <Link
                 href="/terms"
                 prefetch={false}
-                className="cursor-pointer opacity-80 transition-opacity hover:opacity-100 hover:text-[#E0AC87]"
+                className="cursor-pointer opacity-80 transition-opacity hover:text-[#E0AC87] hover:opacity-100"
               >
                 {t('terms_of_use')}
               </Link>
@@ -143,7 +177,7 @@ export function Footer() {
               <Link
                 href="/regulations"
                 prefetch={false}
-                className="cursor-pointer opacity-80 transition-opacity hover:opacity-100 hover:text-[#E0AC87]"
+                className="cursor-pointer opacity-80 transition-opacity hover:text-[#E0AC87] hover:opacity-100"
               >
                 {t('operating_regulations')}
               </Link>
@@ -152,8 +186,12 @@ export function Footer() {
 
           {/* Right Side */}
           <div className="mt-16 flex w-full flex-col items-start space-y-12 md:mt-0 md:w-auto md:items-end">
-            <div className="mb-2 cursor-pointer opacity-80 transition-transform duration-500 hover:rotate-180 hover:opacity-100">
-              {/* Reload icon SVG */}
+            <button
+              type="button"
+              onClick={handleScrollTop}
+              aria-label="Back to top"
+              className="mb-2 cursor-pointer opacity-80 transition-transform duration-500 hover:rotate-180 hover:opacity-100 focus:outline-none"
+            >
               <svg
                 width="24"
                 height="24"
@@ -169,7 +207,7 @@ export function Footer() {
                   strokeLinejoin="round"
                 />
               </svg>
-            </div>
+            </button>
             <div className="flex w-full flex-row justify-between md:flex-col md:items-end md:space-y-1">
               <p className="opacity-80">{t('made_by')}</p>
               <p className="cursor-pointer transition-opacity hover:opacity-80">

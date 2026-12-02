@@ -2,22 +2,10 @@
 
 import { AnimatePresence, motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
-import { Inter, Playfair_Display } from 'next/font/google';
 import { useState } from 'react';
 import type { FaqCategory, FaqItem } from '@/data/faq';
 import { Link } from '@/libs/I18nNavigation';
-
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-});
-
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  display: 'swap',
-});
+import { inter, playfair } from '@/utils/Fonts';
 
 const clipPathPolygon =
   'polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px)';
@@ -109,7 +97,9 @@ export function FaqAccordionViewer(props: FaqAccordionViewerProps) {
           <input
             type="text"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+            }}
             placeholder={t('search_placeholder')}
             className={`w-full bg-transparent text-xs text-[#151926] placeholder-[#151926]/40 focus:outline-none sm:text-sm ${inter.className}`}
           />
@@ -117,7 +107,9 @@ export function FaqAccordionViewer(props: FaqAccordionViewerProps) {
           {searchQuery && (
             <button
               type="button"
-              onClick={() => setSearchQuery('')}
+              onClick={() => {
+                setSearchQuery('');
+              }}
               className="cursor-pointer text-xs font-bold tracking-wider text-[#8B7043] uppercase hover:opacity-80"
             >
               {t('btn_clear_search')}
@@ -134,7 +126,9 @@ export function FaqAccordionViewer(props: FaqAccordionViewerProps) {
             <button
               key={cat.id}
               type="button"
-              onClick={() => setActiveCategory(cat.id)}
+              onClick={() => {
+                setActiveCategory(cat.id);
+              }}
               className={`px-4 py-2 text-[9px] font-bold tracking-[0.2em] uppercase transition-all duration-300 sm:text-[10px] ${
                 isActive
                   ? 'bg-[#151926] text-[#FBF9F5] shadow-md'
@@ -153,14 +147,8 @@ export function FaqAccordionViewer(props: FaqAccordionViewerProps) {
 
       {/* FAQ Accordion List */}
       {filteredItems.length === 0 ? (
-        <div
-          className="bg-[#D6D3C8] p-[1px] text-center"
-          style={{ clipPath: clipPathPolygon }}
-        >
-          <div
-            className="bg-[#FBF9F5] p-12 sm:p-16"
-            style={{ clipPath: clipPathPolygon }}
-          >
+        <div className="bg-[#D6D3C8] p-[1px] text-center" style={{ clipPath: clipPathPolygon }}>
+          <div className="bg-[#FBF9F5] p-12 sm:p-16" style={{ clipPath: clipPathPolygon }}>
             <h3 className={`text-lg font-medium text-[#151926] uppercase ${playfair.className}`}>
               {t('no_results_title')}
             </h3>
@@ -203,7 +191,9 @@ export function FaqAccordionViewer(props: FaqAccordionViewerProps) {
                   {/* Accordion Header Toggle */}
                   <button
                     type="button"
-                    onClick={() => toggleAccordion(item.id)}
+                    onClick={() => {
+                      toggleAccordion(item.id);
+                    }}
                     aria-expanded={isOpen}
                     className="flex w-full cursor-pointer items-center justify-between gap-4 p-5 text-left sm:p-6 md:p-7"
                   >
@@ -288,7 +278,9 @@ export function FaqAccordionViewer(props: FaqAccordionViewerProps) {
                             ) : (
                               <button
                                 type="button"
-                                onClick={() => handleHelpful(item.id)}
+                                onClick={() => {
+                                  handleHelpful(item.id);
+                                }}
                                 className="cursor-pointer border border-[#8B7043]/30 px-3 py-1 font-bold text-[#8B7043] transition-colors hover:bg-[#8B7043] hover:text-white"
                               >
                                 {t('helpful_yes')}

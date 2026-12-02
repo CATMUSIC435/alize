@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Pinyon_Script } from 'next/font/google';
 import Image from 'next/image';
 import { useRef } from 'react';
+import { useHomeContent } from '@/components/providers/HomeProvider';
 import { inter, playfair } from '@/utils/Fonts';
 import { CircleButton } from './CircleButton';
 import { FlowerOverlay } from './FlowerOverlay';
@@ -94,7 +95,9 @@ function VerticalTimelinePoint(props: {
 }
 
 export function FourthSection() {
-  const t = useTranslations('Index');
+  const tRaw = useTranslations('Index');
+  const { text, media } = useHomeContent();
+  const t = (key: Parameters<typeof tRaw>[0]) => text(key, tRaw(key));
 
   // Ref for parallax image
   const imageContainerRef = useRef<HTMLDivElement>(null);
@@ -295,7 +298,7 @@ export function FourthSection() {
                 className="absolute inset-0 -top-[15%] -bottom-[15%] h-[130%] w-full will-change-transform"
               >
                 <Image
-                  src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200"
+                  src={media.fourthParallaxImage}
                   alt="Luxury Terrace"
                   fill
                   className="object-cover"

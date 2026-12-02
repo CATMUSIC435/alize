@@ -4,20 +4,17 @@ import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useRef, useEffect } from 'react';
+import { useHomeContent } from '@/components/providers/HomeProvider';
 import { useUIStore } from '@/store/useUIStore';
 import { inter, playfair } from '@/utils/Fonts';
 import { LazyWebGLSlider } from './LazyWebGLSlider';
 import { RevealHeading, RevealLabel, RevealLine, RevealParagraph } from './RevealText';
 import { SandRipples } from './SandRipples';
 
-const secondSectionImages = [
-  'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1920',
-  'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1920',
-  'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=1920',
-];
-
 export function SecondSection() {
-  const t = useTranslations('Index');
+  const tRaw = useTranslations('Index');
+  const { text, media } = useHomeContent();
+  const t = (key: Parameters<typeof tRaw>[0]) => text(key, tRaw(key));
   const sectionRef = useRef<HTMLElement>(null);
 
   const setActiveSection = useUIStore((state) => state.setActiveSection);
@@ -47,7 +44,6 @@ export function SecondSection() {
         className="relative z-10 mx-auto flex w-full flex-col items-center"
         style={{ y: contentY, willChange: 'transform' }}
       >
-
         {/* Unified SVG Curve and Text - Perfect Semi-Circle */}
         <svg
           viewBox="0 0 1920 960"
@@ -81,21 +77,20 @@ export function SecondSection() {
           </text>
         </svg>
         {/* Project Map Background */}
-        
         {/* Solid blue background for the rest of the section */}
         <div className="bg-textured-sand relative flex w-full flex-col items-center px-4 pt-0 pb-24 md:px-16 md:pb-48">
           <SandRipples position="left" />
           <SandRipples position="right" />
-          <div className='relative h-[30vh] md:h-[50vh] w-full'>
-<div className="pointer-events-none relative z-10 aspect-[2560/1440] w-full max-w-[1600px] overflow-visible md:-mt-[25vw]">
-          <Image
-            src="/map.png"
-            alt="Bản đồ dự án"
-            fill
-            sizes="(max-width: 768px) 100vw, 1500px"
-            className="object-contain object-top"
-          />
-        </div>
+          <div className="relative h-[30vh] w-full md:h-[50vh]">
+            <div className="pointer-events-none relative z-10 aspect-[2560/1440] w-full max-w-[1600px] overflow-visible md:-mt-[25vw]">
+              <Image
+                src="/map.png"
+                alt="Bản đồ dự án"
+                fill
+                sizes="(max-width: 768px) 100vw, 1500px"
+                className="object-contain object-top"
+              />
+            </div>
           </div>
           {/* Wrapper to pull content UP into the empty blue space of the SVG semi-circle */}
           {/* On mobile, we pull up much less because the curve is physically shorter (only 50vw tall) */}
@@ -148,7 +143,7 @@ export function SecondSection() {
                 transition={{ duration: 0.8, ease: 'easeOut' }}
               >
                 <LazyWebGLSlider
-                  images={secondSectionImages}
+                  images={media.secondSliderImages}
                   autoplay
                   noRounded
                   className="w-[85vw] !max-w-[1150px]"

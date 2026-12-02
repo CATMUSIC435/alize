@@ -8,7 +8,7 @@ import {
 } from './Seo';
 
 describe('Seo utility', () => {
-  describe('getI18nAlternates', () => {
+  describe(getI18nAlternates, () => {
     it('returns canonical and multilingual alternates for root path', () => {
       const alternates = getI18nAlternates('', 'vi');
 
@@ -37,7 +37,7 @@ describe('Seo utility', () => {
     });
   });
 
-  describe('getOpenGraphLocales', () => {
+  describe(getOpenGraphLocales, () => {
     it('returns vi_VN and alternate locales for Vietnamese', () => {
       const og = getOpenGraphLocales('vi');
 
@@ -64,7 +64,7 @@ describe('Seo utility', () => {
     });
   });
 
-  describe('getLocalizedKeywords', () => {
+  describe(getLocalizedKeywords, () => {
     it('returns Vietnamese keywords for home page', () => {
       const keywords = getLocalizedKeywords('home', 'vi');
 
@@ -76,70 +76,78 @@ describe('Seo utility', () => {
       const keywords = getLocalizedKeywords('apartments', 'zh');
 
       expect(keywords.length).toBeGreaterThan(0);
-      expect(keywords.some((kw) => kw.includes('公寓'))).toBe(true);
+      expect(keywords.some((kw) => kw.includes('公寓'))).toBeTruthy();
     });
 
     it('returns Vietnamese keywords for legal page', () => {
       const keywords = getLocalizedKeywords('legal', 'vi');
 
       expect(keywords.length).toBeGreaterThan(0);
-      expect(keywords.some((kw) => kw.includes('Pháp lý'))).toBe(true);
+      expect(keywords.some((kw) => kw.includes('Pháp lý'))).toBeTruthy();
     });
 
     it('returns English keywords for sales page', () => {
       const keywords = getLocalizedKeywords('sales', 'en');
 
       expect(keywords.length).toBeGreaterThan(0);
-      expect(keywords.some((kw) => kw.includes('sales kit'))).toBe(true);
+      expect(keywords.some((kw) => kw.includes('sales kit'))).toBeTruthy();
     });
 
     it('returns Chinese keywords for faq page', () => {
       const keywords = getLocalizedKeywords('faq', 'zh');
 
       expect(keywords.length).toBeGreaterThan(0);
-      expect(keywords.some((kw) => kw.includes('FAQ'))).toBe(true);
+      expect(keywords.some((kw) => kw.includes('FAQ'))).toBeTruthy();
     });
 
     it('returns Vietnamese keywords for privacy page', () => {
       const keywords = getLocalizedKeywords('privacy', 'vi');
 
       expect(keywords.length).toBeGreaterThan(0);
-      expect(keywords.some((kw) => kw.includes('bảo mật'))).toBe(true);
+      expect(keywords.some((kw) => kw.includes('bảo mật'))).toBeTruthy();
     });
 
     it('returns English keywords for terms page', () => {
       const keywords = getLocalizedKeywords('terms', 'en');
 
       expect(keywords.length).toBeGreaterThan(0);
-      expect(keywords.some((kw) => kw.includes('terms of use'))).toBe(true);
+      expect(keywords.some((kw) => kw.includes('terms of use'))).toBeTruthy();
     });
 
     it('returns Chinese keywords for regulations page', () => {
       const keywords = getLocalizedKeywords('regulations', 'zh');
 
       expect(keywords.length).toBeGreaterThan(0);
-      expect(keywords.some((kw) => kw.includes('管理规约'))).toBe(true);
+      expect(keywords.some((kw) => kw.includes('管理规约'))).toBeTruthy();
     });
   });
 
-  describe('LOCAL_BUSINESS_CONFIG', () => {
-    it('defines canonical NAP data for Da Nang location', () => {
+  describe('Local business configuration', () => {
+    it('defines canonical contact and geo coordinates for Da Nang', () => {
       expect(LOCAL_BUSINESS_CONFIG.telephone).toBe('+84965355355');
       expect(LOCAL_BUSINESS_CONFIG.geo.latitude).toBe(16.0617);
       expect(LOCAL_BUSINESS_CONFIG.geo.longitude).toBe(108.2435);
+    });
+
+    it('defines canonical Da Nang address and map URL', () => {
       expect(LOCAL_BUSINESS_CONFIG.address.addressLocality).toBe('Sơn Trà');
       expect(LOCAL_BUSINESS_CONFIG.address.addressRegion).toBe('Đà Nẵng');
       expect(LOCAL_BUSINESS_CONFIG.hasMap).toContain('16.0617,108.2435');
     });
   });
 
-  describe('getLocalBusinessJsonLd', () => {
-    it('generates complete ApartmentComplex structured data', () => {
+  describe(getLocalBusinessJsonLd, () => {
+    it('generates ApartmentComplex identity and contact metadata', () => {
       const jsonLd = getLocalBusinessJsonLd('vi');
 
       expect(jsonLd['@type']).toBe('ApartmentComplex');
       expect(jsonLd.name).toBe(LOCAL_BUSINESS_CONFIG.name);
       expect(jsonLd.telephone).toBe('+84965355355');
+    });
+
+    it('includes geo coordinates, map URL, and opening hours', () => {
+      const jsonLd = getLocalBusinessJsonLd('vi');
+
       expect(jsonLd.geo.latitude).toBe(16.0617);
       expect(jsonLd.hasMap).toBeDefined();
       expect(jsonLd.openingHoursSpecification).toHaveLength(1);

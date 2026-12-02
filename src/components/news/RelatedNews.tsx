@@ -1,37 +1,46 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Inter, Playfair_Display } from 'next/font/google';
 import type { NewsArticle } from '@/data/news';
+import { inter, playfair } from '@/utils/Fonts';
 import { NewsCard } from './NewsCard';
-
-const playfair = Playfair_Display({ subsets: ['latin'], weight: ['400', '500', '600', '700'] });
-const inter = Inter({ subsets: ['latin'], weight: ['400', '600', '700'] });
 
 export function RelatedNews(props: { currentSlug: string; articles: NewsArticle[] }) {
   const tNews = useTranslations('NewsPage');
   const currentArticle = props.articles.find((a) => a.slug === props.currentSlug);
   const related = props.articles
     .filter((a) => a.slug !== props.currentSlug)
-    .sort((a, b) => {
+    .toSorted((a, b) => {
       // Prioritize same category
-      if (currentArticle && a.category === currentArticle.category && b.category !== currentArticle.category) {
+      if (
+        currentArticle &&
+        a.category === currentArticle.category &&
+        b.category !== currentArticle.category
+      ) {
         return -1;
       }
-      if (currentArticle && b.category === currentArticle.category && a.category !== currentArticle.category) {
+      if (
+        currentArticle &&
+        b.category === currentArticle.category &&
+        a.category !== currentArticle.category
+      ) {
         return 1;
       }
       return 0;
     })
     .slice(0, 3);
 
-  if (related.length === 0) return null;
+  if (related.length === 0) {
+    return null;
+  }
 
   return (
-    <section className="bg-textured-sand relative z-20 w-full [border-top-left-radius:50vw] [border-top-right-radius:50vw] pt-[15vh] pb-32 text-[#151926] md:pt-[15vw] md:pb-44 border-t border-[#151926]/10">
+    <section className="bg-textured-sand relative z-20 w-full [border-top-left-radius:50vw] [border-top-right-radius:50vw] border-t border-[#151926]/10 pt-[15vh] pb-32 text-[#151926] md:pt-[15vw] md:pb-44">
       {/* Title & Hairline Divider matching SimilarApartments */}
       <div className="mb-20 flex w-full flex-col items-center px-6 text-center md:mb-28">
-        <span className={`text-[10px] font-bold tracking-[0.25em] text-[#8B7043] uppercase md:text-xs ${inter.className}`}>
+        <span
+          className={`text-[10px] font-bold tracking-[0.25em] text-[#8B7043] uppercase md:text-xs ${inter.className}`}
+        >
           {tNews('continue_reading')}
         </span>
 

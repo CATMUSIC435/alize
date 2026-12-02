@@ -1,26 +1,20 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { Inter, Playfair_Display } from 'next/font/google';
 import { Footer } from '@/components/landing/Footer';
 import { Header } from '@/components/landing/Header';
 import { NinthSection } from '@/components/landing/NinthSection';
 import { SmoothScroll } from '@/components/landing/SmoothScroll';
 import { TenthSection } from '@/components/landing/TenthSection';
 import { Link } from '@/libs/I18nNavigation';
+import { getWpPolicyPage } from '@/libs/wordpress/api';
+import { inter, playfair } from '@/utils/Fonts';
 import { getBaseUrl, getI18nPath } from '@/utils/Helpers';
-import { getI18nAlternates, getLocalizedKeywords, getOpenGraphLocales, LOCAL_BUSINESS_CONFIG } from '@/utils/Seo';
-
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-});
-
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  display: 'swap',
-});
+import {
+  getI18nAlternates,
+  getLocalizedKeywords,
+  getOpenGraphLocales,
+  LOCAL_BUSINESS_CONFIG,
+} from '@/utils/Seo';
 
 const clipPathPolygon =
   'polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px)';
@@ -70,14 +64,16 @@ export async function generateMetadata(props: RegulationsPageProps): Promise<Met
       card: 'summary_large_image',
       title,
       description,
-      images: ['https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=85&w=1200'],
+      images: [
+        'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=85&w=1200',
+      ],
     },
     robots: {
       index: true,
       follow: true,
       googleBot: {
-        'index': true,
-        'follow': true,
+        index: true,
+        follow: true,
         'max-video-preview': -1,
         'max-image-preview': 'large',
         'max-snippet': -1,
@@ -95,7 +91,16 @@ export default async function RegulationsPage(props: RegulationsPageProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
 
-  const t = await getTranslations({ locale, namespace: 'RegulationsPage' });
+  const [t, wpPage] = await Promise.all([
+    getTranslations({ locale, namespace: 'RegulationsPage' }),
+    getWpPolicyPage('regulations', locale),
+  ]);
+  const sections = wpPage?.sections ?? [
+    { title: t('section_1_title'), content: t('section_1_content') },
+    { title: t('section_2_title'), content: t('section_2_content') },
+    { title: t('section_3_title'), content: t('section_3_content') },
+    { title: t('section_4_title'), content: t('section_4_content') },
+  ];
   const baseUrl = getBaseUrl();
   const routePath = '/regulations';
 
@@ -105,24 +110,24 @@ export default async function RegulationsPage(props: RegulationsPageProps) {
       {
         '@type': 'WebPage',
         '@id': `${baseUrl}${getI18nPath(routePath, locale)}#webpage`,
-        'url': `${baseUrl}${getI18nPath(routePath, locale)}`,
-        'name': `${t('meta_title')}`,
-        'description': t('meta_description'),
-        'inLanguage': locale,
-        'breadcrumb': {
+        url: `${baseUrl}${getI18nPath(routePath, locale)}`,
+        name: t('meta_title'),
+        description: t('meta_description'),
+        inLanguage: locale,
+        breadcrumb: {
           '@type': 'BreadcrumbList',
-          'itemListElement': [
+          itemListElement: [
             {
               '@type': 'ListItem',
-              'position': 1,
-              'name': t('breadcrumb_home'),
-              'item': `${baseUrl}${getI18nPath('', locale)}`,
+              position: 1,
+              name: t('breadcrumb_home'),
+              item: `${baseUrl}${getI18nPath('', locale)}`,
             },
             {
               '@type': 'ListItem',
-              'position': 2,
-              'name': t('breadcrumb_regulations'),
-              'item': `${baseUrl}${getI18nPath(routePath, locale)}`,
+              position: 2,
+              name: t('breadcrumb_regulations'),
+              item: `${baseUrl}${getI18nPath(routePath, locale)}`,
             },
           ],
         },
@@ -130,11 +135,11 @@ export default async function RegulationsPage(props: RegulationsPageProps) {
       {
         '@type': 'ApartmentComplex',
         '@id': `${baseUrl}/#organization`,
-        'name': LOCAL_BUSINESS_CONFIG.name,
-        'alternateName': LOCAL_BUSINESS_CONFIG.alternateName,
-        'url': baseUrl,
-        'telephone': LOCAL_BUSINESS_CONFIG.telephone,
-        'address': LOCAL_BUSINESS_CONFIG.address,
+        name: LOCAL_BUSINESS_CONFIG.name,
+        alternateName: LOCAL_BUSINESS_CONFIG.alternateName,
+        url: baseUrl,
+        telephone: LOCAL_BUSINESS_CONFIG.telephone,
+        address: LOCAL_BUSINESS_CONFIG.address,
       },
     ],
   };
@@ -168,62 +173,45 @@ export default async function RegulationsPage(props: RegulationsPageProps) {
               <span
                 className={`text-[10px] font-bold tracking-[0.28em] text-[#8B7043] uppercase md:text-xs ${inter.className}`}
               >
-                ALIZÉ • {t('hero_badge')}
+                ALIZÉ • {wpPage?.heroBadge ?? t('hero_badge')}
               </span>
             </div>
 
             <h1
               className={`text-[9vw] leading-none font-normal tracking-tight text-[#151926] uppercase sm:text-[7vw] md:text-[68px] lg:text-[80px] ${playfair.className}`}
             >
-              {t('hero_heading')}
+              {wpPage?.heroHeading ?? t('hero_heading')}
             </h1>
 
-            <p className={`mt-4 text-xs leading-relaxed text-[#151926]/75 sm:text-sm md:text-base ${inter.className}`}>
-              {t('hero_subtitle')}
+            <p
+              className={`mt-4 text-xs leading-relaxed text-[#151926]/75 sm:text-sm md:text-base ${inter.className}`}
+            >
+              {wpPage?.heroSubtitle ?? t('hero_subtitle')}
             </p>
 
-            <span className={`mt-3 block text-[9.5px] font-medium tracking-wider text-[#8B7043] uppercase ${inter.className}`}>
-              {t('last_updated')}
+            <span
+              className={`mt-3 block text-[9.5px] font-medium tracking-wider text-[#8B7043] uppercase ${inter.className}`}
+            >
+              {wpPage?.lastUpdated ?? t('last_updated')}
             </span>
           </div>
 
           {/* Regulations Sections */}
           <div className="mt-10 space-y-10 sm:mt-14 sm:space-y-12">
-            <section className="space-y-3">
-              <h2 className={`text-lg font-medium text-[#151926] uppercase sm:text-xl ${playfair.className}`}>
-                {t('section_1_title')}
-              </h2>
-              <p className={`text-xs leading-relaxed text-[#151926]/85 sm:text-sm ${inter.className}`}>
-                {t('section_1_content')}
-              </p>
-            </section>
-
-            <section className="space-y-3">
-              <h2 className={`text-lg font-medium text-[#151926] uppercase sm:text-xl ${playfair.className}`}>
-                {t('section_2_title')}
-              </h2>
-              <p className={`text-xs leading-relaxed text-[#151926]/85 sm:text-sm ${inter.className}`}>
-                {t('section_2_content')}
-              </p>
-            </section>
-
-            <section className="space-y-3">
-              <h2 className={`text-lg font-medium text-[#151926] uppercase sm:text-xl ${playfair.className}`}>
-                {t('section_3_title')}
-              </h2>
-              <p className={`text-xs leading-relaxed text-[#151926]/85 sm:text-sm ${inter.className}`}>
-                {t('section_3_content')}
-              </p>
-            </section>
-
-            <section className="space-y-3">
-              <h2 className={`text-lg font-medium text-[#151926] uppercase sm:text-xl ${playfair.className}`}>
-                {t('section_4_title')}
-              </h2>
-              <p className={`text-xs leading-relaxed text-[#151926]/85 sm:text-sm ${inter.className}`}>
-                {t('section_4_content')}
-              </p>
-            </section>
+            {sections.map((section, idx) => (
+              <section key={idx} className="space-y-3">
+                <h2
+                  className={`text-lg font-medium text-[#151926] uppercase sm:text-xl ${playfair.className}`}
+                >
+                  {section.title}
+                </h2>
+                <p
+                  className={`text-xs leading-relaxed text-[#151926]/85 sm:text-sm ${inter.className}`}
+                >
+                  {section.content}
+                </p>
+              </section>
+            ))}
           </div>
 
           {/* Support / Contact Callout */}
@@ -235,11 +223,15 @@ export default async function RegulationsPage(props: RegulationsPageProps) {
               className="bg-[#151926] p-8 text-[#FBF9F5] sm:p-10"
               style={{ clipPath: clipPathPolygon }}
             >
-              <h3 className={`text-lg font-medium text-white uppercase sm:text-xl ${playfair.className}`}>
-                {t('contact_box_title')}
+              <h3
+                className={`text-lg font-medium text-white uppercase sm:text-xl ${playfair.className}`}
+              >
+                {wpPage?.contactBoxTitle ?? t('contact_box_title')}
               </h3>
-              <p className={`mt-2 text-xs leading-relaxed text-[#FBF9F5]/80 sm:text-sm ${inter.className}`}>
-                {t('contact_box_desc')}
+              <p
+                className={`mt-2 text-xs leading-relaxed text-[#FBF9F5]/80 sm:text-sm ${inter.className}`}
+              >
+                {wpPage?.contactBoxDesc ?? t('contact_box_desc')}
               </p>
             </div>
           </div>

@@ -1,11 +1,10 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Inter, Playfair_Display } from 'next/font/google';
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
-
 import { Link, useRouter } from '@/libs/I18nNavigation';
 
 const playfair = Playfair_Display({
@@ -39,18 +38,23 @@ export default function NotFoundPage() {
   }, [t]);
 
   useEffect(() => {
-    if (isPaused) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
 
-    if (countdown <= 0) {
-      router.replace('/');
-      return;
+    if (!isPaused) {
+      if (countdown <= 0) {
+        router.replace('/');
+      } else {
+        timer = setTimeout(() => {
+          setCountdown((prev) => prev - 1);
+        }, 1000);
+      }
     }
 
-    const timer = setTimeout(() => {
-      setCountdown((prev) => prev - 1);
-    }, 1000);
-
-    return () => clearTimeout(timer);
+    return () => {
+      if (timer !== undefined) {
+        clearTimeout(timer);
+      }
+    };
   }, [countdown, isPaused, router]);
 
   return (
@@ -115,10 +119,7 @@ export default function NotFoundPage() {
 
         {/* Navigation Quick Links */}
         <nav className="flex items-center gap-4 text-[11px] font-medium tracking-[0.2em] uppercase sm:gap-8 sm:text-xs">
-          <Link
-            href="/"
-            className="text-[#FAF8F5]/70 transition-colors hover:text-[#E0AC87]"
-          >
+          <Link href="/" className="text-[#FAF8F5]/70 transition-colors hover:text-[#E0AC87]">
             Trang chủ
           </Link>
           <Link
@@ -144,7 +145,7 @@ export default function NotFoundPage() {
         className="relative z-10 my-auto flex w-full max-w-xl flex-col items-center py-6"
       >
         {/* Signature Alizé Sand Card */}
-        <div className="bg-sand-card border border-[#D9CEBD]/90 relative flex w-full flex-col items-center rounded-2xl p-6 shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:p-10 md:p-12 text-center">
+        <div className="bg-sand-card relative flex w-full flex-col items-center rounded-2xl border border-[#D9CEBD]/90 p-6 text-center shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:p-10 md:p-12">
           {/* Inner Decorative Chamfered Border */}
           <div
             className="pointer-events-none absolute inset-3 bg-[#C5B49C]/40 sm:inset-4"
@@ -154,7 +155,7 @@ export default function NotFoundPage() {
             }}
           >
             <div
-              className="absolute inset-[1px] bg-sand-card"
+              className="bg-sand-card absolute inset-[1px]"
               style={{
                 clipPath:
                   'polygon(15px 0, calc(100% - 15px) 0, 100% 15px, 100% calc(100% - 15px), calc(100% - 15px) 100%, 15px 100%, 0 calc(100% - 15px), 0 15px)',
@@ -166,7 +167,7 @@ export default function NotFoundPage() {
           <div className="relative z-10 flex w-full flex-col items-center">
             {/* Top Subtitle Pill */}
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#C5B49C] bg-[#EBD0B3]/30 px-3.5 py-1 text-[10px] font-semibold tracking-[0.22em] text-[#7D5C2C] uppercase sm:text-[11px]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#7D5C2C] animate-pulse" />
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#7D5C2C]" />
               <span>{t('subtitle')}</span>
             </div>
 
@@ -192,17 +193,20 @@ export default function NotFoundPage() {
             </h2>
 
             {/* Description */}
-            <p className="max-w-md text-xs font-normal leading-relaxed text-[#52483B] sm:text-sm">
+            <p className="max-w-md text-xs leading-relaxed font-normal text-[#52483B] sm:text-sm">
               {t('description')}
             </p>
 
             {/* Auto Redirect Ticker */}
-            <div
-              onClick={() => setIsPaused((prev) => !prev)}
+            <button
+              type="button"
+              onClick={() => {
+                setIsPaused((prev) => !prev);
+              }}
               className="mt-6 flex cursor-pointer items-center gap-3 rounded-full border border-[#D9CEBD] bg-[#EBE4D8]/60 px-4 py-2 transition-colors hover:bg-[#EBE4D8]"
               title={isPaused ? 'Nhấn để tiếp tục đếm ngược' : 'Nhấn để tạm dừng đếm ngược'}
             >
-              <div className="relative flex h-6 w-6 items-center justify-center">
+              <span className="relative flex h-6 w-6 items-center justify-center">
                 <svg className="h-full w-full -rotate-90 transform" viewBox="0 0 36 36">
                   <path
                     className="text-[#C5B49C]/40"
@@ -221,14 +225,16 @@ export default function NotFoundPage() {
                     d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                   />
                 </svg>
-                <span className={`${playfair.className} absolute text-[10px] font-bold text-[#7D5C2C]`}>
+                <span
+                  className={`${playfair.className} absolute text-[10px] font-bold text-[#7D5C2C]`}
+                >
                   {countdown}
                 </span>
-              </div>
+              </span>
               <span className="text-[11px] font-medium tracking-wider text-[#665B4C] uppercase">
                 {t('redirecting_in', { seconds: countdown })}
               </span>
-            </div>
+            </button>
 
             {/* Action Buttons */}
             <div className="mt-7 flex w-full flex-col gap-3 sm:flex-row sm:justify-center">
@@ -266,7 +272,7 @@ export default function NotFoundPage() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, delay: 0.3 }}
-        className="relative z-10 flex flex-col items-center gap-1 text-center pb-2"
+        className="relative z-10 flex flex-col items-center gap-1 pb-2 text-center"
       >
         <p className="text-[10px] tracking-[0.28em] text-[#C5B49C] uppercase sm:text-[11px]">
           Alizé Residence • Mỹ Khê Beach, Da Nang

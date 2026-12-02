@@ -10,28 +10,26 @@ const QUERY = '(prefers-reduced-motion: reduce)';
  * @returns Boolean flag.
  */
 export function getPrefersReducedMotion(query: string = QUERY): boolean {
-  const matcher =
-    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-      ? window.matchMedia
-      : typeof matchMedia === 'function'
-        ? matchMedia
-        : null;
-
-  if (!matcher) {
-    return false;
+  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+    return window.matchMedia(query).matches;
   }
 
-  return matcher(query).matches;
+  if (typeof matchMedia === 'function') {
+    return matchMedia(query).matches;
+  }
+
+  return false;
 }
 
-function subscribe(callback: () => void) {
-  if (typeof window === 'undefined' || typeof window.matchMedia === 'undefined') {
-    return () => {};
-  }
-  const mediaQuery = window.matchMedia(QUERY);
-  mediaQuery.addEventListener('change', callback);
+function subscribe(onStoreChange: () => void) {
+  const mediaQuery =
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia(QUERY)
+      : null;
+
+  mediaQuery?.addEventListener('change', onStoreChange);
   return () => {
-    mediaQuery.removeEventListener('change', callback);
+    mediaQuery?.removeEventListener('change', onStoreChange);
   };
 }
 

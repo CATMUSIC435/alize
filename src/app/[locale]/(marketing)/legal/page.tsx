@@ -7,9 +7,14 @@ import { SmoothScroll } from '@/components/landing/SmoothScroll';
 import { TenthSection } from '@/components/landing/TenthSection';
 import { LegalDossierViewer } from '@/components/legal/LegalDossierViewer';
 import { LegalHero } from '@/components/legal/LegalHero';
-import { getLocalizedLegalDocs } from '@/data/legal';
+import { getWpLegalDocs } from '@/libs/wordpress/api';
 import { getBaseUrl, getI18nPath } from '@/utils/Helpers';
-import { getI18nAlternates, getLocalizedKeywords, getOpenGraphLocales, LOCAL_BUSINESS_CONFIG } from '@/utils/Seo';
+import {
+  getI18nAlternates,
+  getLocalizedKeywords,
+  getOpenGraphLocales,
+  LOCAL_BUSINESS_CONFIG,
+} from '@/utils/Seo';
 
 type LegalPageProps = {
   params: Promise<{ locale: string }>;
@@ -56,14 +61,16 @@ export async function generateMetadata(props: LegalPageProps): Promise<Metadata>
       card: 'summary_large_image',
       title,
       description,
-      images: ['https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=85&w=1200'],
+      images: [
+        'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=85&w=1200',
+      ],
     },
     robots: {
       index: true,
       follow: true,
       googleBot: {
-        'index': true,
-        'follow': true,
+        index: true,
+        follow: true,
         'max-video-preview': -1,
         'max-image-preview': 'large',
         'max-snippet': -1,
@@ -81,8 +88,10 @@ export default async function LegalPage(props: LegalPageProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
 
-  const t = await getTranslations({ locale, namespace: 'LegalPage' });
-  const documents = getLocalizedLegalDocs(locale);
+  const [t, documents] = await Promise.all([
+    getTranslations({ locale, namespace: 'LegalPage' }),
+    getWpLegalDocs(locale),
+  ]);
   const baseUrl = getBaseUrl();
   const routePath = '/legal';
 
@@ -92,24 +101,24 @@ export default async function LegalPage(props: LegalPageProps) {
       {
         '@type': 'WebPage',
         '@id': `${baseUrl}${getI18nPath(routePath, locale)}#webpage`,
-        'url': `${baseUrl}${getI18nPath(routePath, locale)}`,
-        'name': `${t('meta_title')}`,
-        'description': t('meta_description'),
-        'inLanguage': locale,
-        'breadcrumb': {
+        url: `${baseUrl}${getI18nPath(routePath, locale)}`,
+        name: t('meta_title'),
+        description: t('meta_description'),
+        inLanguage: locale,
+        breadcrumb: {
           '@type': 'BreadcrumbList',
-          'itemListElement': [
+          itemListElement: [
             {
               '@type': 'ListItem',
-              'position': 1,
-              'name': t('breadcrumb_home'),
-              'item': `${baseUrl}${getI18nPath('', locale)}`,
+              position: 1,
+              name: t('breadcrumb_home'),
+              item: `${baseUrl}${getI18nPath('', locale)}`,
             },
             {
               '@type': 'ListItem',
-              'position': 2,
-              'name': t('breadcrumb_legal'),
-              'item': `${baseUrl}${getI18nPath(routePath, locale)}`,
+              position: 2,
+              name: t('breadcrumb_legal'),
+              item: `${baseUrl}${getI18nPath(routePath, locale)}`,
             },
           ],
         },
@@ -117,11 +126,11 @@ export default async function LegalPage(props: LegalPageProps) {
       {
         '@type': 'ApartmentComplex',
         '@id': `${baseUrl}/#organization`,
-        'name': LOCAL_BUSINESS_CONFIG.name,
-        'alternateName': LOCAL_BUSINESS_CONFIG.alternateName,
-        'url': baseUrl,
-        'telephone': LOCAL_BUSINESS_CONFIG.telephone,
-        'address': LOCAL_BUSINESS_CONFIG.address,
+        name: LOCAL_BUSINESS_CONFIG.name,
+        alternateName: LOCAL_BUSINESS_CONFIG.alternateName,
+        url: baseUrl,
+        telephone: LOCAL_BUSINESS_CONFIG.telephone,
+        address: LOCAL_BUSINESS_CONFIG.address,
       },
     ],
   };

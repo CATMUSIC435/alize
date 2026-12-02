@@ -2,21 +2,9 @@
 
 import { motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
-import { Inter, Playfair_Display } from 'next/font/google';
 import { SmartVideo } from '@/components/SmartVideo';
 import { WaveDivider } from '@/components/ui/WaveDivider';
-
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-});
-
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  display: 'swap',
-});
+import { inter, playfair } from '@/utils/Fonts';
 
 export function GalleryHero(props: { totalItems: number }) {
   const t = useTranslations('GalleryPage');
@@ -74,7 +62,7 @@ export function GalleryHero(props: { totalItems: number }) {
             </div>
 
             <h1
-              className={`whitespace-nowrap text-[8vw] leading-none font-normal tracking-tight text-[#151926] uppercase sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
+              className={`text-[8vw] leading-none font-normal tracking-tight whitespace-nowrap text-[#151926] uppercase sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
             >
               {t('hero_heading')}
             </h1>
@@ -114,4 +102,3 @@ export function GalleryHero(props: { totalItems: number }) {
     </section>
   );
 }
-

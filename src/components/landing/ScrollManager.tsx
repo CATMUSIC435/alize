@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
 import { useScroll, useMotionValueEvent } from 'framer-motion';
+import { useEffect, useRef } from 'react';
 import { useUIStore } from '@/store/useUIStore';
 
 export function ScrollManager() {
@@ -15,7 +15,9 @@ export function ScrollManager() {
     };
     updateThreshold();
     window.addEventListener('resize', updateThreshold, { passive: true });
-    return () => window.removeEventListener('resize', updateThreshold);
+    return () => {
+      window.removeEventListener('resize', updateThreshold);
+    };
   }, []);
 
   useMotionValueEvent(scrollY, 'change', (latest) => {

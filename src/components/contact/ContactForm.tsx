@@ -1,27 +1,38 @@
 'use client';
 
 import { AnimatePresence, motion } from 'framer-motion';
-import { useTranslations } from 'next-intl';
-import { Inter, Playfair_Display } from 'next/font/google';
+import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
-
-const playfair = Playfair_Display({ subsets: ['latin'], weight: ['400', '500', '600', '700'] });
-const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600', '700'] });
+import { inter, playfair } from '@/utils/Fonts';
 
 const clipPathPolygon =
   'polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px)';
 const dropdownClip =
   'polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px)';
 
+function getLocalizedError(locale: string, messages: { en: string; zh: string; vi: string }) {
+  if (locale === 'en') {
+    return messages.en;
+  }
+  if (locale === 'zh') {
+    return messages.zh;
+  }
+  return messages.vi;
+}
+
 /**
  * VIP concierge consultation inquiry form.
+ *
+ * @returns The concierge consultation inquiry form component.
  */
 export function ContactForm() {
   const t = useTranslations('ContactPage');
+  const locale = useLocale();
 
   const [selectedTypology, setSelectedTypology] = useState<string>('all');
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [isSuccess, setIsSuccess] = useState<boolean>(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     fullName: '',
     phone: '',
@@ -37,15 +48,47 @@ export function ContactForm() {
     { id: 'penthouse', label: t('typology_penthouse') },
   ];
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     setIsSubmitting(true);
+    setSubmitError(null);
 
-    // Simulate concierge form submission
-    await new Promise((resolve) => setTimeout(resolve, 800));
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          ...formData,
+          typology: selectedTypology,
+          locale,
+        }),
+      });
 
-    setIsSubmitting(false);
-    setIsSuccess(true);
+      if (!response.ok) {
+        setSubmitError(
+          getLocalizedError(locale, {
+            en: 'Unable to submit your request right now. Please try again or call our hotline.',
+            zh: '暂时无法提交您的请求，请稍后重试或致电我们的热线。',
+            vi: 'Không thể gửi yêu cầu lúc này. Vui lòng thử lại hoặc liên hệ trực tiếp hotline.',
+          }),
+        );
+        return;
+      }
+
+      setIsSuccess(true);
+    } catch {
+      setSubmitError(
+        getLocalizedError(locale, {
+          en: 'Network error. Please check your connection and try again.',
+          zh: '网络错误，请检查连接后重试。',
+          vi: 'Lỗi kết nối mạng. Vui lòng kiểm tra đường truyền và thử lại.',
+        }),
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -108,13 +151,15 @@ export function ContactForm() {
                 >
                   {t('success_title')}
                 </h3>
-                <p className={`mt-3 max-w-md text-xs text-[#151926]/75 sm:text-sm ${inter.className}`}>
+                <p
+                  className={`mt-3 max-w-md text-xs text-[#151926]/75 sm:text-sm ${inter.className}`}
+                >
                   {t('success_desc')}
                 </p>
                 <button
                   type="button"
                   onClick={handleReset}
-                  className={`mt-8 cursor-pointer px-8 py-3.5 text-[10px] font-bold tracking-[0.2em] uppercase text-white transition-colors duration-300 ${inter.className}`}
+                  className={`mt-8 cursor-pointer px-8 py-3.5 text-[10px] font-bold tracking-[0.2em] text-white uppercase transition-colors duration-300 ${inter.className}`}
                   style={{ clipPath: dropdownClip, backgroundColor: '#151926' }}
                 >
                   {t('send_another')}
@@ -143,9 +188,9 @@ export function ContactForm() {
                     type="text"
                     required
                     value={formData.fullName}
-                    onChange={(e) =>
-                      setFormData({ ...formData, fullName: e.target.value })
-                    }
+                    onChange={(e) => {
+                      setFormData({ ...formData, fullName: e.target.value });
+                    }}
                     placeholder={t('full_name_placeholder')}
                     className={`border border-[#151926]/15 bg-white/70 px-4 py-3 text-xs text-[#151926] placeholder-[#151926]/35 transition-colors focus:border-[#8B7043] focus:bg-white focus:outline-none sm:text-sm ${inter.className}`}
                     style={{ clipPath: dropdownClip }}
@@ -166,9 +211,9 @@ export function ContactForm() {
                       type="tel"
                       required
                       value={formData.phone}
-                      onChange={(e) =>
-                        setFormData({ ...formData, phone: e.target.value })
-                      }
+                      onChange={(e) => {
+                        setFormData({ ...formData, phone: e.target.value });
+                      }}
                       placeholder={t('phone_placeholder')}
                       className={`border border-[#151926]/15 bg-white/70 px-4 py-3 text-xs text-[#151926] placeholder-[#151926]/35 transition-colors focus:border-[#8B7043] focus:bg-white focus:outline-none sm:text-sm ${inter.className}`}
                       style={{ clipPath: dropdownClip }}
@@ -187,9 +232,9 @@ export function ContactForm() {
                       type="email"
                       required
                       value={formData.email}
-                      onChange={(e) =>
-                        setFormData({ ...formData, email: e.target.value })
-                      }
+                      onChange={(e) => {
+                        setFormData({ ...formData, email: e.target.value });
+                      }}
                       placeholder={t('email_placeholder')}
                       className={`border border-[#151926]/15 bg-white/70 px-4 py-3 text-xs text-[#151926] placeholder-[#151926]/35 transition-colors focus:border-[#8B7043] focus:bg-white focus:outline-none sm:text-sm ${inter.className}`}
                       style={{ clipPath: dropdownClip }}
@@ -211,7 +256,9 @@ export function ContactForm() {
                         <button
                           key={item.id}
                           type="button"
-                          onClick={() => setSelectedTypology(item.id)}
+                          onClick={() => {
+                            setSelectedTypology(item.id);
+                          }}
                           className={`cursor-pointer border px-3 py-2.5 text-center text-[9px] font-bold tracking-[0.1em] uppercase transition-all sm:text-[10px] ${
                             isSelected
                               ? 'border-[#8B7043] bg-[#8B7043] text-white'
@@ -238,9 +285,9 @@ export function ContactForm() {
                     id="preferredTime"
                     type="text"
                     value={formData.preferredTime}
-                    onChange={(e) =>
-                      setFormData({ ...formData, preferredTime: e.target.value })
-                    }
+                    onChange={(e) => {
+                      setFormData({ ...formData, preferredTime: e.target.value });
+                    }}
                     placeholder={t('preferred_time_placeholder')}
                     className={`border border-[#151926]/15 bg-white/70 px-4 py-3 text-xs text-[#151926] placeholder-[#151926]/35 transition-colors focus:border-[#8B7043] focus:bg-white focus:outline-none sm:text-sm ${inter.className}`}
                     style={{ clipPath: dropdownClip }}
@@ -259,9 +306,9 @@ export function ContactForm() {
                     id="message"
                     rows={4}
                     value={formData.message}
-                    onChange={(e) =>
-                      setFormData({ ...formData, message: e.target.value })
-                    }
+                    onChange={(e) => {
+                      setFormData({ ...formData, message: e.target.value });
+                    }}
                     placeholder={t('message_placeholder')}
                     className={`resize-none border border-[#151926]/15 bg-white/70 px-4 py-3 text-xs text-[#151926] placeholder-[#151926]/35 transition-colors focus:border-[#8B7043] focus:bg-white focus:outline-none sm:text-sm ${inter.className}`}
                     style={{ clipPath: dropdownClip }}
@@ -270,10 +317,18 @@ export function ContactForm() {
 
                 {/* Submit button & Privacy */}
                 <div className="pt-2">
+                  {submitError && (
+                    <p
+                      role="alert"
+                      className={`mb-4 border border-red-700/20 bg-red-50/80 px-4 py-2.5 text-xs text-red-800 ${inter.className}`}
+                    >
+                      {submitError}
+                    </p>
+                  )}
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className={`group relative flex w-full cursor-pointer items-center justify-center overflow-hidden py-4 text-[10px] font-bold tracking-[0.2em] uppercase text-white transition-all duration-300 disabled:opacity-50 sm:text-xs ${inter.className}`}
+                    className={`group relative flex w-full cursor-pointer items-center justify-center overflow-hidden py-4 text-[10px] font-bold tracking-[0.2em] text-white uppercase transition-all duration-300 disabled:opacity-50 sm:text-xs ${inter.className}`}
                     style={{ clipPath: dropdownClip, backgroundColor: '#151926' }}
                   >
                     <span className="relative z-10 transition-colors duration-300 group-hover:text-white">

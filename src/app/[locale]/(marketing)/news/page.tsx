@@ -8,9 +8,8 @@ import { TenthSection } from '@/components/landing/TenthSection';
 import { NewsHero } from '@/components/news/NewsHero';
 import { NewsList } from '@/components/news/NewsList';
 import { NewsSidebar } from '@/components/news/NewsSidebar';
-import { getLocalizedArticles } from '@/data/news';
+import { getWpNewsArticles } from '@/libs/wordpress/api';
 import { getBaseUrl, getI18nPath } from '@/utils/Helpers';
-
 import { getI18nAlternates, getLocalizedKeywords, getOpenGraphLocales } from '@/utils/Seo';
 
 type NewsPageProps = {
@@ -53,14 +52,16 @@ export async function generateMetadata(props: NewsPageProps): Promise<Metadata> 
       card: 'summary_large_image',
       title,
       description,
-      images: ['https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1200'],
+      images: [
+        'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1200',
+      ],
     },
     robots: {
       index: true,
       follow: true,
       googleBot: {
-        'index': true,
-        'follow': true,
+        index: true,
+        follow: true,
         'max-video-preview': -1,
         'max-image-preview': 'large',
         'max-snippet': -1,
@@ -74,7 +75,7 @@ export default async function NewsPage(props: NewsPageProps) {
   setRequestLocale(locale);
 
   const tNews = await getTranslations({ locale, namespace: 'NewsPage' });
-  const articles = getLocalizedArticles(locale);
+  const articles = await getWpNewsArticles(locale);
   const featuredArticle = articles.find((a) => a.featured) ?? articles[0];
 
   const baseUrl = getBaseUrl();
@@ -86,57 +87,58 @@ export default async function NewsPage(props: NewsPageProps) {
       {
         '@type': 'WebSite',
         '@id': `${baseUrl}/#website`,
-        'url': baseUrl,
-        'name': 'Alizé Residence Đà Nẵng',
-        'description': 'Tổ hợp căn hộ khách sạn và dinh thự biển đẳng cấp quốc tế tại bờ biển Mỹ Khê, Đà Nẵng.',
-        'inLanguage': locale,
+        url: baseUrl,
+        name: 'Alizé Residence Đà Nẵng',
+        description:
+          'Tổ hợp căn hộ khách sạn và dinh thự biển đẳng cấp quốc tế tại bờ biển Mỹ Khê, Đà Nẵng.',
+        inLanguage: locale,
       },
       {
         '@type': 'CollectionPage',
         '@id': `${baseUrl}${getI18nPath(routePath, locale)}#webpage`,
-        'url': `${baseUrl}${getI18nPath(routePath, locale)}`,
-        'name': `${tNews('editorial_journal')} - Alizé Residence`,
-        'isPartOf': { '@id': `${baseUrl}/#website` },
-        'description': tNews('journal_subtitle'),
-        'breadcrumb': {
+        url: `${baseUrl}${getI18nPath(routePath, locale)}`,
+        name: `${tNews('editorial_journal')} - Alizé Residence`,
+        isPartOf: { '@id': `${baseUrl}/#website` },
+        description: tNews('journal_subtitle'),
+        breadcrumb: {
           '@type': 'BreadcrumbList',
-          'itemListElement': [
+          itemListElement: [
             {
               '@type': 'ListItem',
-              'position': 1,
-              'name': tNews('breadcrumb_home'),
-              'item': `${baseUrl}${getI18nPath('', locale)}`,
+              position: 1,
+              name: tNews('breadcrumb_home'),
+              item: `${baseUrl}${getI18nPath('', locale)}`,
             },
             {
               '@type': 'ListItem',
-              'position': 2,
-              'name': tNews('breadcrumb_journal'),
-              'item': `${baseUrl}${getI18nPath(routePath, locale)}`,
+              position: 2,
+              name: tNews('breadcrumb_journal'),
+              item: `${baseUrl}${getI18nPath(routePath, locale)}`,
             },
           ],
         },
-        'hasPart': articles.map((article) => ({
+        hasPart: articles.map((article) => ({
           '@type': 'NewsArticle',
-          'headline': article.title,
-          'description': article.excerpt,
-          'image': [article.coverImage],
-          'datePublished': article.isoDate,
-          'dateModified': article.modifiedDate,
-          'url': `${baseUrl}/${locale}/news/${article.slug}`,
-          'articleSection': article.categoryLabel,
-          'inLanguage': locale,
-          'author': {
+          headline: article.title,
+          description: article.excerpt,
+          image: [article.coverImage],
+          datePublished: article.isoDate,
+          dateModified: article.modifiedDate,
+          url: `${baseUrl}${getI18nPath(`/news/${article.slug}`, locale)}`,
+          articleSection: article.categoryLabel,
+          inLanguage: locale,
+          author: {
             '@type': 'Person',
-            'name': article.author.name,
-            'jobTitle': article.author.role,
+            name: article.author.name,
+            jobTitle: article.author.role,
           },
-          'publisher': {
+          publisher: {
             '@type': 'Organization',
-            'name': 'Alizé Residence',
-            'url': baseUrl,
-            'logo': {
+            name: 'Alizé Residence',
+            url: baseUrl,
+            logo: {
               '@type': 'ImageObject',
-              'url': `${baseUrl}/logo-alize.png`,
+              url: `${baseUrl}/logo-alize.png`,
             },
           },
         })),

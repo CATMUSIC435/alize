@@ -40,6 +40,8 @@ export type NewsArticle = {
   };
   tags: string[];
   content: NewsContentBlock[];
+  htmlContent?: string;
+  wpLink?: string;
   translations?: Record<string, LocalizedNewsData>;
 };
 
@@ -150,7 +152,8 @@ export const NEWS_ARTICLES: NewsArticle[] = [
           {
             type: 'image',
             src: 'https://images.unsplash.com/photo-1541888946425-d0fbb186f5f7?auto=format&fit=crop&q=85&w=1600',
-            caption: 'Alizé Residence active construction site adhering to rigorous safety standards',
+            caption:
+              'Alizé Residence active construction site adhering to rigorous safety standards',
             alt: 'Alizé Residence construction progress',
           },
           {
@@ -310,8 +313,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       },
       zh: {
         title: 'Alizé Residence 当代地中海建筑哲学',
-        excerpt:
-          '探索柔美拱廊、典雅弧线与充盈自然海光在 Alizé 每一寸生活空间中的诗意交融。',
+        excerpt: '探索柔美拱廊、典雅弧线与充盈自然海光在 Alizé 每一寸生活空间中的诗意交融。',
         categoryLabel: '建筑设计',
         date: '2026年9月10日',
         readTime: '6 分钟阅读',
@@ -384,7 +386,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       fr: {
         title: "Immobilier de prestige côtier à Da Nang : L'attractivité en 2026",
         excerpt:
-          "Analyse de la valeur patrimoniale pérenne et des perspectives de valorisation des résidences de marque en bord de mer à Da Nang.",
+          'Analyse de la valeur patrimoniale pérenne et des perspectives de valorisation des résidences de marque en bord de mer à Da Nang.',
         categoryLabel: 'Marché',
         date: '02 septembre 2026',
         readTime: '5 min de lecture',
@@ -401,8 +403,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       },
       zh: {
         title: '岘港一线滨海奢华品牌物业：2026 价值投资焦点',
-        excerpt:
-          '深度解析中越黄金海岸线上稀缺品牌公馆在财富传承与长期资产增值层面的非凡潜力。',
+        excerpt: '深度解析中越黄金海岸线上稀缺品牌公馆在财富传承与长期资产增值层面的非凡潜力。',
         categoryLabel: '度假市场',
         date: '2026年9月02日',
         readTime: '5 分钟阅读',
@@ -497,7 +498,9 @@ export const NEWS_ARTICLES: NewsArticle[] = [
 
 export function getLocalizedArticle(article: NewsArticle, locale: string): NewsArticle {
   const trans = article.translations?.[locale];
-  if (!trans) return article;
+  if (!trans) {
+    return article;
+  }
 
   return {
     ...article,

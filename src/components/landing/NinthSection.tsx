@@ -1,14 +1,17 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { SmartVideo } from '@/components/SmartVideo';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { useHomeContent } from '@/components/providers/HomeProvider';
+import { SmartVideo } from '@/components/SmartVideo';
 import { inter, playfair } from '@/utils/Fonts';
 import { RevealHeading, RevealLabel, RevealLine, RevealParagraph } from './RevealText';
 
 export function NinthSection() {
-  const t = useTranslations('Index');
+  const tRaw = useTranslations('Index');
+  const { text } = useHomeContent();
+  const t = (key: Parameters<typeof tRaw>[0]) => text(key, tRaw(key));
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const items = [
@@ -110,7 +113,7 @@ export function NinthSection() {
                       viewBox="0 0 14 14"
                       fill="none"
                       xmlns="http://www.w3.org/2000/svg"
-                      className={`transform transition-transform duration-300 ease-out origin-center ${
+                      className={`origin-center transform transition-transform duration-300 ease-out ${
                         isOpen ? 'rotate-45' : 'rotate-0'
                       }`}
                     >

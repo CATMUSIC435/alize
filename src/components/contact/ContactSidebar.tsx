@@ -8,6 +8,8 @@ const inter = Inter({ subsets: ['latin'], weight: ['600', '700'] });
 
 /**
  * Vertical sidebar breadcrumb for the Contact page.
+ *
+ * @returns The vertical breadcrumb navigation sidebar.
  */
 export function ContactSidebar() {
   const t = useTranslations('ContactPage');

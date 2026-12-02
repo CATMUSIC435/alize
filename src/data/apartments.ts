@@ -1,3 +1,8 @@
+type LocalizedApartmentData = {
+  description?: string;
+  benefits?: string[];
+};
+
 export type ApartmentData = {
   id: string;
   typology: string;
@@ -13,6 +18,8 @@ export type ApartmentData = {
   description?: string;
   benefits?: string[];
   gallery?: string[];
+  wpLink?: string;
+  translations?: Record<string, LocalizedApartmentData>;
 };
 
 export const APARTMENTS_DATA: ApartmentData[] = [

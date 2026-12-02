@@ -2,14 +2,12 @@
 
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslations } from 'next-intl';
-import { Inter, Playfair_Display } from 'next/font/google';
 import Image from 'next/image';
 import { useState, useRef, useEffect, useMemo } from 'react';
+import type { ApartmentData } from '@/data/apartments';
 import { APARTMENTS_DATA } from '@/data/apartments';
+import { inter, playfair } from '@/utils/Fonts';
 import { ApartmentCard } from './ApartmentCard';
-
-const inter = Inter({ subsets: ['latin'], weight: ['400', '600', '700'] });
-const playfair = Playfair_Display({ subsets: ['latin'], weight: ['400', '500', '600', '700'] });
 
 const clipPathPolygon =
   'polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px)';
@@ -20,7 +18,9 @@ const TYPOLOGIES = ['ALL', 'GROUND_FLOOR_BASEMENT', 'FIRST_FLOOR', 'PENTHOUSE'] 
 const BEDROOMS = ['ALL', '2', '3', '4'] as const;
 const SORTS = ['RELEVANT', 'AREA_LOW_HIGH', 'AREA_HIGH_LOW'] as const;
 
-export function ApartmentList() {
+export function ApartmentList(props: { apartments?: ApartmentData[] }) {
+  const apartmentsSource =
+    props.apartments && props.apartments.length > 0 ? props.apartments : APARTMENTS_DATA;
   const t = useTranslations('Index');
 
   const getTypologyLabel = (typ: string) => {
@@ -81,7 +81,7 @@ export function ApartmentList() {
   }, []);
 
   const filteredAndSortedData = useMemo(() => {
-    let data = [...APARTMENTS_DATA];
+    let data = [...apartmentsSource];
 
     if (filterTypology !== 'ALL') {
       data = data.filter((apt) => apt.typology === filterTypology);
@@ -96,7 +96,7 @@ export function ApartmentList() {
     }
 
     return data;
-  }, [filterTypology, filterBedrooms, sortBy]);
+  }, [apartmentsSource, filterTypology, filterBedrooms, sortBy]);
 
   const toggleDropdown = (dropdown: 'typology' | 'bedrooms' | 'sort') => {
     setActiveDropdown((prev) => (prev === dropdown ? null : dropdown));

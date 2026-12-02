@@ -10,15 +10,21 @@ import { NinthSection } from '@/components/landing/NinthSection';
 import { SmoothScroll } from '@/components/landing/SmoothScroll';
 import { TenthSection } from '@/components/landing/TenthSection';
 import { getBaseUrl, getI18nPath } from '@/utils/Helpers';
-
-import { getI18nAlternates, getLocalizedKeywords, getOpenGraphLocales, LOCAL_BUSINESS_CONFIG } from '@/utils/Seo';
+import {
+  getI18nAlternates,
+  getLocalizedKeywords,
+  getOpenGraphLocales,
+  LOCAL_BUSINESS_CONFIG,
+} from '@/utils/Seo';
 
 type ContactPageProps = {
   params: Promise<{ locale: string }>;
 };
 
 /**
- * Generate SEO metadata for the Contact page with multilingual alternates.
+ * Generates SEO metadata for the Contact page with multilingual alternates.
+ * @param props Page props containing route locale params.
+ * @returns Resolved Next.js metadata object.
  */
 export async function generateMetadata(props: ContactPageProps): Promise<Metadata> {
   const { locale } = await props.params;
@@ -56,14 +62,16 @@ export async function generateMetadata(props: ContactPageProps): Promise<Metadat
       card: 'summary_large_image',
       title,
       description,
-      images: ['https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1200'],
+      images: [
+        'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1200',
+      ],
     },
     robots: {
       index: true,
       follow: true,
       googleBot: {
-        'index': true,
-        'follow': true,
+        index: true,
+        follow: true,
         'max-video-preview': -1,
         'max-image-preview': 'large',
         'max-snippet': -1,
@@ -73,7 +81,9 @@ export async function generateMetadata(props: ContactPageProps): Promise<Metadat
 }
 
 /**
- * Dedicated Contact & VIP Appointment Page.
+ * Renders the dedicated Contact and VIP Appointment page.
+ * @param props Page props containing route locale params.
+ * @returns Contact page React element.
  */
 export default async function ContactPage(props: ContactPageProps) {
   const { locale } = await props.params;
@@ -89,32 +99,33 @@ export default async function ContactPage(props: ContactPageProps) {
       {
         '@type': 'WebSite',
         '@id': `${baseUrl}/#website`,
-        'url': baseUrl,
-        'name': 'Alizé Residence Đà Nẵng',
-        'description': 'Tổ hợp căn hộ khách sạn và dinh thự biển đẳng cấp quốc tế tại bờ biển Mỹ Khê, Đà Nẵng.',
-        'inLanguage': locale,
+        url: baseUrl,
+        name: 'Alizé Residence Đà Nẵng',
+        description:
+          'Tổ hợp căn hộ khách sạn và dinh thự biển đẳng cấp quốc tế tại bờ biển Mỹ Khê, Đà Nẵng.',
+        inLanguage: locale,
       },
       {
         '@type': 'ContactPage',
         '@id': `${baseUrl}${getI18nPath(routePath, locale)}#webpage`,
-        'url': `${baseUrl}${getI18nPath(routePath, locale)}`,
-        'name': `${t('hero_title')} - Alizé Residence`,
-        'isPartOf': { '@id': `${baseUrl}/#website` },
-        'description': t('meta_description'),
-        'breadcrumb': {
+        url: `${baseUrl}${getI18nPath(routePath, locale)}`,
+        name: `${t('hero_title')} - Alizé Residence`,
+        isPartOf: { '@id': `${baseUrl}/#website` },
+        description: t('meta_description'),
+        breadcrumb: {
           '@type': 'BreadcrumbList',
-          'itemListElement': [
+          itemListElement: [
             {
               '@type': 'ListItem',
-              'position': 1,
-              'name': t('breadcrumb_home'),
-              'item': `${baseUrl}${getI18nPath('', locale)}`,
+              position: 1,
+              name: t('breadcrumb_home'),
+              item: `${baseUrl}${getI18nPath('', locale)}`,
             },
             {
               '@type': 'ListItem',
-              'position': 2,
-              'name': t('breadcrumb_contact'),
-              'item': `${baseUrl}${getI18nPath(routePath, locale)}`,
+              position: 2,
+              name: t('breadcrumb_contact'),
+              item: `${baseUrl}${getI18nPath(routePath, locale)}`,
             },
           ],
         },
@@ -122,21 +133,22 @@ export default async function ContactPage(props: ContactPageProps) {
       {
         '@type': 'RealEstateAgent',
         '@id': `${baseUrl}/#organization`,
-        'name': LOCAL_BUSINESS_CONFIG.name,
-        'alternateName': LOCAL_BUSINESS_CONFIG.alternateName,
-        'url': baseUrl,
-        'logo': `${baseUrl}/apple-touch-icon.png`,
-        'image': 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1200',
-        'telephone': LOCAL_BUSINESS_CONFIG.telephone,
-        'email': LOCAL_BUSINESS_CONFIG.email,
-        'priceRange': LOCAL_BUSINESS_CONFIG.priceRange,
-        'currenciesAccepted': LOCAL_BUSINESS_CONFIG.currenciesAccepted,
-        'paymentAccepted': LOCAL_BUSINESS_CONFIG.paymentAccepted,
-        'areaServed': LOCAL_BUSINESS_CONFIG.areaServed,
-        'hasMap': LOCAL_BUSINESS_CONFIG.hasMap,
-        'address': LOCAL_BUSINESS_CONFIG.address,
-        'geo': LOCAL_BUSINESS_CONFIG.geo,
-        'openingHoursSpecification': LOCAL_BUSINESS_CONFIG.openingHoursSpecification,
+        name: LOCAL_BUSINESS_CONFIG.name,
+        alternateName: LOCAL_BUSINESS_CONFIG.alternateName,
+        url: baseUrl,
+        logo: `${baseUrl}/apple-touch-icon.png`,
+        image:
+          'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1200',
+        telephone: LOCAL_BUSINESS_CONFIG.telephone,
+        email: LOCAL_BUSINESS_CONFIG.email,
+        priceRange: LOCAL_BUSINESS_CONFIG.priceRange,
+        currenciesAccepted: LOCAL_BUSINESS_CONFIG.currenciesAccepted,
+        paymentAccepted: LOCAL_BUSINESS_CONFIG.paymentAccepted,
+        areaServed: LOCAL_BUSINESS_CONFIG.areaServed,
+        hasMap: LOCAL_BUSINESS_CONFIG.hasMap,
+        address: LOCAL_BUSINESS_CONFIG.address,
+        geo: LOCAL_BUSINESS_CONFIG.geo,
+        openingHoursSpecification: LOCAL_BUSINESS_CONFIG.openingHoursSpecification,
       },
     ],
   };

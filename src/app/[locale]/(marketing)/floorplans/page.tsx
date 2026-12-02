@@ -7,9 +7,14 @@ import { Header } from '@/components/landing/Header';
 import { NinthSection } from '@/components/landing/NinthSection';
 import { SmoothScroll } from '@/components/landing/SmoothScroll';
 import { TenthSection } from '@/components/landing/TenthSection';
-import { getLocalizedFloorLevels, getLocalizedUnitTypologies } from '@/data/floorplans';
+import { getWpFloorLevels, getWpUnitTypologies } from '@/libs/wordpress/api';
 import { getBaseUrl, getI18nPath } from '@/utils/Helpers';
-import { getI18nAlternates, getLocalizedKeywords, getOpenGraphLocales, LOCAL_BUSINESS_CONFIG } from '@/utils/Seo';
+import {
+  getI18nAlternates,
+  getLocalizedKeywords,
+  getOpenGraphLocales,
+  LOCAL_BUSINESS_CONFIG,
+} from '@/utils/Seo';
 
 type FloorplansPageProps = {
   params: Promise<{ locale: string }>;
@@ -51,7 +56,9 @@ export async function generateMetadata(props: FloorplansPageProps): Promise<Meta
       card: 'summary_large_image',
       title,
       description,
-      images: ['https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=85&w=1200'],
+      images: [
+        'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=85&w=1200',
+      ],
     },
   };
 }
@@ -60,9 +67,11 @@ export default async function FloorplansPage(props: FloorplansPageProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
 
-  const t = await getTranslations({ locale, namespace: 'FloorplansPage' });
-  const levels = getLocalizedFloorLevels(locale);
-  const units = getLocalizedUnitTypologies(locale);
+  const [t, levels, units] = await Promise.all([
+    getTranslations({ locale, namespace: 'FloorplansPage' }),
+    getWpFloorLevels(locale),
+    getWpUnitTypologies(locale),
+  ]);
   const baseUrl = getBaseUrl();
   const routePath = '/floorplans';
 

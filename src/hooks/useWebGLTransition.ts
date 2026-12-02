@@ -1,6 +1,7 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { RefObject } from 'react';
 import * as THREE from 'three';
 
 const vertexShader = `
@@ -78,14 +79,7 @@ type WebGLTransitionReturn = {
  * @returns Object with readiness state, context loss state, and navigation trigger.
  */
 export function useWebGLTransition(options: WebGLTransitionOptions): WebGLTransitionReturn {
-  const {
-    canvasRef,
-    containerRef,
-    images,
-    currentIndex,
-    isInView,
-    onTransitionComplete,
-  } = options;
+  const { canvasRef, containerRef, images, currentIndex, isInView, onTransitionComplete } = options;
 
   const [isReady, setIsReady] = useState(false);
   const [isContextLost, setIsContextLost] = useState(false);
@@ -98,7 +92,7 @@ export function useWebGLTransition(options: WebGLTransitionOptions): WebGLTransi
   const animationFrameRef = useRef<number | null>(null);
   const prevIndexRef = useRef(currentIndex);
   const targetIndexRef = useRef(currentIndex);
-  const renderSceneRef = useRef<() => void>(() => {});
+  const renderSceneRef = useRef<(() => void) | null>(null);
 
   const isInViewRef = useRef(isInView);
   const onTransitionCompleteRef = useRef(onTransitionComplete);
@@ -114,7 +108,7 @@ export function useWebGLTransition(options: WebGLTransitionOptions): WebGLTransi
         if (materialRef.current.uniforms.uProgress) {
           materialRef.current.uniforms.uProgress.value = 1;
         }
-        renderSceneRef.current();
+        renderSceneRef.current?.();
       }
     }
   }, [isInView]);
@@ -131,7 +125,7 @@ export function useWebGLTransition(options: WebGLTransitionOptions): WebGLTransi
     if (uniforms.uProgress) {
       uniforms.uProgress.value = progressRef.current;
     }
-    renderSceneRef.current();
+    renderSceneRef.current?.();
   }, []);
 
   const goToIndex = useCallback(
@@ -233,7 +227,9 @@ export function useWebGLTransition(options: WebGLTransitionOptions): WebGLTransi
     const container = containerRef.current;
 
     if (!canvas || !container) {
-      return () => {};
+      return () => {
+        // No WebGL resources initialized when canvas or container is unmounted
+      };
     }
 
     const handleContextLost = (event: Event) => {
@@ -253,11 +249,24 @@ export function useWebGLTransition(options: WebGLTransitionOptions): WebGLTransi
 
     // Verify WebGL context availability safely before creating Three.js renderer
     let gl: WebGLRenderingContext | WebGL2RenderingContext | null = null;
+    const contextOptions: WebGLContextAttributes = {
+      alpha: true,
+      antialias: true,
+      powerPreference: 'default',
+    };
     try {
-      gl =
-        (canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'default' }) as WebGL2RenderingContext | null) ||
-        (canvas.getContext('webgl', { alpha: true, antialias: true, powerPreference: 'default' }) as WebGLRenderingContext | null) ||
-        (canvas.getContext('experimental-webgl', { alpha: true, antialias: true, powerPreference: 'default' }) as WebGLRenderingContext | null);
+      const webglContext =
+        canvas.getContext('webgl2', contextOptions) ?? canvas.getContext('webgl', contextOptions);
+      if (webglContext) {
+        gl = webglContext;
+      } else {
+        const experimentalContext = canvas.getContext('experimental-webgl', contextOptions);
+        gl =
+          typeof WebGLRenderingContext !== 'undefined' &&
+          experimentalContext instanceof WebGLRenderingContext
+            ? experimentalContext
+            : null;
+      }
     } catch {
       gl = null;
     }
@@ -304,11 +313,12 @@ export function useWebGLTransition(options: WebGLTransitionOptions): WebGLTransi
     };
 
     const textureLoader = new THREE.TextureLoader();
+    const currentImages = imagesKey.length > 0 ? imagesKey.split('|') : [];
     let loadedCount = 0;
-    const totalCount = images.length;
+    const totalCount = currentImages.length;
     const initialIndex = prevIndexRef.current;
 
-    const loadedTextures = images.map((src) =>
+    const loadedTextures = currentImages.map((src) =>
       textureLoader.load(
         src,
         (tex) => {
@@ -378,7 +388,9 @@ export function useWebGLTransition(options: WebGLTransitionOptions): WebGLTransi
         cancelAnimationFrame(animationFrameRef.current);
       }
 
-      loadedTextures.forEach((tex) => tex.dispose());
+      for (const tex of loadedTextures) {
+        tex.dispose();
+      }
       geometry.dispose();
       material.dispose();
       renderer.dispose();

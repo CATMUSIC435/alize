@@ -4,11 +4,14 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useRef } from 'react';
+import { useHomeContent } from '@/components/providers/HomeProvider';
 import { inter, playfair } from '@/utils/Fonts';
 import { CircleButton } from './CircleButton';
 
 export function TenthSection() {
-  const t = useTranslations('Index');
+  const tRaw = useTranslations('Index');
+  const { text, media } = useHomeContent();
+  const t = (key: Parameters<typeof tRaw>[0]) => text(key, tRaw(key));
   const targetRef = useRef<HTMLDivElement>(null);
 
   // 200vh container gives enough room to scroll and animate
@@ -41,7 +44,7 @@ export function TenthSection() {
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         <motion.div
           style={{ scale: exitScale }}
-          className="relative h-full w-full overflow-hidden will-change-transform origin-center"
+          className="relative h-full w-full origin-center overflow-hidden will-change-transform"
         >
           {/* Background Image */}
           <motion.div
@@ -49,7 +52,7 @@ export function TenthSection() {
             className="absolute inset-0 h-full w-full will-change-transform"
           >
             <Image
-              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1920"
+              src={media.tenthBgImage}
               alt="Perfect Sea Views"
               fill
               sizes="100vw"

@@ -2,22 +2,10 @@
 
 import { motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
-import { Inter, Playfair_Display } from 'next/font/google';
 import { SandRipples } from '@/components/landing/SandRipples';
 import { WaveDivider } from '@/components/ui/WaveDivider';
 import { Link } from '@/libs/I18nNavigation';
-
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-});
-
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  display: 'swap',
-});
+import { inter, playfair } from '@/utils/Fonts';
 
 type SalesKitHeroProps = {
   itemCount?: number;
@@ -59,7 +47,10 @@ export function SalesKitHero(props: SalesKitHeroProps) {
         className="relative z-10 mx-auto mt-[4vh] flex w-full max-w-[1400px] flex-col justify-between px-6 md:px-12"
       >
         {/* Breadcrumb Row */}
-        <motion.div variants={itemVariants} className="mb-6 flex items-center gap-2 text-[9px] font-bold tracking-[0.2em] text-[#151926]/60 uppercase sm:text-[10px]">
+        <motion.div
+          variants={itemVariants}
+          className="mb-6 flex items-center gap-2 text-[9px] font-bold tracking-[0.2em] text-[#151926]/60 uppercase sm:text-[10px]"
+        >
           <Link href="/" className="transition-colors hover:text-[#8B7043]">
             {t('breadcrumb_home')}
           </Link>

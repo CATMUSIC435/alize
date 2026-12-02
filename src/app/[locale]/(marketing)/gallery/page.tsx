@@ -7,9 +7,14 @@ import { Header } from '@/components/landing/Header';
 import { NinthSection } from '@/components/landing/NinthSection';
 import { SmoothScroll } from '@/components/landing/SmoothScroll';
 import { TenthSection } from '@/components/landing/TenthSection';
-import { getLocalizedGalleryItems } from '@/data/gallery';
+import { getWpGalleryItems } from '@/libs/wordpress/api';
 import { getBaseUrl, getI18nPath } from '@/utils/Helpers';
-import { getI18nAlternates, getLocalizedKeywords, getOpenGraphLocales, LOCAL_BUSINESS_CONFIG } from '@/utils/Seo';
+import {
+  getI18nAlternates,
+  getLocalizedKeywords,
+  getOpenGraphLocales,
+  LOCAL_BUSINESS_CONFIG,
+} from '@/utils/Seo';
 
 type GalleryPageProps = {
   params: Promise<{ locale: string }>;
@@ -51,7 +56,9 @@ export async function generateMetadata(props: GalleryPageProps): Promise<Metadat
       card: 'summary_large_image',
       title,
       description,
-      images: ['https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=85&w=1200'],
+      images: [
+        'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=85&w=1200',
+      ],
     },
   };
 }
@@ -60,8 +67,10 @@ export default async function GalleryPage(props: GalleryPageProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
 
-  const t = await getTranslations({ locale, namespace: 'GalleryPage' });
-  const items = getLocalizedGalleryItems(locale);
+  const [t, items] = await Promise.all([
+    getTranslations({ locale, namespace: 'GalleryPage' }),
+    getWpGalleryItems(locale),
+  ]);
   const baseUrl = getBaseUrl();
   const routePath = '/gallery';
 

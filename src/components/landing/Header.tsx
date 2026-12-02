@@ -6,6 +6,26 @@ import { Link, usePathname } from '@/libs/I18nNavigation';
 import { useUIStore } from '@/store/useUIStore';
 import { NavigationMenu } from './NavigationMenu';
 
+function isLenisScrollable(
+  value: unknown,
+): value is { scrollTo: (target: number, opts?: { duration?: number }) => void } {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'scrollTo' in value &&
+    typeof value.scrollTo === 'function'
+  );
+}
+
+async function playVideoSilently(video: HTMLVideoElement) {
+  video.muted = true;
+  try {
+    await video.play();
+  } catch {
+    // Autoplay may be blocked by browser policy
+  }
+}
+
 export function Header(props: { alwaysDark?: boolean }) {
   const headerTheme = useUIStore((state) => state.headerTheme);
   const isIntroComplete = useUIStore((state) => state.isIntroComplete);
@@ -16,16 +36,13 @@ export function Header(props: { alwaysDark?: boolean }) {
   const handleLogoClick = (e: React.MouseEvent) => {
     if (isHome) {
       e.preventDefault();
-      const heroVideo = typeof document !== 'undefined'
-        ? (document.querySelector('video[src*="Continuum"]') as HTMLVideoElement | null)
-        : null;
-      if (heroVideo) {
-        heroVideo.muted = true;
-        heroVideo.play().catch(() => {});
+      const heroVideo =
+        typeof document === 'undefined' ? null : document.querySelector('video[src*="Continuum"]');
+      if (heroVideo instanceof HTMLVideoElement) {
+        void playVideoSilently(heroVideo);
       }
-      const lenis = (window as unknown as { __lenis?: { scrollTo: (target: number, opts?: { duration?: number }) => void } }).__lenis;
-      if (lenis) {
-        lenis.scrollTo(0, { duration: 1.0 });
+      if ('__lenis' in window && isLenisScrollable(window.__lenis)) {
+        window.__lenis.scrollTo(0, { duration: 1 });
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }

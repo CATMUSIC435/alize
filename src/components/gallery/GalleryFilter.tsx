@@ -45,7 +45,9 @@ export function GalleryFilter(props: GalleryFilterProps) {
             <button
               key={cat.id}
               type="button"
-              onClick={() => props.onSelectCategory(cat.id)}
+              onClick={() => {
+                props.onSelectCategory(cat.id);
+              }}
               style={{ clipPath: tabPolygon }}
               className={`group relative cursor-pointer px-4 py-2.5 transition-all duration-300 md:px-6 md:py-3 ${
                 isActive

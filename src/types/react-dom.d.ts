@@ -5,4 +5,3 @@ declare module 'react-dom' {
     key?: null | string,
   ): React.ReactPortal;
 }
-

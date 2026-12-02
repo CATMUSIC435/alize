@@ -1,15 +1,18 @@
 'use client';
 
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { SmartVideo } from '@/components/SmartVideo';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useRef } from 'react';
+import { useHomeContent } from '@/components/providers/HomeProvider';
+import { SmartVideo } from '@/components/SmartVideo';
 import { inter, playfair } from '@/utils/Fonts';
 import { CircleButton } from './CircleButton';
 
 export function ArchitectureSplit() {
-  const t = useTranslations('Index');
+  const tRaw = useTranslations('Index');
+  const { text, media } = useHomeContent();
+  const t = (key: Parameters<typeof tRaw>[0]) => text(key, tRaw(key));
   const containerRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -41,28 +44,33 @@ export function ArchitectureSplit() {
 
   // Step 3: Narrative Description & Redirect Button appear after "KIẾN TRÚC" lifts (0.58 to 0.74), exits softly (0.92 to 0.98)
   const descOpacity = useTransform(scrollYProgress, [0.58, 0.74, 0.92, 0.98], [0, 1, 1, 0]);
-  const descY = useTransform(scrollYProgress, [0.58, 0.74, 0.92, 0.98], ['35px', '0px', '0px', '-25px']);
+  const descY = useTransform(
+    scrollYProgress,
+    [0.58, 0.74, 0.92, 0.98],
+    ['35px', '0px', '0px', '-25px'],
+  );
 
   return (
-    <div id="concept" ref={containerRef} className="bg-textured-sand relative h-[280vh] w-full md:h-[300vh]">
+    <div
+      id="concept"
+      ref={containerRef}
+      className="bg-textured-sand relative h-[280vh] w-full md:h-[300vh]"
+    >
       <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden">
         {/* Split Image Container */}
         <motion.div
           style={{
             width: containerWidth,
-            height: containerHeight
+            height: containerHeight,
           }}
           className="relative flex overflow-hidden will-change-transform"
         >
           {/* Left Half Container */}
           <motion.div style={{ x: leftX }} className="relative h-full w-1/2 overflow-hidden">
             {/* Inner Image (full width of the whole container) */}
-            <motion.div
-              style={{ width: containerWidth }}
-              className="absolute top-0 left-0 h-full"
-            >
+            <motion.div style={{ width: containerWidth }} className="absolute top-0 left-0 h-full">
               <Image
-                src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=1920"
+                src={media.architectureSplitImage}
                 alt="Architecture Left"
                 fill
                 sizes="100vw"
@@ -77,12 +85,9 @@ export function ArchitectureSplit() {
             className="relative h-full w-1/2 overflow-hidden bg-transparent"
           >
             {/* Inner Image (full width of the whole container, anchored right) */}
-            <motion.div
-              style={{ width: containerWidth }}
-              className="absolute top-0 right-0 h-full"
-            >
+            <motion.div style={{ width: containerWidth }} className="absolute top-0 right-0 h-full">
               <Image
-                src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=1920"
+                src={media.architectureSplitImage}
                 alt="Architecture Right"
                 fill
                 sizes="100vw"
@@ -155,7 +160,7 @@ export function ArchitectureSplit() {
         {/* Description and Button - Directly embedded inside the sticky viewport */}
         <motion.div
           style={{ opacity: descOpacity, y: descY }}
-          className="pointer-events-none absolute bottom-8 left-0 right-0 z-40 flex w-full flex-col px-6 sm:bottom-12 md:bottom-16 md:px-[8vw] lg:bottom-20"
+          className="pointer-events-none absolute right-0 bottom-8 left-0 z-40 flex w-full flex-col px-6 sm:bottom-12 md:bottom-16 md:px-[8vw] lg:bottom-20"
         >
           <div className="flex w-full flex-col items-start justify-between gap-6 md:flex-row md:items-end md:gap-0">
             {/* Left Text */}

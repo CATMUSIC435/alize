@@ -2,22 +2,10 @@
 
 import { motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
-import { Inter, Playfair_Display } from 'next/font/google';
 import Image from 'next/image';
 import { SmartVideo } from '@/components/SmartVideo';
 import { WaveDivider } from '@/components/ui/WaveDivider';
-
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-});
-
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  display: 'swap',
-});
+import { inter, playfair } from '@/utils/Fonts';
 
 const clipPathPolygon =
   'polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px)';
@@ -76,7 +64,7 @@ export function FloorplanHero() {
             </div>
 
             <h1
-              className={`whitespace-nowrap text-[8vw] leading-none font-normal tracking-tight text-[#151926] uppercase sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
+              className={`text-[8vw] leading-none font-normal tracking-tight whitespace-nowrap text-[#151926] uppercase sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
             >
               {t('hero_heading')}
             </h1>
@@ -147,10 +135,14 @@ export function FloorplanHero() {
 
                   {/* Bottom Image Caption */}
                   <div className="absolute right-4 bottom-4 left-4 z-10">
-                    <span className={`block text-[8px] font-bold tracking-[0.2em] text-[#E0AC87] uppercase md:text-[9px] ${inter.className}`}>
+                    <span
+                      className={`block text-[8px] font-bold tracking-[0.2em] text-[#E0AC87] uppercase md:text-[9px] ${inter.className}`}
+                    >
                       {t('waveform_badge')}
                     </span>
-                    <h3 className={`text-sm font-medium text-white uppercase sm:text-base md:text-lg ${playfair.className}`}>
+                    <h3
+                      className={`text-sm font-medium text-white uppercase sm:text-base md:text-lg ${playfair.className}`}
+                    >
                       {t('waveform_caption')}
                     </h3>
                   </div>
@@ -186,7 +178,9 @@ export function FloorplanHero() {
                     >
                       {t('stat_stories_label')}
                     </span>
-                    <span className={`text-base font-light text-[#151926] sm:text-lg md:text-xl ${playfair.className}`}>
+                    <span
+                      className={`text-base font-light text-[#151926] sm:text-lg md:text-xl ${playfair.className}`}
+                    >
                       {t('stat_stories_val')}
                     </span>
                   </div>
@@ -197,7 +191,9 @@ export function FloorplanHero() {
                     >
                       {t('stat_height_label')}
                     </span>
-                    <span className={`text-base font-light text-[#151926] sm:text-lg md:text-xl ${playfair.className}`}>
+                    <span
+                      className={`text-base font-light text-[#151926] sm:text-lg md:text-xl ${playfair.className}`}
+                    >
                       {t('stat_height_val')}
                     </span>
                   </div>
@@ -208,7 +204,9 @@ export function FloorplanHero() {
                     >
                       {t('stat_balcony_label')}
                     </span>
-                    <span className={`text-base font-light text-[#151926] sm:text-lg md:text-xl ${playfair.className}`}>
+                    <span
+                      className={`text-base font-light text-[#151926] sm:text-lg md:text-xl ${playfair.className}`}
+                    >
                       {t('stat_balcony_val')}
                     </span>
                   </div>
@@ -219,7 +217,9 @@ export function FloorplanHero() {
                     >
                       {t('stat_ceiling_label')}
                     </span>
-                    <span className={`text-base font-light text-[#151926] sm:text-lg md:text-xl ${playfair.className}`}>
+                    <span
+                      className={`text-base font-light text-[#151926] sm:text-lg md:text-xl ${playfair.className}`}
+                    >
                       {t('stat_ceiling_val')}
                     </span>
                   </div>

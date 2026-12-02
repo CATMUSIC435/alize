@@ -4,47 +4,60 @@ import { AnimatePresence, motion, useInView } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
+import { useHomeContent } from '@/components/providers/HomeProvider';
 import { inter } from '@/utils/Fonts';
 
 export function FifthSection() {
-  const t = useTranslations('Index');
+  const tRaw = useTranslations('Index');
+  const { text, media } = useHomeContent();
+  const t = (key: Parameters<typeof tRaw>[0]) => text(key, tRaw(key));
   const sectionRef = useRef<HTMLElement>(null);
   const isInView = useInView(sectionRef, { margin: '300px' });
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
+  const defaultLandmark = {
+    id: 'my-khe',
+    image: media.fifthLandmarkImages[0] ?? '/landmarks/my-khe-beach.jpg',
+    title: t('landmark_1_title'),
+    subtitle: t('new_golden_mile'),
+    tag: t('landmark_1_tag'),
+  };
+
   const landmarks = [
-    {
-      id: 'my-khe',
-      image: '/landmarks/my-khe-beach.jpg',
-      title: t('landmark_1_title'),
-      subtitle: t('new_golden_mile'),
-      tag: t('landmark_1_tag'),
-    },
+    defaultLandmark,
     {
       id: 'cau-vang',
-      image: '/landmarks/cau-vang-bana.jpg',
+      image: media.fifthLandmarkImages[1] ?? '/landmarks/cau-vang-bana.jpg',
       title: t('landmark_2_title'),
       subtitle: t('landmark_2_sub'),
       tag: t('landmark_2_tag'),
     },
     {
       id: 'ngu-hanh-son',
-      image: '/landmarks/ngu-hanh-son.jpg',
+      image: media.fifthLandmarkImages[2] ?? '/landmarks/ngu-hanh-son.jpg',
       title: t('landmark_3_title'),
       subtitle: t('landmark_3_sub'),
       tag: t('landmark_3_tag'),
     },
   ];
 
-  // Gentle auto-fade carousel cycle every 3 seconds when visible
+  // Gentle auto-fade carousel cycle every 3 seconds when visible and tab is active
   useEffect(() => {
-    if (!isInView || isPaused) return;
-    const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % landmarks.length);
-    }, 3000);
-    return () => clearInterval(timer);
+    let timer: ReturnType<typeof setInterval> | undefined;
+    if (isInView && !isPaused) {
+      timer = setInterval(() => {
+        if (!document.hidden) {
+          setCurrentIndex((prev) => (prev + 1) % landmarks.length);
+        }
+      }, 3000);
+    }
+    return () => {
+      if (timer) {
+        clearInterval(timer);
+      }
+    };
   }, [isInView, isPaused, landmarks.length]);
 
   const goToNext = () => {
@@ -60,7 +73,9 @@ export function FifthSection() {
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX === null) return;
+    if (touchStartX === null) {
+      return;
+    }
     const touchEndX = e.changedTouches[0]?.clientX ?? 0;
     const diff = touchStartX - touchEndX;
     if (diff > 50) {
@@ -71,13 +86,17 @@ export function FifthSection() {
     setTouchStartX(null);
   };
 
-  const currentLandmark = landmarks[currentIndex] ?? landmarks[0]!;
+  const currentLandmark = landmarks[currentIndex] ?? defaultLandmark;
 
   return (
     <section
       ref={sectionRef}
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
+      onMouseEnter={() => {
+        setIsPaused(true);
+      }}
+      onMouseLeave={() => {
+        setIsPaused(false);
+      }}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       className="relative h-[100vh] w-full overflow-hidden bg-gradient-to-b from-[#F4F3EC] via-[#78A8D8] to-[#78A8D8]"
@@ -90,7 +109,7 @@ export function FifthSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 1.0, ease: 'easeInOut' }}
+            transition={{ duration: 1, ease: 'easeInOut' }}
             className="absolute inset-0 z-0 [mask-image:linear-gradient(to_bottom,transparent,black_15%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_15%)]"
           >
             <Image
@@ -99,7 +118,6 @@ export function FifthSection() {
               fill
               sizes="100vw"
               className="object-cover object-bottom"
-              priority={currentIndex === 0}
             />
           </motion.div>
         </AnimatePresence>
@@ -229,7 +247,7 @@ export function FifthSection() {
                 className="group flex cursor-pointer items-center text-left focus:outline-none"
               >
                 <h3
-                  className={`whitespace-nowrap text-[10px] leading-snug tracking-widest uppercase transition-all duration-300 md:text-[12px] ${
+                  className={`text-[10px] leading-snug tracking-widest whitespace-nowrap uppercase transition-all duration-300 md:text-[12px] ${
                     isActive
                       ? 'font-bold text-white opacity-100'
                       : 'font-normal text-white opacity-50 hover:opacity-85'

@@ -2,23 +2,11 @@
 
 import { motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
-import { Inter, Playfair_Display } from 'next/font/google';
 import Image from 'next/image';
 import { useState } from 'react';
 import type { SalesCategory, SalesKitItem } from '@/data/sales';
 import { Link } from '@/libs/I18nNavigation';
-
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-});
-
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  display: 'swap',
-});
+import { inter, playfair } from '@/utils/Fonts';
 
 const clipPathPolygon =
   'polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px)';
@@ -63,15 +51,26 @@ export function SalesKitViewer(props: SalesKitViewerProps) {
         >
           <div className="flex items-center gap-6">
             <div className="hidden h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[#8B7043]/40 bg-[#8B7043]/10 text-[#E0AC87] sm:flex">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <svg
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+              >
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
               </svg>
             </div>
             <div>
-              <span className={`block text-[9.5px] font-bold tracking-[0.25em] text-[#E0AC87] uppercase ${inter.className}`}>
+              <span
+                className={`block text-[9.5px] font-bold tracking-[0.25em] text-[#E0AC87] uppercase ${inter.className}`}
+              >
                 ALL-IN-ONE PACKAGE
               </span>
-              <h2 className={`mt-1 text-xl font-medium text-white uppercase sm:text-2xl ${playfair.className}`}>
+              <h2
+                className={`mt-1 text-xl font-medium text-white uppercase sm:text-2xl ${playfair.className}`}
+              >
                 {t('quick_download_title')}
               </h2>
               <p className={`mt-1.5 text-xs text-[#FBF9F5]/75 sm:text-sm ${inter.className}`}>
@@ -88,7 +87,14 @@ export function SalesKitViewer(props: SalesKitViewerProps) {
                 'polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px)',
             }}
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
             </svg>
             <span>{t('btn_download_zip')}</span>
@@ -105,38 +111,54 @@ export function SalesKitViewer(props: SalesKitViewerProps) {
           className="grid grid-cols-2 gap-6 bg-[#FBF9F5] p-6 sm:p-8 lg:grid-cols-4 lg:gap-8"
           style={{ clipPath: clipPathPolygon }}
         >
-          <div className="border-b border-[#151926]/10 pb-4 sm:border-b-0 sm:border-r sm:pr-4">
-            <span className={`block text-[9px] font-bold tracking-[0.2em] text-[#8B7043] uppercase ${inter.className}`}>
+          <div className="border-b border-[#151926]/10 pb-4 sm:border-r sm:border-b-0 sm:pr-4">
+            <span
+              className={`block text-[9px] font-bold tracking-[0.2em] text-[#8B7043] uppercase ${inter.className}`}
+            >
               {t('stat_sharing_title')}
             </span>
-            <span className={`mt-1 block text-base font-normal text-[#151926] sm:text-lg ${playfair.className}`}>
+            <span
+              className={`mt-1 block text-base font-normal text-[#151926] sm:text-lg ${playfair.className}`}
+            >
               {t('stat_sharing_val')}
             </span>
           </div>
 
           <div className="border-b border-[#151926]/10 pb-4 sm:border-b-0 lg:border-r lg:pr-4">
-            <span className={`block text-[9px] font-bold tracking-[0.2em] text-[#8B7043] uppercase ${inter.className}`}>
+            <span
+              className={`block text-[9px] font-bold tracking-[0.2em] text-[#8B7043] uppercase ${inter.className}`}
+            >
               {t('stat_nights_title')}
             </span>
-            <span className={`mt-1 block text-base font-normal text-[#151926] sm:text-lg ${playfair.className}`}>
+            <span
+              className={`mt-1 block text-base font-normal text-[#151926] sm:text-lg ${playfair.className}`}
+            >
               {t('stat_nights_val')}
             </span>
           </div>
 
-          <div className="border-b border-[#151926]/10 pb-4 sm:border-b-0 sm:border-r sm:pr-4">
-            <span className={`block text-[9px] font-bold tracking-[0.2em] text-[#8B7043] uppercase ${inter.className}`}>
+          <div className="border-b border-[#151926]/10 pb-4 sm:border-r sm:border-b-0 sm:pr-4">
+            <span
+              className={`block text-[9px] font-bold tracking-[0.2em] text-[#8B7043] uppercase ${inter.className}`}
+            >
               {t('stat_discount_title')}
             </span>
-            <span className={`mt-1 block text-base font-normal text-[#151926] sm:text-lg ${playfair.className}`}>
+            <span
+              className={`mt-1 block text-base font-normal text-[#151926] sm:text-lg ${playfair.className}`}
+            >
               {t('stat_discount_val')}
             </span>
           </div>
 
           <div>
-            <span className={`block text-[9px] font-bold tracking-[0.2em] text-[#8B7043] uppercase ${inter.className}`}>
+            <span
+              className={`block text-[9px] font-bold tracking-[0.2em] text-[#8B7043] uppercase ${inter.className}`}
+            >
               {t('stat_loan_title')}
             </span>
-            <span className={`mt-1 block text-base font-normal text-[#151926] sm:text-lg ${playfair.className}`}>
+            <span
+              className={`mt-1 block text-base font-normal text-[#151926] sm:text-lg ${playfair.className}`}
+            >
               {t('stat_loan_val')}
             </span>
           </div>
@@ -151,7 +173,9 @@ export function SalesKitViewer(props: SalesKitViewerProps) {
             <button
               key={cat.id}
               type="button"
-              onClick={() => setActiveCategory(cat.id)}
+              onClick={() => {
+                setActiveCategory(cat.id);
+              }}
               className={`px-4 py-2 text-[9px] font-bold tracking-[0.2em] uppercase transition-all duration-300 sm:text-[10px] ${
                 isActive
                   ? 'bg-[#151926] text-[#FBF9F5] shadow-md'
@@ -223,9 +247,7 @@ export function SalesKitViewer(props: SalesKitViewerProps) {
                 </h3>
 
                 {/* Description */}
-                <p
-                  className={`mb-4 text-xs leading-relaxed text-[#151926]/75 ${inter.className}`}
-                >
+                <p className={`mb-4 text-xs leading-relaxed text-[#151926]/75 ${inter.className}`}>
                   {item.description}
                 </p>
 

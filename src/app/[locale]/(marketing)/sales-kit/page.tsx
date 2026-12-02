@@ -7,9 +7,14 @@ import { SmoothScroll } from '@/components/landing/SmoothScroll';
 import { TenthSection } from '@/components/landing/TenthSection';
 import { SalesKitHero } from '@/components/sales/SalesKitHero';
 import { SalesKitViewer } from '@/components/sales/SalesKitViewer';
-import { getLocalizedSalesKit } from '@/data/sales';
+import { getWpSalesKitItems } from '@/libs/wordpress/api';
 import { getBaseUrl, getI18nPath } from '@/utils/Helpers';
-import { getI18nAlternates, getLocalizedKeywords, getOpenGraphLocales, LOCAL_BUSINESS_CONFIG } from '@/utils/Seo';
+import {
+  getI18nAlternates,
+  getLocalizedKeywords,
+  getOpenGraphLocales,
+  LOCAL_BUSINESS_CONFIG,
+} from '@/utils/Seo';
 
 type SalesKitPageProps = {
   params: Promise<{ locale: string }>;
@@ -56,14 +61,16 @@ export async function generateMetadata(props: SalesKitPageProps): Promise<Metada
       card: 'summary_large_image',
       title,
       description,
-      images: ['https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=85&w=1200'],
+      images: [
+        'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=85&w=1200',
+      ],
     },
     robots: {
       index: true,
       follow: true,
       googleBot: {
-        'index': true,
-        'follow': true,
+        index: true,
+        follow: true,
         'max-video-preview': -1,
         'max-image-preview': 'large',
         'max-snippet': -1,
@@ -81,8 +88,10 @@ export default async function SalesKitPage(props: SalesKitPageProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
 
-  const t = await getTranslations({ locale, namespace: 'SalesKitPage' });
-  const items = getLocalizedSalesKit(locale);
+  const [t, items] = await Promise.all([
+    getTranslations({ locale, namespace: 'SalesKitPage' }),
+    getWpSalesKitItems(locale),
+  ]);
   const baseUrl = getBaseUrl();
   const routePath = '/sales-kit';
 
@@ -92,24 +101,24 @@ export default async function SalesKitPage(props: SalesKitPageProps) {
       {
         '@type': 'WebPage',
         '@id': `${baseUrl}${getI18nPath(routePath, locale)}#webpage`,
-        'url': `${baseUrl}${getI18nPath(routePath, locale)}`,
-        'name': `${t('meta_title')}`,
-        'description': t('meta_description'),
-        'inLanguage': locale,
-        'breadcrumb': {
+        url: `${baseUrl}${getI18nPath(routePath, locale)}`,
+        name: t('meta_title'),
+        description: t('meta_description'),
+        inLanguage: locale,
+        breadcrumb: {
           '@type': 'BreadcrumbList',
-          'itemListElement': [
+          itemListElement: [
             {
               '@type': 'ListItem',
-              'position': 1,
-              'name': t('breadcrumb_home'),
-              'item': `${baseUrl}${getI18nPath('', locale)}`,
+              position: 1,
+              name: t('breadcrumb_home'),
+              item: `${baseUrl}${getI18nPath('', locale)}`,
             },
             {
               '@type': 'ListItem',
-              'position': 2,
-              'name': t('breadcrumb_sales'),
-              'item': `${baseUrl}${getI18nPath(routePath, locale)}`,
+              position: 2,
+              name: t('breadcrumb_sales'),
+              item: `${baseUrl}${getI18nPath(routePath, locale)}`,
             },
           ],
         },
@@ -117,11 +126,11 @@ export default async function SalesKitPage(props: SalesKitPageProps) {
       {
         '@type': 'ApartmentComplex',
         '@id': `${baseUrl}/#organization`,
-        'name': LOCAL_BUSINESS_CONFIG.name,
-        'alternateName': LOCAL_BUSINESS_CONFIG.alternateName,
-        'url': baseUrl,
-        'telephone': LOCAL_BUSINESS_CONFIG.telephone,
-        'address': LOCAL_BUSINESS_CONFIG.address,
+        name: LOCAL_BUSINESS_CONFIG.name,
+        alternateName: LOCAL_BUSINESS_CONFIG.alternateName,
+        url: baseUrl,
+        telephone: LOCAL_BUSINESS_CONFIG.telephone,
+        address: LOCAL_BUSINESS_CONFIG.address,
       },
     ],
   };

@@ -8,10 +8,14 @@ import { Header } from '@/components/landing/Header';
 import { NinthSection } from '@/components/landing/NinthSection';
 import { SmoothScroll } from '@/components/landing/SmoothScroll';
 import { TenthSection } from '@/components/landing/TenthSection';
-
+import { getWpApartments } from '@/libs/wordpress/api';
 import { getBaseUrl, getI18nPath } from '@/utils/Helpers';
-
-import { getI18nAlternates, getLocalizedKeywords, getOpenGraphLocales, LOCAL_BUSINESS_CONFIG } from '@/utils/Seo';
+import {
+  getI18nAlternates,
+  getLocalizedKeywords,
+  getOpenGraphLocales,
+  LOCAL_BUSINESS_CONFIG,
+} from '@/utils/Seo';
 
 export async function generateMetadata(props: {
   params: Promise<{ locale: string }>;
@@ -51,7 +55,9 @@ export async function generateMetadata(props: {
       card: 'summary_large_image',
       title,
       description,
-      images: ['https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200'],
+      images: [
+        'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200',
+      ],
     },
   };
 }
@@ -60,7 +66,10 @@ export default async function ApartmentsPage(props: { params: Promise<{ locale: 
   // Required by next-intl for SSR routing
   const { locale } = await props.params;
   setRequestLocale(locale);
-  const t = await getTranslations({ locale, namespace: 'ApartmentsPage' });
+  const [t, apartments] = await Promise.all([
+    getTranslations({ locale, namespace: 'ApartmentsPage' }),
+    getWpApartments(locale),
+  ]);
 
   const baseUrl = getBaseUrl();
   const jsonLd = {
@@ -77,7 +86,8 @@ export default async function ApartmentsPage(props: { params: Promise<{ locale: 
       telephone: LOCAL_BUSINESS_CONFIG.telephone,
       email: LOCAL_BUSINESS_CONFIG.email,
       url: baseUrl,
-      image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200',
+      image:
+        'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200',
       priceRange: LOCAL_BUSINESS_CONFIG.priceRange,
       currenciesAccepted: LOCAL_BUSINESS_CONFIG.currenciesAccepted,
       paymentAccepted: LOCAL_BUSINESS_CONFIG.paymentAccepted,
@@ -106,7 +116,7 @@ export default async function ApartmentsPage(props: { params: Promise<{ locale: 
         <ApartmentHero />
 
         {/* Interactive List and Filters */}
-        <ApartmentList />
+        <ApartmentList apartments={apartments} />
       </main>
 
       <NinthSection />

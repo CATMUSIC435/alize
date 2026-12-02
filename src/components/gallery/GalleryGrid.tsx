@@ -1,27 +1,28 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Inter, Playfair_Display } from 'next/font/google';
 import Image from 'next/image';
 import { useState } from 'react';
 import type { GalleryCategory, GalleryItem } from '@/data/gallery';
+import { inter, playfair } from '@/utils/Fonts';
 import { GalleryFilter } from './GalleryFilter';
 import { GalleryLightbox } from './GalleryLightbox';
 
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-});
-
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-});
-
 const cardPolygon =
   'polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px)';
+
+function getAspectRatioClass(isFeatured: boolean, aspectRatio: GalleryItem['aspectRatio']) {
+  if (isFeatured) {
+    return 'aspect-[16/9] md:aspect-[21/9]';
+  }
+  if (aspectRatio === 'tall') {
+    return 'aspect-[3/4]';
+  }
+  if (aspectRatio === 'square') {
+    return 'aspect-square';
+  }
+  return 'aspect-[16/10]';
+}
 
 export function GalleryGrid(props: { items: GalleryItem[] }) {
   const [activeCategory, setActiveCategory] = useState<GalleryCategory>('all');
@@ -41,7 +42,8 @@ export function GalleryGrid(props: { items: GalleryItem[] }) {
     video: props.items.filter((i) => i.category === 'video').length,
   };
 
-  const selectedItem = selectedItemIndex !== null ? filteredItems[selectedItemIndex] ?? null : null;
+  const selectedItem =
+    selectedItemIndex === null ? null : (filteredItems[selectedItemIndex] ?? null);
 
   const handlePrev = () => {
     if (selectedItemIndex !== null) {
@@ -60,7 +62,9 @@ export function GalleryGrid(props: { items: GalleryItem[] }) {
       {/* Category Filter Tabs */}
       <GalleryFilter
         activeCategory={activeCategory}
-        onSelectCategory={(cat) => setActiveCategory(cat)}
+        onSelectCategory={(cat) => {
+          setActiveCategory(cat);
+        }}
         counts={counts}
       />
 
@@ -68,7 +72,7 @@ export function GalleryGrid(props: { items: GalleryItem[] }) {
       <div className="mx-auto w-full max-w-[1400px] px-6 md:px-12">
         <motion.div
           layout
-          className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 md:gap-8"
+          className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-3"
         >
           {filteredItems.map((item, index) => {
             const isFeatured = item.featured && index === 0;
@@ -84,7 +88,9 @@ export function GalleryGrid(props: { items: GalleryItem[] }) {
                 className={`group relative cursor-pointer overflow-hidden ${
                   isFeatured ? 'sm:col-span-2 lg:col-span-2' : ''
                 }`}
-                onClick={() => setSelectedItemIndex(index)}
+                onClick={() => {
+                  setSelectedItemIndex(index);
+                }}
               >
                 {/* Gold Outer Border with Chamfered Wave Mask */}
                 <div
@@ -97,15 +103,10 @@ export function GalleryGrid(props: { items: GalleryItem[] }) {
                   >
                     {/* Aspect Ratio Container */}
                     <div
-                      className={`relative w-full overflow-hidden ${
-                        isFeatured
-                          ? 'aspect-[16/9] md:aspect-[21/9]'
-                          : item.aspectRatio === 'tall'
-                            ? 'aspect-[3/4]'
-                            : item.aspectRatio === 'square'
-                              ? 'aspect-square'
-                              : 'aspect-[16/10]'
-                      }`}
+                      className={`relative w-full overflow-hidden ${getAspectRatioClass(
+                        Boolean(isFeatured),
+                        item.aspectRatio,
+                      )}`}
                     >
                       <Image
                         src={item.image}
@@ -174,7 +175,9 @@ export function GalleryGrid(props: { items: GalleryItem[] }) {
       {/* Cinematic Fullscreen Lightbox Modal */}
       <GalleryLightbox
         item={selectedItem}
-        onClose={() => setSelectedItemIndex(null)}
+        onClose={() => {
+          setSelectedItemIndex(null);
+        }}
         onPrev={handlePrev}
         onNext={handleNext}
         currentIndex={selectedItemIndex ?? undefined}

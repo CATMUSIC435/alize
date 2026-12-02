@@ -3,11 +3,14 @@
 import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
+import { useHomeContent } from '@/components/providers/HomeProvider';
 import { useUIStore } from '@/store/useUIStore';
 import { Hotspot } from './Hotspot';
 
 export function HotspotLayer() {
-  const t = useTranslations('Index');
+  const tRaw = useTranslations('Index');
+  const { text } = useHomeContent();
+  const t = (key: Parameters<typeof tRaw>[0]) => text(key, tRaw(key));
   const isIntroComplete = useUIStore((state) => state.isIntroComplete);
   const [activeHotspotId, setActiveHotspotId] = useState<number | null>(null);
   const [userExplicitlyClosed, setUserExplicitlyClosed] = useState(false);
@@ -25,13 +28,19 @@ export function HotspotLayer() {
     };
     updateHeroEnd();
     window.addEventListener('resize', updateHeroEnd, { passive: true });
-    return () => window.removeEventListener('resize', updateHeroEnd);
+    return () => {
+      window.removeEventListener('resize', updateHeroEnd);
+    };
   }, []);
 
   // Initial check on mount in case user is already scrolled past the hero typography
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-    if (!isIntroComplete) return;
+    if (typeof window === 'undefined') {
+      return;
+    }
+    if (!isIntroComplete) {
+      return;
+    }
     const currentScroll = window.scrollY;
     if (currentScroll >= 300 && currentScroll < heroEndRef.current) {
       setActiveHotspotId(1);
@@ -41,7 +50,9 @@ export function HotspotLayer() {
   // Auto-expand Hotspot 1 only after scrolling past the hero typography (latest >= 300).
   // Auto-close when leaving Section 1 or scrolling back up to the hero text (latest < 250).
   useMotionValueEvent(scrollY, 'change', (latest) => {
-    if (!useUIStore.getState().isIntroComplete) return;
+    if (!useUIStore.getState().isIntroComplete) {
+      return;
+    }
 
     const isInHeroSection = latest >= 300 && latest < heroEndRef.current;
 
@@ -54,7 +65,7 @@ export function HotspotLayer() {
         setActiveHotspotId(null);
       }
       // Reset explicit close when scrolling back up so returning downwards shows it again
-      if (latest < 250) {
+      if (latest < 250 && userExplicitlyClosed) {
         setUserExplicitlyClosed(false);
       }
     }
@@ -77,11 +88,17 @@ export function HotspotLayer() {
       { label: t('project_scale_label'), value: t('project_scale_val'), colSpan: 1 },
       { label: t('project_handover_label'), value: t('project_handover_val'), colSpan: 1 },
       { label: t('project_total_units_label'), value: t('project_total_units_val'), colSpan: 1 },
-      { label: t('project_product_types_label'), value: t('project_product_types_val'), colSpan: 2 },
+      {
+        label: t('project_product_types_label'),
+        value: t('project_product_types_val'),
+        colSpan: 2,
+      },
     ],
   };
 
-  if (!isIntroComplete) return null;
+  if (!isIntroComplete) {
+    return null;
+  }
 
   return (
     <motion.div
@@ -120,7 +137,9 @@ export function HotspotLayer() {
         y="38%"
         title={t('crafted')}
         description={t('stone_desc')}
-        onHover={() => setActiveHotspotId(null)}
+        onHover={() => {
+          setActiveHotspotId(null);
+        }}
       />
 
       {/* Hotspot 3: Sunlit Outdoor Terrace */}
@@ -129,7 +148,9 @@ export function HotspotLayer() {
         y="48%"
         title={t('crafted')}
         description={t('stone_desc')}
-        onHover={() => setActiveHotspotId(null)}
+        onHover={() => {
+          setActiveHotspotId(null);
+        }}
       />
     </motion.div>
   );

@@ -1,6 +1,6 @@
-export type FloorZone = 'podium' | 'wellness' | 'condotel_typical' | 'penthouse' | 'sky_oasis';
+type FloorZone = 'podium' | 'wellness' | 'condotel_typical' | 'penthouse' | 'sky_oasis';
 
-export type LocalizedFloorLevel = {
+type LocalizedFloorLevel = {
   name?: string;
   description?: string;
   zoneLabel?: string;
@@ -27,7 +27,7 @@ export type FloorLevel = {
   translations?: Record<string, LocalizedFloorLevel>;
 };
 
-export type LocalizedUnitTypology = {
+type LocalizedUnitTypology = {
   name?: string;
   description?: string;
   facing?: string;
@@ -66,9 +66,12 @@ export const UNIT_TYPOLOGIES: UnitTypology[] = [
     ceilingHeight: '3.4m',
     facing: 'Đông — Trực diện Biển Mỹ Khê',
     viewType: 'direct_ocean',
-    description: 'Thiết kế ban công lượn sóng mở rộng góc nhìn 180 độ ra biển, phòng khách và 2 phòng ngủ đều có mặt thoáng đón gió mát lành.',
-    plan2DImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1000',
-    plan3DImage: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&q=80&w=1200',
+    description:
+      'Thiết kế ban công lượn sóng mở rộng góc nhìn 180 độ ra biển, phòng khách và 2 phòng ngủ đều có mặt thoáng đón gió mát lành.',
+    plan2DImage:
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1000',
+    plan3DImage:
+      'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&q=80&w=1200',
     features: [
       'Ban công uốn lượn phong cách condotel biển',
       'Kính Low-E cản tia UV và cách âm 2 lớp',
@@ -80,7 +83,8 @@ export const UNIT_TYPOLOGIES: UnitTypology[] = [
       en: {
         name: 'The Breeze Suite — 2-Bedroom Oceanfront',
         facing: 'East — Direct My Khe Oceanfront',
-        description: 'Aerodynamic undulating balcony framing a 180-degree ocean panorama. Living room and both bedrooms feature direct sea breeze exposure.',
+        description:
+          'Aerodynamic undulating balcony framing a 180-degree ocean panorama. Living room and both bedrooms feature direct sea breeze exposure.',
         features: [
           'Organic wave-sculpted coastal balcony',
           'Acoustic double-glazed Low-E solar glass',
@@ -92,7 +96,8 @@ export const UNIT_TYPOLOGIES: UnitTypology[] = [
       zh: {
         name: 'The Breeze Suite — 两居室一线瞰海尊享套房',
         facing: '东向 — 正对美溪海滩壮阔海景',
-        description: '流线型波浪阳台设计，拥抱 180 度壮丽海景。客厅与两间卧室全明采光，信风穿堂而过。',
+        description:
+          '流线型波浪阳台设计，拥抱 180 度壮丽海景。客厅与两间卧室全明采光，信风穿堂而过。',
         features: [
           '滨海度假风波浪造型弧形景观阳台',
           '双层中空 Low-E 防紫外线高隔音玻璃',
@@ -115,9 +120,12 @@ export const UNIT_TYPOLOGIES: UnitTypology[] = [
     ceilingHeight: '3.5m',
     facing: 'Đông & Bắc — Ôm trọn Mỹ Khê & Bán đảo Sơn Trà',
     viewType: 'son_tra_peninsula',
-    description: 'Căn hộ góc thượng hạng với 2 mặt thoáng ôm trọn bờ biển Mỹ Khê và bán đảo Sơn Trà, sở hữu phòng tắm Master kính ngắm biển.',
-    plan2DImage: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=1000',
-    plan3DImage: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=1200',
+    description:
+      'Căn hộ góc thượng hạng với 2 mặt thoáng ôm trọn bờ biển Mỹ Khê và bán đảo Sơn Trà, sở hữu phòng tắm Master kính ngắm biển.',
+    plan2DImage:
+      'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=1000',
+    plan3DImage:
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=1200',
     features: [
       'Ban công góc bo cong vô cực dài 18 mét',
       'Bồn tắm độc lập Master view biển Mỹ Khê',
@@ -129,7 +137,8 @@ export const UNIT_TYPOLOGIES: UnitTypology[] = [
       en: {
         name: 'The Alizé Horizon — 3-Bedroom Dual-Aspect Suite',
         facing: 'East & North — Full My Khe & Son Tra Peninsula Views',
-        description: 'Prime dual-aspect corner residence gazing across My Khe shoreline and green Son Tra Peninsula, with ocean-facing freestanding master tub.',
+        description:
+          'Prime dual-aspect corner residence gazing across My Khe shoreline and green Son Tra Peninsula, with ocean-facing freestanding master tub.',
         features: [
           '18-meter panoramic wrap-around wave terrace',
           'Master freestanding soaking tub with sea views',
@@ -141,7 +150,8 @@ export const UNIT_TYPOLOGIES: UnitTypology[] = [
       zh: {
         name: 'The Alizé Horizon — 三居室转角双全景旗舰大平层',
         facing: '东北双向 — 尽揽美溪海滩与山茶半岛自然胜景',
-        description: '尊贵边套大平层，坐拥双面采光，近揽美溪金沙碧浪，远眺山茶半岛葱郁山峦，主卧独享观海浴缸。',
+        description:
+          '尊贵边套大平层，坐拥双面采光，近揽美溪金沙碧浪，远眺山茶半岛葱郁山峦，主卧独享观海浴缸。',
         features: [
           '18 米环幕波浪弧形流线观景露台',
           '主卧全景落地窗独立景观海景浴缸',
@@ -160,13 +170,16 @@ export const UNIT_TYPOLOGIES: UnitTypology[] = [
     bathrooms: 5,
     grossArea: 285,
     netArea: 260,
-    balconyArea: 68.0,
+    balconyArea: 68,
     ceilingHeight: '3.8m',
     facing: 'Panorama 270° — Biển Mỹ Khê & Thành phố Đà Nẵng',
     viewType: 'ocean_and_city',
-    description: 'Đỉnh cao của không gian sống condotel siêu sang với hồ bơi sục Jacuzzi riêng trên ban công, thang máy riêng vào thẳng căn hộ.',
-    plan2DImage: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1000',
-    plan3DImage: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200',
+    description:
+      'Đỉnh cao của không gian sống condotel siêu sang với hồ bơi sục Jacuzzi riêng trên ban công, thang máy riêng vào thẳng căn hộ.',
+    plan2DImage:
+      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1000',
+    plan3DImage:
+      'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200',
     features: [
       'Hồ bơi sục khoáng Jacuzzi trên ban công riêng',
       'Thang máy riêng biệt trực tiếp lên sảnh penthouse',
@@ -178,7 +191,8 @@ export const UNIT_TYPOLOGIES: UnitTypology[] = [
       en: {
         name: 'The Royal Wind Penthouse — Sky Mansion',
         facing: '270° Panoramic Ocean & City Skyline',
-        description: 'The pinnacle of beachfront luxury living featuring a private sky jacuzzi on the wave terrace and direct keycard elevator access.',
+        description:
+          'The pinnacle of beachfront luxury living featuring a private sky jacuzzi on the wave terrace and direct keycard elevator access.',
         features: [
           'Private heated mineral Jacuzzi on the sky terrace',
           'Private elevator opening directly into your salon',
@@ -211,10 +225,12 @@ export const FLOOR_LEVELS: FloorLevel[] = [
     zone: 'podium',
     zoneLabel: 'Khối Đế Khách Sạn',
     name: 'Sảnh Đón Grand Lobby & Nhà Hàng Địa Trung Hải',
-    description: 'Không gian đón tiếp chuẩn 5 sao quốc tế với trần cao thông tầng 8m, sảnh Concierge sang trọng và hệ thống nhà hàng tinh hoa ẩm thực biển.',
+    description:
+      'Không gian đón tiếp chuẩn 5 sao quốc tế với trần cao thông tầng 8m, sảnh Concierge sang trọng và hệ thống nhà hàng tinh hoa ẩm thực biển.',
     unitsCount: 0,
     ceilingHeight: '8.0m',
-    floorPlateImage: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&q=80&w=1200',
+    floorPlateImage:
+      'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&q=80&w=1200',
     elevationMeters: 4,
     viewOrientations: ['Đường Võ Nguyên Giáp', 'Quảng trường cảnh quan mặt biển'],
     highlights: [
@@ -229,7 +245,8 @@ export const FLOOR_LEVELS: FloorLevel[] = [
         range: 'Levels 01 — 03',
         zoneLabel: 'Hotel Podium',
         name: 'Grand Welcome Lobby & Mediterranean Bistro',
-        description: 'International 5-star hospitality arrival featuring soaring 8m ceilings, bespoke concierge lounge, and sea-view culinary bistros.',
+        description:
+          'International 5-star hospitality arrival featuring soaring 8m ceilings, bespoke concierge lounge, and sea-view culinary bistros.',
         viewOrientations: ['Vo Nguyen Giap Boulevard', 'Beachfront landscaped esplanade'],
         highlights: [
           'Double-height 8m soaring welcome salon',
@@ -242,7 +259,8 @@ export const FLOOR_LEVELS: FloorLevel[] = [
         range: '01 — 03 层',
         zoneLabel: '星级酒店裙楼',
         name: '尊贵挑高迎宾大堂与地中海风味餐厅',
-        description: '对标国际五星级奢华酒店标准的迎宾空间，8 米双层挑高，专属礼宾接待厅与一线海景高端特色餐厅。',
+        description:
+          '对标国际五星级奢华酒店标准的迎宾空间，8 米双层挑高，专属礼宾接待厅与一线海景高端特色餐厅。',
         viewOrientations: ['武元甲大道', '海滨景观广场'],
         highlights: [
           '8 米挑高地中海度假风奢华迎宾大堂',
@@ -260,10 +278,12 @@ export const FLOOR_LEVELS: FloorLevel[] = [
     zone: 'wellness',
     zoneLabel: 'Ốc Đảo Tiện Ích',
     name: 'Resort Wellness Club & Hồ Bơi Oasis',
-    description: 'Tầng tiện ích chuyên biệt với hồ bơi nhiệt đới ngoài trời, trung tâm phục hồi sức khỏe Spa, phòng Gym chuẩn TechnoGym và vườn thiền Zen.',
+    description:
+      'Tầng tiện ích chuyên biệt với hồ bơi nhiệt đới ngoài trời, trung tâm phục hồi sức khỏe Spa, phòng Gym chuẩn TechnoGym và vườn thiền Zen.',
     unitsCount: 0,
     ceilingHeight: '4.5m',
-    floorPlateImage: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80&w=1200',
+    floorPlateImage:
+      'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80&w=1200',
     elevationMeters: 18,
     viewOrientations: ['Biển Mỹ Khê', 'Công viên dừa nhiệt đới'],
     highlights: [
@@ -278,7 +298,8 @@ export const FLOOR_LEVELS: FloorLevel[] = [
         range: 'Level 04',
         zoneLabel: 'Wellness Oasis',
         name: 'Resort Wellness Club & Oasis Pool',
-        description: 'A dedicated lifestyle plateau offering an outdoor tropical oasis pool, world-class TechnoGym center, and Himalayan salt stone spa.',
+        description:
+          'A dedicated lifestyle plateau offering an outdoor tropical oasis pool, world-class TechnoGym center, and Himalayan salt stone spa.',
         viewOrientations: ['My Khe Beach', 'Tropical coconut palm grove'],
         highlights: [
           'Tropical oasis pool fringed with palms',
@@ -291,7 +312,8 @@ export const FLOOR_LEVELS: FloorLevel[] = [
         range: '04 层',
         zoneLabel: '养生水疗绿洲',
         name: '度假康养水疗俱乐部与绿洲泳池',
-        description: '专属康养配套楼层，配备室外热带棕榈园林泳池、顶级泰诺健（TechnoGym）海景健身中心及喜马拉雅盐疗中心。',
+        description:
+          '专属康养配套楼层，配备室外热带棕榈园林泳池、顶级泰诺健（TechnoGym）海景健身中心及喜马拉雅盐疗中心。',
         viewOrientations: ['美溪海滩', '热带椰林公园'],
         highlights: [
           '热带棕榈环绕的度假风绿洲泳池',
@@ -309,10 +331,12 @@ export const FLOOR_LEVELS: FloorLevel[] = [
     zone: 'condotel_typical',
     zoneLabel: 'Căn Hộ Điển Hình',
     name: 'Bộ Sưu Tập Căn Hộ Condotel Nghỉ Dưỡng Làn Gió (Low-Rise)',
-    description: 'Tầng căn hộ với góc nhìn khoáng đạt ra bãi cát trắng Mỹ Khê. Thiết kế ban công gợn sóng nhấp nhô tối ưu hóa luồng gió tươi mát.',
+    description:
+      'Tầng căn hộ với góc nhìn khoáng đạt ra bãi cát trắng Mỹ Khê. Thiết kế ban công gợn sóng nhấp nhô tối ưu hóa luồng gió tươi mát.',
     unitsCount: 8,
     ceilingHeight: '3.4m',
-    floorPlateImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1200',
+    floorPlateImage:
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1200',
     elevationMeters: 35,
     viewOrientations: ['Biển Mỹ Khê', 'Bán đảo Sơn Trà', 'Sông Hàn'],
     highlights: [
@@ -327,7 +351,8 @@ export const FLOOR_LEVELS: FloorLevel[] = [
         range: 'Levels 05 — 18',
         zoneLabel: 'Typical Suites',
         name: 'The Wave Condotel Collection (Levels 05 — 18)',
-        description: 'Residences with close intimacy to My Khe powdery shorelines. Wave-sculpted architectural balconies maximize cross-ventilation.',
+        description:
+          'Residences with close intimacy to My Khe powdery shorelines. Wave-sculpted architectural balconies maximize cross-ventilation.',
         viewOrientations: ['My Khe Beach', 'Son Tra Peninsula', 'Han River'],
         highlights: [
           'Only 8 exclusive residences per floor with 4 high-speed elevators',
@@ -340,7 +365,8 @@ export const FLOOR_LEVELS: FloorLevel[] = [
         range: '05 — 18 层',
         zoneLabel: '经典度假套房',
         name: '波浪主题海景度假套房系列（低区）',
-        description: '尽览美溪沙滩轻柔海浪的舒适高度。流线型起伏波浪阳台设计，最大化自然风循环，体感温润惬意。',
+        description:
+          '尽览美溪沙滩轻柔海浪的舒适高度。流线型起伏波浪阳台设计，最大化自然风循环，体感温润惬意。',
         viewOrientations: ['美溪海滩', '山茶半岛', '汉江景致'],
         highlights: [
           '每层仅设 8 户私享居所，配备 4 部 3.5m/s 高速客梯',
@@ -358,10 +384,12 @@ export const FLOOR_LEVELS: FloorLevel[] = [
     zone: 'condotel_typical',
     zoneLabel: 'Căn Hộ Điển Hình Cao Cấp',
     name: 'Bộ Sưu Tập Căn Hộ Cao Tầng Tầm Nhìn Chân Mây (High-Rise)',
-    description: 'Độ cao lý tưởng ôm trọn toàn bộ vịnh biển Đà Nẵng, bán đảo Sơn Trà và trung tâm thành phố rực rỡ ánh đèn về đêm.',
+    description:
+      'Độ cao lý tưởng ôm trọn toàn bộ vịnh biển Đà Nẵng, bán đảo Sơn Trà và trung tâm thành phố rực rỡ ánh đèn về đêm.',
     unitsCount: 6,
     ceilingHeight: '3.5m',
-    floorPlateImage: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=1200',
+    floorPlateImage:
+      'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=1200',
     elevationMeters: 85,
     viewOrientations: ['Biển Mỹ Khê vô cực', 'Cầu Rồng & Sông Hàn', 'Bán đảo Sơn Trà'],
     highlights: [
@@ -376,8 +404,13 @@ export const FLOOR_LEVELS: FloorLevel[] = [
         range: 'Levels 19 — 34',
         zoneLabel: 'Premium High-Rise',
         name: 'The Cloud Horizon Collection (Levels 19 — 34)',
-        description: 'Soaring high-altitude panoramic residences overlooking Da Nang Bay, Son Tra Peninsula, and twinkling city lights.',
-        viewOrientations: ['Endless My Khe Ocean', 'Dragon Bridge & Han River', 'Son Tra Peninsula'],
+        description:
+          'Soaring high-altitude panoramic residences overlooking Da Nang Bay, Son Tra Peninsula, and twinkling city lights.',
+        viewOrientations: [
+          'Endless My Khe Ocean',
+          'Dragon Bridge & Han River',
+          'Son Tra Peninsula',
+        ],
         highlights: [
           'Reduced density to 6 spacious suites per floor for maximum privacy',
           'Unobstructed endless horizons across the East Vietnam Sea',
@@ -389,7 +422,8 @@ export const FLOOR_LEVELS: FloorLevel[] = [
         range: '19 — 34 层',
         zoneLabel: '高区尊荣海景',
         name: '天际云澜高区海景度假大宅（高区）',
-        description: '凌空揽胜的黄金高度，浩瀚蔚蓝的岘港海湾、苍翠山茶半岛与璀璨都市天际线夜色尽收眼底。',
+        description:
+          '凌空揽胜的黄金高度，浩瀚蔚蓝的岘港海湾、苍翠山茶半岛与璀璨都市天际线夜色尽收眼底。',
         viewOrientations: ['美溪无垠浩瀚海景', '龙桥与汉江夜景', '苍翠山茶半岛'],
         highlights: [
           '降密至每层仅 6 套尊享户型，尊享静谧私属时光',
@@ -407,10 +441,12 @@ export const FLOOR_LEVELS: FloorLevel[] = [
     zone: 'penthouse',
     zoneLabel: 'Dinh Thự Sky Penthouse',
     name: 'Dinh Thự Trên Không The Royal Wind',
-    description: 'Chỉ 8 căn dinh thự Penthouse và Duplex phiên bản giới hạn, trần cao 3.8m với hồ bơi khoáng nóng Jacuzzi riêng ngoài trời.',
+    description:
+      'Chỉ 8 căn dinh thự Penthouse và Duplex phiên bản giới hạn, trần cao 3.8m với hồ bơi khoáng nóng Jacuzzi riêng ngoài trời.',
     unitsCount: 2,
     ceilingHeight: '3.8m',
-    floorPlateImage: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1200',
+    floorPlateImage:
+      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1200',
     elevationMeters: 130,
     viewOrientations: ['Panorama 360° Biển Mỹ Khê & Thành phố'],
     highlights: [
@@ -425,7 +461,8 @@ export const FLOOR_LEVELS: FloorLevel[] = [
         range: 'Levels 35 — 38',
         zoneLabel: 'Sky Penthouses',
         name: 'The Royal Wind Sky Mansions',
-        description: 'A limited edition of only 8 bespoke sky villas featuring 3.8m lofty ceilings and private outdoor mineral jacuzzi terraces.',
+        description:
+          'A limited edition of only 8 bespoke sky villas featuring 3.8m lofty ceilings and private outdoor mineral jacuzzi terraces.',
         viewOrientations: ['360° Panorama of My Khe Beach & Cityscape'],
         highlights: [
           'Exclusive 2 palatial penthouses per entire floor',
@@ -438,7 +475,8 @@ export const FLOOR_LEVELS: FloorLevel[] = [
         range: '35 — 38 层',
         zoneLabel: '天际顶层豪宅',
         name: 'The Royal Wind 天际顶层大平层与空中复式',
-        description: '限量发售仅 8 套传世天际别墅，3.8 米奢适层高，配备私人露台恒温矿物水疗温泉池。',
+        description:
+          '限量发售仅 8 套传世天际别墅，3.8 米奢适层高，配备私人露台恒温矿物水疗温泉池。',
         viewOrientations: ['360° 全景环幕美溪海景与繁华市区'],
         highlights: [
           '每层仅设 2 席独角兽级天际大平层豪宅',
@@ -456,10 +494,12 @@ export const FLOOR_LEVELS: FloorLevel[] = [
     zone: 'sky_oasis',
     zoneLabel: 'Tầng Thượng Biểu Tượng',
     name: 'The Alizé Sky Oasis — Hồ Bơi Vô Cực & Rooftop Bar',
-    description: 'Nóc nhà kiến trúc Alizé ở cao độ 145m với hồ bơi vô cực chân mây 360°, quầy Bar ngắm hoàng hôn và đài quan sát kính viễn vọng.',
+    description:
+      'Nóc nhà kiến trúc Alizé ở cao độ 145m với hồ bơi vô cực chân mây 360°, quầy Bar ngắm hoàng hôn và đài quan sát kính viễn vọng.',
     unitsCount: 0,
     ceilingHeight: '4.2m',
-    floorPlateImage: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=1200',
+    floorPlateImage:
+      'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=1200',
     elevationMeters: 145,
     viewOrientations: ['Toàn cảnh 360° Đà Nẵng & Biển Đông'],
     highlights: [
@@ -474,7 +514,8 @@ export const FLOOR_LEVELS: FloorLevel[] = [
         range: 'Level 39 & Rooftop',
         zoneLabel: 'Sky Oasis',
         name: 'The Alizé Sky Oasis — Infinity Pool & Observatory',
-        description: 'The crowning jewel of the Alizé tower at 145 meters above sea level with a 360° infinity pool, sunset lounge, and stargazing deck.',
+        description:
+          'The crowning jewel of the Alizé tower at 145 meters above sea level with a 360° infinity pool, sunset lounge, and stargazing deck.',
         viewOrientations: ['360° Panoramic View of Da Nang & East Sea'],
         highlights: [
           'The highest ocean-facing infinity pool along My Khe Beach',
@@ -487,7 +528,8 @@ export const FLOOR_LEVELS: FloorLevel[] = [
         range: '39 层及云顶天台',
         zoneLabel: '云顶地标绿洲',
         name: 'The Alizé Sky Oasis — 天际泳池与星空酒廊',
-        description: '海拔 145 米之上的标志性皇冠顶层，360 度环形无边际天际泳池、落日鸡尾酒吧与星空观象台。',
+        description:
+          '海拔 145 米之上的标志性皇冠顶层，360 度环形无边际天际泳池、落日鸡尾酒吧与星空观象台。',
         viewOrientations: ['360° 岘港与东海全景环幕俯瞰'],
         highlights: [
           '美溪海滩一线天际高度最高的无边际海景泳池',
@@ -506,9 +548,11 @@ export const FLOOR_LEVELS: FloorLevel[] = [
  * @param locale The active locale.
  * @returns Localized floor level.
  */
-export const getLocalizedFloorLevel = (level: FloorLevel, locale: string): FloorLevel => {
+const getLocalizedFloorLevel = (level: FloorLevel, locale: string): FloorLevel => {
   const trans = level.translations?.[locale];
-  if (!trans) return level;
+  if (!trans) {
+    return level;
+  }
 
   return {
     ...level,
@@ -527,9 +571,11 @@ export const getLocalizedFloorLevel = (level: FloorLevel, locale: string): Floor
  * @param locale The active locale.
  * @returns Localized unit typology.
  */
-export const getLocalizedUnitTypology = (unit: UnitTypology, locale: string): UnitTypology => {
+const getLocalizedUnitTypology = (unit: UnitTypology, locale: string): UnitTypology => {
   const trans = unit.translations?.[locale];
-  if (!trans) return unit;
+  if (!trans) {
+    return unit;
+  }
 
   return {
     ...unit,
@@ -545,15 +591,13 @@ export const getLocalizedUnitTypology = (unit: UnitTypology, locale: string): Un
  * @param locale The active locale.
  * @returns Array of localized floor levels.
  */
-export const getLocalizedFloorLevels = (locale: string): FloorLevel[] => {
-  return FLOOR_LEVELS.map((level) => getLocalizedFloorLevel(level, locale));
-};
+export const getLocalizedFloorLevels = (locale: string): FloorLevel[] =>
+  FLOOR_LEVELS.map((level) => getLocalizedFloorLevel(level, locale));
 
 /**
  * Returns all unit typologies localized for the target locale.
  * @param locale The active locale.
  * @returns Array of localized unit typologies.
  */
-export const getLocalizedUnitTypologies = (locale: string): UnitTypology[] => {
-  return UNIT_TYPOLOGIES.map((unit) => getLocalizedUnitTypology(unit, locale));
-};
+export const getLocalizedUnitTypologies = (locale: string): UnitTypology[] =>
+  UNIT_TYPOLOGIES.map((unit) => getLocalizedUnitTypology(unit, locale));

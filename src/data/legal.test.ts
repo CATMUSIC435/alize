@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { getLocalizedLegalDocs, LEGAL_DOCUMENTS } from './legal';
 
 describe('legal data', () => {
-  describe('LEGAL_DOCUMENTS', () => {
+  describe('Legal documents data', () => {
     it('contains valid statutory records', () => {
       expect(LEGAL_DOCUMENTS.length).toBeGreaterThan(0);
       expect(LEGAL_DOCUMENTS[0]?.id).toBe('legal-1');
@@ -10,7 +10,7 @@ describe('legal data', () => {
     });
   });
 
-  describe('getLocalizedLegalDocs', () => {
+  describe(getLocalizedLegalDocs, () => {
     it('returns default Vietnamese documents for vi locale', () => {
       const docs = getLocalizedLegalDocs('vi');
       expect(docs[0]?.title).toContain('Giấy phép xây dựng');

@@ -5,6 +5,29 @@ import { useTranslations } from 'next-intl';
 import { useUIStore } from '@/store/useUIStore';
 import { inter } from '@/utils/Fonts';
 
+function isLenisScrollable(
+  value: unknown,
+): value is { scrollTo: (target: number, opts?: { duration?: number }) => void } {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'scrollTo' in value &&
+    typeof value.scrollTo === 'function'
+  );
+}
+
+function handleScrollDown() {
+  if (typeof window === 'undefined') {
+    return;
+  }
+  const target = window.innerHeight * 0.95;
+  if ('__lenis' in window && isLenisScrollable(window.__lenis)) {
+    window.__lenis.scrollTo(target, { duration: 1 });
+  } else {
+    window.scrollTo({ top: target, behavior: 'smooth' });
+  }
+}
+
 export function ScrollIndicator() {
   const t = useTranslations('Index');
   const isIntroComplete = useUIStore((state) => state.isIntroComplete);
@@ -19,17 +42,6 @@ export function ScrollIndicator() {
 
   const percentage = useTransform(scrollYProgress, [0, 1], [0, 100]);
   const topHeight = useMotionTemplate`calc(${percentage}% - ${percentage} * 0.48px)`;
-
-  const handleScrollDown = () => {
-    if (typeof window === 'undefined') return;
-    const target = window.innerHeight * 0.95;
-    const lenis = (window as unknown as { __lenis?: { scrollTo: (target: number, opts?: { duration?: number }) => void } }).__lenis;
-    if (lenis) {
-      lenis.scrollTo(target, { duration: 1.0 });
-    } else {
-      window.scrollTo({ top: target, behavior: 'smooth' });
-    }
-  };
 
   return (
     <motion.div
@@ -51,7 +63,7 @@ export function ScrollIndicator() {
         type="button"
         onClick={handleScrollDown}
         aria-label={t('scroll')}
-        className="pointer-events-auto flex cursor-pointer flex-col items-center transition-opacity hover:opacity-80 active:scale-95 focus:outline-none"
+        className="pointer-events-auto flex cursor-pointer flex-col items-center transition-opacity hover:opacity-80 focus:outline-none active:scale-95"
       >
         <div className="mb-4 flex h-20 items-center justify-center">
           <span className="rotate-90 text-[8px] font-bold tracking-[0.3em] whitespace-nowrap text-white uppercase drop-shadow-md md:text-[10px]">
@@ -66,7 +78,7 @@ export function ScrollIndicator() {
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           className="drop-shadow-md"
-          animate={{ y: [0, 15, 0], opacity: [0.2, 1, 0.2] }}
+          animate={isIntroComplete ? { y: [0, 15, 0], opacity: [0.2, 1, 0.2] } : undefined}
           transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
         >
           <path

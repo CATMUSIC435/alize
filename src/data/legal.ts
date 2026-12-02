@@ -34,7 +34,8 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
     issueDate: '18/04/2025',
     effectiveDate: '18/04/2025',
     status: 'approved',
-    summary: 'Cấp phép xây dựng công trình tổ hợp căn hộ khách sạn condotel và dịch vụ thương mại Alizé Residence quy mô 39 tầng nổi và 3 tầng hầm.',
+    summary:
+      'Cấp phép xây dựng công trình tổ hợp căn hộ khách sạn condotel và dịch vụ thương mại Alizé Residence quy mô 39 tầng nổi và 3 tầng hầm.',
     keyPoints: [
       'Quy mô công trình: 39 tầng nổi, 3 tầng hầm, chiều cao công trình 145m.',
       'Mật độ xây dựng khối đế 55%, khối tháp 40% tuân thủ quy chuẩn kỹ thuật quốc gia.',
@@ -45,7 +46,8 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
       en: {
         title: 'Construction Permit for Alizé Residence Project',
         authority: 'Da Nang Department of Construction',
-        summary: 'Official construction permit for the 39-story luxury condotel and commercial complex with 3 subterranean levels.',
+        summary:
+          'Official construction permit for the 39-story luxury condotel and commercial complex with 3 subterranean levels.',
         keyPoints: [
           'Scale: 39 above-ground floors, 3 basements, 145m building elevation.',
           'Building coverage ratio strictly complies with national technical regulations.',
@@ -73,7 +75,8 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
     issueDate: '12/11/2024',
     effectiveDate: '12/11/2024',
     status: 'approved',
-    summary: 'Phê duyệt quy hoạch tổng mặt bằng chi tiết 1/500 cho tổ hợp căn hộ condotel mặt biển đường Võ Nguyên Giáp, phường Phước Mỹ.',
+    summary:
+      'Phê duyệt quy hoạch tổng mặt bằng chi tiết 1/500 cho tổ hợp căn hộ condotel mặt biển đường Võ Nguyên Giáp, phường Phước Mỹ.',
     keyPoints: [
       'Chỉ tiêu sử dụng đất, hệ số sử dụng đất và khoảng lùi công trình theo đúng quy hoạch ven biển.',
       'Kết nối đồng bộ hệ thống hạ tầng kỹ thuật đô thị và cảnh quan công viên ven biển Mỹ Khê.',
@@ -84,7 +87,8 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
       en: {
         title: 'Detailed Master Plan 1/500 Approval Decision',
         authority: 'People’s Committee of Da Nang City',
-        summary: 'Approval of 1/500 master plan for the oceanfront condotel project along Vo Nguyen Giap beachfront corridor.',
+        summary:
+          'Approval of 1/500 master plan for the oceanfront condotel project along Vo Nguyen Giap beachfront corridor.',
         keyPoints: [
           'Land use metrics and setback distances fully aligned with beachfront zoning decrees.',
           'Seamless connection with regional technical infrastructure and My Khe beach landscape.',
@@ -112,7 +116,8 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
     issueDate: '24/02/2024',
     effectiveDate: '24/02/2024',
     status: 'certified',
-    summary: 'Chứng nhận quyền sử dụng đất cho diện tích 2.867 m² tại ngã ba Võ Nguyên Giáp và Võ Văn Kiệt; đã hoàn thành 100% nghĩa vụ thuế.',
+    summary:
+      'Chứng nhận quyền sử dụng đất cho diện tích 2.867 m² tại ngã ba Võ Nguyên Giáp và Võ Văn Kiệt; đã hoàn thành 100% nghĩa vụ thuế.',
     keyPoints: [
       'Diện tích đất sạch 100%, không tranh chấp, không thế chấp bảo lãnh ngoài dự án.',
       'Đã nộp toàn bộ tiền sử dụng đất và các khoản nghĩa vụ tài chính nhà nước theo thông báo của cơ quan thuế.',
@@ -123,7 +128,8 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
       en: {
         title: 'Land Use Rights & Property Ownership Certificate',
         authority: 'Da Nang Department of Natural Resources & Environment',
-        summary: 'Official land title for the 2,867 sq.m parcel at Vo Nguyen Giap - Vo Van Kiet junction with 100% tax fulfillment.',
+        summary:
+          'Official land title for the 2,867 sq.m parcel at Vo Nguyen Giap - Vo Van Kiet junction with 100% tax fulfillment.',
         keyPoints: [
           'Clean land parcel, completely unencumbered and without dispute.',
           '100% of land use levies and state financial obligations fully cleared.',
@@ -133,7 +139,8 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
       zh: {
         title: '土地使用权及建筑物产权证书（红皮书）',
         authority: '岘港市自然资源与环境厅',
-        summary: '确认位于武元甲路与武文杰路交汇处的 2,867 平方米宗地合法使用权，已足额缴纳 100% 土地出让金。',
+        summary:
+          '确认位于武元甲路与武文杰路交汇处的 2,867 平方米宗地合法使用权，已足额缴纳 100% 土地出让金。',
         keyPoints: [
           '100% 净地开发，产权清晰，无争议且无任何外部质押。',
           '已按税务机关核准缴清全部土地出让金及相关国家税费。',
@@ -151,7 +158,8 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
     issueDate: '05/01/2025',
     effectiveDate: '05/01/2025',
     status: 'approved',
-    summary: 'Thẩm duyệt toàn diện hệ thống phòng cháy chữa cháy chủ động và thụ động theo quy chuẩn QCVN 06:2022/BXD mới nhất.',
+    summary:
+      'Thẩm duyệt toàn diện hệ thống phòng cháy chữa cháy chủ động và thụ động theo quy chuẩn QCVN 06:2022/BXD mới nhất.',
     keyPoints: [
       'Hệ thống sprinkler tự động bao phủ 100% diện tích từng căn hộ và khu vực hành lang chung.',
       'Gian lánh nạn an toàn tiêu chuẩn quốc tế bố trí tại tầng kỹ thuật trung gian.',
@@ -162,7 +170,8 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
       en: {
         title: 'Fire Safety & Firefighting Design Approval Certificate',
         authority: 'Department of Fire Safety & Rescue - Ministry of Public Security',
-        summary: 'Rigorous inspection and approval of active and passive firefighting systems under national standard QCVN 06:2022/BXD.',
+        summary:
+          'Rigorous inspection and approval of active and passive firefighting systems under national standard QCVN 06:2022/BXD.',
         keyPoints: [
           'Automated quick-response sprinkler coverage throughout every unit and common foyer.',
           'Dedicated international standard refuge floors located at intermediate levels.',
@@ -190,7 +199,8 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
     issueDate: '19/08/2024',
     effectiveDate: '19/08/2024',
     status: 'approved',
-    summary: 'Chứng nhận phương án xử lý nước thải khép kín chuẩn A, quản lý tiếng ồn và bảo tồn đa dạng sinh thái bờ biển Mỹ Khê.',
+    summary:
+      'Chứng nhận phương án xử lý nước thải khép kín chuẩn A, quản lý tiếng ồn và bảo tồn đa dạng sinh thái bờ biển Mỹ Khê.',
     keyPoints: [
       'Hệ thống xử lý nước thải công nghệ MBR vi sinh ngầm đạt quy chuẩn cột A trước khi xả thải.',
       'Kính Low-E 3 lớp hạn chế phản xạ nhiệt vào môi trường và giảm thiểu ô nhiễm ánh sáng.',
@@ -201,7 +211,8 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
       en: {
         title: 'Environmental Impact Assessment (EIA) Approval',
         authority: 'Da Nang Department of Natural Resources & Environment',
-        summary: 'Endorsement of closed-loop Class-A wastewater treatment, acoustic management, and preservation of My Khe coastal ecology.',
+        summary:
+          'Endorsement of closed-loop Class-A wastewater treatment, acoustic management, and preservation of My Khe coastal ecology.',
         keyPoints: [
           'Subterranean MBR biological wastewater filtration delivering Column-A discharge standard.',
           'Triple-pane Low-E glazing eliminating outward thermal reflection and light pollution.',
@@ -229,7 +240,8 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
     issueDate: '10/06/2025',
     effectiveDate: '10/06/2025',
     status: 'active',
-    summary: 'Bộ hợp đồng chuẩn chỉnh minh bạch quyền sở hữu, thời hạn bàn giao, điều kiện vận hành chia sẻ lợi nhuận và nghĩa vụ bảo hành.',
+    summary:
+      'Bộ hợp đồng chuẩn chỉnh minh bạch quyền sở hữu, thời hạn bàn giao, điều kiện vận hành chia sẻ lợi nhuận và nghĩa vụ bảo hành.',
     keyPoints: [
       'Điều khoản rõ ràng về quyền khai thác tự do hoặc tham gia chương trình chia sẻ doanh thu 85/15.',
       'Cam kết bảo hành kết cấu 60 tháng và bảo hành trang thiết bị nội thất 24 tháng chính hãng.',
@@ -239,8 +251,10 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
     translations: {
       en: {
         title: 'Standard Condotel Purchase & Ownership Agreement Template',
-        authority: 'Vietnam Competition & Consumer Protection Authority (Ministry of Industry & Trade)',
-        summary: 'Standard contract specifying ownership parameters, delivery timeline, revenue sharing programs, and warranty terms.',
+        authority:
+          'Vietnam Competition & Consumer Protection Authority (Ministry of Industry & Trade)',
+        summary:
+          'Standard contract specifying ownership parameters, delivery timeline, revenue sharing programs, and warranty terms.',
         keyPoints: [
           'Explicit clauses for self-occupancy or participation in 85/15 revenue sharing program.',
           '60-month structural warranty and 24-month manufacturer interior fit-out warranty.',
@@ -250,7 +264,8 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
       zh: {
         title: '标准酒店式公寓认购买卖与所有权合同示范文本',
         authority: '越南工贸部竞争与消费者权益保护总局',
-        summary: '经政府主管机关备案的标准合同文本，清晰界定产权权属、交付期限、经营收益分配及售后质保。',
+        summary:
+          '经政府主管机关备案的标准合同文本，清晰界定产权权属、交付期限、经营收益分配及售后质保。',
         keyPoints: [
           '明文赋予业主自主居住或委托托管参加 85/15 经营收益分成计划的选择权。',
           '主体建筑结构 60 个月超长质保，国际一线精装设备 24 个月原厂质保。',
@@ -268,7 +283,8 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
     issueDate: '15/09/2026',
     effectiveDate: '15/09/2026',
     status: 'approved',
-    summary: 'Nghiệm thu toàn diện hệ cọc móng khoan nhồi sâu D1200 - D1500 và hệ tường vây bê tông cốt thép ngầm, đủ điều kiện kinh doanh theo luật.',
+    summary:
+      'Nghiệm thu toàn diện hệ cọc móng khoan nhồi sâu D1200 - D1500 và hệ tường vây bê tông cốt thép ngầm, đủ điều kiện kinh doanh theo luật.',
     keyPoints: [
       'Đạt 100% chỉ số kiểm tra siêu âm cọc khoan nhồi và thí nghiệm nén tĩnh cọc.',
       'Tường vây ngăn nước ngầm tuyệt đối bảo vệ các tầng hầm kỹ thuật.',
@@ -279,7 +295,8 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
       en: {
         title: 'Foundation & Diaphragm Wall Quality Acceptance Record',
         authority: 'Department of Construction & International Supervision Consultant',
-        summary: 'Comprehensive audit of deep bored piles (D1200 - D1500) and subterranean diaphragm walls qualifying for legal sales operations.',
+        summary:
+          'Comprehensive audit of deep bored piles (D1200 - D1500) and subterranean diaphragm walls qualifying for legal sales operations.',
         keyPoints: [
           '100% ultrasonic cross-hole integrity testing and static load load-bearing pass rate.',
           'Hydrostatic water-retaining diaphragm walls protecting underground utilities.',
@@ -289,7 +306,8 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
       zh: {
         title: '桩基础与地下连续墙隐蔽工程竣工质量验收合格记录',
         authority: '建设厅工程质量监督站及国际监理团队',
-        summary: '对 D1200-D1500 超大口径灌注桩基础及地下三层连续墙完成联合验收，正式具备法定预售签约资格。',
+        summary:
+          '对 D1200-D1500 超大口径灌注桩基础及地下三层连续墙完成联合验收，正式具备法定预售签约资格。',
         keyPoints: [
           '钻孔灌注桩超声波透射法无损检测及大吨位静载试验合格率 100%。',
           '止水地下连续墙工程施工精准，杜绝地下海水承压水渗透。',
@@ -307,7 +325,8 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
     issueDate: '28/05/2025',
     effectiveDate: '28/05/2025',
     status: 'certified',
-    summary: 'Văn bản bảo lãnh của ngân hàng cấp 1 về nghĩa vụ bàn giao nhà ở hình thành trong tương lai của Chủ đầu tư cho từng khách hàng.',
+    summary:
+      'Văn bản bảo lãnh của ngân hàng cấp 1 về nghĩa vụ bàn giao nhà ở hình thành trong tương lai của Chủ đầu tư cho từng khách hàng.',
     keyPoints: [
       'Ngân hàng chịu trách nhiệm hoàn tiền gốc và lãi phạt cho khách hàng nếu Chủ đầu tư chậm bàn giao.',
       'Chương trình hỗ trợ vay vốn lãi suất 0% và ân hạn gốc lên đến 24 tháng cho người mua.',
@@ -318,7 +337,8 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
       en: {
         title: 'Financial Guarantee for Handover Obligations',
         authority: 'Joint Stock Commercial Bank for Foreign Trade of Vietnam (Vietcombank)',
-        summary: 'Official tier-1 bank guarantee securing customer purchase investments and construction handover milestones.',
+        summary:
+          'Official tier-1 bank guarantee securing customer purchase investments and construction handover milestones.',
         keyPoints: [
           'Bank guarantee covers refund of principal capital and penal interest if project handover is delayed.',
           'Special loan package offering 0% interest and 24-month principal grace period for purchasers.',

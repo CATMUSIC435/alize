@@ -1,12 +1,9 @@
 'use client';
 
-import { Inter, Playfair_Display } from 'next/font/google';
 import Image from 'next/image';
 import type { NewsArticle } from '@/data/news';
 import { Link } from '@/libs/I18nNavigation';
-
-const playfair = Playfair_Display({ subsets: ['latin'], weight: ['400', '500', '600', '700'] });
-const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600', '700'] });
+import { inter, playfair } from '@/utils/Fonts';
 
 const clipPathPolygon =
   'polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px)';
@@ -88,7 +85,14 @@ export function NewsCard(props: { article: NewsArticle }) {
 
             <div className="flex items-center gap-1.5 text-[9px] font-bold tracking-[0.2em] text-[#8B7043] uppercase transition-transform duration-300 group-hover:translate-x-1 md:text-[10px]">
               <span>{props.article.readTime}</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
             </div>

@@ -64,7 +64,8 @@ export const FAQ_ITEMS: FaqItem[] = [
     ],
     translations: {
       en: {
-        question: 'Can foreign nationals and overseas Vietnamese purchase units at Alizé Residence?',
+        question:
+          'Can foreign nationals and overseas Vietnamese purchase units at Alizé Residence?',
         answer:
           'Yes. Under the amended Vietnamese Housing and Real Estate Laws, foreign nationals and overseas Vietnamese with valid entry visas are fully entitled to purchase and own condotel units via official sales contracts or long-term lease covenants, enjoying full rental dividends and capital appreciation equal to domestic investors.',
         keyPoints: [

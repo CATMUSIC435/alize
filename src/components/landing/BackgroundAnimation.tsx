@@ -6,8 +6,33 @@ import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { Env } from '@/libs/Env';
 import { useUIStore } from '@/store/useUIStore';
 
-function subscribeVideoEligibility(_callback: () => void) {
-  return () => {};
+function subscribeVideoEligibility(onStoreChange: () => void) {
+  return () => {
+    void onStoreChange;
+  };
+}
+
+function hasWebkitPresentationMode(
+  video: HTMLVideoElement,
+): video is HTMLVideoElement & { webkitSetPresentationMode: (mode: string) => void } {
+  return (
+    'webkitSetPresentationMode' in video && typeof video.webkitSetPresentationMode === 'function'
+  );
+}
+
+function hasWebkitExitFullscreen(
+  video: HTMLVideoElement,
+): video is HTMLVideoElement & { webkitExitFullscreen: () => void } {
+  return 'webkitExitFullscreen' in video && typeof video.webkitExitFullscreen === 'function';
+}
+
+async function safePlayVideo(video: HTMLVideoElement): Promise<boolean> {
+  try {
+    await video.play();
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function checkVideoEligibility(): boolean {
@@ -17,17 +42,21 @@ function checkVideoEligibility(): boolean {
   const ua = navigator.userAgent || '';
 
   // In-app browsers (specifically Zalo, Facebook, Instagram, Line, etc.) where inline video is hijacked to native fullscreen
-  const isRestrictedInApp = /zalo|fban|fbav|instagram|line|micromessenger|tiktok|bytedance/i.test(ua);
+  const isRestrictedInApp = /zalo|fban|fbav|instagram|line|micromessenger|tiktok|bytedance/iu.test(
+    ua,
+  );
   if (isRestrictedInApp) {
     return false;
   }
 
   // On iOS, check for in-app webview wrappers that lack standard browser tokens
-  const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isIOS =
+    /iPad|iPhone|iPod/u.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   if (isIOS) {
-    const isIOSChrome = /crios/i.test(ua);
-    const isIOSFirefox = /fxios/i.test(ua);
-    const isIOSSafari = /safari/i.test(ua) && /version/i.test(ua);
+    const isIOSChrome = /crios/iu.test(ua);
+    const isIOSFirefox = /fxios/iu.test(ua);
+    const isIOSSafari = /safari/iu.test(ua) && /version/iu.test(ua);
 
     if (!isIOSChrome && !isIOSFirefox && !isIOSSafari) {
       return false;
@@ -50,7 +79,11 @@ export function BackgroundAnimation() {
   const setIsIntroComplete = useUIStore((state) => state.setIsIntroComplete);
   const heroMode = useUIStore((state) => state.heroMode);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const canPlayVideo = useSyncExternalStore(subscribeVideoEligibility, getVideoSnapshot, getServerSnapshot);
+  const canPlayVideo = useSyncExternalStore(
+    subscribeVideoEligibility,
+    getVideoSnapshot,
+    getServerSnapshot,
+  );
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -64,62 +97,64 @@ export function BackgroundAnimation() {
 
   // Initialize video silently when eligible (Desktop, Chrome mobile, Safari mobile); strictly enforce inline playback
   useEffect(() => {
-    if (!canPlayVideo) return;
-
+    let cleanup: (() => void) | undefined;
     const video = videoRef.current;
-    if (!video) return;
 
-    video.muted = true;
-    video.defaultMuted = true;
-    video.playsInline = true;
-    video.setAttribute('playsinline', '');
-    video.setAttribute('webkit-playsinline', '');
-    video.setAttribute('muted', '');
+    if (canPlayVideo && video) {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      video.setAttribute('playsinline', '');
+      video.setAttribute('webkit-playsinline', '');
+      video.setAttribute('muted', '');
 
-    // WebKit iOS presentation mode enforcement (strictly prevent native fullscreen takeover)
-    const v = video as unknown as {
-      webkitSetPresentationMode?: (mode: string) => void;
-      webkitPresentationMode?: string;
-      webkitExitFullscreen?: () => void;
-    };
+      // WebKit iOS presentation mode enforcement (strictly prevent native fullscreen takeover)
+      if (hasWebkitPresentationMode(video)) {
+        video.webkitSetPresentationMode('inline');
+      }
 
-    if (typeof v.webkitSetPresentationMode === 'function') {
-      v.webkitSetPresentationMode('inline');
+      const enforceInline = (e?: Event) => {
+        if (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        if (hasWebkitExitFullscreen(video)) {
+          video.webkitExitFullscreen();
+        }
+        if (hasWebkitPresentationMode(video)) {
+          video.webkitSetPresentationMode('inline');
+        }
+      };
+
+      video.addEventListener('webkitbeginfullscreen', enforceInline);
+      video.addEventListener('webkitpresentationmodechanged', enforceInline);
+
+      const tryPlay = async () => {
+        if (video.paused && useUIStore.getState().heroMode === 'day') {
+          await safePlayVideo(video);
+        }
+      };
+
+      // Initial silent autoplay on mount; if mobile policy defers it, play on first gentle interaction
+      const initPlay = async () => {
+        const played = await safePlayVideo(video);
+        if (!played) {
+          window.addEventListener('touchstart', tryPlay, { once: true, passive: true });
+          window.addEventListener('scroll', tryPlay, { once: true, passive: true });
+        }
+      };
+      void initPlay();
+
+      cleanup = () => {
+        video.removeEventListener('webkitbeginfullscreen', enforceInline);
+        video.removeEventListener('webkitpresentationmodechanged', enforceInline);
+        window.removeEventListener('touchstart', tryPlay);
+        window.removeEventListener('scroll', tryPlay);
+      };
     }
 
-    const enforceInline = (e?: Event) => {
-      if (e) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-      if (typeof v.webkitExitFullscreen === 'function') {
-        v.webkitExitFullscreen();
-      }
-      if (typeof v.webkitSetPresentationMode === 'function') {
-        v.webkitSetPresentationMode('inline');
-      }
-    };
-
-    video.addEventListener('webkitbeginfullscreen', enforceInline);
-    video.addEventListener('webkitpresentationmodechanged', enforceInline);
-
-    const tryPlay = () => {
-      if (video.paused && useUIStore.getState().heroMode === 'day') {
-        video.play().catch(() => {});
-      }
-    };
-
-    // Initial silent autoplay on mount; if mobile policy defers it, play on first gentle interaction
-    video.play().catch(() => {
-      window.addEventListener('touchstart', tryPlay, { once: true, passive: true });
-      window.addEventListener('scroll', tryPlay, { once: true, passive: true });
-    });
-
     return () => {
-      video.removeEventListener('webkitbeginfullscreen', enforceInline);
-      video.removeEventListener('webkitpresentationmodechanged', enforceInline);
-      window.removeEventListener('touchstart', tryPlay);
-      window.removeEventListener('scroll', tryPlay);
+      cleanup?.();
     };
   }, [canPlayVideo]);
 
@@ -134,52 +169,66 @@ export function BackgroundAnimation() {
     };
     updateThreshold();
     window.addEventListener('resize', updateThreshold, { passive: true });
-    return () => window.removeEventListener('resize', updateThreshold);
+    return () => {
+      window.removeEventListener('resize', updateThreshold);
+    };
   }, []);
 
   // Pause video and hide background when scrolled past hero section to eliminate scroll lag
   useEffect(() => {
-    if (!canPlayVideo) return;
+    let unsubscribe: (() => void) | undefined;
 
-    const checkAndToggle = (latest: number) => {
-      const video = videoRef.current;
-      if (!video) return;
-
-      const isPastHero = latest > heroThresholdRef.current;
-      const isDay = useUIStore.getState().heroMode === 'day';
-
-      if (isPastHero || !isDay) {
-        if (!video.paused) {
-          video.pause();
+    if (canPlayVideo) {
+      const handleResume = async () => {
+        if (videoRef.current && useUIStore.getState().heroMode === 'day') {
+          videoRef.current.muted = true;
+          await safePlayVideo(videoRef.current);
         }
-      } else if (video.paused && isDay) {
+      };
+
+      const startPlayback = async (video: HTMLVideoElement) => {
         video.muted = true;
-        const playPromise = video.play();
-        if (playPromise !== undefined) {
-          playPromise.catch(() => {
-            const handleResume = () => {
-              if (videoRef.current && useUIStore.getState().heroMode === 'day') {
-                videoRef.current.muted = true;
-                videoRef.current.play().catch(() => {});
-              }
-            };
-            window.addEventListener('touchstart', handleResume, { once: true, passive: true });
-            window.addEventListener('scroll', handleResume, { once: true, passive: true });
-          });
+        const played = await safePlayVideo(video);
+        if (!played) {
+          window.addEventListener('touchstart', handleResume, { once: true, passive: true });
+          window.addEventListener('scroll', handleResume, { once: true, passive: true });
         }
-      }
+      };
+
+      const checkAndToggle = (latest: number) => {
+        const video = videoRef.current;
+        if (!video) {
+          return;
+        }
+
+        const isPastHero = latest > heroThresholdRef.current;
+        const isDay = useUIStore.getState().heroMode === 'day';
+
+        if (isPastHero || !isDay) {
+          if (!video.paused) {
+            video.pause();
+          }
+        } else if (video.paused && isDay) {
+          void startPlayback(video);
+        }
+      };
+
+      // Check immediately on mount or when heroMode changes
+      checkAndToggle(scrollY.get());
+      unsubscribe = scrollY.on('change', checkAndToggle);
+    }
+
+    return () => {
+      unsubscribe?.();
     };
-
-    // Check immediately on mount or when heroMode changes
-    checkAndToggle(scrollY.get());
-
-    return scrollY.on('change', checkAndToggle);
   }, [scrollY, canPlayVideo, heroMode]);
 
   // Direct numeric range transforms to avoid layout queries during scroll
   const y = useTransform(scrollY, [0, 1000], ['0%', '-15%']);
   const scaleOnScroll = useTransform(scrollY, [0, 1000], [1, 1.4]);
   const backgroundOpacity = useTransform(scrollY, [1400, 2200], [1, 0]);
+  // Release fixed full-viewport GPU compositor layer once completely faded out
+  const backgroundVisibility = useTransform(scrollY, (v) => (v > 2300 ? 'hidden' : 'visible'));
 
   return (
     <>
@@ -189,6 +238,7 @@ export function BackgroundAnimation() {
         style={{
           y,
           opacity: backgroundOpacity,
+          visibility: backgroundVisibility,
           willChange: 'transform, opacity',
         }}
       >
@@ -212,7 +262,7 @@ export function BackgroundAnimation() {
                 fill
                 priority
                 sizes="100vw"
-                className="pointer-events-none block h-full w-full select-none object-cover object-center brightness-[1.05] contrast-[1.02]"
+                className="pointer-events-none block h-full w-full object-cover object-center brightness-[1.05] contrast-[1.02] select-none"
               />
               {canPlayVideo && (
                 <video
@@ -244,7 +294,7 @@ export function BackgroundAnimation() {
                     objectFit: 'cover',
                     pointerEvents: 'none',
                   }}
-                  className="pointer-events-none absolute inset-0 block h-full w-full max-h-full max-w-full select-none object-cover object-center brightness-[1.05] contrast-[1.02]"
+                  className="pointer-events-none absolute inset-0 block h-full max-h-full w-full max-w-full object-cover object-center brightness-[1.05] contrast-[1.02] select-none"
                 />
               )}
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/30 md:from-black/40 md:to-black/20" />
@@ -287,7 +337,7 @@ export function BackgroundAnimation() {
                 opacity: [0, 1, 1, 0],
               }}
               transition={{
-                duration: 4.0,
+                duration: 4,
                 times: [0, 0.22, 0.42, 0.88],
                 ease: ['easeOut', 'linear', [0.32, 0.05, 0.15, 1]],
                 delay: 0.08,
@@ -304,19 +354,47 @@ export function BackgroundAnimation() {
 
               {/* Top Left Chamfer */}
               <svg width="24" height="24" className="absolute top-0 left-0" overflow="visible">
-                <line x1="0" y1="24" x2="24" y2="0" stroke="rgba(255, 255, 255, 0.15)" strokeWidth="1" />
+                <line
+                  x1="0"
+                  y1="24"
+                  x2="24"
+                  y2="0"
+                  stroke="rgba(255, 255, 255, 0.15)"
+                  strokeWidth="1"
+                />
               </svg>
               {/* Top Right Chamfer */}
               <svg width="24" height="24" className="absolute top-0 right-0" overflow="visible">
-                <line x1="0" y1="0" x2="24" y2="24" stroke="rgba(255, 255, 255, 0.15)" strokeWidth="1" />
+                <line
+                  x1="0"
+                  y1="0"
+                  x2="24"
+                  y2="24"
+                  stroke="rgba(255, 255, 255, 0.15)"
+                  strokeWidth="1"
+                />
               </svg>
               {/* Bottom Right Chamfer */}
               <svg width="24" height="24" className="absolute right-0 bottom-0" overflow="visible">
-                <line x1="0" y1="24" x2="24" y2="0" stroke="rgba(255, 255, 255, 0.15)" strokeWidth="1" />
+                <line
+                  x1="0"
+                  y1="24"
+                  x2="24"
+                  y2="0"
+                  stroke="rgba(255, 255, 255, 0.15)"
+                  strokeWidth="1"
+                />
               </svg>
               {/* Bottom Left Chamfer */}
               <svg width="24" height="24" className="absolute bottom-0 left-0" overflow="visible">
-                <line x1="0" y1="0" x2="24" y2="24" stroke="rgba(255, 255, 255, 0.15)" strokeWidth="1" />
+                <line
+                  x1="0"
+                  y1="0"
+                  x2="24"
+                  y2="24"
+                  stroke="rgba(255, 255, 255, 0.15)"
+                  strokeWidth="1"
+                />
               </svg>
             </motion.div>
 
@@ -329,7 +407,7 @@ export function BackgroundAnimation() {
                 y: [14, 0, 0, -14],
               }}
               transition={{
-                duration: 4.0,
+                duration: 4,
                 times: [0, 0.22, 0.42, 0.88],
                 ease: ['easeOut', 'linear', [0.32, 0.05, 0.15, 1]],
                 delay: 0.08,
@@ -359,7 +437,7 @@ export function BackgroundAnimation() {
                     priority
                     loading="eager"
                     style={{ width: 'auto' }}
-                    className="h-20 max-h-20 w-auto max-w-[130px] object-contain brightness-0 invert drop-shadow-[0_6px_20px_rgba(255,255,255,0.3)] sm:h-24 sm:max-h-24 sm:max-w-[150px] md:h-28 md:max-h-28 md:max-w-[190px] lg:h-36 lg:max-h-36 lg:max-w-[230px] xl:h-40 xl:max-h-40 xl:max-w-[260px]"
+                    className="h-20 max-h-20 w-auto max-w-[130px] object-contain brightness-0 drop-shadow-[0_6px_20px_rgba(255,255,255,0.3)] invert sm:h-24 sm:max-h-24 sm:max-w-[150px] md:h-28 md:max-h-28 md:max-w-[190px] lg:h-36 lg:max-h-36 lg:max-w-[230px] xl:h-40 xl:max-h-40 xl:max-w-[260px]"
                   />
                 </div>
 
@@ -399,13 +477,9 @@ export function BackgroundAnimation() {
                     opacity: [1, 1, 1, 0],
                   }}
                   transition={{
-                    duration: 4.0,
-                    times: [0, 0.26, 0.40, 1],
-                    ease: [
-                      [0.22, 1, 0.36, 1],
-                      'linear',
-                      [0.32, 0.05, 0.15, 1],
-                    ],
+                    duration: 4,
+                    times: [0, 0.26, 0.4, 1],
+                    ease: [[0.22, 1, 0.36, 1], 'linear', [0.32, 0.05, 0.15, 1]],
                     delay: 0.05,
                   }}
                   onAnimationComplete={() => {
@@ -419,18 +493,18 @@ export function BackgroundAnimation() {
                   <motion.div
                     animate={{ opacity: [1, 1, 0, 0] }}
                     transition={{
-                      duration: 4.0,
-                      times: [0, 0.40, 0.72, 1],
+                      duration: 4,
+                      times: [0, 0.4, 0.72, 1],
                       ease: ['linear', 'easeInOut', 'linear'],
                       delay: 0.05,
                     }}
                     className="pointer-events-none absolute inset-0"
                   >
-                    <div className="pointer-events-none absolute -inset-[12px] bottom-0 rounded-t-[187px] border border-white/45 border-b-0" />
-                    <div className="pointer-events-none absolute -inset-[28px] bottom-0 rounded-t-[203px] border border-white/35 border-b-0" />
-                    <div className="pointer-events-none absolute -inset-[48px] bottom-0 rounded-t-[223px] border border-white/25 border-b-0" />
-                    <div className="pointer-events-none absolute -inset-[72px] bottom-0 rounded-t-[247px] border border-white/15 border-b-0" />
-                    <div className="pointer-events-none absolute -inset-[100px] bottom-0 rounded-t-[275px] border border-white/10 border-b-0" />
+                    <div className="pointer-events-none absolute -inset-[12px] bottom-0 rounded-t-[187px] border border-b-0 border-white/45" />
+                    <div className="pointer-events-none absolute -inset-[28px] bottom-0 rounded-t-[203px] border border-b-0 border-white/35" />
+                    <div className="pointer-events-none absolute -inset-[48px] bottom-0 rounded-t-[223px] border border-b-0 border-white/25" />
+                    <div className="pointer-events-none absolute -inset-[72px] bottom-0 rounded-t-[247px] border border-b-0 border-white/15" />
+                    <div className="pointer-events-none absolute -inset-[100px] bottom-0 rounded-t-[275px] border border-b-0 border-white/10" />
                   </motion.div>
                 </motion.div>
               </div>

@@ -33,14 +33,22 @@ export function UnitDetailModal(props: UnitDetailModalProps) {
   const [viewMode, setViewMode] = useState<'3d' | '2d'>('3d');
 
   useEffect(() => {
-    if (!props.unit) return;
+    let cleanup: (() => void) | undefined;
 
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') props.onClose();
-    };
+    if (props.unit) {
+      const handleKeyDown = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') {
+          props.onClose();
+        }
+      };
 
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+      window.addEventListener('keydown', handleKeyDown);
+      cleanup = () => {
+        window.removeEventListener('keydown', handleKeyDown);
+      };
+    }
+
+    return cleanup;
   }, [props]);
 
   return (
@@ -52,7 +60,7 @@ export function UnitDetailModal(props: UnitDetailModalProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-[99999] flex items-center justify-center bg-[#151926]/90 p-4 backdrop-blur-xl md:p-8 select-none"
+          className="fixed inset-0 z-[99999] flex items-center justify-center bg-[#151926]/90 p-4 backdrop-blur-xl select-none md:p-8"
           onClick={props.onClose}
         >
           <motion.div
@@ -60,7 +68,9 @@ export function UnitDetailModal(props: UnitDetailModalProps) {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.95, opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            onClick={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              e.stopPropagation();
+            }}
             style={{ clipPath: framePolygon }}
             className="relative flex max-h-[90vh] w-full max-w-5xl flex-col overflow-y-auto border border-[#8B7043]/40 bg-[#151926] text-white shadow-2xl"
           >
@@ -70,7 +80,9 @@ export function UnitDetailModal(props: UnitDetailModalProps) {
                 <span className="rounded-full border border-[#E0AC87]/40 bg-[#E0AC87]/10 px-3 py-1 text-[9px] font-bold tracking-[0.2em] text-[#E0AC87] uppercase">
                   {props.unit.code}
                 </span>
-                <span className={`text-base font-normal uppercase sm:text-xl ${playfair.className}`}>
+                <span
+                  className={`text-base font-normal uppercase sm:text-xl ${playfair.className}`}
+                >
                   {props.unit.name}
                 </span>
               </div>
@@ -81,7 +93,14 @@ export function UnitDetailModal(props: UnitDetailModalProps) {
                 onClick={props.onClose}
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 transition-all hover:rotate-90 hover:border-[#E0AC87] hover:bg-white/10"
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
                   <line x1="18" y1="6" x2="6" y2="18" />
                   <line x1="6" y1="6" x2="18" y2="18" />
                 </svg>
@@ -89,18 +108,22 @@ export function UnitDetailModal(props: UnitDetailModalProps) {
             </div>
 
             {/* Modal Body: 2 Columns */}
-            <div className="grid grid-cols-1 gap-8 p-6 lg:grid-cols-12 md:p-8">
+            <div className="grid grid-cols-1 gap-8 p-6 md:p-8 lg:grid-cols-12">
               {/* Left Column: Visual Plan (2D CAD vs 3D Perspective toggle) */}
               <div className="flex flex-col lg:col-span-7">
                 {/* 2D / 3D Toggle */}
                 <div className="mb-4 flex items-center justify-between">
-                  <span className={`text-[10px] font-bold tracking-[0.2em] text-[#E0AC87] uppercase ${inter.className}`}>
+                  <span
+                    className={`text-[10px] font-bold tracking-[0.2em] text-[#E0AC87] uppercase ${inter.className}`}
+                  >
                     {viewMode === '3d' ? t('view_mode_3d_label') : t('view_mode_2d_label')}
                   </span>
                   <div className="flex rounded-full border border-white/20 bg-white/5 p-1">
                     <button
                       type="button"
-                      onClick={() => setViewMode('3d')}
+                      onClick={() => {
+                        setViewMode('3d');
+                      }}
                       className={`rounded-full px-3 py-1 text-[9px] font-bold tracking-widest uppercase transition-all ${
                         viewMode === '3d'
                           ? 'bg-[#E0AC87] text-[#151926]'
@@ -111,7 +134,9 @@ export function UnitDetailModal(props: UnitDetailModalProps) {
                     </button>
                     <button
                       type="button"
-                      onClick={() => setViewMode('2d')}
+                      onClick={() => {
+                        setViewMode('2d');
+                      }}
                       className={`rounded-full px-3 py-1 text-[9px] font-bold tracking-widest uppercase transition-all ${
                         viewMode === '2d'
                           ? 'bg-[#E0AC87] text-[#151926]'
@@ -141,14 +166,18 @@ export function UnitDetailModal(props: UnitDetailModalProps) {
               {/* Right Column: Key Technical Specs & Features */}
               <div className="flex flex-col justify-between lg:col-span-5">
                 <div>
-                  <p className={`text-xs leading-relaxed text-white/75 md:text-sm ${inter.className}`}>
+                  <p
+                    className={`text-xs leading-relaxed text-white/75 md:text-sm ${inter.className}`}
+                  >
                     {props.unit.description}
                   </p>
 
                   {/* Specs Grid */}
                   <div className="mt-6 grid grid-cols-2 gap-3 border-y border-white/10 py-5">
                     <div>
-                      <span className={`block text-[9px] tracking-widest text-white/50 uppercase ${inter.className}`}>
+                      <span
+                        className={`block text-[9px] tracking-widest text-white/50 uppercase ${inter.className}`}
+                      >
                         {t('spec_gross_area')}
                       </span>
                       <span className={`text-lg font-light text-white ${playfair.className}`}>
@@ -156,7 +185,9 @@ export function UnitDetailModal(props: UnitDetailModalProps) {
                       </span>
                     </div>
                     <div>
-                      <span className={`block text-[9px] tracking-widest text-white/50 uppercase ${inter.className}`}>
+                      <span
+                        className={`block text-[9px] tracking-widest text-white/50 uppercase ${inter.className}`}
+                      >
                         {t('spec_net_area')}
                       </span>
                       <span className={`text-lg font-light text-white ${playfair.className}`}>
@@ -164,7 +195,9 @@ export function UnitDetailModal(props: UnitDetailModalProps) {
                       </span>
                     </div>
                     <div>
-                      <span className={`block text-[9px] tracking-widest text-white/50 uppercase ${inter.className}`}>
+                      <span
+                        className={`block text-[9px] tracking-widest text-white/50 uppercase ${inter.className}`}
+                      >
                         {t('spec_balcony_area')}
                       </span>
                       <span className={`text-lg font-light text-[#E0AC87] ${playfair.className}`}>
@@ -172,7 +205,9 @@ export function UnitDetailModal(props: UnitDetailModalProps) {
                       </span>
                     </div>
                     <div>
-                      <span className={`block text-[9px] tracking-widest text-white/50 uppercase ${inter.className}`}>
+                      <span
+                        className={`block text-[9px] tracking-widest text-white/50 uppercase ${inter.className}`}
+                      >
                         {t('spec_ceiling')}
                       </span>
                       <span className={`text-lg font-light text-white ${playfair.className}`}>
@@ -183,7 +218,9 @@ export function UnitDetailModal(props: UnitDetailModalProps) {
 
                   {/* Feature Bullets */}
                   <div className="mt-6">
-                    <span className={`block text-[9px] font-bold tracking-[0.2em] text-[#E0AC87] uppercase ${inter.className}`}>
+                    <span
+                      className={`block text-[9px] font-bold tracking-[0.2em] text-[#E0AC87] uppercase ${inter.className}`}
+                    >
                       {t('spec_handover_standard')}
                     </span>
                     <ul className="mt-3 space-y-2">

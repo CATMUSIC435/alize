@@ -7,8 +7,10 @@ import { routing } from '@/libs/I18nRouting';
 import { useUIStore } from '@/store/useUIStore';
 
 const isHomePage = (path: string | null) => {
-  if (!path || path === '/') return true;
-  const cleanPath = path.replace(/\/+$/, '');
+  if (!path || path === '/') {
+    return true;
+  }
+  const cleanPath = path.replace(/\/+$/u, '');
   return routing.locales.some((loc) => cleanPath === `/${loc}`);
 };
 
@@ -22,10 +24,8 @@ export function SmoothScroll(props: { children: React.ReactNode }) {
 
   // Only skip intro if on non-home pages
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      if (!isHome) {
-        setIsIntroComplete(true);
-      }
+    if (typeof window !== 'undefined' && !isHome) {
+      setIsIntroComplete(true);
     }
   }, [isHome, setIsIntroComplete]);
 
@@ -40,19 +40,20 @@ export function SmoothScroll(props: { children: React.ReactNode }) {
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
-      wheelMultiplier: 1.0,
-      touchMultiplier: 1.0,
+      wheelMultiplier: 1,
+      touchMultiplier: 1,
       syncTouch: false,
       autoRaf: true,
     });
 
     lenisRef.current = lenis;
     if (typeof window !== 'undefined') {
-      (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
+      Reflect.set(window, '__lenis', lenis);
     }
 
     // Only lock scroll initially if on home page AND intro is not yet completed
-    const currentIsHome = isHomePage(typeof window !== 'undefined' ? window.location.pathname : pathname);
+    const currentIsHome =
+      typeof window === 'undefined' ? isHome : isHomePage(window.location.pathname);
     if (currentIsHome && !useUIStore.getState().isIntroComplete) {
       lenis.stop();
       document.documentElement.style.overflow = 'hidden';
@@ -70,7 +71,7 @@ export function SmoothScroll(props: { children: React.ReactNode }) {
     return () => {
       clearTimeout(resizeTimer);
       if (typeof window !== 'undefined') {
-        delete (window as unknown as { __lenis?: Lenis }).__lenis;
+        Reflect.deleteProperty(window, '__lenis');
       }
       document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
@@ -81,7 +82,9 @@ export function SmoothScroll(props: { children: React.ReactNode }) {
 
   // Sync scroll lock with home intro state
   useEffect(() => {
-    if (!lenisRef.current) return;
+    if (!lenisRef.current) {
+      return;
+    }
 
     if (!isHome || isIntroComplete) {
       document.documentElement.style.overflow = '';

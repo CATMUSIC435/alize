@@ -1,14 +1,23 @@
 import type { MetadataRoute } from 'next';
-import { APARTMENTS_DATA } from '@/data/apartments';
-import { NEWS_ARTICLES } from '@/data/news';
 import { routing } from '@/libs/I18nRouting';
+import { getWpApartments, getWpNewsArticles } from '@/libs/wordpress/api';
 import { getBaseUrl, getI18nPath } from '@/utils/Helpers';
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = getBaseUrl();
+export const revalidate = 3600;
 
-  const staticRoutes: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
-    { path: '', priority: 1.0, changeFrequency: 'daily' },
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const baseUrl = getBaseUrl();
+  const [apartments, newsArticles] = await Promise.all([
+    getWpApartments(),
+    getWpNewsArticles('vi'),
+  ]);
+
+  const staticRoutes: {
+    path: string;
+    priority: number;
+    changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'];
+  }[] = [
+    { path: '', priority: 1, changeFrequency: 'daily' },
     { path: '/apartments', priority: 0.9, changeFrequency: 'daily' },
     { path: '/floorplans', priority: 0.9, changeFrequency: 'daily' },
     { path: '/gallery', priority: 0.85, changeFrequency: 'daily' },
@@ -45,13 +54,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: formatUrl(route.path, locale),
       lastModified: new Date(),
       changeFrequency: route.changeFrequency,
-      priority: locale === routing.defaultLocale ? route.priority : Number((route.priority * 0.95).toFixed(2)),
+      priority:
+        locale === routing.defaultLocale
+          ? route.priority
+          : Number((route.priority * 0.95).toFixed(2)),
       alternates: createAlternates(route.path),
     })),
   );
 
   // Apartment detail entries for all locales
-  const apartmentEntries: MetadataRoute.Sitemap = APARTMENTS_DATA.flatMap((apt) => {
+  const apartmentEntries: MetadataRoute.Sitemap = apartments.flatMap((apt) => {
     const routePath = `/apartments/${apt.id}`;
     return routing.locales.map((locale) => ({
       url: `${baseUrl}${getI18nPath(routePath, locale)}`,
@@ -63,7 +75,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
 
   // News article entries for all locales
-  const newsEntries: MetadataRoute.Sitemap = NEWS_ARTICLES.flatMap((article) => {
+  const newsEntries: MetadataRoute.Sitemap = newsArticles.flatMap((article) => {
     const routePath = `/news/${article.slug}`;
     return routing.locales.map((locale) => ({
       url: `${baseUrl}${getI18nPath(routePath, locale)}`,

@@ -10,11 +10,13 @@ export function NewsSidebar(props: { category?: string; articleTitle?: string })
   const t = useTranslations('Index');
   const tRoot = useTranslations('RootLayout');
 
-  const formattedTitle = props.articleTitle
-    ? props.articleTitle.length > 24
-      ? `${props.articleTitle.slice(0, 24).trim()}...`
-      : props.articleTitle
-    : null;
+  let formattedTitle: string | null = null;
+  if (props.articleTitle) {
+    formattedTitle =
+      props.articleTitle.length > 24
+        ? `${props.articleTitle.slice(0, 24).trim()}...`
+        : props.articleTitle;
+  }
 
   return (
     <div className="fixed bottom-8 left-4 z-40 hidden w-8 justify-center mix-blend-difference md:bottom-12 md:left-12 md:flex">

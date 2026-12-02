@@ -2,15 +2,12 @@
 
 import { AnimatePresence, motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
-import { Inter, Playfair_Display } from 'next/font/google';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import type { NewsArticle } from '@/data/news';
 import { Link } from '@/libs/I18nNavigation';
+import { inter, playfair } from '@/utils/Fonts';
 import { NewsCard } from './NewsCard';
-
-const inter = Inter({ subsets: ['latin'], weight: ['400', '600', '700'] });
-const playfair = Playfair_Display({ subsets: ['latin'], weight: ['400', '500', '600', '700'] });
 
 const clipPathPolygon =
   'polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px)';
@@ -80,7 +77,9 @@ export function NewsList(props: { articles: NewsArticle[]; featuredArticleId?: s
   if (sortBy === 'OLDEST') {
     filteredAndSorted.reverse();
   } else if (sortBy === 'READ_TIME') {
-    filteredAndSorted.sort((a, b) => parseInt(a.readTime, 10) - parseInt(b.readTime, 10));
+    filteredAndSorted.sort(
+      (a, b) => Number.parseInt(a.readTime, 10) - Number.parseInt(b.readTime, 10),
+    );
   }
 
   const toggleDropdown = (dropdown: 'category' | 'sort') => {
@@ -250,7 +249,7 @@ export function NewsList(props: { articles: NewsArticle[]; featuredArticleId?: s
                     setSearchQuery(e.target.value);
                   }}
                   placeholder={tNews('search_placeholder')}
-                  className="w-32 bg-transparent text-[10px] tracking-[0.15em] text-[#151926] placeholder-[#151926]/40 uppercase transition-all duration-300 focus:w-44 focus:outline-none md:text-xs"
+                  className="w-32 bg-transparent text-[10px] tracking-[0.15em] text-[#151926] uppercase placeholder-[#151926]/40 transition-all duration-300 focus:w-44 focus:outline-none md:text-xs"
                 />
               </div>
             </div>
@@ -303,9 +302,7 @@ export function NewsList(props: { articles: NewsArticle[]; featuredArticleId?: s
                   >
                     {tNews('promo_title')}
                   </h4>
-                  <p
-                    className={`mb-8 text-xs leading-relaxed text-white/80 ${inter.className}`}
-                  >
+                  <p className={`mb-8 text-xs leading-relaxed text-white/80 ${inter.className}`}>
                     {tNews('promo_desc')}
                   </p>
                   <Link
@@ -313,7 +310,14 @@ export function NewsList(props: { articles: NewsArticle[]; featuredArticleId?: s
                     className={`inline-flex items-center gap-3 text-[10px] font-bold tracking-[0.2em] text-[#E0AC87] uppercase transition-colors hover:text-white ${inter.className}`}
                   >
                     <span>{tNews('promo_explore')}</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    >
                       <path d="M5 12h14M12 5l7 7-7 7" />
                     </svg>
                   </Link>
@@ -323,7 +327,9 @@ export function NewsList(props: { articles: NewsArticle[]; featuredArticleId?: s
           </div>
         ) : (
           <div className="flex flex-col items-center justify-center py-24 text-center">
-            <p className={`text-sm tracking-[0.2em] text-[#151926]/50 uppercase ${inter.className}`}>
+            <p
+              className={`text-sm tracking-[0.2em] text-[#151926]/50 uppercase ${inter.className}`}
+            >
               {tNews('no_articles')}
             </p>
             <button

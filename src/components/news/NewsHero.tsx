@@ -2,13 +2,10 @@
 
 import { motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
-import { Inter, Playfair_Display } from 'next/font/google';
 import Image from 'next/image';
 import type { NewsArticle } from '@/data/news';
 import { Link } from '@/libs/I18nNavigation';
-
-const playfair = Playfair_Display({ subsets: ['latin'], weight: ['400', '500', '600', '700'] });
-const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600', '700'] });
+import { inter, playfair } from '@/utils/Fonts';
 
 const clipPathPolygon =
   'polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px)';
@@ -36,7 +33,6 @@ export function NewsHero(props: { totalArticles?: number; featuredArticle?: News
 
   return (
     <section className="relative w-full overflow-hidden bg-transparent pt-[18vh] pb-[6vh] md:pt-[20vh] md:pb-[8vh]">
-
       <motion.div
         variants={containerVariants}
         initial="hidden"
@@ -52,7 +48,7 @@ export function NewsHero(props: { totalArticles?: number; featuredArticle?: News
               ALIZÉ {tNews('editorial_journal')}
             </span>
             <h1
-              className={`whitespace-nowrap text-[9vw] leading-[0.85] text-[#151926] uppercase sm:text-[10vw] md:text-[100px] xl:text-[120px] ${playfair.className}`}
+              className={`text-[9vw] leading-[0.85] whitespace-nowrap text-[#151926] uppercase sm:text-[10vw] md:text-[100px] xl:text-[120px] ${playfair.className}`}
               style={{ transform: 'scaleY(1.3)', transformOrigin: 'bottom left' }}
             >
               {t('news')}
@@ -94,10 +90,7 @@ export function NewsHero(props: { totalArticles?: number; featuredArticle?: News
               className="group relative block w-full cursor-pointer drop-shadow-xl filter transition-all duration-500 hover:drop-shadow-2xl"
             >
               {/* Dual-layer chamfered container */}
-              <div
-                className="relative bg-[#D6D3C8] p-[1px]"
-                style={{ clipPath: clipPathPolygon }}
-              >
+              <div className="relative bg-[#D6D3C8] p-[1px]" style={{ clipPath: clipPathPolygon }}>
                 <div
                   className="relative flex flex-col items-center justify-between gap-8 bg-[#FBF9F5] p-6 transition-colors duration-500 group-hover:bg-[#FFFFFF] sm:p-8 lg:flex-row lg:gap-12 lg:p-12"
                   style={{ clipPath: clipPathPolygon }}
@@ -179,7 +172,9 @@ export function NewsHero(props: { totalArticles?: number; featuredArticle?: News
                           />
                         </div>
                         <div>
-                          <h4 className={`text-[10px] font-bold tracking-[0.15em] text-[#151926] uppercase md:text-xs ${inter.className}`}>
+                          <h4
+                            className={`text-[10px] font-bold tracking-[0.15em] text-[#151926] uppercase md:text-xs ${inter.className}`}
+                          >
                             {props.featuredArticle.author.name}
                           </h4>
                           <p className={`text-[9px] text-[#151926]/60 ${inter.className}`}>

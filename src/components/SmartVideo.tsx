@@ -5,12 +5,21 @@ import { useEffect, useRef, useSyncExternalStore } from 'react';
 
 const MEDIA_QUERY = '(min-width: 768px)';
 
-function subscribe(callback: () => void) {
+function subscribe(onStoreChange: () => void) {
   const mediaQuery = window.matchMedia(MEDIA_QUERY);
-  mediaQuery.addEventListener('change', callback);
+  mediaQuery.addEventListener('change', onStoreChange);
   return () => {
-    mediaQuery.removeEventListener('change', callback);
+    mediaQuery.removeEventListener('change', onStoreChange);
   };
+}
+
+async function safePlay(video: HTMLVideoElement) {
+  try {
+    await video.play();
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function getSnapshot() {
@@ -54,27 +63,26 @@ export function SmartVideo(
       video.defaultMuted = true;
     }
 
-    const tryPlay = () => {
-      if (props.autoPlay !== false) {
-        const promise = video.play();
-        if (promise !== undefined) {
-          promise.catch(() => {
-            const handleInteraction = () => {
-              if (videoRef.current) {
-                videoRef.current.muted = true;
-                videoRef.current.play().catch(() => {});
-              }
-            };
-            window.addEventListener('touchstart', handleInteraction, { once: true, passive: true });
-            window.addEventListener('click', handleInteraction, { once: true, passive: true });
-            window.addEventListener('scroll', handleInteraction, { once: true, passive: true });
-          });
-        }
+    const tryPlay = async () => {
+      if (props.autoPlay === false) {
+        return;
+      }
+      const played = await safePlay(video);
+      if (!played) {
+        const handleInteraction = () => {
+          if (videoRef.current) {
+            videoRef.current.muted = true;
+            void safePlay(videoRef.current);
+          }
+        };
+        window.addEventListener('touchstart', handleInteraction, { once: true, passive: true });
+        window.addEventListener('click', handleInteraction, { once: true, passive: true });
+        window.addEventListener('scroll', handleInteraction, { once: true, passive: true });
       }
     };
 
     if (isInView && !document.hidden) {
-      tryPlay();
+      void tryPlay();
     } else {
       video.pause();
     }
@@ -83,23 +91,27 @@ export function SmartVideo(
   // Pause when browser tab is inactive to preserve CPU/GPU
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !shouldLoad) return;
+    let cleanup: (() => void) | undefined;
 
-    const handleVisibilityChange = () => {
-      if (document.hidden) {
-        video.pause();
-      } else if (isInView && props.autoPlay !== false) {
-        if (props.muted !== false) {
-          video.muted = true;
+    if (video && shouldLoad) {
+      const handleVisibilityChange = () => {
+        if (document.hidden) {
+          video.pause();
+        } else if (isInView && props.autoPlay !== false) {
+          if (props.muted !== false) {
+            video.muted = true;
+          }
+          void safePlay(video);
         }
-        video.play().catch(() => {});
-      }
-    };
+      };
 
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-    return () => {
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
-    };
+      document.addEventListener('visibilitychange', handleVisibilityChange);
+      cleanup = () => {
+        document.removeEventListener('visibilitychange', handleVisibilityChange);
+      };
+    }
+
+    return cleanup;
   }, [shouldLoad, isInView, props.autoPlay, props.muted]);
 
   // Default to desktop-only to avoid downloading heavy videos on mobile viewports

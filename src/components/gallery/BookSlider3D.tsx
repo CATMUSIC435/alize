@@ -25,10 +25,13 @@ const turningCurveStrength = 0.12;
 const PAGE_TURN_DURATION = 850; // ms per realistic page flip
 
 /**
- * Smooth cubic ease-in-out interpolation
+ * Smooth cubic ease-in-out interpolation.
+ *
+ * @param t Normalized progress value between 0 and 1.
+ * @returns The eased interpolation value.
  */
 function easeInOutCubic(t: number): number {
-  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  return t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
 }
 
 type PageData = {
@@ -41,10 +44,12 @@ type PageData = {
   isBackCover?: boolean;
 };
 
-
-
 /**
- * Creates high-resolution procedural canvas textures for leather embossed book covers
+ * Create high-resolution procedural canvas textures for leather embossed book covers.
+ *
+ * @param isFront Whether to render the front cover instead of the back cover.
+ * @param subtitle Optional subtitle text displayed on the back cover.
+ * @returns A procedural canvas texture for the book cover.
  */
 function createCoverCanvasTexture(isFront: boolean, subtitle?: string): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
@@ -66,7 +71,7 @@ function createCoverCanvasTexture(isFront: boolean, subtitle?: string): THREE.Ca
 
   // Subtle linen texture specks
   ctx.fillStyle = 'rgba(224, 172, 135, 0.04)';
-  for (let i = 0; i < 4000; i++) {
+  for (let i = 0; i < 4000; i += 1) {
     const x = Math.random() * 1200;
     const y = Math.random() * 1662;
     ctx.fillRect(x, y, 2, 2);
@@ -92,11 +97,11 @@ function createCoverCanvasTexture(isFront: boolean, subtitle?: string): THREE.Ca
     [1150, 1612],
   ] as const;
   ctx.fillStyle = '#8B7043';
-  corners.forEach(([cx, cy]) => {
+  for (const [cx, cy] of corners) {
     ctx.beginPath();
     ctx.arc(cx, cy, 6, 0, Math.PI * 2);
     ctx.fill();
-  });
+  }
 
   if (isFront) {
     ctx.textAlign = 'center';
@@ -188,6 +193,149 @@ type SkinnedPageRecord = {
   currentRot: number;
 };
 
+function hasWebGLSupport(canvas: HTMLCanvasElement): boolean {
+  try {
+    const gl =
+      canvas.getContext('webgl2', {
+        alpha: true,
+        antialias: true,
+      }) ??
+      canvas.getContext('webgl', {
+        alpha: true,
+        antialias: true,
+      });
+    return gl !== null;
+  } catch {
+    return false;
+  }
+}
+
+function createSharedPageGeometry(): THREE.BoxGeometry {
+  const pageGeometry = new THREE.BoxGeometry(PAGE_WIDTH, PAGE_HEIGHT, PAGE_DEPTH, PAGE_SEGMENTS, 2);
+  pageGeometry.translate(PAGE_WIDTH / 2, 0, 0);
+
+  const pos = pageGeometry.attributes.position;
+  if (pos) {
+    const v = new THREE.Vector3();
+    const sIndices: number[] = [];
+    const sWeights: number[] = [];
+
+    for (let i = 0; i < pos.count; i += 1) {
+      v.fromBufferAttribute(pos, i);
+      const sIndex = Math.min(PAGE_SEGMENTS - 1, Math.max(0, Math.floor(v.x / SEGMENT_WIDTH)));
+      let sWeight = (v.x % SEGMENT_WIDTH) / SEGMENT_WIDTH;
+      if (sIndex === PAGE_SEGMENTS - 1 && v.x >= PAGE_WIDTH - 0.0001) {
+        sWeight = 1;
+      }
+      sIndices.push(sIndex, Math.min(PAGE_SEGMENTS, sIndex + 1), 0, 0);
+      sWeights.push(1 - sWeight, sWeight, 0, 0);
+    }
+
+    pageGeometry.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(sIndices, 4));
+    pageGeometry.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sWeights, 4));
+  }
+
+  return pageGeometry;
+}
+
+function createPageBones(): THREE.Bone[] {
+  const bones: THREE.Bone[] = [];
+  for (let b = 0; b <= PAGE_SEGMENTS; b += 1) {
+    const bone = new THREE.Bone();
+    bones.push(bone);
+    bone.position.x = b === 0 ? 0 : SEGMENT_WIDTH;
+    if (b > 0) {
+      const prev = bones[b - 1];
+      if (prev) {
+        prev.add(bone);
+      }
+    }
+  }
+  return bones;
+}
+
+function updatePageRecord(options: {
+  rec: SkinnedPageRecord;
+  currentDelayed: number;
+  hoveredPageIndex: number | null;
+  isBookClosed: boolean;
+}): void {
+  const { rec, currentDelayed, hoveredPageIndex, isBookClosed } = options;
+  const isOpened = currentDelayed > rec.number;
+
+  if (rec.lastOpened !== isOpened) {
+    rec.turnedAt = performance.now();
+    rec.startRot = rec.currentRot;
+    rec.targetRot = isOpened ? -Math.PI / 2 : Math.PI / 2;
+    rec.lastOpened = isOpened;
+  }
+
+  // Emissive hover highlight
+  const targetEmissive = hoveredPageIndex === rec.number ? 0.18 : 0;
+  if (Array.isArray(rec.skinnedMesh.material)) {
+    const matFront = rec.skinnedMesh.material.at(4);
+    const matBack = rec.skinnedMesh.material.at(5);
+    if (
+      matFront instanceof THREE.MeshStandardMaterial &&
+      matBack instanceof THREE.MeshStandardMaterial
+    ) {
+      matFront.emissiveIntensity += (targetEmissive - matFront.emissiveIntensity) * 0.15;
+      matBack.emissiveIntensity += (targetEmissive - matBack.emissiveIntensity) * 0.15;
+    }
+  }
+
+  // Time-based smooth turning progress (0 -> 1 over PAGE_TURN_DURATION)
+  const elapsed = performance.now() - rec.turnedAt;
+  const progress = Math.min(1, Math.max(0, elapsed / PAGE_TURN_DURATION));
+  const ease = easeInOutCubic(progress);
+
+  // Smooth physics-based rotation interpolation
+  rec.currentRot = THREE.MathUtils.lerp(rec.startRot, rec.targetRot, ease);
+  rec.group.rotation.y = rec.currentRot;
+
+  // Perfectly parallel resting planes: strictly zero angular intersection!
+  rec.skinnedMesh.position.z = -rec.number * PAGE_DEPTH + currentDelayed * PAGE_DEPTH;
+
+  const turnSin = Math.sin(progress * Math.PI);
+
+  for (let i = 1; i < rec.bones.length; i += 1) {
+    const boneTarget = rec.bones[i];
+    if (!boneTarget) {
+      continue;
+    }
+
+    // Gentle spine gutter arch + dynamic turning arc
+    const spineIntensity =
+      !isBookClosed && i < 7 ? Math.sin((i / 7) * (Math.PI / 2)) * spineArchStrength : 0;
+    const turnIntensity = Math.sin((i * Math.PI) / PAGE_SEGMENTS) * turnSin;
+
+    const rotAngle =
+      spineIntensity * (isOpened ? -1 : 1) +
+      turningCurveStrength * turnIntensity * (isOpened ? -1 : 1);
+
+    boneTarget.rotation.y = rotAngle;
+
+    // Natural paper fold curl on X while airborne
+    const foldIntensity = i > 8 ? Math.sin((i * Math.PI) / PAGE_SEGMENTS) * turnSin : 0;
+    const foldAngle = (Math.PI / 180) * 2.5 * (isOpened ? 1 : -1) * foldIntensity;
+    boneTarget.rotation.x = foldAngle;
+  }
+}
+
+function disposePageRecords(pagesRecord: SkinnedPageRecord[]): void {
+  for (const rec of pagesRecord) {
+    rec.skinnedMesh.geometry.dispose();
+    if (Array.isArray(rec.skinnedMesh.material)) {
+      for (const mat of rec.skinnedMesh.material) {
+        if (mat instanceof THREE.MeshStandardMaterial && mat.map) {
+          mat.map.dispose();
+        }
+        mat.dispose();
+      }
+    }
+  }
+}
+
 export function BookSlider3D() {
   const t = useTranslations('GalleryPage');
   const bookSubtitle = t('book_cover_subtitle');
@@ -198,42 +346,52 @@ export function BookSlider3D() {
       tabLabel: t('book_tab_front_cover'),
       title: t('book_monograph_caption'),
       frontImage: '__COVER_FRONT__',
-      backImage: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=1400',
+      backImage:
+        'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=1400',
       isCover: true,
     },
     {
       id: 'facade',
       tabLabel: t('book_tab_facade'),
       title: t('book_page_facade_title'),
-      frontImage: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1400',
-      backImage: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=1400',
+      frontImage:
+        'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1400',
+      backImage:
+        'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=1400',
     },
     {
       id: 'amenities',
       tabLabel: t('book_tab_amenities'),
       title: t('book_page_amenities_title'),
-      frontImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1400',
-      backImage: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=1400',
+      frontImage:
+        'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1400',
+      backImage:
+        'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=1400',
     },
     {
       id: 'interior',
       tabLabel: t('book_tab_interior'),
       title: t('book_page_interior_title'),
-      frontImage: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=1400',
-      backImage: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1400',
+      frontImage:
+        'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=1400',
+      backImage:
+        'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1400',
     },
     {
       id: 'lifestyle',
       tabLabel: t('book_tab_lifestyle'),
       title: t('book_page_lifestyle_title'),
-      frontImage: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&q=80&w=1400',
-      backImage: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&q=80&w=1400',
+      frontImage:
+        'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&q=80&w=1400',
+      backImage:
+        'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&q=80&w=1400',
     },
     {
       id: 'back_cover',
       tabLabel: t('book_tab_back_cover'),
       title: t('book_page_back_cover_title'),
-      frontImage: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=1400',
+      frontImage:
+        'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=1400',
       backImage: '__COVER_BACK__',
       isBackCover: true,
     },
@@ -293,445 +451,320 @@ export function BookSlider3D() {
   useEffect(() => {
     const canvas = canvasRef.current;
     const container = containerRef.current;
-    if (!canvas || !container) {
-      return () => {};
-    }
+    let cleanup: (() => void) | undefined;
 
-    // Context Loss / Restored Handlers
-    const handleContextLost = (e: Event) => {
-      e.preventDefault();
-      setIsContextLost(true);
-    };
+    if (canvas && container) {
+      // Context Loss / Restored Handlers
+      const handleContextLost = (e: Event) => {
+        e.preventDefault();
+        setIsContextLost(true);
+      };
 
-    const handleContextRestored = () => {
-      setIsContextLost(false);
-    };
+      const handleContextRestored = () => {
+        setIsContextLost(false);
+      };
 
-    canvas.addEventListener('webglcontextlost', handleContextLost, false);
-    canvas.addEventListener('webglcontextrestored', handleContextRestored, false);
+      canvas.addEventListener('webglcontextlost', handleContextLost, false);
+      canvas.addEventListener('webglcontextrestored', handleContextRestored, false);
 
-    // Verify WebGL availability
-    let gl: WebGLRenderingContext | WebGL2RenderingContext | null = null;
-    try {
-      gl =
-        (canvas.getContext('webgl2', { alpha: true, antialias: true }) as WebGL2RenderingContext | null) ||
-        (canvas.getContext('webgl', { alpha: true, antialias: true }) as WebGLRenderingContext | null);
-    } catch {
-      gl = null;
-    }
-
-    if (!gl) {
-      setIsContextLost(true);
-      return () => {
+      const removeContextListeners = () => {
         canvas.removeEventListener('webglcontextlost', handleContextLost);
         canvas.removeEventListener('webglcontextrestored', handleContextRestored);
       };
-    }
 
-    let renderer: THREE.WebGLRenderer;
-    try {
-      renderer = new THREE.WebGLRenderer({
-        canvas,
-        alpha: true, // 100% transparent canvas over site sand background!
-        antialias: true,
-        powerPreference: 'high-performance',
-      });
-    } catch {
-      setIsContextLost(true);
-      return () => {
-        canvas.removeEventListener('webglcontextlost', handleContextLost);
-        canvas.removeEventListener('webglcontextrestored', handleContextRestored);
-      };
-    }
-
-    const width = container.clientWidth || 900;
-    const height = container.clientHeight || 700;
-
-    renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2.5));
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-    const scene = new THREE.Scene();
-
-    // Camera setup for generous full-width 3D perspective
-    const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 50);
-    camera.position.set(0, 0.40, 4.85);
-    camera.lookAt(0, 0, 0);
-
-    // Lighting (Balanced high-CRI studio light: vibrant saturated colors without washing out)
-    const ambLight = new THREE.AmbientLight(0xffffff, 0.9);
-    scene.add(ambLight);
-
-    const dirLight = new THREE.DirectionalLight(0xfffaed, 1.25);
-    dirLight.position.set(2.4, 4.5, 3.0);
-    dirLight.castShadow = true;
-    dirLight.shadow.mapSize.width = 1024;
-    dirLight.shadow.mapSize.height = 1024;
-    dirLight.shadow.camera.near = 0.5;
-    dirLight.shadow.camera.far = 15;
-    dirLight.shadow.bias = 0.0002;
-    dirLight.shadow.normalBias = 0.03;
-    scene.add(dirLight);
-
-    const fillLight = new THREE.DirectionalLight(0xe8f0fe, 0.45);
-    fillLight.position.set(-3.0, 2.0, -1.0);
-    scene.add(fillLight);
-
-    // Ground Shadow Plane (ShadowMaterial renders only shadow over transparent sand background)
-    const shadowGeo = new THREE.PlaneGeometry(16, 16);
-    const shadowMat = new THREE.ShadowMaterial({ opacity: 0.12 });
-    const shadowPlane = new THREE.Mesh(shadowGeo, shadowMat);
-    shadowPlane.rotation.x = -Math.PI / 2;
-    shadowPlane.position.y = -1.20;
-    shadowPlane.receiveShadow = true;
-    scene.add(shadowPlane);
-
-    // Master Book Group
-    const bookGroup = new THREE.Group();
-    // Rotate Y by -Math.PI/2 so pages open across X, and tilt on X backward slightly
-    bookGroup.rotation.y = -Math.PI / 2;
-    bookGroup.rotation.x = -0.30;
-    scene.add(bookGroup);
-
-    // Build Shared Skinned Page Box Geometry
-    const pageGeometry = new THREE.BoxGeometry(
-      PAGE_WIDTH,
-      PAGE_HEIGHT,
-      PAGE_DEPTH,
-      PAGE_SEGMENTS,
-      2,
-    );
-    pageGeometry.translate(PAGE_WIDTH / 2, 0, 0);
-
-    const pos = pageGeometry.attributes.position;
-    if (pos) {
-      const v = new THREE.Vector3();
-      const sIndices: number[] = [];
-      const sWeights: number[] = [];
-
-      for (let i = 0; i < pos.count; i++) {
-        v.fromBufferAttribute(pos, i);
-        const sIndex = Math.min(PAGE_SEGMENTS - 1, Math.max(0, Math.floor(v.x / SEGMENT_WIDTH)));
-        let sWeight = (v.x % SEGMENT_WIDTH) / SEGMENT_WIDTH;
-        if (sIndex === PAGE_SEGMENTS - 1 && v.x >= PAGE_WIDTH - 0.0001) {
-          sWeight = 1;
-        }
-        sIndices.push(sIndex, Math.min(PAGE_SEGMENTS, sIndex + 1), 0, 0);
-        sWeights.push(1 - sWeight, sWeight, 0, 0);
-      }
-
-      pageGeometry.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(sIndices, 4));
-      pageGeometry.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sWeights, 4));
-    }
-
-    const textureLoader = new THREE.TextureLoader();
-    const coverFrontTex = createCoverCanvasTexture(true);
-    const coverBackTex = createCoverCanvasTexture(false, bookSubtitle);
-
-    const maxAnisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 16);
-    const setupTexture = (tex: THREE.Texture) => {
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.minFilter = THREE.LinearMipmapLinearFilter;
-      tex.magFilter = THREE.LinearFilter;
-      tex.generateMipmaps = true;
-      tex.anisotropy = maxAnisotropy;
-      tex.needsUpdate = true;
-    };
-
-    setupTexture(coverFrontTex);
-    setupTexture(coverBackTex);
-
-    const paperWhite = new THREE.Color('#FFFFFF');
-    const spineGold = new THREE.Color('#8B7043');
-    const emissiveGold = new THREE.Color('#8B7043');
-
-    const edgeMaterials = [
-      new THREE.MeshStandardMaterial({ color: spineGold, roughness: 0.4 }),
-      new THREE.MeshStandardMaterial({ color: '#2B251E', roughness: 0.6 }),
-      new THREE.MeshStandardMaterial({ color: paperWhite, roughness: 0.8 }),
-      new THREE.MeshStandardMaterial({ color: paperWhite, roughness: 0.8 }),
-    ];
-
-    const pagesRecord: SkinnedPageRecord[] = [];
-    const interactiveMeshes: THREE.SkinnedMesh[] = [];
-
-    bookPages.forEach((pageItem, index) => {
-      // Build Skeleton chain
-      const bones: THREE.Bone[] = [];
-      for (let b = 0; b <= PAGE_SEGMENTS; b++) {
-        const bone = new THREE.Bone();
-        bones.push(bone);
-        if (b === 0) {
-          bone.position.x = 0;
-        } else {
-          bone.position.x = SEGMENT_WIDTH;
-        }
-        if (b > 0) {
-          const prev = bones[b - 1];
-          if (prev) {
-            prev.add(bone);
-          }
-        }
-      }
-      const skeleton = new THREE.Skeleton(bones);
-
-      // Resolve Textures with high-res anisotropic filtering
-      let frontTex: THREE.Texture;
-      if (pageItem.isCover) {
-        frontTex = coverFrontTex;
-      } else {
-        frontTex = textureLoader.load(pageItem.frontImage);
-        setupTexture(frontTex);
-      }
-
-      let backTex: THREE.Texture;
-      if (pageItem.isBackCover) {
-        backTex = coverBackTex;
-      } else {
-        backTex = textureLoader.load(pageItem.backImage);
-        setupTexture(backTex);
-      }
-
-      const matFront = new THREE.MeshStandardMaterial({
-        color: paperWhite,
-        map: frontTex,
-        roughness: pageItem.isCover ? 0.35 : 0.42,
-        metalness: 0.0,
-        emissive: emissiveGold,
-        emissiveIntensity: 0,
-      });
-
-      const matBack = new THREE.MeshStandardMaterial({
-        color: paperWhite,
-        map: backTex,
-        roughness: pageItem.isBackCover ? 0.35 : 0.42,
-        metalness: 0.0,
-        emissive: emissiveGold,
-        emissiveIntensity: 0,
-      });
-
-      const pageMaterials = [
-        edgeMaterials[0]!,
-        edgeMaterials[1]!,
-        edgeMaterials[2]!,
-        edgeMaterials[3]!,
-        matFront,
-        matBack,
-      ];
-
-      const skinnedMesh = new THREE.SkinnedMesh(pageGeometry, pageMaterials);
-      skinnedMesh.castShadow = true;
-      skinnedMesh.receiveShadow = false; // Eliminates shadow acne stripes on curved surfaces
-      skinnedMesh.frustumCulled = false;
-      skinnedMesh.userData = { pageIndex: index };
-
-      const rootBone = skeleton.bones[0];
-      if (rootBone) {
-        skinnedMesh.add(rootBone);
-      }
-      skinnedMesh.bind(skeleton);
-
-      const pageGroup = new THREE.Group();
-      // Initially all closed on the right stack (+Math.PI / 2)
-      pageGroup.rotation.y = Math.PI / 2;
-      pageGroup.position.set(0, 0, 0);
-      pageGroup.add(skinnedMesh);
-
-      bookGroup.add(pageGroup);
-
-      pagesRecord.push({
-        group: pageGroup,
-        skinnedMesh,
-        bones,
-        number: index,
-        turnedAt: 0,
-        lastOpened: false,
-        startRot: Math.PI / 2,
-        targetRot: Math.PI / 2,
-        currentRot: Math.PI / 2,
-      });
-
-      interactiveMeshes.push(skinnedMesh);
-    });
-
-    setIsReady(true);
-
-    // Raycaster for Hover & Click
-    const raycaster = new THREE.Raycaster();
-    const pointer = new THREE.Vector2();
-
-    let mouseX = 0;
-    let mouseY = 0;
-
-    const handlePointerMove = (e: PointerEvent) => {
-      const rect = container.getBoundingClientRect();
-      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      pointer.y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
-      mouseX = pointer.x * 0.12;
-      mouseY = pointer.y * 0.08;
-
-      raycaster.setFromCamera(pointer, camera);
-      const intersects = raycaster.intersectObjects(interactiveMeshes, false);
-
-      if (intersects.length > 0 && intersects[0]?.object) {
-        const hitMesh = intersects[0].object as THREE.SkinnedMesh;
-        hoveredPageIndexRef.current = hitMesh.userData.pageIndex as number;
-        container.style.cursor = 'pointer';
-      } else {
-        hoveredPageIndexRef.current = null;
-        container.style.cursor = 'default';
-      }
-    };
-
-    container.addEventListener('pointermove', handlePointerMove);
-
-    // Render & Physics Loop
-    let animId: number;
-    let clock = 0;
-
-    const render = () => {
-      animId = requestAnimationFrame(render);
-
-      // Lazy check: if not in viewport, halt rendering loop (0% GPU)
-      if (!isInViewRef.current) {
-        return;
-      }
-
-      clock += 0.016;
-
-      // Soft Floating Oscillation & Responsive Tilt
-      const floatY = Math.sin(clock * 1.5) * 0.025;
-      const floatRotX = Math.sin(clock * 1.1) * 0.012;
-      const floatRotZ = Math.cos(clock * 0.9) * 0.01;
-
-      bookGroup.position.y = floatY;
-      bookGroup.rotation.x = -0.30 + floatRotX + mouseY * 0.25;
-      bookGroup.rotation.z = floatRotZ - mouseX * 0.2;
-
-      const currentDelayed = delayedPageRef.current;
-      const totalPages = pagesRecord.length;
-      const isBookClosed = currentDelayed === 0 || currentDelayed === totalPages;
-
-      pagesRecord.forEach((rec) => {
-        const isOpened = currentDelayed > rec.number;
-
-        if (rec.lastOpened !== isOpened) {
-          rec.turnedAt = performance.now();
-          rec.startRot = rec.currentRot;
-          rec.targetRot = isOpened ? -Math.PI / 2 : Math.PI / 2;
-          rec.lastOpened = isOpened;
-        }
-
-        // Emissive hover highlight
-        const isHovered = hoveredPageIndexRef.current === rec.number;
-        const targetEmissive = isHovered ? 0.18 : 0;
-        if (Array.isArray(rec.skinnedMesh.material)) {
-          const matFront = rec.skinnedMesh.material[4] as THREE.MeshStandardMaterial | undefined;
-          const matBack = rec.skinnedMesh.material[5] as THREE.MeshStandardMaterial | undefined;
-          if (matFront && matBack) {
-            matFront.emissiveIntensity += (targetEmissive - matFront.emissiveIntensity) * 0.15;
-            matBack.emissiveIntensity += (targetEmissive - matBack.emissiveIntensity) * 0.15;
-          }
-        }
-
-        // Time-based smooth turning progress (0 -> 1 over PAGE_TURN_DURATION)
-        const elapsed = performance.now() - rec.turnedAt;
-        const progress = Math.min(1, Math.max(0, elapsed / PAGE_TURN_DURATION));
-        const ease = easeInOutCubic(progress);
-
-        // Smooth physics-based rotation interpolation
-        rec.currentRot = THREE.MathUtils.lerp(rec.startRot, rec.targetRot, ease);
-        rec.group.rotation.y = rec.currentRot;
-
-        // Perfectly parallel resting planes: strictly zero angular intersection!
-        rec.skinnedMesh.position.z =
-          -rec.number * PAGE_DEPTH + currentDelayed * PAGE_DEPTH;
-
-        const turnSin = Math.sin(progress * Math.PI);
-
-        for (let i = 1; i < rec.bones.length; i++) {
-          const boneTarget = rec.bones[i];
-          if (!boneTarget) {
-            continue;
-          }
-
-          // Gentle spine gutter arch + dynamic turning arc
-          const spineIntensity =
-            !isBookClosed && i < 7
-              ? Math.sin((i / 7) * (Math.PI / 2)) * spineArchStrength
-              : 0;
-          const turnIntensity = Math.sin((i * Math.PI) / PAGE_SEGMENTS) * turnSin;
-
-          const rotAngle =
-            spineIntensity * (isOpened ? -1 : 1) +
-            turningCurveStrength * turnIntensity * (isOpened ? -1 : 1);
-
-          boneTarget.rotation.y = rotAngle;
-
-          // Natural paper fold curl on X while airborne
-          const foldIntensity =
-            i > 8 ? Math.sin((i * Math.PI) / PAGE_SEGMENTS) * turnSin : 0;
-          const foldAngle = (Math.PI / 180) * 2.5 * (isOpened ? 1 : -1) * foldIntensity;
-          boneTarget.rotation.x = foldAngle;
-        }
-      });
-
-      renderer.render(scene, camera);
-    };
-
-    animId = requestAnimationFrame(render);
-
-    // Responsive Canvas Resize
-    const handleResize = () => {
-      if (!container || !renderer) {
-        return;
-      }
-      const newW = container.clientWidth || 900;
-      const newH = container.clientHeight || 700;
-      camera.aspect = newW / newH;
-      // Responsive camera distance for the taller monograph spread
-      camera.position.z = newW < 768 ? 6.2 : 4.85;
-      camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2.5));
-      renderer.setSize(newW, newH);
-    };
-
-    window.addEventListener('resize', handleResize);
-    handleResize();
-
-    // Cleanup & Memory Disposal
-    return () => {
-      cancelAnimationFrame(animId);
-      window.removeEventListener('resize', handleResize);
-      container.removeEventListener('pointermove', handlePointerMove);
-      canvas.removeEventListener('webglcontextlost', handleContextLost);
-      canvas.removeEventListener('webglcontextrestored', handleContextRestored);
-
-      pageGeometry.dispose();
-      shadowGeo.dispose();
-      shadowMat.dispose();
-      coverFrontTex.dispose();
-      coverBackTex.dispose();
-      edgeMaterials.forEach((m) => m.dispose());
-
-      pagesRecord.forEach((rec) => {
-        rec.skinnedMesh.geometry.dispose();
-        if (Array.isArray(rec.skinnedMesh.material)) {
-          rec.skinnedMesh.material.forEach((mat) => {
-            if (mat instanceof THREE.MeshStandardMaterial && mat.map) {
-              mat.map.dispose();
-            }
-            mat.dispose();
+      let renderer: THREE.WebGLRenderer | null = null;
+      if (hasWebGLSupport(canvas)) {
+        try {
+          renderer = new THREE.WebGLRenderer({
+            canvas,
+            alpha: true, // 100% transparent canvas over site sand background!
+            antialias: true,
+            powerPreference: 'high-performance',
           });
+        } catch {
+          renderer = null;
         }
-      });
+      }
 
-      renderer.dispose();
-    };
+      if (renderer) {
+        const activeRenderer = renderer;
+        const width = container.clientWidth || 900;
+        const height = container.clientHeight || 700;
+
+        activeRenderer.setSize(width, height);
+        activeRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2.5));
+        activeRenderer.outputColorSpace = THREE.SRGBColorSpace;
+        activeRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+        activeRenderer.toneMappingExposure = 1.08;
+        activeRenderer.shadowMap.enabled = true;
+        activeRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+        const scene = new THREE.Scene();
+
+        // Camera setup for generous full-width 3D perspective
+        const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 50);
+        camera.position.set(0, 0.4, 4.85);
+        camera.lookAt(0, 0, 0);
+
+        // Lighting (Balanced high-CRI studio light: vibrant saturated colors without washing out)
+        const ambLight = new THREE.AmbientLight(0xff_ff_ff, 0.9);
+        scene.add(ambLight);
+
+        const dirLight = new THREE.DirectionalLight(0xff_fa_ed, 1.25);
+        dirLight.position.set(2.4, 4.5, 3);
+        dirLight.castShadow = true;
+        dirLight.shadow.mapSize.width = 1024;
+        dirLight.shadow.mapSize.height = 1024;
+        dirLight.shadow.camera.near = 0.5;
+        dirLight.shadow.camera.far = 15;
+        dirLight.shadow.bias = 0.0002;
+        dirLight.shadow.normalBias = 0.03;
+        scene.add(dirLight);
+
+        const fillLight = new THREE.DirectionalLight(0xe8_f0_fe, 0.45);
+        fillLight.position.set(-3, 2, -1);
+        scene.add(fillLight);
+
+        // Ground Shadow Plane (ShadowMaterial renders only shadow over transparent sand background)
+        const shadowGeo = new THREE.PlaneGeometry(16, 16);
+        const shadowMat = new THREE.ShadowMaterial({ opacity: 0.12 });
+        const shadowPlane = new THREE.Mesh(shadowGeo, shadowMat);
+        shadowPlane.rotation.x = -Math.PI / 2;
+        shadowPlane.position.y = -1.2;
+        shadowPlane.receiveShadow = true;
+        scene.add(shadowPlane);
+
+        // Master Book Group
+        const bookGroup = new THREE.Group();
+        // Rotate Y by -Math.PI/2 so pages open across X, and tilt on X backward slightly
+        bookGroup.rotation.y = -Math.PI / 2;
+        bookGroup.rotation.x = -0.3;
+        scene.add(bookGroup);
+
+        // Build Shared Skinned Page Box Geometry
+        const pageGeometry = createSharedPageGeometry();
+
+        const textureLoader = new THREE.TextureLoader();
+        const coverFrontTex = createCoverCanvasTexture(true);
+        const coverBackTex = createCoverCanvasTexture(false, bookSubtitle);
+
+        const maxAnisotropy = Math.min(activeRenderer.capabilities.getMaxAnisotropy(), 16);
+        const setupTexture = (tex: THREE.Texture) => {
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.minFilter = THREE.LinearMipmapLinearFilter;
+          tex.magFilter = THREE.LinearFilter;
+          tex.generateMipmaps = true;
+          tex.anisotropy = maxAnisotropy;
+          tex.needsUpdate = true;
+        };
+
+        setupTexture(coverFrontTex);
+        setupTexture(coverBackTex);
+
+        const paperWhite = new THREE.Color('#FFFFFF');
+        const spineGold = new THREE.Color('#8B7043');
+        const emissiveGold = new THREE.Color('#8B7043');
+
+        const edgeMaterials = [
+          new THREE.MeshStandardMaterial({ color: spineGold, roughness: 0.4 }),
+          new THREE.MeshStandardMaterial({ color: '#2B251E', roughness: 0.6 }),
+          new THREE.MeshStandardMaterial({ color: paperWhite, roughness: 0.8 }),
+          new THREE.MeshStandardMaterial({ color: paperWhite, roughness: 0.8 }),
+        ];
+
+        const pagesRecord: SkinnedPageRecord[] = [];
+        const interactiveMeshes: THREE.SkinnedMesh[] = [];
+
+        const resolveTexture = (
+          isSpecialCover: boolean | undefined,
+          coverTex: THREE.Texture,
+          imageUrl: string,
+        ) => {
+          if (isSpecialCover) {
+            return coverTex;
+          }
+          const tex = textureLoader.load(imageUrl);
+          setupTexture(tex);
+          return tex;
+        };
+
+        for (const [index, pageItem] of bookPages.entries()) {
+          const bones = createPageBones();
+          const skeleton = new THREE.Skeleton(bones);
+
+          const frontTex = resolveTexture(pageItem.isCover, coverFrontTex, pageItem.frontImage);
+          const backTex = resolveTexture(pageItem.isBackCover, coverBackTex, pageItem.backImage);
+
+          const matFront = new THREE.MeshStandardMaterial({
+            color: paperWhite,
+            map: frontTex,
+            roughness: pageItem.isCover ? 0.35 : 0.42,
+            metalness: 0,
+            emissive: emissiveGold,
+            emissiveIntensity: 0,
+          });
+
+          const matBack = new THREE.MeshStandardMaterial({
+            color: paperWhite,
+            map: backTex,
+            roughness: pageItem.isBackCover ? 0.35 : 0.42,
+            metalness: 0,
+            emissive: emissiveGold,
+            emissiveIntensity: 0,
+          });
+
+          const pageMaterials = [...edgeMaterials, matFront, matBack];
+
+          const skinnedMesh = new THREE.SkinnedMesh(pageGeometry, pageMaterials);
+          skinnedMesh.castShadow = true;
+          skinnedMesh.receiveShadow = false; // Eliminates shadow acne stripes on curved surfaces
+          skinnedMesh.frustumCulled = false;
+          skinnedMesh.userData = { pageIndex: index };
+
+          const [rootBone] = skeleton.bones;
+          if (rootBone) {
+            skinnedMesh.add(rootBone);
+          }
+          skinnedMesh.bind(skeleton);
+
+          const pageGroup = new THREE.Group();
+          // Initially all closed on the right stack (+Math.PI / 2)
+          pageGroup.rotation.y = Math.PI / 2;
+          pageGroup.position.set(0, 0, 0);
+          pageGroup.add(skinnedMesh);
+
+          bookGroup.add(pageGroup);
+
+          pagesRecord.push({
+            group: pageGroup,
+            skinnedMesh,
+            bones,
+            number: index,
+            turnedAt: 0,
+            lastOpened: false,
+            startRot: Math.PI / 2,
+            targetRot: Math.PI / 2,
+            currentRot: Math.PI / 2,
+          });
+
+          interactiveMeshes.push(skinnedMesh);
+        }
+
+        setIsReady(true);
+
+        // Raycaster for Hover & Click
+        const raycaster = new THREE.Raycaster();
+        const pointer = new THREE.Vector2();
+
+        let mouseX = 0;
+        let mouseY = 0;
+
+        const handlePointerMove = (e: PointerEvent) => {
+          const rect = container.getBoundingClientRect();
+          pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          pointer.y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+          mouseX = pointer.x * 0.12;
+          mouseY = pointer.y * 0.08;
+
+          raycaster.setFromCamera(pointer, camera);
+          const intersects = raycaster.intersectObjects(interactiveMeshes, false);
+
+          const hitObject = intersects[0]?.object;
+          if (
+            hitObject instanceof THREE.SkinnedMesh &&
+            typeof hitObject.userData.pageIndex === 'number'
+          ) {
+            hoveredPageIndexRef.current = hitObject.userData.pageIndex;
+            container.style.cursor = 'pointer';
+          } else {
+            hoveredPageIndexRef.current = null;
+            container.style.cursor = 'default';
+          }
+        };
+
+        container.addEventListener('pointermove', handlePointerMove);
+
+        // Render & Physics Loop
+        let animId: number;
+        let clock = 0;
+
+        const render = () => {
+          animId = requestAnimationFrame(render);
+
+          // Lazy check: if not in viewport, halt rendering loop (0% GPU)
+          if (!isInViewRef.current) {
+            return;
+          }
+
+          clock += 0.016;
+
+          // Soft Floating Oscillation & Responsive Tilt
+          const floatY = Math.sin(clock * 1.5) * 0.025;
+          const floatRotX = Math.sin(clock * 1.1) * 0.012;
+          const floatRotZ = Math.cos(clock * 0.9) * 0.01;
+
+          bookGroup.position.y = floatY;
+          bookGroup.rotation.x = -0.3 + floatRotX + mouseY * 0.25;
+          bookGroup.rotation.z = floatRotZ - mouseX * 0.2;
+
+          const currentDelayed = delayedPageRef.current;
+          const isBookClosed = currentDelayed === 0 || currentDelayed === pagesRecord.length;
+
+          for (const rec of pagesRecord) {
+            updatePageRecord({
+              rec,
+              currentDelayed,
+              hoveredPageIndex: hoveredPageIndexRef.current,
+              isBookClosed,
+            });
+          }
+
+          activeRenderer.render(scene, camera);
+        };
+
+        animId = requestAnimationFrame(render);
+
+        // Responsive Canvas Resize
+        const handleResize = () => {
+          const newW = container.clientWidth || 900;
+          const newH = container.clientHeight || 700;
+          camera.aspect = newW / newH;
+          // Responsive camera distance for the taller monograph spread
+          camera.position.z = newW < 768 ? 6.2 : 4.85;
+          camera.updateProjectionMatrix();
+          activeRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2.5));
+          activeRenderer.setSize(newW, newH);
+        };
+
+        window.addEventListener('resize', handleResize);
+        handleResize();
+
+        // Cleanup & Memory Disposal
+        cleanup = () => {
+          cancelAnimationFrame(animId);
+          window.removeEventListener('resize', handleResize);
+          container.removeEventListener('pointermove', handlePointerMove);
+          removeContextListeners();
+
+          pageGeometry.dispose();
+          shadowGeo.dispose();
+          shadowMat.dispose();
+          coverFrontTex.dispose();
+          coverBackTex.dispose();
+          for (const m of edgeMaterials) {
+            m.dispose();
+          }
+
+          disposePageRecords(pagesRecord);
+          activeRenderer.dispose();
+        };
+      } else {
+        setIsContextLost(true);
+        cleanup = removeContextListeners;
+      }
+    }
+
+    return cleanup;
   }, []);
 
   const totalPages = bookPages.length;
@@ -771,11 +804,7 @@ export function BookSlider3D() {
       className="relative flex h-[640px] w-full flex-col justify-end overflow-hidden bg-transparent select-none sm:h-[740px] md:h-[820px] lg:h-[900px]"
     >
       {/* 3D WebGL Canvas Layer - 100% Transparent, floating on site sand background */}
-      <div
-        onClick={handleStageClick}
-        className="absolute inset-0 z-0"
-        title={t('book_title_attr')}
-      >
+      <div onClick={handleStageClick} className="absolute inset-0 z-0" title={t('book_title_attr')}>
         <canvas
           ref={canvasRef}
           className={`h-full w-full transition-opacity duration-700 ${
@@ -786,7 +815,7 @@ export function BookSlider3D() {
 
       {/* Bottom Minimal Navigation Bar (No background, no rounded corners) */}
       <div className="relative z-10 mx-auto mb-4 flex w-full max-w-5xl flex-col items-center gap-3 px-4 sm:mb-6 sm:px-6">
-        <div className="flex w-full flex-wrap items-center justify-center gap-2 sm:gap-4 md:gap-6 py-2">
+        <div className="flex w-full flex-wrap items-center justify-center gap-2 py-2 sm:gap-4 md:gap-6">
           {/* Previous Page Arrow */}
           <button
             type="button"
@@ -795,7 +824,14 @@ export function BookSlider3D() {
             onClick={handlePrevPage}
             className="flex h-8 w-8 cursor-pointer items-center justify-center border border-[#8B7043]/30 bg-transparent text-[#8B7043] transition-all hover:border-[#8B7043] hover:bg-[#8B7043] hover:text-white disabled:cursor-not-allowed disabled:opacity-20 sm:h-9 sm:w-9"
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+            >
               <polyline points="15 18 9 12 15 6" />
             </svg>
           </button>
@@ -809,7 +845,9 @@ export function BookSlider3D() {
                 type="button"
                 title={item.title}
                 aria-label={item.tabLabel}
-                onClick={() => setPage(idx)}
+                onClick={() => {
+                  setPage(idx);
+                }}
                 className={`cursor-pointer px-2 py-1.5 text-[9px] font-bold tracking-[0.18em] uppercase transition-all duration-300 sm:px-3 sm:text-[10.5px] ${
                   isActive
                     ? 'border-b-2 border-[#8B7043] text-[#8B7043]'
@@ -829,7 +867,14 @@ export function BookSlider3D() {
             onClick={handleNextPage}
             className="flex h-8 w-8 cursor-pointer items-center justify-center border border-[#8B7043]/30 bg-transparent text-[#8B7043] transition-all hover:border-[#8B7043] hover:bg-[#8B7043] hover:text-white disabled:cursor-not-allowed disabled:opacity-20 sm:h-9 sm:w-9"
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+            >
               <polyline points="9 18 15 12 9 6" />
             </svg>
           </button>

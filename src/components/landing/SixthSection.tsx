@@ -3,26 +3,74 @@
 import useEmblaCarousel from 'embla-carousel-react';
 import type { Variants } from 'framer-motion';
 import { motion, AnimatePresence } from 'framer-motion';
-import { SmartVideo } from '@/components/SmartVideo';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
+import { useHomeContent } from '@/components/providers/HomeProvider';
+import { SmartVideo } from '@/components/SmartVideo';
 import { Link } from '@/libs/I18nNavigation';
 import { inter, playfair } from '@/utils/Fonts';
 import { LazyWebGLSlider } from './LazyWebGLSlider';
-
-const SLIDE_IMAGES = [
-  'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1200&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?q=80&w=1200&auto=format&fit=crop',
-];
 
 // Era Residence Custom Curves: Out [0.25, 1, 0.5, 1], In [0.5, 0, 0.75, 0]
 const EASE_OUT = [0.25, 1, 0.5, 1] as const;
 const EASE_IN = [0.5, 0, 0.75, 0] as const;
 
+type SixthSlideDefault = {
+  bedrooms: string;
+  area: string;
+  descKey: 'slide_1_desc' | 'slide_2_desc' | 'slide_3_desc';
+  btnKey: 'slide_1_btn' | 'slide_2_btn' | 'slide_3_btn';
+  titleKey: 'slide_1_title' | 'slide_2_title' | 'slide_3_title';
+};
+
+const SIXTH_SLIDE_DEFAULTS: readonly SixthSlideDefault[] = [
+  {
+    bedrooms: '3',
+    area: '178 — 202 M²',
+    descKey: 'slide_1_desc',
+    btnKey: 'slide_1_btn',
+    titleKey: 'slide_1_title',
+  },
+  {
+    bedrooms: '2-3',
+    area: '124 — 243 M²',
+    descKey: 'slide_2_desc',
+    btnKey: 'slide_2_btn',
+    titleKey: 'slide_2_title',
+  },
+  {
+    bedrooms: '4',
+    area: '250 — 300 M²',
+    descKey: 'slide_3_desc',
+    btnKey: 'slide_3_btn',
+    titleKey: 'slide_3_title',
+  },
+];
+
+function buildSixthSlides(
+  sixthSlides: { bedrooms: string; area: string; image: string }[],
+  resolveText: (
+    key: SixthSlideDefault['descKey'] | SixthSlideDefault['btnKey'] | SixthSlideDefault['titleKey'],
+  ) => string,
+) {
+  return SIXTH_SLIDE_DEFAULTS.map((defaults, idx) => {
+    const item = sixthSlides[idx];
+    return {
+      bedrooms: item?.bedrooms ?? defaults.bedrooms,
+      area: item?.area ?? defaults.area,
+      image: item?.image ?? '',
+      description: resolveText(defaults.descKey),
+      buttonText: resolveText(defaults.btnKey),
+      title: resolveText(defaults.titleKey),
+    };
+  });
+}
+
 export function SixthSection() {
-  const t = useTranslations('Index');
+  const tRaw = useTranslations('Index');
+  const { text, media } = useHomeContent();
+  const t = (key: Parameters<typeof tRaw>[0]) => text(key, tRaw(key));
   const [mobileEmblaRef, mobileEmblaApi] = useEmblaCarousel({
     loop: true,
     align: 'center',
@@ -32,32 +80,8 @@ export function SixthSection() {
   const [progressKey, setProgressKey] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
 
-  const slides = [
-    {
-      bedrooms: '3',
-      area: '178 — 202 M²',
-      image: SLIDE_IMAGES[0]!,
-      description: t('slide_1_desc'),
-      buttonText: t('slide_1_btn'),
-      title: t('slide_1_title'),
-    },
-    {
-      bedrooms: '2-3',
-      area: '124 — 243 M²',
-      image: SLIDE_IMAGES[1]!,
-      description: t('slide_2_desc'),
-      buttonText: t('slide_2_btn'),
-      title: t('slide_2_title'),
-    },
-    {
-      bedrooms: '4',
-      area: '250 — 300 M²',
-      image: SLIDE_IMAGES[2]!,
-      description: t('slide_3_desc'),
-      buttonText: t('slide_3_btn'),
-      title: t('slide_3_title'),
-    },
-  ];
+  const slideImages = media.sixthSlides.map((s) => s.image);
+  const slides = buildSixthSlides(media.sixthSlides, t);
 
   const handleNext = () => {
     setSelectedIndex((curr) => {
@@ -78,7 +102,9 @@ export function SixthSection() {
   };
 
   const handleSelect = (index: number) => {
-    if (index === selectedIndex) return;
+    if (index === selectedIndex) {
+      return;
+    }
     setSelectedIndex(index);
     mobileEmblaApi?.scrollTo(index);
     setProgressKey((k) => k + 1);
@@ -91,16 +117,18 @@ export function SixthSection() {
   // IntersectionObserver to pause auto-play when out of view (threshold 0.15)
   useEffect(() => {
     const el = sectionRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsPaused(!entry?.isIntersecting);
-      },
-      { threshold: 0.15 },
-    );
-    observer.observe(el);
+    let observer: IntersectionObserver | undefined;
+    if (el) {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          setIsPaused(!entry?.isIntersecting);
+        },
+        { threshold: 0.15 },
+      );
+      observer.observe(el);
+    }
     return () => {
-      observer.disconnect();
+      observer?.disconnect();
     };
   }, []);
 
@@ -122,7 +150,9 @@ export function SixthSection() {
     let scrollTimer: ReturnType<typeof setTimeout> | null = null;
     const onScroll = () => {
       isScrollingRef.current = true;
-      if (scrollTimer) clearTimeout(scrollTimer);
+      if (scrollTimer) {
+        clearTimeout(scrollTimer);
+      }
       scrollTimer = setTimeout(() => {
         isScrollingRef.current = false;
       }, 400);
@@ -130,46 +160,61 @@ export function SixthSection() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', onScroll);
-      if (scrollTimer) clearTimeout(scrollTimer);
+      if (scrollTimer) {
+        clearTimeout(scrollTimer);
+      }
     };
   }, []);
 
   // 6-second auto-play timer (matching Era Residence autoDuration: 6)
   useEffect(() => {
-    if (isPaused) return;
-    const timer = setTimeout(() => {
-      if (!isScrollingRef.current) {
-        handleNext();
-      } else {
-        setProgressKey((k) => k + 1);
-      }
-    }, 6000);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    if (!isPaused) {
+      timer = setTimeout(() => {
+        if (isScrollingRef.current) {
+          setProgressKey((k) => k + 1);
+        } else {
+          setSelectedIndex((curr) => {
+            const next = curr === slideImages.length - 1 ? 0 : curr + 1;
+            mobileEmblaApi?.scrollTo(next);
+            return next;
+          });
+          setProgressKey((k) => k + 1);
+        }
+      }, 6000);
+    }
     return () => {
-      clearTimeout(timer);
+      if (timer) {
+        clearTimeout(timer);
+      }
     };
-  }, [selectedIndex, isPaused, progressKey]);
+  }, [selectedIndex, isPaused, progressKey, mobileEmblaApi, slideImages.length]);
 
   // Sync mobile swipe events to selectedIndex
   useEffect(() => {
-    if (!mobileEmblaApi) return;
-    const onSelect = () => {
-      const newIdx = mobileEmblaApi.selectedScrollSnap();
-      setSelectedIndex((curr) => {
-        if (curr !== newIdx) {
-          setProgressKey((k) => k + 1);
-          return newIdx;
-        }
-        return curr;
-      });
-    };
-    mobileEmblaApi.on('select', onSelect);
-    mobileEmblaApi.on('reInit', onSelect);
+    let cleanup: (() => void) | undefined;
+    if (mobileEmblaApi) {
+      const onSelect = () => {
+        const newIdx = mobileEmblaApi.selectedScrollSnap();
+        setSelectedIndex((curr) => {
+          if (curr !== newIdx) {
+            setProgressKey((k) => k + 1);
+            return newIdx;
+          }
+          return curr;
+        });
+      };
+      mobileEmblaApi.on('select', onSelect);
+      mobileEmblaApi.on('reInit', onSelect);
+      cleanup = () => {
+        mobileEmblaApi.off('select', onSelect);
+        mobileEmblaApi.off('reInit', onSelect);
+      };
+    }
     return () => {
-      mobileEmblaApi.off('select', onSelect);
-      mobileEmblaApi.off('reInit', onSelect);
+      cleanup?.();
     };
   }, [mobileEmblaApi]);
-
 
   // Left Column Specifications Animation (starts after image wipe is well underway)
   const specsVariants: Variants = {
@@ -247,7 +292,7 @@ export function SixthSection() {
         }}
       />
       {/* Slider Section */}
-      <div className="ld:pt-[160px] relative min-h-0 md:min-h-[100vh] w-full pt-12 md:pt-20">
+      <div className="ld:pt-[160px] relative min-h-0 w-full pt-12 md:min-h-[100vh] md:pt-20">
         {/* MOBILE CAROUSEL (< 768px): Tailored luxury experience with rich cards, specs & animations */}
         <div className="flex w-full flex-col items-center px-4 pt-2 pb-6 md:hidden">
           {/* Mobile Header: Tag & Animated Slide Title */}
@@ -257,7 +302,7 @@ export function SixthSection() {
             >
               ALIZÉ RESIDENCES
             </span>
-            <div className="relative mt-1 h-9 w-full flex items-center justify-center">
+            <div className="relative mt-1 flex h-9 w-full items-center justify-center">
               <AnimatePresence mode="wait">
                 <motion.h3
                   key={selectedIndex}
@@ -265,7 +310,7 @@ export function SixthSection() {
                   animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                   exit={{ opacity: 0, y: -10, filter: 'blur(4px)' }}
                   transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className={`text-2xl font-medium tracking-tight text-[#151926] uppercase whitespace-nowrap ${playfair.className}`}
+                  className={`text-2xl font-medium tracking-tight whitespace-nowrap text-[#151926] uppercase ${playfair.className}`}
                   style={{ transform: 'scaleY(1.15)' }}
                 >
                   {slides[selectedIndex]?.title}
@@ -280,10 +325,14 @@ export function SixthSection() {
               {slides.map((slide, index) => {
                 const isActive = index === selectedIndex;
                 return (
-                  <div
+                  <button
                     key={index}
-                    onClick={() => scrollTo(index)}
-                    className="relative min-w-0 flex-[0_0_86%] pr-3 first:pl-2"
+                    type="button"
+                    onClick={() => {
+                      scrollTo(index);
+                    }}
+                    aria-label={slide.title}
+                    className="relative min-w-0 flex-[0_0_86%] pr-3 text-left first:pl-2"
                   >
                     <div
                       className={`relative aspect-[4/3] w-full overflow-hidden transition-all duration-500 ease-out ${
@@ -320,7 +369,7 @@ export function SixthSection() {
                             {t('bedrooms_label')}
                           </p>
                           <p
-                            className={`text-lg font-medium leading-tight text-white ${playfair.className}`}
+                            className={`text-lg leading-tight font-medium text-white ${playfair.className}`}
                           >
                             {slide.bedrooms}
                           </p>
@@ -333,14 +382,14 @@ export function SixthSection() {
                             {t('area_up_to_label')}
                           </p>
                           <p
-                            className={`text-sm font-medium leading-tight text-white ${playfair.className}`}
+                            className={`text-sm leading-tight font-medium text-white ${playfair.className}`}
                           >
                             {slide.area}
                           </p>
                         </div>
                       </div>
                     </div>
-                  </div>
+                  </button>
                 );
               })}
             </div>
@@ -380,7 +429,9 @@ export function SixthSection() {
                   <button
                     key={idx}
                     type="button"
-                    onClick={() => scrollTo(idx)}
+                    onClick={() => {
+                      scrollTo(idx);
+                    }}
                     aria-label={`Go to slide ${idx + 1}`}
                     className={`h-[2px] transition-all duration-300 ${
                       isActive ? 'w-7 bg-[#151926]' : 'w-2.5 bg-[#151926]/25 hover:bg-[#151926]/40'
@@ -417,7 +468,7 @@ export function SixthSection() {
 
           {/* Slide Description & Action Button */}
           <div className="mt-3 flex w-full flex-col items-center px-4 text-center">
-            <div className="relative min-h-[48px] w-full flex items-center justify-center">
+            <div className="relative flex min-h-[48px] w-full items-center justify-center">
               <AnimatePresence mode="wait">
                 <motion.p
                   key={selectedIndex}
@@ -459,8 +510,12 @@ export function SixthSection() {
 
         {/* DESKTOP CAROUSEL (>= 768px): Era Residence Signature 3-Column Architecture */}
         <div
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
+          onMouseEnter={() => {
+            setIsPaused(true);
+          }}
+          onMouseLeave={() => {
+            setIsPaused(false);
+          }}
           className="mx-auto hidden h-full min-h-[72vh] w-full max-w-[1400px] flex-col items-center justify-center px-8 pt-10 md:flex md:flex-row md:justify-between md:px-[6vw] lg:px-[8vw]"
         >
           {/* Left Column (Stats / Specifications) */}
@@ -507,14 +562,16 @@ export function SixthSection() {
           </div>
 
           {/* Center Column (WebGL Liquid Wave Slider) */}
-          <div className="relative z-10 mb-28 h-[55vh] w-full md:mb-0 md:h-[65vh] lg:h-[72vh] md:w-[58%]">
+          <div className="relative z-10 mb-28 h-[55vh] w-full md:mb-0 md:h-[65vh] md:w-[58%] lg:h-[72vh]">
             {/* Decoupled shadow backing plate */}
             <div className="pointer-events-none absolute inset-0 shadow-[0_20px_45px_rgba(21,25,38,0.12)]" />
             <div className="relative h-full w-full overflow-hidden">
               <LazyWebGLSlider
-                images={SLIDE_IMAGES}
+                images={slideImages}
                 activeIndex={selectedIndex}
-                onIndexChange={(idx) => handleSelect(idx)}
+                onIndexChange={(idx) => {
+                  handleSelect(idx);
+                }}
                 hideControls
                 absoluteFill
                 noRounded
@@ -522,22 +579,17 @@ export function SixthSection() {
             </div>
 
             {/* Grand Title Over Image - Interactive 3D Char Reveal (Era Residence animateTextH) */}
-            <div
+            <button
+              type="button"
               onClick={handleNext}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  handleNext();
-                }
-              }}
+              aria-label="Next slide"
               title="Click to next slide"
-              className="group absolute bottom-0 left-1/2 z-20 hidden h-[120px] w-[160%] -translate-x-1/2 translate-y-1/2 cursor-pointer select-none items-center justify-center md:flex"
+              className="group absolute bottom-0 left-1/2 z-20 hidden h-[120px] w-[160%] -translate-x-1/2 translate-y-1/2 cursor-pointer items-center justify-center select-none md:flex"
             >
               <AnimatePresence mode="wait">
                 <motion.div
                   key={selectedIndex}
-                  className="absolute inset-0 flex h-full w-full items-center justify-center pointer-events-none"
+                  className="pointer-events-none absolute inset-0 flex h-full w-full items-center justify-center"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0, transition: { duration: 0.25 } }}
@@ -584,7 +636,7 @@ export function SixthSection() {
                   </h2>
                 </motion.div>
               </AnimatePresence>
-            </div>
+            </button>
 
             {/* Controls (Era Residence Exact Structure: [ < 01 ] ─── [ 02 > ] / 03) */}
             <div
@@ -634,7 +686,7 @@ export function SixthSection() {
               >
                 <motion.div
                   key={progressKey}
-                  className="h-full bg-[#151926] origin-left"
+                  className="h-full origin-left bg-[#151926]"
                   initial={{ scaleX: 0 }}
                   animate={{ scaleX: 1 }}
                   transition={{
@@ -710,7 +762,7 @@ export function SixthSection() {
                   <div className="mt-8">
                     <Link
                       href="/apartments"
-                      className={`group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-[#151926] px-6 py-2.5 text-[9px] font-bold tracking-[0.16em] uppercase text-[#151926] transition-colors duration-500 hover:text-white ${inter.className}`}
+                      className={`group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-[#151926] px-6 py-2.5 text-[9px] font-bold tracking-[0.16em] text-[#151926] uppercase transition-colors duration-500 hover:text-white ${inter.className}`}
                     >
                       <span className="relative z-10">{slides[selectedIndex]?.buttonText}</span>
                       <svg
@@ -758,7 +810,7 @@ export function SixthSection() {
         className="relative flex min-h-[50vh] w-full flex-col items-center justify-center overflow-hidden pt-8 pb-16"
       >
         {/* Content */}
-        <div className="relative z-20 flex w-full max-w-[1200px] cursor-default flex-col items-center md:pr-6 md:pl-16 text-center md:px-6">
+        <div className="relative z-20 flex w-full max-w-[1200px] cursor-default flex-col items-center text-center md:px-6 md:pr-6 md:pl-16">
           {/* Vertical Line & Small Text */}
           <motion.div
             variants={{
@@ -768,39 +820,40 @@ export function SixthSection() {
             className="mb-16 flex flex-col items-center md:mb-24"
           >
             <div>
-              
-          <svg
-            width="40"
-            height="40"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M12 2C12 2 15 5 15 9C15 11 13.5 12 12 12C10.5 12 9 11 9 9C9 5 12 2 12 2Z"
-              fill="currentColor"
-            />
-            <path
-              d="M12 22C12 22 9 19 9 15C9 13 10.5 12 12 12C13.5 12 15 13 15 15C15 19 12 22 12 22Z"
-              fill="currentColor"
-            />
-            <path
-              d="M22 12C22 12 19 9 15 9C13 9 12 10.5 12 12C12 13.5 13 15 15 15C19 15 22 12 22 12Z"
-              fill="currentColor"
-            />
-            <path
-              d="M2 12C2 12 5 15 9 15C11 15 12 13.5 12 12C12 10.5 11 9 9 9C5 9 2 12 2 12Z"
-              fill="currentColor"
-            />
-          </svg>
+              <svg
+                width="40"
+                height="40"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M12 2C12 2 15 5 15 9C15 11 13.5 12 12 12C10.5 12 9 11 9 9C9 5 12 2 12 2Z"
+                  fill="currentColor"
+                />
+                <path
+                  d="M12 22C12 22 9 19 9 15C9 13 10.5 12 12 12C13.5 12 15 13 15 15C15 19 12 22 12 22Z"
+                  fill="currentColor"
+                />
+                <path
+                  d="M22 12C22 12 19 9 15 9C13 9 12 10.5 12 12C12 13.5 13 15 15 15C19 15 22 12 22 12Z"
+                  fill="currentColor"
+                />
+                <path
+                  d="M2 12C2 12 5 15 9 15C11 15 12 13.5 12 12C12 10.5 11 9 9 9C5 9 2 12 2 12Z"
+                  fill="currentColor"
+                />
+              </svg>
             </div>
             <div className="mb-6 h-24 w-[1px] bg-[#151926]/30 md:h-40"></div>
             <p
-              className={`max-w-[200px] text-[9px] font-bold tracking-[0.2em] text-[#151926] uppercase md:max-w-none ${inter.className}`}
+              className={`max-w-[200px] text-[9px] font-bold tracking-[0.2em] whitespace-pre-line text-[#151926] uppercase md:max-w-none ${inter.className}`}
             >
-              {t.rich('a_place_to_live', {
-                br: () => <br />,
-              })}
+              {text('a_place_to_live', '')
+                ? text('a_place_to_live', '').replaceAll(/<br\s*\/?>\s*(?:<\/br>)?/giu, '\n')
+                : tRaw.rich('a_place_to_live', {
+                    br: () => <br />,
+                  })}
             </p>
           </motion.div>
 

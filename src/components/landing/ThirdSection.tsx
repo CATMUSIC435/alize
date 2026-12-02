@@ -2,19 +2,21 @@
 
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
+import { useHomeContent } from '@/components/providers/HomeProvider';
 import { inter, playfair } from '@/utils/Fonts';
-
 import { RevealHeading, RevealLabel, RevealLine, RevealParagraph } from './RevealText';
 
 export function ThirdSection() {
-  const t = useTranslations('Index');
+  const tRaw = useTranslations('Index');
+  const { text, media } = useHomeContent();
+  const t = (key: Parameters<typeof tRaw>[0]) => text(key, tRaw(key));
 
   return (
     <section className="relative min-h-[600px] w-full overflow-hidden bg-[#151926] md:min-h-[800px] lg:h-screen">
       {/* Background Image */}
       <div className="absolute inset-0 h-full w-full">
         <Image
-          src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1920"
+          src={media.thirdBgImage}
           alt="Alize Residence Pool"
           fill
           className="object-cover object-center"
@@ -37,15 +39,19 @@ export function ThirdSection() {
         <RevealParagraph
           text={t('pool_quote_desc')}
           delay={0.25}
-          className={`mt-3 max-w-2xl text-base font-light leading-relaxed text-white/90 sm:text-xl md:mt-5 md:text-2xl ${playfair.className}`}
+          className={`mt-3 max-w-2xl text-base leading-relaxed font-light text-white/90 sm:text-xl md:mt-5 md:text-2xl ${playfair.className}`}
         />
         <div className="mt-5 flex items-center gap-3.5 md:mt-7">
-          <RevealLine direction="horizontal" className="h-[1px] w-8 bg-white/50 md:w-12" delay={0.4} />
+          <RevealLine
+            direction="horizontal"
+            className="h-[1px] w-8 bg-white/50 md:w-12"
+            delay={0.4}
+          />
           <a
-            href="https://www.aedas.com"
+            href={media.thirdAuthorUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`text-xs font-normal tracking-[0.2em] text-white/80 uppercase transition-opacity hover:opacity-100 hover:underline sm:text-sm ${inter.className}`}
+            className={`text-xs font-normal tracking-[0.2em] text-white/80 uppercase transition-opacity hover:underline hover:opacity-100 sm:text-sm ${inter.className}`}
           >
             <RevealLabel text={t('pool_quote_author')} delay={0.45} align="left" />
           </a>

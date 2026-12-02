@@ -36,7 +36,9 @@ export function FloorLevelSelector(props: FloorLevelSelectorProps) {
           <button
             key={level.id}
             type="button"
-            onClick={() => props.onSelectLevel(level.id)}
+            onClick={() => {
+              props.onSelectLevel(level.id);
+            }}
             style={{ clipPath: buttonPolygon }}
             className={`group relative flex w-full cursor-pointer items-center justify-between p-4 text-left transition-all duration-300 ${
               isSelected
@@ -85,7 +87,9 @@ export function FloorLevelSelector(props: FloorLevelSelectorProps) {
                   isSelected ? 'text-white/60' : 'text-[#151926]/40'
                 }`}
               >
-                {level.unitsCount > 0 ? t('units_per_floor', { count: level.unitsCount }) : t('amenities_floor')}
+                {level.unitsCount > 0
+                  ? t('units_per_floor', { count: level.unitsCount })
+                  : t('amenities_floor')}
               </span>
             </div>
           </button>

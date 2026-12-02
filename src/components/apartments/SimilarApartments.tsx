@@ -1,16 +1,21 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Inter, Playfair_Display } from 'next/font/google';
+import type { ApartmentData } from '@/data/apartments';
 import { APARTMENTS_DATA } from '@/data/apartments';
 import { Link } from '@/libs/I18nNavigation';
+import { inter, playfair } from '@/utils/Fonts';
 import { ApartmentCard } from './ApartmentCard';
 
-const inter = Inter({ subsets: ['latin'], weight: ['400', '600', '700'] });
-const playfair = Playfair_Display({ subsets: ['latin'], weight: ['400', '500', '600', '700'] });
-
-export function SimilarApartments({ currentId }: { currentId: string }) {
+export function SimilarApartments({
+  currentId,
+  apartments,
+}: {
+  currentId: string;
+  apartments?: ApartmentData[];
+}) {
   const t = useTranslations('Index');
+  const source = apartments && apartments.length > 0 ? apartments : APARTMENTS_DATA;
 
   const getTypologyLabel = (typ: string) => {
     switch (typ) {
@@ -29,7 +34,7 @@ export function SimilarApartments({ currentId }: { currentId: string }) {
     }
   };
 
-  const similarApts = APARTMENTS_DATA.filter((apt) => apt.id !== currentId).slice(0, 4);
+  const similarApts = source.filter((apt) => apt.id !== currentId).slice(0, 4);
 
   return (
     <section className="bg-textured-sand relative z-20 w-full [border-top-left-radius:50vw] [border-top-right-radius:50vw] pt-[15vh] pb-32 text-[#151926] md:pt-[15vw] md:pb-48">

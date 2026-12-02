@@ -1,5 +1,3 @@
-import { enUS, viVN, zhCN } from '@clerk/localizations';
-import type { LocalizationResource } from '@clerk/shared/types';
 import type { LocalePrefixMode } from 'next-intl/routing';
 
 /** Locale prefix strategy for next-intl routing. */
@@ -15,15 +13,4 @@ export const AppConfig = {
     localePrefix,
     localeDetection: false,
   },
-};
-
-const supportedLocales: Record<string, LocalizationResource> = {
-  vi: viVN,
-  en: enUS,
-  zh: zhCN,
-};
-
-export const ClerkLocalizations = {
-  defaultLocale: viVN,
-  supportedLocales,
 };

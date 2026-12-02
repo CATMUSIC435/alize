@@ -1,21 +1,19 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Inter, Playfair_Display } from 'next/font/google';
-
-const playfair = Playfair_Display({ subsets: ['latin'], weight: ['400', '500', '600', '700'] });
-const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600', '700'] });
+import { inter, playfair } from '@/utils/Fonts';
 
 const clipPathPolygon =
   'polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px)';
 const dropdownClip =
   'polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px)';
 
-const googleMapsUrl =
-  'https://maps.google.com/?q=16.0617,108.2435';
+const googleMapsUrl = 'https://maps.google.com/?q=16.0617,108.2435';
 
 /**
  * Information card displaying concierge contacts, sales gallery location, and map.
+ *
+ * @returns The contact information card.
  */
 export function ContactInfo() {
   const t = useTranslations('ContactPage');
@@ -117,9 +115,7 @@ export function ContactInfo() {
                 >
                   {t('vip_service_label')}
                 </span>
-                <p
-                  className={`mt-1 text-xs leading-relaxed text-[#151926]/75 ${inter.className}`}
-                >
+                <p className={`mt-1 text-xs leading-relaxed text-[#151926]/75 ${inter.className}`}>
                   {t('vip_service_desc')}
                 </p>
               </div>
@@ -130,7 +126,7 @@ export function ContactInfo() {
                   href={googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`flex w-full items-center justify-center gap-2 border border-[#151926]/20 bg-white/70 py-3.5 text-center text-[10px] font-bold tracking-[0.2em] uppercase text-[#151926] transition-all duration-300 hover:border-[#151926] hover:bg-white sm:text-xs ${inter.className}`}
+                  className={`flex w-full items-center justify-center gap-2 border border-[#151926]/20 bg-white/70 py-3.5 text-center text-[10px] font-bold tracking-[0.2em] text-[#151926] uppercase transition-all duration-300 hover:border-[#151926] hover:bg-white sm:text-xs ${inter.className}`}
                   style={{ clipPath: dropdownClip }}
                 >
                   <svg
@@ -169,7 +165,7 @@ export function ContactInfo() {
                   allowFullScreen={false}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  className="grayscale filter contrast-125 transition-all duration-500 hover:filter-none"
+                  className="contrast-125 grayscale filter transition-all duration-500 hover:filter-none"
                 />
               </div>
             </div>

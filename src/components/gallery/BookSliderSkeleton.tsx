@@ -28,14 +28,14 @@ export function BookSliderSkeleton() {
 
           {/* Left Page Placeholder */}
           <div className="flex flex-1 flex-col items-center justify-center gap-2 p-6">
-            <div className="h-2 w-16 rounded-full bg-[#8B7043]/20 animate-pulse" />
-            <div className="h-1.5 w-24 rounded-full bg-[#151926]/10 animate-pulse" />
+            <div className="h-2 w-16 animate-pulse rounded-full bg-[#8B7043]/20" />
+            <div className="h-1.5 w-24 animate-pulse rounded-full bg-[#151926]/10" />
           </div>
 
           {/* Right Page Placeholder */}
           <div className="flex flex-1 flex-col items-center justify-center gap-2 p-6">
-            <div className="h-2 w-20 rounded-full bg-[#8B7043]/25 animate-pulse" />
-            <div className="h-1.5 w-28 rounded-full bg-[#151926]/10 animate-pulse" />
+            <div className="h-2 w-20 animate-pulse rounded-full bg-[#8B7043]/25" />
+            <div className="h-1.5 w-28 animate-pulse rounded-full bg-[#151926]/10" />
           </div>
 
           {/* Soft Shimmer Highlight Bar */}
@@ -45,7 +45,9 @@ export function BookSliderSkeleton() {
         {/* Loading Indicator Pill */}
         <div className="flex items-center gap-2.5 rounded-full border border-[#8B7043]/30 bg-white/70 px-4 py-2 shadow-sm backdrop-blur-md">
           <span className="h-2 w-2 animate-ping rounded-full bg-[#8B7043]" />
-          <span className={`text-[9px] font-bold tracking-[0.25em] text-[#8B7043] uppercase md:text-[10px] ${inter.className}`}>
+          <span
+            className={`text-[9px] font-bold tracking-[0.25em] text-[#8B7043] uppercase md:text-[10px] ${inter.className}`}
+          >
             {tGallery('book_loading')}
           </span>
         </div>

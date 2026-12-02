@@ -1,6 +1,12 @@
-export type GalleryCategory = 'all' | 'architecture' | 'interior' | 'amenities' | 'lifestyle' | 'video';
+export type GalleryCategory =
+  | 'all'
+  | 'architecture'
+  | 'interior'
+  | 'amenities'
+  | 'lifestyle'
+  | 'video';
 
-export type LocalizedGalleryItem = {
+type LocalizedGalleryItem = {
   title?: string;
   description?: string;
   categoryLabel?: string;
@@ -26,9 +32,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'gal-01',
     category: 'architecture',
-    image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=85&w=1920',
+    image:
+      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=85&w=1920',
     title: 'Mặt đứng lượn sóng đón gió Tín Phong',
-    description: 'Thiết kế kiến trúc khí động học bởi AEDAS với đường nét ban công uốn lượn mềm mại như những đợt sóng Mỹ Khê.',
+    description:
+      'Thiết kế kiến trúc khí động học bởi AEDAS với đường nét ban công uốn lượn mềm mại như những đợt sóng Mỹ Khê.',
     categoryLabel: 'Kiến trúc',
     aspectRatio: 'wide',
     location: 'Mặt tiền Võ Nguyên Giáp, Mỹ Khê, Đà Nẵng',
@@ -37,7 +45,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     translations: {
       en: {
         title: 'Undulating Wind-Sculpted Façade',
-        description: 'Aerodynamic architectural design by AEDAS featuring organic wave-like balconies echoing the coastal tides of My Khe.',
+        description:
+          'Aerodynamic architectural design by AEDAS featuring organic wave-like balconies echoing the coastal tides of My Khe.',
         categoryLabel: 'Architecture',
         location: 'Vo Nguyen Giap Boulevard, My Khe Beach, Da Nang',
       },
@@ -52,9 +61,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'gal-02',
     category: 'amenities',
-    image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=85&w=1400',
+    image:
+      'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=85&w=1400',
     title: 'Hồ bơi vô cực chân mây tầng 39',
-    description: 'Tầm nhìn 360 độ ôm trọn bãi biển Mỹ Khê và bán đảo Sơn Trà từ độ cao 140m trên mực nước biển.',
+    description:
+      'Tầm nhìn 360 độ ôm trọn bãi biển Mỹ Khê và bán đảo Sơn Trà từ độ cao 140m trên mực nước biển.',
     categoryLabel: 'Tiện ích',
     aspectRatio: 'tall',
     location: 'Tầng 39 Rooftop, Alizé Residence',
@@ -63,7 +74,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     translations: {
       en: {
         title: 'Cloud-Level Horizon Infinity Pool',
-        description: 'A 360-degree panoramic view spanning My Khe Beach and Son Tra Peninsula from 140 meters above sea level.',
+        description:
+          'A 360-degree panoramic view spanning My Khe Beach and Son Tra Peninsula from 140 meters above sea level.',
         categoryLabel: 'Amenities',
         location: '39th Floor Rooftop, Alizé Residence',
       },
@@ -78,9 +90,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'gal-03',
     category: 'interior',
-    image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=85&w=1600',
+    image:
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=85&w=1600',
     title: 'Phòng khách Sky Penthouse view biển Panorama',
-    description: 'Hệ kính Low-E cong kịch trần 3.6m nối liền không gian phòng khách với ban công sân vườn ngắm bình minh.',
+    description:
+      'Hệ kính Low-E cong kịch trần 3.6m nối liền không gian phòng khách với ban công sân vườn ngắm bình minh.',
     categoryLabel: 'Nội thất',
     aspectRatio: 'wide',
     location: 'Tầng 36, Sky Penthouse No. 032',
@@ -89,7 +103,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     translations: {
       en: {
         title: 'Panoramic Living Room at Sky Penthouse',
-        description: 'Floor-to-ceiling 3.6m curved Low-E acoustic glass seamlessly joining the living suite with a sunrise terrace.',
+        description:
+          'Floor-to-ceiling 3.6m curved Low-E acoustic glass seamlessly joining the living suite with a sunrise terrace.',
         categoryLabel: 'Interiors',
         location: 'Level 36, Sky Penthouse No. 032',
       },
@@ -104,9 +119,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'gal-04',
     category: 'architecture',
-    image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=85&w=1400',
+    image:
+      'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=85&w=1400',
     title: 'Phối cảnh hoàng hôn bên bờ biển Mỹ Khê',
-    description: 'Ánh hoàng hôn dát vàng phủ lên mặt ngoài đá tự nhiên và lan can kính gợn sóng của tòa tháp.',
+    description:
+      'Ánh hoàng hôn dát vàng phủ lên mặt ngoài đá tự nhiên và lan can kính gợn sóng của tòa tháp.',
     categoryLabel: 'Kiến trúc',
     aspectRatio: 'square',
     location: 'Bờ biển Mỹ Khê, Đà Nẵng',
@@ -114,7 +131,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     translations: {
       en: {
         title: 'Sunset Perspectives over My Khe Beach',
-        description: 'Golden sunset casting radiant tones across the natural travertine stone and fluid glass railings of the tower.',
+        description:
+          'Golden sunset casting radiant tones across the natural travertine stone and fluid glass railings of the tower.',
         categoryLabel: 'Architecture',
         location: 'My Khe Beach Shoreline, Da Nang',
       },
@@ -129,9 +147,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'gal-05',
     category: 'interior',
-    image: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&q=85&w=1400',
+    image:
+      'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&q=85&w=1400',
     title: 'Phòng tắm Master phong cách Spa Địa Trung Hải',
-    description: 'Trang thiết bị vệ sinh Villeroy & Boch nhập khẩu Đức, ốp đá tự nhiên nguyên khối và bồn tắm ngắm trọn đại dương.',
+    description:
+      'Trang thiết bị vệ sinh Villeroy & Boch nhập khẩu Đức, ốp đá tự nhiên nguyên khối và bồn tắm ngắm trọn đại dương.',
     categoryLabel: 'Nội thất',
     aspectRatio: 'tall',
     location: 'Căn hộ 3PN Typology B',
@@ -139,13 +159,15 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     translations: {
       en: {
         title: 'Mediterranean Spa Master Bathroom',
-        description: 'Imported German Villeroy & Boch sanitaries, natural bookmatched marble, and ocean-view freestanding bathtub.',
+        description:
+          'Imported German Villeroy & Boch sanitaries, natural bookmatched marble, and ocean-view freestanding bathtub.',
         categoryLabel: 'Interiors',
         location: '3-Bedroom Suite Typology B',
       },
       zh: {
         title: '地中海水疗风格主卧卫浴',
-        description: '德国原装进口唯宝（Villeroy & Boch）卫浴，天然整石大理石铺装与尽览浩瀚海景的独立浴缸。',
+        description:
+          '德国原装进口唯宝（Villeroy & Boch）卫浴，天然整石大理石铺装与尽览浩瀚海景的独立浴缸。',
         categoryLabel: '室内空间',
         location: '三居室海景套房户型 B',
       },
@@ -154,9 +176,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'gal-06',
     category: 'amenities',
-    image: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&q=85&w=1400',
+    image:
+      'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&q=85&w=1400',
     title: 'Sảnh đón Grand Lobby 5 sao chuẩn quốc tế',
-    description: 'Trần cao thông tầng 8m với tác phẩm điêu khắc ánh sáng lấy cảm hứng từ sóng biển và sảnh chờ Concierge riêng tư.',
+    description:
+      'Trần cao thông tầng 8m với tác phẩm điêu khắc ánh sáng lấy cảm hứng từ sóng biển và sảnh chờ Concierge riêng tư.',
     categoryLabel: 'Tiện ích',
     aspectRatio: 'wide',
     location: 'Tầng 1 Grand Lobby, Alizé Residence',
@@ -164,7 +188,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     translations: {
       en: {
         title: 'Grand 5-Star Hotel Welcome Lobby',
-        description: 'Double-height 8m soaring ceilings adorned with wind-inspired kinetic light sculptures and private concierge salons.',
+        description:
+          'Double-height 8m soaring ceilings adorned with wind-inspired kinetic light sculptures and private concierge salons.',
         categoryLabel: 'Amenities',
         location: 'Level 1 Grand Lobby, Alizé Residence',
       },
@@ -179,9 +204,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'gal-07',
     category: 'lifestyle',
-    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=85&w=1400',
+    image:
+      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=85&w=1400',
     title: 'Bình minh rạng rỡ ngay trước thềm nhà',
-    description: 'Chỉ vài bước chân chạm vào bãi cát trắng mịn của Mỹ Khê — một trong sáu bãi biển quyến rũ nhất hành tinh.',
+    description:
+      'Chỉ vài bước chân chạm vào bãi cát trắng mịn của Mỹ Khê — một trong sáu bãi biển quyến rũ nhất hành tinh.',
     categoryLabel: 'Phong cách sống',
     aspectRatio: 'wide',
     location: 'Bãi cát bờ biển Mỹ Khê',
@@ -189,7 +216,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     translations: {
       en: {
         title: 'Radiant Sunrise at Your Doorstep',
-        description: 'A few private strides to the pristine powdery white sand of My Khe — ranked among the world’s most charming beaches.',
+        description:
+          'A few private strides to the pristine powdery white sand of My Khe — ranked among the world’s most charming beaches.',
         categoryLabel: 'Lifestyle',
         location: 'My Khe Beach Shoreline',
       },
@@ -204,9 +232,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'gal-08',
     category: 'interior',
-    image: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=85&w=1400',
+    image:
+      'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=85&w=1400',
     title: 'Phòng ngủ Master view biển Mỹ Khê',
-    description: 'Tận hưởng âm thanh êm dịu của sóng biển mỗi sớm mai từ ban công bo cong riêng tư.',
+    description:
+      'Tận hưởng âm thanh êm dịu của sóng biển mỗi sớm mai từ ban công bo cong riêng tư.',
     categoryLabel: 'Nội thất',
     aspectRatio: 'square',
     location: 'Căn hộ 2PN Typology A',
@@ -214,7 +244,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     translations: {
       en: {
         title: 'Ocean-View Master Bedroom Sanctuary',
-        description: 'Wake up to the gentle acoustic murmur of the surf from your private curved architectural balcony.',
+        description:
+          'Wake up to the gentle acoustic murmur of the surf from your private curved architectural balcony.',
         categoryLabel: 'Interiors',
         location: '2-Bedroom Residence Typology A',
       },
@@ -229,9 +260,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'gal-09',
     category: 'amenities',
-    image: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=85&w=1400',
+    image:
+      'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=85&w=1400',
     title: 'Trung tâm Spa & Xông hơi thảo mộc biển',
-    description: 'Khu trị liệu sức khỏe chuẩn wellness resort với phòng xông đá muối Himalaya và hồ tắm sục Jacuzzi nước ấm.',
+    description:
+      'Khu trị liệu sức khỏe chuẩn wellness resort với phòng xông đá muối Himalaya và hồ tắm sục Jacuzzi nước ấm.',
     categoryLabel: 'Tiện ích',
     aspectRatio: 'tall',
     location: 'Tầng 4 Wellness Center',
@@ -239,7 +272,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     translations: {
       en: {
         title: 'Ocean Herbology Spa & Wellness Sanctuary',
-        description: 'Resort wellness therapy club equipped with Himalayan salt rock sauna and heated oceanic jacuzzi hydrotherapy.',
+        description:
+          'Resort wellness therapy club equipped with Himalayan salt rock sauna and heated oceanic jacuzzi hydrotherapy.',
         categoryLabel: 'Amenities',
         location: 'Level 4 Wellness Center',
       },
@@ -254,9 +288,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'gal-10',
     category: 'video',
-    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=85&w=1920',
+    image:
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=85&w=1920',
     title: 'Phim trải nghiệm kiến trúc Alizé Residence 4K',
-    description: 'Thước phim điện ảnh ghi lại từng vũ điệu của gió và ánh sáng xuyên qua các tầng ban công lượn sóng.',
+    description:
+      'Thước phim điện ảnh ghi lại từng vũ điệu của gió và ánh sáng xuyên qua các tầng ban công lượn sóng.',
     categoryLabel: 'Thước phim',
     aspectRatio: 'wide',
     location: 'Tổ hợp Alizé Residence Đà Nẵng',
@@ -265,7 +301,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     translations: {
       en: {
         title: 'Architectural Cinematic Film 4K',
-        description: 'A cinematic sensory journey capturing the rhythm of wind and sea light passing through the undulating terraces.',
+        description:
+          'A cinematic sensory journey capturing the rhythm of wind and sea light passing through the undulating terraces.',
         categoryLabel: 'Video',
         location: 'Alizé Residence Da Nang Complex',
       },
@@ -280,9 +317,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'gal-11',
     category: 'lifestyle',
-    image: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&q=85&w=1400',
+    image:
+      'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&q=85&w=1400',
     title: 'Nhà hàng Ẩm thực Địa Trung Hải bên bờ biển',
-    description: 'Thưởng thức phong vị hải sản tươi ngon của biển miền Trung hòa quyện tinh hoa ẩm thực vùng Địa Trung Hải.',
+    description:
+      'Thưởng thức phong vị hải sản tươi ngon của biển miền Trung hòa quyện tinh hoa ẩm thực vùng Địa Trung Hải.',
     categoryLabel: 'Phong cách sống',
     aspectRatio: 'square',
     location: 'Tầng 2 The Coastal Bistro',
@@ -290,7 +329,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     translations: {
       en: {
         title: 'Beachside Mediterranean Dining & Lounge',
-        description: 'Savor prime freshly caught Central Vietnam seafood infused with timeless Mediterranean gastronomic artistry.',
+        description:
+          'Savor prime freshly caught Central Vietnam seafood infused with timeless Mediterranean gastronomic artistry.',
         categoryLabel: 'Lifestyle',
         location: 'Level 2 The Coastal Bistro',
       },
@@ -305,9 +345,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'gal-12',
     category: 'architecture',
-    image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&q=85&w=1400',
+    image:
+      'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&q=85&w=1400',
     title: 'Chi tiết đá tự nhiên ốp mặt dựng',
-    description: 'Đá cẩm thạch Travertine được gia công tỉ mỉ bằng máy CNC đa trục tạo nên các đường gân sóng đồng nhất.',
+    description:
+      'Đá cẩm thạch Travertine được gia công tỉ mỉ bằng máy CNC đa trục tạo nên các đường gân sóng đồng nhất.',
     categoryLabel: 'Kiến trúc',
     aspectRatio: 'tall',
     location: 'Chi tiết hoàn thiện mặt ngoài',
@@ -315,7 +357,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     translations: {
       en: {
         title: 'Natural Travertine Architectural Detailing',
-        description: 'Hand-selected travertine marble precision-carved via multi-axis CNC to create consistent ocean-wave grooves.',
+        description:
+          'Hand-selected travertine marble precision-carved via multi-axis CNC to create consistent ocean-wave grooves.',
         categoryLabel: 'Architecture',
         location: 'Façade Craftsmanship Detail',
       },
@@ -335,9 +378,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
  * @param locale The active locale.
  * @returns The localized gallery item.
  */
-export const getLocalizedGalleryItem = (item: GalleryItem, locale: string): GalleryItem => {
+const getLocalizedGalleryItem = (item: GalleryItem, locale: string): GalleryItem => {
   const trans = item.translations?.[locale];
-  if (!trans) return item;
+  if (!trans) {
+    return item;
+  }
 
   return {
     ...item,
@@ -353,6 +398,5 @@ export const getLocalizedGalleryItem = (item: GalleryItem, locale: string): Gall
  * @param locale The active locale string.
  * @returns Array of localized gallery items.
  */
-export const getLocalizedGalleryItems = (locale: string): GalleryItem[] => {
-  return GALLERY_ITEMS.map((item) => getLocalizedGalleryItem(item, locale));
-};
+export const getLocalizedGalleryItems = (locale: string): GalleryItem[] =>
+  GALLERY_ITEMS.map((item) => getLocalizedGalleryItem(item, locale));

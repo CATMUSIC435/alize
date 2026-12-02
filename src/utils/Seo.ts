@@ -19,9 +19,10 @@ export type I18nAlternates = {
  * @returns Metadata alternates object with canonical and multilingual hreflang targets.
  */
 export const getI18nAlternates = (path: string, currentLocale: string): I18nAlternates => {
-  const baseUrl = getBaseUrl().replace(/\/+$/, '');
+  const baseUrl = getBaseUrl().replace(/\/+$/u, '');
   const cleanPath = path === '/' ? '' : path;
-  const normalizedPath = cleanPath.startsWith('/') || cleanPath === '' ? cleanPath : `/${cleanPath}`;
+  const normalizedPath =
+    cleanPath.startsWith('/') || cleanPath === '' ? cleanPath : `/${cleanPath}`;
 
   const formatUrl = (loc: string) => {
     const locPath = getI18nPath(normalizedPath, loc);
@@ -58,10 +59,7 @@ export const getOpenGraphLocales = (locale: string) => {
   };
 };
 
-const KEYWORDS_BY_PAGE: Record<
-  string,
-  Record<string, string[]>
-> = {
+const KEYWORDS_BY_PAGE: Record<string, Record<string, string[]>> = {
   home: {
     vi: [
       'Alizé Residence',
@@ -301,11 +299,7 @@ const KEYWORDS_BY_PAGE: Record<
       'Personal data protection Vietnam',
       'Customer privacy Alizé Da Nang',
     ],
-    zh: [
-      'Alizé Residence 隐私政策',
-      '岘港 Alizé 个人信息安全保护声明',
-      '越南数据安全合规',
-    ],
+    zh: ['Alizé Residence 隐私政策', '岘港 Alizé 个人信息安全保护声明', '越南数据安全合规'],
   },
   terms: {
     vi: [
@@ -318,11 +312,7 @@ const KEYWORDS_BY_PAGE: Record<
       'Terms and conditions Alizé',
       'AEDAS architecture copyright',
     ],
-    zh: [
-      'Alizé Residence 网站使用条款',
-      'AEDAS 建筑知识产权声明',
-      '岘港 Alizé 免责声明',
-    ],
+    zh: ['Alizé Residence 网站使用条款', 'AEDAS 建筑知识产权声明', '岘港 Alizé 免责声明'],
   },
   regulations: {
     vi: [
@@ -336,11 +326,7 @@ const KEYWORDS_BY_PAGE: Record<
       'Building management rules Da Nang',
       'Condotel amenities charter Alizé',
     ],
-    zh: [
-      'Alizé Residence 大厦管理规约',
-      '岘港高端公寓运营规范',
-      '天际无边泳池使用公约',
-    ],
+    zh: ['Alizé Residence 大厦管理规约', '岘港高端公寓运营规范', '天际无边泳池使用公约'],
   },
 };
 
@@ -365,9 +351,7 @@ export const getLocalizedKeywords = (
     | 'terms'
     | 'regulations',
   locale: string,
-): string[] => {
-  return KEYWORDS_BY_PAGE[pageKey]?.[locale] ?? KEYWORDS_BY_PAGE[pageKey]?.vi ?? [];
-};
+): string[] => KEYWORDS_BY_PAGE[pageKey]?.[locale] ?? KEYWORDS_BY_PAGE[pageKey]?.vi ?? [];
 
 /**
  * Standardized NAP (Name, Address, Phone) and Local SEO configuration.
@@ -401,15 +385,7 @@ export const LOCAL_BUSINESS_CONFIG = {
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification' as const,
-      dayOfWeek: [
-        'Monday',
-        'Tuesday',
-        'Wednesday',
-        'Thursday',
-        'Friday',
-        'Saturday',
-        'Sunday',
-      ],
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
       opens: '08:30',
       closes: '18:30',
     },
@@ -444,4 +420,3 @@ export const getLocalBusinessJsonLd = (locale: string) => {
     openingHoursSpecification: LOCAL_BUSINESS_CONFIG.openingHoursSpecification,
   };
 };
-

@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState, type RefObject } from 'react';
+import { useEffect, useState } from 'react';
+import type { RefObject } from 'react';
 
 type InViewportOptions = {
   rootMargin?: string;
@@ -23,34 +24,33 @@ export function useInViewport(
 
   useEffect(() => {
     const element = elementRef.current;
-    if (!element || typeof IntersectionObserver === 'undefined') {
-      return () => {};
+    let observer: IntersectionObserver | null = null;
+
+    if (
+      element &&
+      typeof IntersectionObserver !== 'undefined' &&
+      !(freezeOnceVisible && isInView)
+    ) {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry) {
+            return;
+          }
+          const isVisible = entry.isIntersecting;
+          setIsInView(isVisible);
+
+          if (isVisible && freezeOnceVisible) {
+            observer?.disconnect();
+          }
+        },
+        { rootMargin, threshold },
+      );
+
+      observer.observe(element);
     }
-
-    // If already visible and frozen, skip observing
-    if (freezeOnceVisible && isInView) {
-      return () => {};
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry) {
-          return;
-        }
-        const isVisible = entry.isIntersecting;
-        setIsInView(isVisible);
-
-        if (isVisible && freezeOnceVisible) {
-          observer.disconnect();
-        }
-      },
-      { rootMargin, threshold },
-    );
-
-    observer.observe(element);
 
     return () => {
-      observer.disconnect();
+      observer?.disconnect();
     };
   }, [elementRef, rootMargin, threshold, freezeOnceVisible, isInView]);
 

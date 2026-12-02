@@ -2,10 +2,12 @@ import type { Metadata, Viewport } from 'next';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+import { NavigationProvider } from '@/components/providers/NavigationProvider';
 import { routing } from '@/libs/I18nRouting';
+import { getWpNavigation } from '@/libs/wordpress/navigation';
+import { inter, playfair } from '@/utils/Fonts';
 import { getBaseUrl } from '@/utils/Helpers';
 import { getLocalizedKeywords, getOpenGraphLocales } from '@/utils/Seo';
-import { inter, playfair } from '@/utils/Fonts';
 import '@/styles/global.css';
 
 export async function generateMetadata(props: {
@@ -39,8 +41,8 @@ export async function generateMetadata(props: {
       index: true,
       follow: true,
       googleBot: {
-        'index': true,
-        'follow': true,
+        index: true,
+        follow: true,
         'max-video-preview': -1,
         'max-image-preview': 'large',
         'max-snippet': -1,
@@ -113,17 +115,31 @@ export default async function RootLayout(props: {
   }
 
   setRequestLocale(locale);
+  const navigation = await getWpNavigation(locale);
 
   return (
-    <html lang={locale} className="overflow-x-clip" style={{ colorScheme: 'light' }} data-theme="light">
+    <html
+      lang={locale}
+      className="overflow-x-clip"
+      style={{ colorScheme: 'light' }}
+      data-theme="light"
+    >
       <head>
         <meta name="color-scheme" content="light" />
         <meta name="supported-color-schemes" content="light" />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
         <link rel="preconnect" href="https://images.unsplash.com" />
         <link rel="dns-prefetch" href="https://images.unsplash.com" />
+        <link rel="preconnect" href="https://atservice.com.vn" />
+        <link rel="dns-prefetch" href="https://atservice.com.vn" />
       </head>
-      <body className={`relative w-full max-w-[100vw] bg-textured-sand antialiased ${inter.variable} ${playfair.variable}`} style={{ colorScheme: 'light' }}>
-        <NextIntlClientProvider>{props.children}</NextIntlClientProvider>
+      <body
+        className={`bg-textured-sand relative w-full max-w-[100vw] antialiased ${inter.variable} ${playfair.variable}`}
+        style={{ colorScheme: 'light' }}
+      >
+        <NextIntlClientProvider>
+          <NavigationProvider navigation={navigation}>{props.children}</NavigationProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

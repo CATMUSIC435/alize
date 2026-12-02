@@ -4,12 +4,33 @@ import { motion } from 'framer-motion';
 import React from 'react';
 
 /** Exact custom easing from Era Residence: CustomEase.create("Out", "0.25,1,0.5,1") */
-export const ERA_EASE_OUT = [0.25, 1, 0.5, 1] as const;
-export const ERA_EASE_IN_OUT = [0.75, 0, 0.25, 1] as const;
+const ERA_EASE_OUT = [0.25, 1, 0.5, 1] as const;
+
+const HEADING_ALIGN_CLASSES = {
+  center: 'justify-center text-center',
+  left: 'justify-start text-left',
+  right: 'justify-end text-right',
+} as const;
+
+const LABEL_ALIGN_CLASSES = {
+  center: 'justify-center',
+  left: 'justify-start',
+  right: 'justify-end',
+} as const;
+
+function splitGraphemes(text: string): string[] {
+  if (typeof Intl !== 'undefined' && 'Segmenter' in Intl) {
+    const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+    return Array.from(segmenter.segment(text), (part) => part.segment);
+  }
+  return text.match(/[\s\S]/gu) ?? [];
+}
 
 /**
  * 3D Character Heading Reveal (matches Era Residence animateTextH)
  * Splits text into words and characters, rotating each character in 3D around the Y-axis.
+ * @param props - Heading text, tag, styling, and animation options.
+ * @returns Animated heading element.
  */
 export function RevealHeading(props: {
   text: string;
@@ -24,12 +45,7 @@ export function RevealHeading(props: {
   const words = props.text.split(' ');
   const delay = props.delay ?? 0.12;
   const stagger = props.stagger ?? 0.025;
-  const justifyClass =
-    props.align === 'left'
-      ? 'justify-start text-left'
-      : props.align === 'right'
-        ? 'justify-end text-right'
-        : 'justify-center text-center';
+  const justifyClass = HEADING_ALIGN_CLASSES[props.align ?? 'center'];
 
   return (
     <Tag className={props.className} style={props.style}>
@@ -50,7 +66,7 @@ export function RevealHeading(props: {
       >
         {words.map((word, wIdx) => (
           <span key={wIdx} className="inline-block whitespace-nowrap">
-            {Array.from(word).map((char, cIdx) => (
+            {splitGraphemes(word).map((char, cIdx) => (
               <motion.span
                 key={cIdx}
                 variants={{
@@ -75,9 +91,7 @@ export function RevealHeading(props: {
                 {char}
               </motion.span>
             ))}
-            {wIdx < words.length - 1 && (
-              <span className="inline-block">&nbsp;</span>
-            )}
+            {wIdx < words.length - 1 && <span className="inline-block">&nbsp;</span>}
           </span>
         ))}
       </motion.span>
@@ -88,6 +102,8 @@ export function RevealHeading(props: {
 /**
  * Masked Paragraph Line Reveal (matches Era Residence animateTextP)
  * Smoothly slides words/lines up from beneath an overflow mask.
+ * @param props - Paragraph text, styling, and animation delay.
+ * @returns Animated paragraph element.
  */
 export function RevealParagraph(props: {
   text: string;
@@ -129,13 +145,11 @@ export function RevealParagraph(props: {
                 },
               },
             }}
-            className="inline-block will-change-transform"
+            className="inline-block"
           >
             {word}
           </motion.span>
-          {wIdx < words.length - 1 && (
-            <span className="inline-block">&nbsp;</span>
-          )}
+          {wIdx < words.length - 1 && <span className="inline-block">&nbsp;</span>}
         </span>
       ))}
     </motion.p>
@@ -145,6 +159,8 @@ export function RevealParagraph(props: {
 /**
  * 3D Character Label/Tag Reveal (matches Era Residence animateTextA)
  * For uppercase eyebrow tags, subtitles, dates.
+ * @param props - Label text, styling, delay, and alignment options.
+ * @returns Animated label span element.
  */
 export function RevealLabel(props: {
   text: string;
@@ -152,14 +168,9 @@ export function RevealLabel(props: {
   delay?: number;
   align?: 'center' | 'left' | 'right';
 }) {
-  const chars = Array.from(props.text);
+  const chars = splitGraphemes(props.text);
   const delay = props.delay ?? 0.08;
-  const justifyClass =
-    props.align === 'left'
-      ? 'justify-start'
-      : props.align === 'right'
-        ? 'justify-end'
-        : 'justify-center';
+  const justifyClass = LABEL_ALIGN_CLASSES[props.align ?? 'center'];
 
   return (
     <motion.span
@@ -192,7 +203,7 @@ export function RevealLabel(props: {
               },
             },
           }}
-          className="inline-block origin-bottom will-change-transform"
+          className="inline-block origin-bottom"
         >
           {char === ' ' ? '\u00A0' : char}
         </motion.span>
@@ -204,6 +215,8 @@ export function RevealLabel(props: {
 /**
  * Architectural Divider Line Draw-in (matches Era Residence animateLine)
  * Draws vertical or horizontal lines with clipPath / scale.
+ * @param props - Line orientation, styling, and animation delay.
+ * @returns Animated divider element.
  */
 export function RevealLine(props: {
   direction?: 'vertical' | 'horizontal';
@@ -218,7 +231,7 @@ export function RevealLine(props: {
       initial={{ scaleY: isVertical ? 0 : 1, scaleX: isVertical ? 1 : 0 }}
       whileInView={{ scaleY: 1, scaleX: 1 }}
       viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 1.0, delay, ease: ERA_EASE_OUT }}
+      transition={{ duration: 1, delay, ease: ERA_EASE_OUT }}
       style={{
         transformOrigin: isVertical ? 'top center' : 'left center',
         willChange: 'transform',
@@ -231,13 +244,11 @@ export function RevealLine(props: {
 /**
  * Rolling Character Nav Item Hover (matches Era Residence initNavItemHover)
  * Rolling split-flap typography effect for menu items and links on hover.
+ * @param props - Navigation text, hover state, and optional styling.
+ * @returns Rolling split-flap text element.
  */
-export function RollingNavText(props: {
-  text: string;
-  isHovered: boolean;
-  className?: string;
-}) {
-  const chars = Array.from(props.text);
+export function RollingNavText(props: { text: string; isHovered: boolean; className?: string }) {
+  const chars = splitGraphemes(props.text);
 
   return (
     <span className={`relative inline-flex overflow-hidden ${props.className ?? ''}`}>

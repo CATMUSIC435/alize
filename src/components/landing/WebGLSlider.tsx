@@ -20,36 +20,46 @@ type WebGLSliderProps = {
   className?: string;
 };
 
+function getSliderClasses(props: WebGLSliderProps) {
+  const extraClass = props.className ?? '';
+  let containerClasses = `relative mx-auto mb-20 aspect-[4/3] w-full max-w-[1000px] md:mb-28 md:aspect-[16/9] ${extraClass}`;
+  if (props.absoluteFill) {
+    containerClasses = `absolute inset-0 h-full w-full ${extraClass}`;
+  } else if (props.fullHeight && props.alignRight) {
+    containerClasses = `relative ml-auto w-[95%] md:w-[85%] h-[80vh] md:h-[90vh] ${extraClass}`;
+  }
+
+  const viewportClasses = `relative h-full w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.08)] ${
+    props.noRounded ? 'rounded-none' : 'rounded-xl'
+  }`;
+
+  const controlsClasses = props.controlsLeft
+    ? 'pointer-events-auto absolute -bottom-16 left-0 z-30 flex items-center gap-4 md:-bottom-20 md:gap-8'
+    : 'pointer-events-auto absolute -bottom-16 left-1/2 z-30 flex -translate-x-1/2 items-center gap-8 md:-bottom-20 md:gap-12';
+
+  return { containerClasses, viewportClasses, controlsClasses };
+}
+
 /**
  * High-performance WebGL Slider with liquid wave ripple transition and zero-CLS fallback.
  * Uses useWebGLTransition hook for Three.js lifecycle, offscreen pausing, and context loss handling.
+ * @param props - WebGL slider configuration properties.
+ * @returns WebGL slider element.
  */
 export function WebGLSlider(props: WebGLSliderProps) {
-  const {
-    images,
-    activeIndex,
-    onIndexChange,
-    hideControls = false,
-    absoluteFill = false,
-    fullHeight = false,
-    alignRight = false,
-    controlsLeft = false,
-    noRounded = false,
-    autoplay = false,
-    className = '',
-  } = props;
-
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  const isControlled = activeIndex !== undefined;
-  const [internalIndex, setInternalIndex] = useState(activeIndex ?? 0);
-  const displayedIndexRef = useRef(activeIndex ?? 0);
-  const currentIndex = isControlled ? (activeIndex ?? 0) : internalIndex;
+  const isControlled = props.activeIndex !== undefined;
+  const [internalIndex, setInternalIndex] = useState(props.activeIndex ?? 0);
+  const displayedIndexRef = useRef(props.activeIndex ?? 0);
+  const currentIndex = isControlled ? (props.activeIndex ?? 0) : internalIndex;
 
   const prefersReducedMotion = usePrefersReducedMotion();
   // Observe container with 200px margin without freezeOnceVisible to pause RAF when offscreen
   const isInView = useInView(containerRef, { margin: '200px' });
+
+  const { onIndexChange } = props;
 
   const handleTransitionComplete = useCallback(
     (newIndex: number) => {
@@ -57,17 +67,19 @@ export function WebGLSlider(props: WebGLSliderProps) {
       if (!isControlled) {
         setInternalIndex(newIndex);
       }
-      if (onIndexChange) {
-        onIndexChange(newIndex);
-      }
+      onIndexChange?.(newIndex);
     },
     [isControlled, onIndexChange],
   );
 
-  const { isReady, isContextLost, goToIndex: triggerWebGLTransition } = useWebGLTransition({
+  const {
+    isReady,
+    isContextLost,
+    goToIndex: triggerWebGLTransition,
+  } = useWebGLTransition({
     canvasRef,
     containerRef,
-    images,
+    images: props.images,
     currentIndex: displayedIndexRef.current,
     isInView: isInView && !prefersReducedMotion,
     onTransitionComplete: handleTransitionComplete,
@@ -75,7 +87,11 @@ export function WebGLSlider(props: WebGLSliderProps) {
 
   const goToIndex = useCallback(
     (newIndex: number) => {
-      if (newIndex === displayedIndexRef.current || newIndex < 0 || newIndex >= images.length) {
+      if (
+        newIndex === displayedIndexRef.current ||
+        newIndex < 0 ||
+        newIndex >= props.images.length
+      ) {
         return;
       }
 
@@ -88,28 +104,40 @@ export function WebGLSlider(props: WebGLSliderProps) {
         triggerWebGLTransition(newIndex);
       }
     },
-    [images.length, prefersReducedMotion, isContextLost, isReady, handleTransitionComplete, triggerWebGLTransition],
+    [
+      props.images.length,
+      prefersReducedMotion,
+      isContextLost,
+      isReady,
+      handleTransitionComplete,
+      triggerWebGLTransition,
+    ],
   );
 
   const goToNext = useCallback(() => {
-    const nextIndex = (displayedIndexRef.current + 1) % images.length;
+    const nextIndex = (displayedIndexRef.current + 1) % props.images.length;
     goToIndex(nextIndex);
-  }, [images.length, goToIndex]);
+  }, [props.images.length, goToIndex]);
 
   const goToPrev = useCallback(() => {
-    const prevIndex = displayedIndexRef.current === 0 ? images.length - 1 : displayedIndexRef.current - 1;
+    const prevIndex =
+      displayedIndexRef.current === 0 ? props.images.length - 1 : displayedIndexRef.current - 1;
     goToIndex(prevIndex);
-  }, [images.length, goToIndex]);
+  }, [props.images.length, goToIndex]);
 
   useEffect(() => {
-    if (isControlled && activeIndex !== undefined && activeIndex !== displayedIndexRef.current) {
-      goToIndex(activeIndex);
+    if (
+      isControlled &&
+      props.activeIndex !== undefined &&
+      props.activeIndex !== displayedIndexRef.current
+    ) {
+      goToIndex(props.activeIndex);
     }
-  }, [activeIndex, isControlled, goToIndex]);
+  }, [props.activeIndex, isControlled, goToIndex]);
 
   useEffect(() => {
     let intervalId: ReturnType<typeof setInterval> | undefined;
-    if (autoplay && isInView) {
+    if (props.autoplay && isInView) {
       intervalId = setInterval(() => {
         goToNext();
       }, 4000);
@@ -119,29 +147,12 @@ export function WebGLSlider(props: WebGLSliderProps) {
         clearInterval(intervalId);
       }
     };
-  }, [autoplay, isInView, goToNext]);
+  }, [props.autoplay, isInView, goToNext]);
 
   const formattedIndex = String(currentIndex + 1).padStart(2, '0');
-
-  let containerClasses = `relative mx-auto mb-20 aspect-[4/3] w-full max-w-[1000px] md:mb-28 md:aspect-[16/9] ${className}`;
-  if (absoluteFill) {
-    containerClasses = `absolute inset-0 h-full w-full ${className}`;
-  } else if (fullHeight && alignRight) {
-    containerClasses = `relative ml-auto w-[95%] md:w-[85%] h-[80vh] md:h-[90vh] ${className}`;
-  }
-
-  const viewportClasses = `relative h-full w-full overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.08)] ${
-    noRounded ? 'rounded-none' : 'rounded-xl'
-  }`;
-
-  let controlsClasses =
-    'pointer-events-auto absolute -bottom-16 left-1/2 z-30 flex -translate-x-1/2 items-center gap-8 md:-bottom-20 md:gap-12';
-  if (controlsLeft) {
-    controlsClasses =
-      'pointer-events-auto absolute -bottom-16 left-0 z-30 flex items-center gap-4 md:-bottom-20 md:gap-8';
-  }
-
-  const fallbackImageSrc = images[currentIndex] ?? images[0] ?? '';
+  const { containerClasses, viewportClasses, controlsClasses } = getSliderClasses(props);
+  const fallbackImageSrc = props.images[currentIndex] ?? props.images[0] ?? '';
+  const showCanvas = isReady && !isContextLost && !prefersReducedMotion;
 
   return (
     <div className={containerClasses}>
@@ -164,15 +175,13 @@ export function WebGLSlider(props: WebGLSliderProps) {
           ref={canvasRef}
           aria-label="WebGL Interactive View"
           className={`absolute inset-0 z-10 block h-full w-full transition-opacity duration-700 ${
-            isReady && !isContextLost && !prefersReducedMotion
-              ? 'opacity-100'
-              : 'pointer-events-none opacity-0'
+            showCanvas ? 'opacity-100' : 'pointer-events-none opacity-0'
           }`}
         />
       </div>
 
       {/* Navigation Controls */}
-      {!hideControls && (
+      {!props.hideControls && (
         <div className={controlsClasses}>
           <button
             type="button"
@@ -212,17 +221,17 @@ export function WebGLSlider(props: WebGLSliderProps) {
             </span>
             <div className="relative h-[1px] w-16 overflow-hidden bg-[#151926]/20 md:w-24">
               <motion.div
-                className="absolute top-0 bottom-0 left-0 w-full bg-[#151926] origin-left"
+                className="absolute top-0 bottom-0 left-0 w-full origin-left bg-[#151926]"
                 style={{ willChange: 'transform' }}
                 initial={{ scaleX: 0 }}
-                animate={{ scaleX: (currentIndex + 1) / Math.max(images.length, 1) }}
+                animate={{ scaleX: (currentIndex + 1) / Math.max(props.images.length, 1) }}
                 transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
               />
             </div>
             <span
               className={`text-[11px] text-[#151926]/50 md:text-xs ${inter.className} font-light tracking-widest`}
             >
-              {String(images.length).padStart(2, '0')}
+              {String(props.images.length).padStart(2, '0')}
             </span>
           </div>
 

@@ -1,42 +1,36 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, expectTypeOf, it, vi } from 'vitest';
 import { getPrefersReducedMotion, usePrefersReducedMotion } from './usePrefersReducedMotion';
 
-describe('usePrefersReducedMotion', () => {
+const createMatchMediaMock = (matches: boolean) =>
+  vi.fn<(query: string) => MediaQueryList>().mockImplementation((query) => ({
+    matches,
+    media: query,
+    onchange: null,
+    addListener: vi.fn<() => void>(),
+    removeListener: vi.fn<() => void>(),
+    addEventListener: vi.fn<() => void>(),
+    removeEventListener: vi.fn<() => void>(),
+    dispatchEvent: vi.fn<() => boolean>(),
+  }));
+
+describe(usePrefersReducedMotion, () => {
   it('exports hook function', () => {
-    expect(typeof usePrefersReducedMotion).toBe('function');
+    expectTypeOf(usePrefersReducedMotion).toBeFunction();
   });
 
-  describe('getPrefersReducedMotion', () => {
+  describe(getPrefersReducedMotion, () => {
     it('returns false when media query does not match', () => {
-      vi.stubGlobal('matchMedia', vi.fn().mockImplementation((query: string) => ({
-        matches: false,
-        media: query,
-        onchange: null,
-        addListener: vi.fn(),
-        removeListener: vi.fn(),
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn(),
-        dispatchEvent: vi.fn(),
-      })));
+      vi.stubGlobal('matchMedia', createMatchMediaMock(false));
 
-      expect(getPrefersReducedMotion()).toBe(false);
+      expect(getPrefersReducedMotion()).toBeFalsy();
 
       vi.unstubAllGlobals();
     });
 
     it('returns true when reduced motion is preferred', () => {
-      vi.stubGlobal('matchMedia', vi.fn().mockImplementation((query: string) => ({
-        matches: true,
-        media: query,
-        onchange: null,
-        addListener: vi.fn(),
-        removeListener: vi.fn(),
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn(),
-        dispatchEvent: vi.fn(),
-      })));
+      vi.stubGlobal('matchMedia', createMatchMediaMock(true));
 
-      expect(getPrefersReducedMotion()).toBe(true);
+      expect(getPrefersReducedMotion()).toBeTruthy();
 
       vi.unstubAllGlobals();
     });

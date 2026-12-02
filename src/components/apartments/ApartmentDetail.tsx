@@ -2,14 +2,11 @@
 
 import { AnimatePresence, motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
-import { Inter, Playfair_Display } from 'next/font/google';
 import Image from 'next/image';
 import { useState } from 'react';
 import type { ApartmentData } from '@/data/apartments';
 import { Link } from '@/libs/I18nNavigation';
-
-const inter = Inter({ subsets: ['latin'], weight: ['300', '400', '500', '600', '700'] });
-const playfair = Playfair_Display({ subsets: ['latin'], weight: ['400', '500', '600', '700'] });
+import { inter, playfair } from '@/utils/Fonts';
 
 const clipPathPolygon =
   'polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px)';
@@ -84,10 +81,7 @@ export function ApartmentDetail(props: { data: ApartmentData }) {
               </div>
 
               <div className="w-full drop-shadow-md filter">
-                <div
-                  className="bg-[#D6D3C8] p-[1px]"
-                  style={{ clipPath: clipPathPolygon }}
-                >
+                <div className="bg-[#D6D3C8] p-[1px]" style={{ clipPath: clipPathPolygon }}>
                   <div
                     className="relative aspect-[4/3] w-full overflow-hidden bg-[#F4F3ED] p-4 md:aspect-[16/10] md:p-8"
                     style={{ clipPath: clipPathPolygon }}
@@ -152,10 +146,7 @@ export function ApartmentDetail(props: { data: ApartmentData }) {
             <div className="flex flex-col space-y-8 lg:sticky lg:top-32">
               {/* PRIMARY RESIDENCE IDENTIFIER CARD */}
               <div className="w-full drop-shadow-md filter">
-                <div
-                  className="bg-[#D6D3C8] p-[1px]"
-                  style={{ clipPath: clipPathPolygon }}
-                >
+                <div className="bg-[#D6D3C8] p-[1px]" style={{ clipPath: clipPathPolygon }}>
                   <div
                     className="flex flex-col bg-[#F4F3ED] p-8 sm:p-10"
                     style={{ clipPath: clipPathPolygon }}
@@ -176,7 +167,7 @@ export function ApartmentDetail(props: { data: ApartmentData }) {
 
                     {/* Big Bold Title */}
                     <h1
-                      className={`text-6xl font-medium tracking-tight text-[#151926] uppercase sm:text-7xl xl:text-[82px] leading-none ${playfair.className}`}
+                      className={`text-6xl leading-none font-medium tracking-tight text-[#151926] uppercase sm:text-7xl xl:text-[82px] ${playfair.className}`}
                       style={{ transform: 'scaleY(1.1)', transformOrigin: 'bottom left' }}
                     >
                       NO. {props.data.number}
@@ -293,7 +284,7 @@ export function ApartmentDetail(props: { data: ApartmentData }) {
                           }}
                           className={`cursor-pointer text-[10px] font-bold tracking-[0.2em] uppercase transition-colors md:text-xs ${
                             activeTab === 'info'
-                              ? 'text-[#8B7043] border-b-2 border-[#8B7043] -mb-[13px] pb-3'
+                              ? '-mb-[13px] border-b-2 border-[#8B7043] pb-3 text-[#8B7043]'
                               : 'text-[#151926]/40 hover:text-[#151926]'
                           } ${inter.className}`}
                         >
@@ -306,7 +297,7 @@ export function ApartmentDetail(props: { data: ApartmentData }) {
                           }}
                           className={`cursor-pointer text-[10px] font-bold tracking-[0.2em] uppercase transition-colors md:text-xs ${
                             activeTab === 'benefits'
-                              ? 'text-[#8B7043] border-b-2 border-[#8B7043] -mb-[13px] pb-3'
+                              ? '-mb-[13px] border-b-2 border-[#8B7043] pb-3 text-[#8B7043]'
                               : 'text-[#151926]/40 hover:text-[#151926]'
                           } ${inter.className}`}
                         >

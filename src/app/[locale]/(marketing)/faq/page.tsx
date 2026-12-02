@@ -7,9 +7,14 @@ import { Header } from '@/components/landing/Header';
 import { NinthSection } from '@/components/landing/NinthSection';
 import { SmoothScroll } from '@/components/landing/SmoothScroll';
 import { TenthSection } from '@/components/landing/TenthSection';
-import { getLocalizedFaqItems } from '@/data/faq';
+import { getWpFaqItems } from '@/libs/wordpress/api';
 import { getBaseUrl, getI18nPath } from '@/utils/Helpers';
-import { getI18nAlternates, getLocalizedKeywords, getOpenGraphLocales, LOCAL_BUSINESS_CONFIG } from '@/utils/Seo';
+import {
+  getI18nAlternates,
+  getLocalizedKeywords,
+  getOpenGraphLocales,
+  LOCAL_BUSINESS_CONFIG,
+} from '@/utils/Seo';
 
 type FaqPageProps = {
   params: Promise<{ locale: string }>;
@@ -56,14 +61,16 @@ export async function generateMetadata(props: FaqPageProps): Promise<Metadata> {
       card: 'summary_large_image',
       title,
       description,
-      images: ['https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=85&w=1200'],
+      images: [
+        'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=85&w=1200',
+      ],
     },
     robots: {
       index: true,
       follow: true,
       googleBot: {
-        'index': true,
-        'follow': true,
+        index: true,
+        follow: true,
         'max-video-preview': -1,
         'max-image-preview': 'large',
         'max-snippet': -1,
@@ -81,8 +88,10 @@ export default async function FaqPage(props: FaqPageProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
 
-  const t = await getTranslations({ locale, namespace: 'FaqPage' });
-  const faqItems = getLocalizedFaqItems(locale);
+  const [t, faqItems] = await Promise.all([
+    getTranslations({ locale, namespace: 'FaqPage' }),
+    getWpFaqItems(locale),
+  ]);
   const baseUrl = getBaseUrl();
   const routePath = '/faq';
 
@@ -92,32 +101,32 @@ export default async function FaqPage(props: FaqPageProps) {
       {
         '@type': 'FAQPage',
         '@id': `${baseUrl}${getI18nPath(routePath, locale)}#faqpage`,
-        'url': `${baseUrl}${getI18nPath(routePath, locale)}`,
-        'name': `${t('meta_title')}`,
-        'description': t('meta_description'),
-        'inLanguage': locale,
-        'mainEntity': faqItems.map((item) => ({
+        url: `${baseUrl}${getI18nPath(routePath, locale)}`,
+        name: t('meta_title'),
+        description: t('meta_description'),
+        inLanguage: locale,
+        mainEntity: faqItems.map((item) => ({
           '@type': 'Question',
-          'name': item.question,
-          'acceptedAnswer': {
+          name: item.question,
+          acceptedAnswer: {
             '@type': 'Answer',
-            'text': item.answer,
+            text: item.answer,
           },
         })),
-        'breadcrumb': {
+        breadcrumb: {
           '@type': 'BreadcrumbList',
-          'itemListElement': [
+          itemListElement: [
             {
               '@type': 'ListItem',
-              'position': 1,
-              'name': t('breadcrumb_home'),
-              'item': `${baseUrl}${getI18nPath('', locale)}`,
+              position: 1,
+              name: t('breadcrumb_home'),
+              item: `${baseUrl}${getI18nPath('', locale)}`,
             },
             {
               '@type': 'ListItem',
-              'position': 2,
-              'name': t('breadcrumb_faq'),
-              'item': `${baseUrl}${getI18nPath(routePath, locale)}`,
+              position: 2,
+              name: t('breadcrumb_faq'),
+              item: `${baseUrl}${getI18nPath(routePath, locale)}`,
             },
           ],
         },
@@ -125,11 +134,11 @@ export default async function FaqPage(props: FaqPageProps) {
       {
         '@type': 'ApartmentComplex',
         '@id': `${baseUrl}/#organization`,
-        'name': LOCAL_BUSINESS_CONFIG.name,
-        'alternateName': LOCAL_BUSINESS_CONFIG.alternateName,
-        'url': baseUrl,
-        'telephone': LOCAL_BUSINESS_CONFIG.telephone,
-        'address': LOCAL_BUSINESS_CONFIG.address,
+        name: LOCAL_BUSINESS_CONFIG.name,
+        alternateName: LOCAL_BUSINESS_CONFIG.alternateName,
+        url: baseUrl,
+        telephone: LOCAL_BUSINESS_CONFIG.telephone,
+        address: LOCAL_BUSINESS_CONFIG.address,
       },
     ],
   };

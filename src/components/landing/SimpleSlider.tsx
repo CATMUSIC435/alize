@@ -8,6 +8,8 @@ import { inter } from '@/utils/Fonts';
 /**
  * Lightweight, zero-CLS Image slider for mobile screens and progressive enhancement fallback.
  * Uses native Next.js Image optimization without importing Three.js or initializing WebGL contexts.
+ * @param props - Slider configuration properties.
+ * @returns Image slider element.
  */
 export function SimpleSlider(props: {
   images: string[];
@@ -38,13 +40,17 @@ export function SimpleSlider(props: {
   };
 
   const goToNext = () => {
-    if (props.images.length === 0) return;
+    if (props.images.length === 0) {
+      return;
+    }
     const nextIndex = (currentIndex + 1) % props.images.length;
     handleIndexChange(nextIndex);
   };
 
   const goToPrev = () => {
-    if (props.images.length === 0) return;
+    if (props.images.length === 0) {
+      return;
+    }
     const prevIndex = currentIndex === 0 ? props.images.length - 1 : currentIndex - 1;
     handleIndexChange(prevIndex);
   };
@@ -54,7 +60,9 @@ export function SimpleSlider(props: {
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX === null) return;
+    if (touchStartX === null) {
+      return;
+    }
     const touchEndX = e.changedTouches[0]?.clientX ?? 0;
     const diff = touchStartX - touchEndX;
     if (diff > 45) {
@@ -65,11 +73,25 @@ export function SimpleSlider(props: {
     setTouchStartX(null);
   };
 
+  const { onIndexChange } = props;
+
   useEffect(() => {
-    if (!props.autoplay || props.images.length <= 1) return;
-    const interval = setInterval(goToNext, 4000);
-    return () => clearInterval(interval);
-  }, [props.autoplay, props.images.length, currentIndex]);
+    let interval: ReturnType<typeof setInterval> | undefined;
+    if (props.autoplay && props.images.length > 1) {
+      interval = setInterval(() => {
+        const nextIndex = (currentIndex + 1) % props.images.length;
+        if (!isControlled) {
+          setInternalIndex(nextIndex);
+        }
+        onIndexChange?.(nextIndex);
+      }, 4000);
+    }
+    return () => {
+      if (interval) {
+        clearInterval(interval);
+      }
+    };
+  }, [props.autoplay, props.images.length, currentIndex, isControlled, onIndexChange]);
 
   const formattedIndex = String(currentIndex + 1).padStart(2, '0');
 
@@ -163,7 +185,7 @@ export function SimpleSlider(props: {
             </span>
             <div className="relative h-[1px] w-16 overflow-hidden bg-[#151926]/20 md:w-24">
               <motion.div
-                className="absolute top-0 bottom-0 left-0 w-full bg-[#151926] origin-left"
+                className="absolute top-0 bottom-0 left-0 w-full origin-left bg-[#151926]"
                 style={{ willChange: 'transform' }}
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: (currentIndex + 1) / Math.max(props.images.length, 1) }}

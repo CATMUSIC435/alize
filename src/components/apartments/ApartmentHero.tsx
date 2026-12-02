@@ -1,11 +1,9 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { SmartVideo } from '@/components/SmartVideo';
 import { useTranslations } from 'next-intl';
-import { Playfair_Display } from 'next/font/google';
-
-const playfair = Playfair_Display({ subsets: ['latin'], weight: ['400', '500', '600', '700'] });
+import { SmartVideo } from '@/components/SmartVideo';
+import { playfair } from '@/utils/Fonts';
 
 export function ApartmentHero() {
   const t = useTranslations('Index');
@@ -46,7 +44,7 @@ export function ApartmentHero() {
       >
         <motion.div variants={itemVariants}>
           <h1
-            className={`whitespace-nowrap text-[9vw] leading-[0.85] text-[#151926] uppercase sm:text-[10vw] md:text-[100px] xl:text-[120px] ${playfair.className}`}
+            className={`text-[9vw] leading-[0.85] whitespace-nowrap text-[#151926] uppercase sm:text-[10vw] md:text-[100px] xl:text-[120px] ${playfair.className}`}
             style={{ transform: 'scaleY(1.3)', transformOrigin: 'bottom left' }}
           >
             {t('apartments')}

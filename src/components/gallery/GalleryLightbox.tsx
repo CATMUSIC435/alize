@@ -32,16 +32,28 @@ type GalleryLightboxProps = {
 
 export function GalleryLightbox(props: GalleryLightboxProps) {
   useEffect(() => {
-    if (!props.item) return;
+    let cleanup: (() => void) | undefined;
 
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') props.onClose();
-      if (e.key === 'ArrowLeft' && props.onPrev) props.onPrev();
-      if (e.key === 'ArrowRight' && props.onNext) props.onNext();
-    };
+    if (props.item) {
+      const handleKeyDown = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') {
+          props.onClose();
+        }
+        if (e.key === 'ArrowLeft' && props.onPrev) {
+          props.onPrev();
+        }
+        if (e.key === 'ArrowRight' && props.onNext) {
+          props.onNext();
+        }
+      };
 
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+      window.addEventListener('keydown', handleKeyDown);
+      cleanup = () => {
+        window.removeEventListener('keydown', handleKeyDown);
+      };
+    }
+
+    return cleanup;
   }, [props]);
 
   return (
@@ -53,7 +65,7 @@ export function GalleryLightbox(props: GalleryLightboxProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="fixed inset-0 z-[99999] flex items-center justify-center bg-[#151926]/95 p-4 backdrop-blur-xl md:p-10 select-none"
+          className="fixed inset-0 z-[99999] flex items-center justify-center bg-[#151926]/95 p-4 backdrop-blur-xl select-none md:p-10"
           onClick={props.onClose}
         >
           {/* Top Control Bar */}
@@ -153,7 +165,9 @@ export function GalleryLightbox(props: GalleryLightboxProps) {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.95, opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            onClick={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              e.stopPropagation();
+            }}
             style={{ clipPath: framePolygon }}
             className="relative flex max-h-[88vh] w-full max-w-5xl flex-col overflow-hidden border border-[#8B7043]/30 bg-[#151926] shadow-2xl drop-shadow-2xl"
           >
@@ -182,7 +196,9 @@ export function GalleryLightbox(props: GalleryLightboxProps) {
             {/* Architectural Caption Footer */}
             <div className="flex flex-col justify-between gap-4 border-t border-white/10 bg-[#151926] p-6 text-white md:flex-row md:items-center md:px-8 md:py-6">
               <div className="max-w-2xl">
-                <h3 className={`text-xl font-normal text-white uppercase sm:text-2xl ${playfair.className}`}>
+                <h3
+                  className={`text-xl font-normal text-white uppercase sm:text-2xl ${playfair.className}`}
+                >
                   {props.item.title}
                 </h3>
                 <p className={`mt-1.5 text-xs text-white/70 sm:text-sm ${inter.className}`}>
@@ -191,11 +207,15 @@ export function GalleryLightbox(props: GalleryLightboxProps) {
               </div>
 
               <div className="flex shrink-0 flex-col text-left md:text-right">
-                <span className={`text-[10px] font-bold tracking-[0.2em] text-[#E0AC87] uppercase ${inter.className}`}>
+                <span
+                  className={`text-[10px] font-bold tracking-[0.2em] text-[#E0AC87] uppercase ${inter.className}`}
+                >
                   {props.item.location}
                 </span>
                 {props.item.photographer && (
-                  <span className={`mt-1 text-[9px] tracking-[0.15em] text-white/50 uppercase ${inter.className}`}>
+                  <span
+                    className={`mt-1 text-[9px] tracking-[0.15em] text-white/50 uppercase ${inter.className}`}
+                  >
                     Art: {props.item.photographer}
                   </span>
                 )}
