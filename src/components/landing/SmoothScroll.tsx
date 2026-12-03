@@ -64,7 +64,7 @@ export function SmoothScroll(props: { children: React.ReactNode }) {
       unlockPageScroll();
     } else {
       const lenis = new Lenis({
-        lerp: 0.085,
+        lerp: 0.125,
         orientation: 'vertical',
         gestureOrientation: 'vertical',
         smoothWheel: true,

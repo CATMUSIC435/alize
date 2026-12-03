@@ -280,7 +280,7 @@ export function FourthSection() {
             >
               <motion.div
                 style={{ y: imageY }}
-                className="absolute inset-0 -top-[15%] -bottom-[15%] h-[130%] w-full will-change-transform"
+                className="absolute inset-0 -top-[15%] -bottom-[15%] h-[130%] w-full"
               >
                 <Image
                   src={media.fourthParallaxImage}

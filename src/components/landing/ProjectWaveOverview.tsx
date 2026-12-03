@@ -65,7 +65,7 @@ function ChampagneWaveFlourish(props: { reducedMotion: boolean }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: props.reducedMotion ? 0.18 : 0.5, delay: 0.14 }}
-      className="my-2 h-3.5 w-[200px] drop-shadow-[0_2px_12px_rgba(5,12,24,0.65)] sm:my-2.5 sm:h-4 sm:w-[300px] md:h-5 lg:my-3 lg:w-[370px] xl:w-[410px]"
+      className="my-2 h-3.5 w-[200px] sm:my-2.5 sm:h-4 sm:w-[300px] md:h-5 lg:my-3 lg:w-[370px] xl:w-[410px]"
     >
       <defs>
         <linearGradient id="alize-champagne-swoosh" x1="0%" y1="50%" x2="100%" y2="50%">
@@ -135,7 +135,7 @@ function ChampagneWaveFlourish(props: { reducedMotion: boolean }) {
 }
 
 function SpecIcon(props: { id: SpecIconId; className?: string }) {
-  const shared = `h-5 w-5 shrink-0 text-[#F5DEC0] drop-shadow-[0_2px_10px_rgba(13,45,64,0.85)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/spec:scale-110 sm:h-6 sm:w-6 lg:h-6 lg:w-6 xl:h-7 xl:w-7 ${props.className ?? ''}`;
+  const shared = `h-5 w-5 shrink-0 text-[#F5DEC0] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/spec:scale-110 sm:h-6 sm:w-6 lg:h-6 lg:w-6 xl:h-7 xl:w-7 ${props.className ?? ''}`;
 
   switch (props.id) {
     case 'location': {

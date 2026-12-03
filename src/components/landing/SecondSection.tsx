@@ -42,7 +42,7 @@ export function SecondSection() {
     >
       <motion.div
         className="relative z-10 mx-auto flex w-full flex-col items-center"
-        style={{ y: contentY, willChange: 'transform' }}
+        style={{ y: contentY }}
       >
         {/* Unified SVG Curve and Text - Perfect Semi-Circle (Official Alizé Mist Breeze #B2D4CD) */}
         <svg

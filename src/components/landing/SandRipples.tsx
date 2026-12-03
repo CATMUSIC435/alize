@@ -60,17 +60,17 @@ export function SandRipples(props: { position?: 'left' | 'right'; tone?: 'deepBl
   return (
     <div
       ref={containerRef}
-      className={`pointer-events-none absolute top-[-1400px] bottom-[-800px] z-0 w-[45vw] max-w-[820px] overflow-hidden opacity-65 ${
+      className={`pointer-events-none absolute top-[-360px] bottom-[-200px] z-0 w-[45vw] max-w-[820px] overflow-hidden opacity-65 ${
         isLeft ? 'left-0' : 'right-0'
       }`}
     >
       <motion.svg
-        viewBox="0 -1600 500 5600"
+        viewBox="0 -600 500 3800"
         preserveAspectRatio="none"
         className="h-full w-full"
         style={{
           y: prefersReducedMotion ? 0 : waveShiftY,
-          willChange: 'transform',
+          willChange: isInView && !prefersReducedMotion ? 'transform' : 'auto',
         }}
         animate={
           isInView && !prefersReducedMotion
@@ -93,7 +93,6 @@ export function SandRipples(props: { position?: 'left' | 'right'; tone?: 'deepBl
             stroke={i % 4 === 0 ? highlightColor : strokeColor}
             strokeWidth={path.strokeWidth}
             opacity={path.opacity}
-            vectorEffect="non-scaling-stroke"
           />
         ))}
       </motion.svg>

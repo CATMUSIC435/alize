@@ -151,7 +151,7 @@ export function EighthSection() {
 
           {/* Right Column (Balcony Image & Text) */}
           <motion.div
-            style={{ y: rightColumnY, willChange: 'transform' }}
+            style={{ y: rightColumnY }}
             className="relative z-10 mt-16 flex w-full flex-col px-5 sm:px-8 lg:mt-0 lg:w-[55%] lg:px-0"
           >
             {/* Balcony Image */}

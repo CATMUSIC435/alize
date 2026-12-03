@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useMotionTemplate, useScroll, useTransform } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useRef } from 'react';
@@ -24,9 +24,10 @@ export function ArchitectureSplit() {
   const leftX = useTransform(scrollYProgress, [0, 0.18], ['-7vw', '0vw']);
   const rightX = useTransform(scrollYProgress, [0, 0.18], ['7vw', '0vw']);
 
-  // Image container expands to full screen (0.18 to 0.38)
-  const containerWidth = useTransform(scrollYProgress, [0.18, 0.38], ['78vw', '100vw']);
-  const containerHeight = useTransform(scrollYProgress, [0.18, 0.38], ['75vh', '100vh']);
+  // Image container expands to full screen (0.18 to 0.38) using GPU clip-path (zero layout reflow)
+  const insetY = useTransform(scrollYProgress, [0.18, 0.38], [12.5, 0]);
+  const insetX = useTransform(scrollYProgress, [0.18, 0.38], [11, 0]);
+  const containerClipPath = useMotionTemplate`inset(${insetY}vh ${insetX}vw)`;
   // Foreground flowers fly out as image expands (0.18 to 0.38)
   const leftFlowerX = useTransform(scrollYProgress, [0.18, 0.38], ['0vw', '-150vw']);
   const leftFlowerScale = useTransform(scrollYProgress, [0.18, 0.38], [1, 2.2]);
@@ -60,15 +61,17 @@ export function ArchitectureSplit() {
         {/* Split Image Container */}
         <motion.div
           style={{
-            width: containerWidth,
-            height: containerHeight,
+            clipPath: containerClipPath,
           }}
-          className="relative flex overflow-hidden will-change-transform"
+          className="relative flex h-full w-full overflow-hidden"
         >
           {/* Left Half Container */}
-          <motion.div style={{ x: leftX }} className="relative h-full w-1/2 overflow-hidden">
-            {/* Inner Image (full width of the whole container) */}
-            <motion.div style={{ width: containerWidth }} className="absolute top-0 left-0 h-full">
+          <motion.div
+            style={{ x: leftX }}
+            className="relative h-full w-1/2 overflow-hidden will-change-transform"
+          >
+            {/* Inner Image (fixed viewport width so resizing never re-rasterizes) */}
+            <div className="absolute top-0 left-0 h-full w-screen">
               <Image
                 src={media.architectureSplitImage}
                 alt="Kiến trúc đón gió Tín Phong AEDAS — Alizé Residence Đà Nẵng"
@@ -76,16 +79,16 @@ export function ArchitectureSplit() {
                 sizes="100vw"
                 className="object-cover object-center"
               />
-            </motion.div>
+            </div>
           </motion.div>
 
           {/* Right Half Container */}
           <motion.div
             style={{ x: rightX }}
-            className="relative h-full w-1/2 overflow-hidden bg-transparent"
+            className="relative h-full w-1/2 overflow-hidden bg-transparent will-change-transform"
           >
-            {/* Inner Image (full width of the whole container, anchored right) */}
-            <motion.div style={{ width: containerWidth }} className="absolute top-0 right-0 h-full">
+            {/* Inner Image (fixed viewport width, anchored right) */}
+            <div className="absolute top-0 right-0 h-full w-screen">
               <Image
                 src={media.architectureSplitImage}
                 alt="Mặt đứng gợn sóng biển Mỹ Khê — Alizé Residence Đà Nẵng"
@@ -93,7 +96,7 @@ export function ArchitectureSplit() {
                 sizes="100vw"
                 className="object-cover object-center"
               />
-            </motion.div>
+            </div>
           </motion.div>
         </motion.div>
 
@@ -135,15 +138,14 @@ export function ArchitectureSplit() {
             scale: rightFlowerScale,
             opacity: flowersOpacity,
             visibility: flowersVisibility,
-            willChange: 'transform',
           }}
-          className="pointer-events-none absolute top-[18%] right-[-4vw] z-30 hidden w-[42vw] max-w-[480px] -scale-x-100 will-change-transform md:block"
+          className="pointer-events-none absolute top-[18%] right-[-4vw] z-30 hidden w-[42vw] max-w-[480px] will-change-transform md:block"
         >
           <BougainvilleaAccent
             variant="02"
             swayDuration="8.6s"
             swayDelay="-2.2s"
-            className="h-full w-full"
+            className="h-full w-full -scale-x-100"
             imgClassName="opacity-95"
           />
         </motion.div>

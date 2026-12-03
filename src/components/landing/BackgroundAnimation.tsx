@@ -333,7 +333,7 @@ export function BackgroundAnimation() {
                 priority
                 fetchPriority="high"
                 sizes="100vw"
-                className="pointer-events-none block h-full w-full object-cover object-center brightness-[1.05] contrast-[1.02] select-none"
+                className="pointer-events-none block h-full w-full object-cover object-center select-none"
               />
               {canPlayVideo && shouldLoadVideo && (
                 <video
@@ -367,7 +367,7 @@ export function BackgroundAnimation() {
                     objectFit: 'cover',
                     pointerEvents: 'none',
                   }}
-                  className={`pointer-events-none absolute inset-0 block h-full max-h-full w-full max-w-full object-cover object-center brightness-[1.05] contrast-[1.02] transition-opacity duration-500 select-none ${isVideoPlaying ? 'opacity-100' : 'opacity-0'}`}
+                  className={`pointer-events-none absolute inset-0 block h-full max-h-full w-full max-w-full object-cover object-center transition-opacity duration-500 select-none ${isVideoPlaying ? 'opacity-100' : 'opacity-0'}`}
                 />
               )}
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/30 md:from-black/40 md:to-black/20" />

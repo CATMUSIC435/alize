@@ -44,12 +44,12 @@ export function SeventhSection() {
     <section
       ref={sectionRef}
       data-nav-theme="light"
-      className="relative min-h-[600px] w-full overflow-hidden bg-[#0D2D40] perspective-[1000px] md:min-h-screen"
+      className="relative min-h-[600px] w-full overflow-hidden bg-[#0D2D40] md:min-h-screen"
     >
       {/* Background Image with 3D Transition */}
       <motion.div
         style={{ scale: bgScale }}
-        className="absolute inset-0 h-full w-full origin-center will-change-transform"
+        className="absolute inset-0 h-full w-full origin-center"
       >
         <LazyWebGLSlider
           images={media.seventhBgImages}

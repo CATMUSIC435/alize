@@ -120,7 +120,7 @@ export function RevealHeading(props: {
                 >
                   <motion.span
                     variants={WORD_MASK_VARIANTS}
-                    className="inline-block whitespace-nowrap will-change-transform"
+                    className="inline-block whitespace-nowrap"
                   >
                     {word}
                     {wIdx < words.length - 1 ? '\u00A0' : ''}
@@ -215,7 +215,7 @@ export function RevealLabel(props: {
       }}
       className={`-my-[0.18em] inline-flex overflow-hidden py-[0.18em] indent-0 ${alignClass} ${props.className ?? ''}`}
     >
-      <motion.span variants={LABEL_MASK_VARIANTS} className="inline-block will-change-transform">
+      <motion.span variants={LABEL_MASK_VARIANTS} className="inline-block">
         {props.text}
       </motion.span>
     </motion.span>
@@ -249,7 +249,6 @@ export function RevealLine(props: {
       transition={{ duration: 0.95, delay, ease: ALIZE_EASE }}
       style={{
         transformOrigin: isVertical ? 'top center' : 'left center',
-        willChange: 'transform',
       }}
       className={props.className}
     />

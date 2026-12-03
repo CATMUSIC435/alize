@@ -49,12 +49,12 @@ export function TenthSection() {
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         <motion.div
           style={{ scale: exitScale }}
-          className="relative h-full w-full origin-center overflow-hidden will-change-transform"
+          className="relative h-full w-full origin-center overflow-hidden"
         >
           {/* Background Image */}
           <motion.div
             style={{ scale: imageScale, y: imageY }}
-            className="absolute inset-0 h-full w-full will-change-transform"
+            className="absolute inset-0 h-full w-full"
           >
             <Image
               src={media.tenthBgImage}

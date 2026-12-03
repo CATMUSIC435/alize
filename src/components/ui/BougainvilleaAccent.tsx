@@ -1,7 +1,7 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
-import { useId } from 'react';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { useId, useRef } from 'react';
 import { ALIZE_EASE } from '@/components/landing/RevealText';
 
 type BougainvilleaVariant = '01' | '02' | '03' | '04' | '05' | '06';
@@ -271,6 +271,8 @@ export function BougainvilleaAccent(props: {
   swayDelay?: string;
   originClassName?: string;
 }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(containerRef, { margin: '250px' });
   const prefersReducedMotion = Boolean(useReducedMotion());
   const uid = useId().replaceAll(':', '');
   const isTriple = props.variant === '01' || props.variant === '03' || props.variant === '05';
@@ -279,6 +281,7 @@ export function BougainvilleaAccent(props: {
   const viewBox = isTriple ? '0 0 420 380' : '0 0 460 360';
   const palette = SPLASH_PALETTES[props.tone ?? 'coastal'];
   const cycleSeconds = parseSeconds(props.swayDuration, 7.6);
+  const shouldAnimate = isInView && !prefersReducedMotion;
 
   const strokeUrl = (role: SplashStroke['role']) => {
     if (role === 'foam') {
@@ -291,23 +294,19 @@ export function BougainvilleaAccent(props: {
   };
 
   return (
-    <div aria-hidden="true" className={`pointer-events-none select-none ${props.className ?? ''}`}>
-      <motion.div
-        animate={
-          prefersReducedMotion
-            ? undefined
-            : {
-                y: [0, -8, 3, 0],
-                rotate: [0, 1.4, -0.9, 0],
-                scale: [1, 1.022, 0.994, 1],
-              }
-        }
-        transition={{
-          duration: cycleSeconds,
-          repeat: Infinity,
-          ease: 'easeInOut',
+    <div
+      ref={containerRef}
+      aria-hidden="true"
+      className={`pointer-events-none select-none ${props.className ?? ''}`}
+    >
+      <div
+        style={{
+          animationDuration: `${cycleSeconds}s`,
+          animationDelay: props.swayDelay ?? '0s',
+          animationPlayState: shouldAnimate ? 'running' : 'paused',
+          willChange: shouldAnimate ? 'transform' : 'auto',
         }}
-        className={`h-full w-full will-change-transform ${props.originClassName ?? 'origin-bottom-left'} ${props.imgClassName ?? ''}`}
+        className={`animate-bougainvillea-sway h-full w-full ${props.originClassName ?? 'origin-bottom-left'} ${props.imgClassName ?? ''}`}
       >
         <motion.svg
           viewBox={viewBox}
@@ -388,13 +387,13 @@ export function BougainvilleaAccent(props: {
                 stroke={palette.crest}
                 strokeWidth="2.1"
                 animate={
-                  prefersReducedMotion
-                    ? undefined
-                    : {
+                  shouldAnimate
+                    ? {
                         x: [0, drop.driftX, 0],
                         y: [0, drop.driftY, 0],
                         opacity: [0.4, 0.95, 0.4],
                       }
+                    : undefined
                 }
                 transition={{
                   duration: 3.8 + idx * 0.45,
@@ -406,7 +405,7 @@ export function BougainvilleaAccent(props: {
             </motion.g>
           ))}
         </motion.svg>
-      </motion.div>
+      </div>
     </div>
   );
 }

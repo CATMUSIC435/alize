@@ -31,7 +31,6 @@
 
   .animate-bougainvillea-sway {
     animation: bougainvillea-sway 7.5s ease-in-out infinite;
-    will-change: transform;
   }
 }
 

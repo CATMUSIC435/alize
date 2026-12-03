@@ -1,7 +1,6 @@
 'use client';
 
-import { useMotionValueEvent, useScroll } from 'framer-motion';
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { useUIStore } from '@/store/useUIStore';
 
 function resolveThemeFromSections(probeY: number): 'light' | 'dark' | null {
@@ -21,42 +20,98 @@ function resolveThemeFromSections(probeY: number): 'light' | 'dark' | null {
   return matchedTheme;
 }
 
-function syncHeaderThemeFromDom() {
-  if (typeof window === 'undefined') {
+function applyHeaderTheme(theme: 'light' | 'dark' | null) {
+  if (!theme) {
     return;
   }
-  const probeY = Math.min(72, window.innerHeight * 0.12);
-  const detected = resolveThemeFromSections(probeY);
   const store = useUIStore.getState();
-  if (detected && detected !== store.headerTheme) {
-    store.setHeaderTheme(detected);
+  if (theme !== store.headerTheme) {
+    store.setHeaderTheme(theme);
   }
 }
 
 export function ScrollManager() {
-  const { scrollY } = useScroll();
-  const rafRef = useRef<number | null>(null);
-
   useEffect(() => {
-    syncHeaderThemeFromDom();
-    window.addEventListener('resize', syncHeaderThemeFromDom, { passive: true });
-    return () => {
-      window.removeEventListener('resize', syncHeaderThemeFromDom);
-      if (rafRef.current !== null) {
-        cancelAnimationFrame(rafRef.current);
-      }
-    };
-  }, []);
+    let cleanup: (() => void) | undefined;
 
-  useMotionValueEvent(scrollY, 'change', () => {
-    if (rafRef.current !== null) {
-      return;
+    if (typeof window !== 'undefined') {
+      const observed = new WeakSet<HTMLElement>();
+      let observer: IntersectionObserver | null = null;
+
+      const observeAllSections = () => {
+        if (!observer) {
+          return;
+        }
+        const nodes = document.querySelectorAll<HTMLElement>('[data-nav-theme]');
+        for (const node of nodes) {
+          if (!observed.has(node)) {
+            observed.add(node);
+            observer.observe(node);
+          }
+        }
+      };
+
+      const setupObserver = () => {
+        observer?.disconnect();
+        const probeY = Math.round(Math.min(72, window.innerHeight * 0.12));
+        const bottomMargin = Math.max(0, window.innerHeight - probeY - 1);
+
+        applyHeaderTheme(resolveThemeFromSections(probeY));
+
+        observer = new IntersectionObserver(
+          (entries) => {
+            let nextTheme: 'light' | 'dark' | null = null;
+            for (const entry of entries) {
+              if (entry.isIntersecting && entry.target instanceof HTMLElement) {
+                const attr = entry.target.dataset.navTheme;
+                if (attr === 'light' || attr === 'dark') {
+                  nextTheme = attr;
+                }
+              }
+            }
+            applyHeaderTheme(nextTheme);
+          },
+          {
+            rootMargin: `-${probeY}px 0px -${bottomMargin}px 0px`,
+            threshold: 0,
+          },
+        );
+
+        // Re-observe all themed sections after observer rebuild
+        const nodes = document.querySelectorAll<HTMLElement>('[data-nav-theme]');
+        for (const node of nodes) {
+          observed.add(node);
+          observer.observe(node);
+        }
+      };
+
+      setupObserver();
+
+      // Pick up dynamic() below-the-fold sections as they hydrate
+      const mutationObserver = new MutationObserver((mutations) => {
+        let hasAdditions = false;
+        for (const mutation of mutations) {
+          if (mutation.addedNodes.length > 0) {
+            hasAdditions = true;
+            break;
+          }
+        }
+        if (hasAdditions) {
+          observeAllSections();
+        }
+      });
+      mutationObserver.observe(document.body, { childList: true, subtree: true });
+
+      window.addEventListener('resize', setupObserver, { passive: true });
+      cleanup = () => {
+        window.removeEventListener('resize', setupObserver);
+        mutationObserver.disconnect();
+        observer?.disconnect();
+      };
     }
-    rafRef.current = requestAnimationFrame(() => {
-      rafRef.current = null;
-      syncHeaderThemeFromDom();
-    });
-  });
+
+    return cleanup;
+  }, []);
 
   return null;
 }
