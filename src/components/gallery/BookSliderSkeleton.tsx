@@ -1,13 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Inter } from 'next/font/google';
-
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-});
+import { inter } from '@/utils/Fonts';
 
 export function BookSliderSkeleton() {
   const tGallery = useTranslations('GalleryPage');

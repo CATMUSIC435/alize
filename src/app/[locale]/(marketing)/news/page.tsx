@@ -7,7 +7,6 @@ import { SmoothScroll } from '@/components/landing/SmoothScroll';
 import { TenthSection } from '@/components/landing/TenthSection';
 import { NewsHero } from '@/components/news/NewsHero';
 import { NewsList } from '@/components/news/NewsList';
-import { NewsSidebar } from '@/components/news/NewsSidebar';
 import { getWpNewsArticles, getWpSiteSettings } from '@/libs/wordpress/api';
 import { getBaseUrl } from '@/utils/Helpers';
 import {
@@ -152,9 +151,6 @@ export default async function NewsPage(props: NewsPageProps) {
       <main className="bg-textured-sand relative min-h-screen w-full">
         {/* Fixed Top Header */}
         <Header alwaysDark={true} />
-
-        {/* Fixed Left Vertical Sidebar */}
-        <NewsSidebar />
 
         {/* Hero Section with bougainvillea video, giant typography & featured main article */}
         <NewsHero totalArticles={articles.length} featuredArticle={featuredArticle} />

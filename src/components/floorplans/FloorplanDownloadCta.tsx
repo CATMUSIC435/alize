@@ -1,20 +1,8 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Inter, Playfair_Display } from 'next/font/google';
 import { Link } from '@/libs/I18nNavigation';
-
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-});
-
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-});
+import { inter, playfair } from '@/utils/Fonts';
 
 const ctaPolygon =
   'polygon(20px 0, calc(100% - 20px) 0, 100% 20px, 100% calc(100% - 20px), calc(100% - 20px) 100%, 20px 100%, 0 calc(100% - 20px), 0 20px)';

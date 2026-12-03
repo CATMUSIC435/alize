@@ -2,7 +2,9 @@
 
 import { motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
-import { SmartVideo } from '@/components/SmartVideo';
+import { BougainvilleaAccent } from '@/components/ui/BougainvilleaAccent';
+import { WaveDivider } from '@/components/ui/WaveDivider';
+import { Link } from '@/libs/I18nNavigation';
 import { inter, playfair } from '@/utils/Fonts';
 
 /**
@@ -12,6 +14,7 @@ import { inter, playfair } from '@/utils/Fonts';
  */
 export function ContactHero() {
   const t = useTranslations('ContactPage');
+  const tIndex = useTranslations('Index');
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -26,57 +29,80 @@ export function ContactHero() {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] as const },
+      transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] as const },
     },
   };
 
   return (
     <section className="relative w-full overflow-hidden bg-transparent pt-[16vh] pb-[4vh] md:pt-[20vh] md:pb-[6vh]">
-      {/* Floral Decorative Video - Top Right */}
+      {/* Floral Decorative Accent - Top Right */}
       <div className="pointer-events-none absolute top-0 right-0 z-0 hidden h-[70vw] max-h-[560px] w-[70vw] max-w-[560px] translate-x-[15%] translate-y-[-10%] rotate-y-[180deg] opacity-85 md:block">
-        <SmartVideo
-          src="/bougainvillea-flowers_01.webm"
-          autoPlay
-          loop
-          muted
-          playsInline
-          aria-label="Decorative Bougainvillea Flowers"
-          className="safari-video-hide h-full w-full object-contain"
-        />
+        <BougainvilleaAccent variant="01" swayDuration="8s" className="h-full w-full" />
       </div>
 
       <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-col px-6 md:px-12"
+        className="relative z-10 mx-auto mt-[4vh] flex w-full max-w-[1400px] flex-col justify-between px-6 md:px-12"
       >
-        {/* Badge */}
-        <motion.div variants={itemVariants} className="mb-4">
-          <span
-            className={`inline-block text-[9px] font-bold tracking-[0.25em] text-[#8B7043] uppercase md:text-[10px] ${inter.className}`}
-          >
-            {t('hero_badge')}
-          </span>
-        </motion.div>
+        {/* Breadcrumb Navigation */}
+        <motion.nav
+          aria-label="Breadcrumb"
+          variants={itemVariants}
+          className={`mb-6 flex items-center gap-2 text-[9px] font-bold tracking-[0.2em] text-[#151926]/60 uppercase sm:text-[10px] ${inter.className}`}
+        >
+          <Link href="/" className="transition-colors hover:text-[#8B7043]">
+            {t('breadcrumb_home')}
+          </Link>
+          <span className="text-[#8B7043]">/</span>
+          <span className="text-[#8B7043]">{t('breadcrumb_contact')}</span>
+        </motion.nav>
 
-        {/* Title */}
-        <motion.div variants={itemVariants} className="pb-3">
-          <h1
-            className={`text-[9vw] leading-[0.95] text-[#151926] uppercase sm:text-6xl md:text-7xl lg:text-[84px] xl:text-[96px] ${playfair.className}`}
-            style={{ transform: 'scaleY(1.3)', transformOrigin: 'bottom left' }}
-          >
-            {t('hero_title')}
-          </h1>
-        </motion.div>
+        {/* Typographic Headline */}
+        <div className="pb-4 md:pb-6">
+          <motion.div variants={itemVariants}>
+            <div className="mb-4 flex items-center gap-3 sm:mb-6">
+              <span className="flex h-2 w-2 items-center justify-center">
+                <span className="absolute h-2.5 w-2.5 animate-ping rounded-full bg-[#8B7043] opacity-60" />
+                <span className="relative h-1.5 w-1.5 rounded-full bg-[#8B7043]" />
+              </span>
+              <span
+                className={`text-[10px] font-bold tracking-[0.28em] text-[#8B7043] uppercase md:text-xs ${inter.className}`}
+              >
+                ALIZÉ • {t('hero_badge')}
+              </span>
+              <span className="h-[1px] w-12 bg-gradient-to-r from-[#8B7043] to-transparent md:w-20" />
+            </div>
 
-        {/* Subtitle */}
-        <motion.div variants={itemVariants}>
+            <h1
+              className={`text-[8vw] leading-none font-normal tracking-tight text-[#151926] uppercase sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
+            >
+              {t('hero_title')}
+            </h1>
+          </motion.div>
+        </div>
+
+        {/* Hairline Divider & Subtitle Row */}
+        <motion.div
+          variants={itemVariants}
+          className="mt-4 flex flex-col items-start gap-4 border-t border-[#151926]/15 pt-6 md:flex-row md:items-center md:justify-between"
+        >
           <p
-            className={`mt-6 max-w-2xl text-sm leading-relaxed font-normal text-[#151926]/75 sm:text-base md:text-lg ${inter.className}`}
+            className={`max-w-2xl text-[10px] leading-relaxed font-medium tracking-[0.15em] text-[#151926]/75 uppercase sm:text-[11px] md:text-xs ${inter.className}`}
           >
             {t('hero_subtitle')}
           </p>
+          <span
+            className={`text-[9px] font-bold tracking-[0.2em] text-[#8B7043] uppercase md:text-[10px] ${inter.className}`}
+          >
+            {tIndex('between_marbella')}
+          </span>
+        </motion.div>
+
+        {/* Ambient Wave Ripple Divider */}
+        <motion.div variants={itemVariants} className="mt-8 md:mt-12">
+          <WaveDivider color="#8B7043" className="text-[#8B7043]/15" />
         </motion.div>
       </motion.div>
     </section>

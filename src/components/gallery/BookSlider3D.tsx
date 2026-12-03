@@ -1,16 +1,10 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Inter } from 'next/font/google';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { useInViewport } from '@/hooks/useInViewport';
-
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-});
+import { inter } from '@/utils/Fonts';
 
 // Book Geometry Configuration (Tall luxurious architectural monograph format)
 const PAGE_WIDTH = 1.48;

@@ -61,7 +61,7 @@ export function Header(props: { alwaysDark?: boolean }) {
         delay: props.alwaysDark ? 0 : 0.08,
         ease: [0.16, 1, 0.3, 1],
       }}
-      className={`pointer-events-none fixed top-0 left-0 z-50 flex w-full items-start justify-between p-4 transition-colors duration-700 md:p-8 ${isDark ? 'text-[#151926]' : 'text-white'}`}
+      className={`pointer-events-none fixed top-0 left-0 z-50 flex w-full items-start justify-between p-4 pr-[calc(1rem+var(--scrollbar-width,0px))] transition-colors duration-700 md:p-8 md:pr-[calc(2rem+var(--scrollbar-width,0px))] ${isDark ? 'text-[#151926]' : 'text-white'}`}
     >
       {/* Left side: Logo */}
       <div className="pointer-events-auto ml-2 md:ml-4">

@@ -1,14 +1,8 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { Footer } from '@/components/landing/Footer';
-import { Header } from '@/components/landing/Header';
-import { NinthSection } from '@/components/landing/NinthSection';
-import { SmoothScroll } from '@/components/landing/SmoothScroll';
-import { TenthSection } from '@/components/landing/TenthSection';
-import { Link } from '@/libs/I18nNavigation';
+import { PolicyPageTemplate } from '@/components/ui/PolicyPageTemplate';
 import { getWpPolicyPage, getWpSiteSettings } from '@/libs/wordpress/api';
 import { getRankMathSeo, mergeRankMathMetadata } from '@/libs/wordpress/seo';
-import { inter, playfair } from '@/utils/Fonts';
 import {
   buildApartmentComplexJsonLd,
   buildBreadcrumbJsonLd,
@@ -17,9 +11,6 @@ import {
   getNormalizedPageUrl,
   getOpenGraphLocales,
 } from '@/utils/Seo';
-
-const clipPathPolygon =
-  'polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px)';
 
 type TermsPageProps = {
   params: Promise<{ locale: string }>;
@@ -144,102 +135,17 @@ export default async function TermsPage(props: TermsPageProps) {
   };
 
   return (
-    <SmoothScroll>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <main className="bg-textured-sand relative min-h-screen w-full pt-[16vh] pb-24 md:pt-[20vh] md:pb-36">
-        <Header alwaysDark={true} />
-
-        <article className="relative z-10 mx-auto w-full max-w-[1000px] px-6 md:px-12">
-          {/* Breadcrumb Navigation */}
-          <div className="mb-6 flex items-center gap-2 text-[9px] font-bold tracking-[0.2em] text-[#151926]/60 uppercase sm:text-[10px]">
-            <Link href="/" className="transition-colors hover:text-[#8B7043]">
-              {t('breadcrumb_home')}
-            </Link>
-            <span className="text-[#8B7043]">/</span>
-            <span className="text-[#8B7043]">{t('breadcrumb_terms')}</span>
-          </div>
-
-          {/* Header Banner */}
-          <div className="border-b border-[#151926]/15 pb-8 sm:pb-12">
-            <div className="mb-4 flex items-center gap-3">
-              <span className="flex h-2 w-2 items-center justify-center">
-                <span className="absolute h-2.5 w-2.5 animate-ping rounded-full bg-[#8B7043] opacity-60" />
-                <span className="relative h-1.5 w-1.5 rounded-full bg-[#8B7043]" />
-              </span>
-              <span
-                className={`text-[10px] font-bold tracking-[0.28em] text-[#8B7043] uppercase md:text-xs ${inter.className}`}
-              >
-                ALIZÉ • {wpPage?.heroBadge ?? t('hero_badge')}
-              </span>
-            </div>
-
-            <h1
-              className={`text-[9vw] leading-none font-normal tracking-tight text-[#151926] uppercase sm:text-[7vw] md:text-[68px] lg:text-[80px] ${playfair.className}`}
-            >
-              {wpPage?.heroHeading ?? t('hero_heading')}
-            </h1>
-
-            <p
-              className={`mt-4 text-xs leading-relaxed text-[#151926]/75 sm:text-sm md:text-base ${inter.className}`}
-            >
-              {wpPage?.heroSubtitle ?? t('hero_subtitle')}
-            </p>
-
-            <span
-              className={`mt-3 block text-[9.5px] font-medium tracking-wider text-[#8B7043] uppercase ${inter.className}`}
-            >
-              {wpPage?.lastUpdated ?? t('last_updated')}
-            </span>
-          </div>
-
-          {/* Terms Sections */}
-          <div className="mt-10 space-y-10 sm:mt-14 sm:space-y-12">
-            {sections.map((section, idx) => (
-              <section key={idx} className="space-y-3">
-                <h2
-                  className={`text-lg font-medium text-[#151926] uppercase sm:text-xl ${playfair.className}`}
-                >
-                  {section.title}
-                </h2>
-                <p
-                  className={`text-xs leading-relaxed text-[#151926]/85 sm:text-sm ${inter.className}`}
-                >
-                  {section.content}
-                </p>
-              </section>
-            ))}
-          </div>
-
-          {/* Support / Contact Callout */}
-          <div
-            className="mt-16 bg-[#D6D3C8] p-[1px] shadow-sm drop-shadow-md sm:mt-20"
-            style={{ clipPath: clipPathPolygon }}
-          >
-            <div
-              className="bg-[#151926] p-8 text-[#FBF9F5] sm:p-10"
-              style={{ clipPath: clipPathPolygon }}
-            >
-              <h3
-                className={`text-lg font-medium text-white uppercase sm:text-xl ${playfair.className}`}
-              >
-                {wpPage?.contactBoxTitle ?? t('contact_box_title')}
-              </h3>
-              <p
-                className={`mt-2 text-xs leading-relaxed text-[#FBF9F5]/80 sm:text-sm ${inter.className}`}
-              >
-                {wpPage?.contactBoxDesc ?? t('contact_box_desc')}
-              </p>
-            </div>
-          </div>
-        </article>
-      </main>
-
-      <NinthSection />
-      <TenthSection />
-      <Footer />
-    </SmoothScroll>
+    <PolicyPageTemplate
+      jsonLd={jsonLd}
+      breadcrumbHome={t('breadcrumb_home')}
+      breadcrumbCurrent={t('breadcrumb_terms')}
+      heroBadge={wpPage?.heroBadge ?? t('hero_badge')}
+      heroHeading={wpPage?.heroHeading ?? t('hero_heading')}
+      heroSubtitle={wpPage?.heroSubtitle ?? t('hero_subtitle')}
+      lastUpdated={wpPage?.lastUpdated ?? t('last_updated')}
+      sections={sections}
+      contactBoxTitle={wpPage?.contactBoxTitle ?? t('contact_box_title')}
+      contactBoxDesc={wpPage?.contactBoxDesc ?? t('contact_box_desc')}
+    />
   );
 }

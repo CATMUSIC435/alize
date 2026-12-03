@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useRef } from 'react';
 import { useHomeContent } from '@/components/providers/HomeProvider';
-import { SmartVideo } from '@/components/SmartVideo';
+import { BougainvilleaAccent } from '@/components/ui/BougainvilleaAccent';
 import { inter, playfair } from '@/utils/Fonts';
 import { CircleButton } from './CircleButton';
 
@@ -122,14 +122,11 @@ export function ArchitectureSplit() {
           }}
           className="pointer-events-none absolute bottom-0 left-[-10vw] z-30 hidden w-[80vw] max-w-[700px] will-change-transform md:left-[-5vw] md:block md:w-[80vw]"
         >
-          <SmartVideo
-            autoPlay
-            loop
-            muted
-            playsInline
-            aria-label="Bougainvillea flowers video"
-            className="safari-video-hide h-full w-full object-cover opacity-90 mix-blend-multiply"
-            src="/bougainvillea-flowers_01.webm"
+          <BougainvilleaAccent
+            variant="01"
+            swayDuration="7.8s"
+            className="h-full w-full"
+            imgClassName="opacity-90 mix-blend-multiply"
           />
         </motion.div>
 
@@ -146,14 +143,12 @@ export function ArchitectureSplit() {
           }}
           className="pointer-events-none absolute top-1/4 right-[-15vw] z-30 hidden w-[70vw] max-w-[700px] will-change-transform md:right-[-5vw] md:block md:w-[60vw]"
         >
-          <SmartVideo
-            autoPlay
-            loop
-            muted
-            playsInline
-            aria-label="Bougainvillea flowers video"
-            className="safari-video-hide h-full w-full object-cover opacity-90 mix-blend-multiply"
-            src="/bougainvillea-flowers_03.webm"
+          <BougainvilleaAccent
+            variant="03"
+            swayDuration="8.6s"
+            swayDelay="-2.2s"
+            className="h-full w-full"
+            imgClassName="opacity-90 mix-blend-multiply"
           />
         </motion.div>
 

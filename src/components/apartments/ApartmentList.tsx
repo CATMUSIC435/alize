@@ -111,7 +111,7 @@ export function ApartmentList(props: { apartments?: ApartmentData[] }) {
 
   return (
     <section className="relative w-full px-6 py-12 md:px-12 md:py-24">
-      <div className="mx-auto w-full max-w-[1600px]">
+      <div className="mx-auto w-full max-w-[1400px]">
         {/* Filter Bar */}
         <div className="relative z-20 mb-12 w-full">
           {/* Background Layer with Clip Path */}

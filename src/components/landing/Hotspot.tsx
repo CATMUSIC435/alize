@@ -4,22 +4,9 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useState } from 'react';
 import { inter, playfair } from '@/utils/Fonts';
 
-type SpecItem = {
-  label: string;
-  value: string;
-  colSpan?: number;
-};
-
-type ProjectOverview = {
-  name: string;
-  subtitle: string;
-  specs: SpecItem[];
-};
-
 function HotspotCardContent(props: {
   title?: string;
   description?: string;
-  overview?: ProjectOverview;
   onClose: () => void;
   isMobile?: boolean;
 }) {
@@ -46,124 +33,42 @@ function HotspotCardContent(props: {
         </div>
       )}
 
-      {props.overview ? (
-        <div className="relative z-10 flex h-full flex-col justify-between">
-          {/* Close button - hidden on mobile */}
-          {!props.isMobile && (
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                props.onClose();
-              }}
-              aria-label="Close"
-              className="absolute -top-1 -right-1 z-20 flex h-7 w-7 items-center justify-center rounded-full text-[#151926]/70 transition-colors hover:bg-black/5 hover:text-[#151926]"
-            >
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <path
-                  d="M1 1L13 13M1 13L13 1"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </button>
-          )}
-
-          {/* Header */}
-          <div
-            className={
-              props.isMobile
-                ? 'border-b border-[#C8BEAE]/70 pb-2'
-                : 'border-b border-[#C8BEAE]/70 pr-8 pb-5'
-            }
-          >
-            <h2
-              className={`font-semibold tracking-wider text-[#151926] uppercase ${
-                props.isMobile ? 'text-lg' : 'text-3xl md:text-[38px]'
-              } ${playfair.className}`}
-            >
-              {props.overview.name}
-            </h2>
-            <p
-              className={`font-semibold text-[#7D5C2C] uppercase ${inter.className} ${
-                props.isMobile
-                  ? 'mt-0.5 text-[8.5px] leading-snug tracking-[0.12em]'
-                  : 'mt-2 text-[11px] leading-relaxed tracking-[0.18em] md:text-[12px]'
-              }`}
-            >
-              {props.overview.subtitle}
-            </p>
-          </div>
-
-          {/* Specifications Grid */}
-          <div
-            className={`grid grid-cols-2 ${
-              props.isMobile ? 'gap-x-3 gap-y-1.5 pt-2 pb-1' : 'gap-x-8 gap-y-4 pt-5 pb-1'
-            }`}
-          >
-            {props.overview.specs.map((item) => (
-              <div key={item.label} className={item.colSpan === 2 ? 'col-span-2' : 'col-span-1'}>
-                <div
-                  className={`leading-tight font-semibold text-[#665B4C] uppercase ${
-                    props.isMobile
-                      ? 'text-[8.5px] tracking-[0.08em]'
-                      : 'text-[10px] tracking-[0.13em] md:text-[11px]'
-                  }`}
-                >
-                  {item.label}
-                </div>
-                <div
-                  className={`font-medium text-[#151926] ${inter.className} ${
-                    props.isMobile
-                      ? 'mt-0.5 text-[10.5px] leading-snug'
-                      : 'mt-1 text-[13px] leading-relaxed md:text-[13.5px]'
-                  }`}
-                >
-                  {item.value}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      ) : (
-        <div className="relative z-10 flex h-full flex-col justify-between">
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              props.onClose();
-            }}
-            aria-label="Close"
-            className="absolute -top-1 -right-1 z-20 flex h-8 w-8 items-center justify-center rounded-full text-[#151926]/60 transition-colors hover:bg-black/5 hover:text-[#151926]"
-          >
-            <svg width="15" height="15" viewBox="0 0 14 14" fill="none">
-              <path
-                d="M1 1L13 13M1 13L13 1"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-              />
-            </svg>
-          </button>
-          <h2
-            className={`text-xl leading-snug tracking-tight text-[#151926] uppercase sm:text-4xl sm:leading-tight ${playfair.className}`}
-          >
-            {props.title}
-          </h2>
-          <p
-            className={`mt-4 text-xs leading-[1.6] font-light text-[#2D3346] sm:mt-6 sm:text-[13px] ${inter.className}`}
-          >
-            {props.description}
-          </p>
-        </div>
-      )}
+      <div className="relative z-10 flex h-full flex-col justify-between">
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            props.onClose();
+          }}
+          aria-label="Close"
+          className="absolute -top-1 -right-1 z-20 flex h-8 w-8 items-center justify-center rounded-full text-[#151926]/60 transition-colors hover:bg-black/5 hover:text-[#151926]"
+        >
+          <svg width="15" height="15" viewBox="0 0 14 14" fill="none">
+            <path
+              d="M1 1L13 13M1 13L13 1"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+            />
+          </svg>
+        </button>
+        <h2
+          className={`text-xl leading-snug tracking-tight text-[#151926] uppercase sm:text-4xl sm:leading-tight ${playfair.className}`}
+        >
+          {props.title}
+        </h2>
+        <p
+          className={`mt-4 text-xs leading-[1.6] font-light text-[#2D3346] sm:mt-6 sm:text-[13px] ${inter.className}`}
+        >
+          {props.description}
+        </p>
+      </div>
     </>
   );
 }
 
-function HotspotBeacon(props: { isCardOpen: boolean; hasOverview: boolean }) {
-  if (props.isCardOpen && !props.hasOverview) {
+function HotspotBeacon(props: { isCardOpen: boolean }) {
+  if (props.isCardOpen) {
     return (
       <motion.div
         key="active-beacon"
@@ -192,37 +97,6 @@ function HotspotBeacon(props: { isCardOpen: boolean; hasOverview: boolean }) {
     );
   }
 
-  if (props.isCardOpen && props.hasOverview) {
-    return (
-      <motion.div
-        key="active-overview-beacon"
-        className="relative flex h-10 w-10 items-center justify-center"
-      >
-        {/* Desktop shows X button when open */}
-        <div className="bg-sand-card absolute inset-0 hidden items-center justify-center rounded-full border-2 border-[#151926]/40 shadow-xl md:flex">
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 14 14"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M2 2L12 12M2 12L12 2"
-              stroke="#151926"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-            />
-          </svg>
-        </div>
-        {/* Mobile shows steady glowing beacon dot */}
-        <div className="absolute inset-0 flex items-center justify-center rounded-full border border-white/80 bg-white/5 backdrop-blur-[1px] md:hidden">
-          <div className="h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_10px_2px_rgba(255,255,255,0.8)]" />
-        </div>
-      </motion.div>
-    );
-  }
-
   return (
     <motion.div
       key="dot"
@@ -246,48 +120,18 @@ function HotspotBeacon(props: { isCardOpen: boolean; hasOverview: boolean }) {
   );
 }
 
-export function Hotspot(props: {
-  x: string;
-  y: string;
-  title?: string;
-  description?: string;
-  overview?: ProjectOverview;
-  isOpen?: boolean;
-  onHover?: () => void;
-  onToggle?: () => void;
-  onClose?: () => void;
-}) {
+export function Hotspot(props: { x: string; y: string; title?: string; description?: string }) {
   const [isHovered, setIsHovered] = useState(false);
 
-  const isCardOpen = props.isOpen === undefined ? isHovered : props.isOpen || isHovered;
   const xPercent = Number.parseFloat(props.x) || 0;
   const isRightSide = xPercent > 50;
 
-  const handleToggle = () => {
-    if (typeof window !== 'undefined' && window.innerWidth < 768 && props.overview) {
-      return; // On mobile, overview card is default visible and not dismissible
-    }
-    if (props.onToggle) {
-      props.onToggle();
-    } else {
-      setIsHovered((prev) => !prev);
-    }
-  };
-
-  const handleClose = () => {
-    setIsHovered(false);
-    if (props.onClose) {
-      props.onClose();
-    }
-  };
-
   return (
     <div
-      className="absolute z-40"
+      className="pointer-events-auto absolute z-40"
       style={{ left: props.x, top: props.y, transform: 'translate(-50%, -50%)' }}
       onMouseEnter={() => {
         setIsHovered(true);
-        props.onHover?.();
       }}
       onMouseLeave={() => {
         setIsHovered(false);
@@ -296,19 +140,21 @@ export function Hotspot(props: {
       {/* Interaction target (Dot or Active state) */}
       <button
         type="button"
-        onClick={handleToggle}
-        aria-label={isCardOpen ? 'Close hotspot' : 'Open hotspot'}
+        onClick={() => {
+          setIsHovered((prev) => !prev);
+        }}
+        aria-label={isHovered ? 'Close hotspot' : 'Open hotspot'}
         className="relative flex h-14 w-14 cursor-pointer items-center justify-center focus:outline-none"
       >
         <AnimatePresence mode="wait">
-          <HotspotBeacon isCardOpen={isCardOpen} hasOverview={Boolean(props.overview)} />
+          <HotspotBeacon isCardOpen={isHovered} />
         </AnimatePresence>
       </button>
 
-      {/* Desktop Popup Card (Positioned next to pin) */}
+      {/* Desktop Popup Card */}
       <div className="hidden md:block">
         <AnimatePresence>
-          {isCardOpen && (
+          {isHovered && (
             <div
               className={`pointer-events-auto absolute top-1/2 z-50 -translate-y-1/2 ${
                 isRightSide ? 'right-10 left-auto' : 'right-auto left-10'
@@ -324,17 +170,14 @@ export function Hotspot(props: {
                   stiffness: 240,
                   mass: 0.8,
                 }}
-                className={`bg-sand-card relative flex cursor-default flex-col justify-between rounded-sm border border-[#D9CEBD]/90 shadow-[0_24px_70px_rgba(21,25,38,0.22)] ${
-                  props.overview
-                    ? 'w-[460px] p-7 lg:w-[490px] lg:p-8'
-                    : 'min-h-[340px] w-[380px] p-8'
-                }`}
+                className="bg-sand-card relative flex min-h-[340px] w-[380px] cursor-default flex-col justify-between rounded-sm border border-[#D9CEBD]/90 p-8 shadow-[0_24px_70px_rgba(21,25,38,0.22)]"
               >
                 <HotspotCardContent
                   title={props.title}
                   description={props.description}
-                  overview={props.overview}
-                  onClose={handleClose}
+                  onClose={() => {
+                    setIsHovered(false);
+                  }}
                 />
               </motion.div>
             </div>
@@ -342,8 +185,8 @@ export function Hotspot(props: {
         </AnimatePresence>
       </div>
 
-      {/* Mobile Card (Positioned lower under hotspot button, non-fixed, default visible for overview) */}
-      {(Boolean(props.overview) || isCardOpen) && (
+      {/* Mobile Card */}
+      {isHovered && (
         <div
           className="pointer-events-auto absolute top-[calc(100%+14px)] z-40 block md:hidden"
           style={{
@@ -357,8 +200,9 @@ export function Hotspot(props: {
             <HotspotCardContent
               title={props.title}
               description={props.description}
-              overview={props.overview}
-              onClose={handleClose}
+              onClose={() => {
+                setIsHovered(false);
+              }}
               isMobile={true}
             />
           </div>

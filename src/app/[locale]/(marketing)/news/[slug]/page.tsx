@@ -7,7 +7,6 @@ import { NinthSection } from '@/components/landing/NinthSection';
 import { SmoothScroll } from '@/components/landing/SmoothScroll';
 import { TenthSection } from '@/components/landing/TenthSection';
 import { NewsDetail } from '@/components/news/NewsDetail';
-import { NewsSidebar } from '@/components/news/NewsSidebar';
 import { RelatedNews } from '@/components/news/RelatedNews';
 import {
   getWpNewsArticleBySlug,
@@ -217,9 +216,6 @@ export default async function NewsDetailPage(props: NewsDetailPageProps) {
       <main className="bg-textured-sand relative min-h-screen w-full">
         {/* Fixed Top Header */}
         <Header alwaysDark={true} />
-
-        {/* Fixed Left Vertical Sidebar */}
-        <NewsSidebar category={article.categoryLabel} articleTitle={article.title} />
 
         {/* 2-Column Luxury Editorial Reader */}
         <NewsDetail article={article} />

@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import { BackgroundAnimation } from '@/components/landing/BackgroundAnimation';
 import { Header } from '@/components/landing/Header';
 import { HotspotLayer } from '@/components/landing/HotspotLayer';
+import { ProjectWaveOverview } from '@/components/landing/ProjectWaveOverview';
 import { ScrollIndicator } from '@/components/landing/ScrollIndicator';
 import { ScrollManager } from '@/components/landing/ScrollManager';
 import { SmoothScroll } from '@/components/landing/SmoothScroll';
@@ -216,6 +217,7 @@ export default async function EraResidencePage(props: { params: Promise<{ locale
 
             {/* Sticky UI Container - Acts like viewport for parallax elements */}
             <div className="sticky top-0 h-[100dvh] h-[100vh] w-full overflow-hidden">
+              <ProjectWaveOverview />
               <HotspotLayer />
             </div>
 

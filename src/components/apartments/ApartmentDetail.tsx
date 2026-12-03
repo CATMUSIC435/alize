@@ -36,7 +36,7 @@ export function ApartmentDetail(props: { data: ApartmentData }) {
 
   return (
     <article className="bg-textured-sand min-h-screen pt-28 text-[#151926] md:pt-36">
-      <div className="mx-auto w-full max-w-[1600px] px-6 pb-24 md:px-12">
+      <div className="mx-auto w-full max-w-[1400px] px-6 pb-24 md:px-12">
         {/* Top Breadcrumb & Project Tagline */}
         <div className="mb-10 flex flex-col justify-between gap-4 border-b border-[#151926]/10 pb-6 md:flex-row md:items-center">
           <nav

@@ -55,7 +55,7 @@ export function LazyWebGLSlider(props: {
   className?: string;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(containerRef, { margin: '1200px', once: true });
+  const isInView = useInView(containerRef, { margin: '500px', once: true });
   const isDesktop = useSyncExternalStore(
     subscribeDesktop,
     getDesktopSnapshot,

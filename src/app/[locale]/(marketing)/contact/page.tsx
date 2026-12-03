@@ -3,7 +3,6 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { ContactHero } from '@/components/contact/ContactHero';
 import { ContactInfo } from '@/components/contact/ContactInfo';
-import { ContactSidebar } from '@/components/contact/ContactSidebar';
 import { Footer } from '@/components/landing/Footer';
 import { Header } from '@/components/landing/Header';
 import { NinthSection } from '@/components/landing/NinthSection';
@@ -145,9 +144,6 @@ export default async function ContactPage(props: ContactPageProps) {
       <main className="bg-textured-sand relative min-h-screen w-full">
         {/* Fixed Top Navigation */}
         <Header alwaysDark={true} />
-
-        {/* Fixed Left Vertical Sidebar */}
-        <ContactSidebar />
 
         {/* Hero Header Section */}
         <ContactHero />

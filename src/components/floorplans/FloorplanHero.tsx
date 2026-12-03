@@ -3,8 +3,9 @@
 import { motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
-import { SmartVideo } from '@/components/SmartVideo';
+import { BougainvilleaAccent } from '@/components/ui/BougainvilleaAccent';
 import { WaveDivider } from '@/components/ui/WaveDivider';
+import { Link } from '@/libs/I18nNavigation';
 import { inter, playfair } from '@/utils/Fonts';
 
 const clipPathPolygon =
@@ -12,6 +13,7 @@ const clipPathPolygon =
 
 export function FloorplanHero() {
   const t = useTranslations('FloorplansPage');
+  const tMenu = useTranslations('Menu');
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -30,23 +32,28 @@ export function FloorplanHero() {
     <section className="relative w-full overflow-hidden bg-transparent pt-[18vh] pb-[6vh] md:pt-[20vh] md:pb-[8vh]">
       {/* Soft Bougainvillea Floral Accent - Signature Alizé Coastal Feel */}
       <div className="pointer-events-none absolute top-0 right-0 z-0 hidden h-[80vw] max-h-[600px] w-[80vw] max-w-[600px] translate-x-[20%] translate-y-0 rotate-y-[180deg] opacity-85 md:block">
-        <SmartVideo
-          src="/bougainvillea-flowers_01.webm"
-          autoPlay
-          loop
-          muted
-          playsInline
-          aria-label="Decorative Flowers"
-          className="safari-video-hide h-full w-full object-contain"
-        />
+        <BougainvilleaAccent variant="01" swayDuration="8s" className="h-full w-full" />
       </div>
 
       <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="relative z-10 mx-auto mt-[6vh] flex w-full max-w-[1400px] flex-col justify-between px-6 md:px-12"
+        className="relative z-10 mx-auto mt-[4vh] flex w-full max-w-[1400px] flex-col justify-between px-6 md:px-12"
       >
+        {/* Breadcrumb Navigation */}
+        <motion.nav
+          aria-label="Breadcrumb"
+          variants={itemVariants}
+          className={`mb-6 flex items-center gap-2 text-[9px] font-bold tracking-[0.2em] text-[#151926]/60 uppercase sm:text-[10px] ${inter.className}`}
+        >
+          <Link href="/" className="transition-colors hover:text-[#8B7043]">
+            {tMenu('home')}
+          </Link>
+          <span className="text-[#8B7043]">/</span>
+          <span className="text-[#8B7043]">{tMenu('floorplans')}</span>
+        </motion.nav>
+
         {/* Main Hero Row: Massive Typographic Headline & Tower Height Count */}
         <div className="flex w-full flex-row items-end justify-between gap-4 pb-4 md:pb-6">
           <motion.div variants={itemVariants}>

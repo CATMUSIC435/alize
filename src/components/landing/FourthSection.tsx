@@ -2,16 +2,15 @@
 
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useTranslations } from 'next-intl';
-import { Pinyon_Script } from 'next/font/google';
 import Image from 'next/image';
 import { useRef } from 'react';
 import { useHomeContent } from '@/components/providers/HomeProvider';
-import { inter, playfair } from '@/utils/Fonts';
+import { inter, pinyonScript, playfair } from '@/utils/Fonts';
 import { CircleButton } from './CircleButton';
 import { FlowerOverlay } from './FlowerOverlay';
 import { RevealHeading, RevealLabel, RevealParagraph } from './RevealText';
 
-const cursive = Pinyon_Script({ subsets: ['latin'], weight: ['400'] });
+const cursive = pinyonScript;
 
 // Helper component for vertical timeline points
 function VerticalTimelinePoint(props: {

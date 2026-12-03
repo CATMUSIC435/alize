@@ -2,22 +2,10 @@
 
 import { motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
-import { Inter, Playfair_Display } from 'next/font/google';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { Link, useRouter } from '@/libs/I18nNavigation';
-
-const playfair = Playfair_Display({
-  subsets: ['latin', 'vietnamese'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-});
-
-const inter = Inter({
-  subsets: ['latin', 'vietnamese'],
-  weight: ['300', '400', '500', '600'],
-  display: 'swap',
-});
+import { inter, playfair } from '@/utils/Fonts';
 
 const INITIAL_COUNTDOWN_SECONDS = 8;
 
@@ -27,6 +15,8 @@ const INITIAL_COUNTDOWN_SECONDS = 8;
  */
 export default function NotFoundPage() {
   const t = useTranslations('NotFoundPage');
+  const tIndex = useTranslations('Index');
+  const tMenu = useTranslations('Menu');
   const router = useRouter();
   const [countdown, setCountdown] = useState(INITIAL_COUNTDOWN_SECONDS);
   const [isPaused, setIsPaused] = useState(false);
@@ -120,19 +110,19 @@ export default function NotFoundPage() {
         {/* Navigation Quick Links */}
         <nav className="flex items-center gap-4 text-[11px] font-medium tracking-[0.2em] uppercase sm:gap-8 sm:text-xs">
           <Link href="/" className="text-[#FAF8F5]/70 transition-colors hover:text-[#E0AC87]">
-            Trang chủ
+            {tMenu('home')}
           </Link>
           <Link
             href="/apartments"
             className="text-[#FAF8F5]/70 transition-colors hover:text-[#E0AC87]"
           >
-            Căn hộ
+            {tIndex('apartments')}
           </Link>
           <Link
             href="/contact"
             className="hidden text-[#FAF8F5]/70 transition-colors hover:text-[#E0AC87] sm:inline-block"
           >
-            Liên hệ
+            {tIndex('contact')}
           </Link>
         </nav>
       </motion.header>
@@ -260,7 +250,7 @@ export default function NotFoundPage() {
                 prefetch={false}
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-[#C5B49C] bg-transparent px-6 py-3 text-xs font-semibold tracking-[0.2em] text-[#151926] uppercase transition-all duration-300 hover:border-[#151926] hover:bg-[#151926]/5 active:scale-[0.98]"
               >
-                <span>CĂN HỘ MỞ BÁN</span>
+                <span>{tIndex('view_available')}</span>
               </Link>
             </div>
           </div>

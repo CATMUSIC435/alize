@@ -18,17 +18,73 @@ const LABEL_ALIGN_CLASSES = {
   right: 'justify-end',
 } as const;
 
+const CHAR_3D_VARIANTS = {
+  hidden: { opacity: 0, y: '45%', rotateY: 85 },
+  visible: {
+    opacity: 1,
+    y: '0%',
+    rotateY: 0,
+    transition: {
+      duration: 1.05,
+      ease: ERA_EASE_OUT,
+    },
+  },
+} as const;
+
+const PARAGRAPH_CHUNK_VARIANTS = {
+  hidden: { opacity: 0, y: '110%' },
+  visible: {
+    opacity: 1,
+    y: '0%',
+    transition: {
+      duration: 0.9,
+      ease: ERA_EASE_OUT,
+    },
+  },
+} as const;
+
+const LABEL_UNIT_VARIANTS = {
+  hidden: { opacity: 0, rotateX: 85, x: 10 },
+  visible: {
+    opacity: 1,
+    rotateX: 0,
+    x: 0,
+    transition: {
+      duration: 0.85,
+      ease: ERA_EASE_OUT,
+    },
+  },
+} as const;
+
+const BACKFACE_STYLE: React.CSSProperties = {
+  backfaceVisibility: 'hidden',
+  WebkitBackfaceVisibility: 'hidden',
+};
+
+const graphemeSegmenter =
+  typeof Intl !== 'undefined' && 'Segmenter' in Intl
+    ? new Intl.Segmenter(undefined, { granularity: 'grapheme' })
+    : null;
+
 function splitGraphemes(text: string): string[] {
-  if (typeof Intl !== 'undefined' && 'Segmenter' in Intl) {
-    const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
-    return Array.from(segmenter.segment(text), (part) => part.segment);
+  if (graphemeSegmenter) {
+    return Array.from(graphemeSegmenter.segment(text), (part) => part.segment);
   }
   return text.match(/[\s\S]/gu) ?? [];
 }
 
+function chunkWords(words: string[], chunkSize: number): string[] {
+  const chunks: string[] = [];
+  for (let i = 0; i < words.length; i += chunkSize) {
+    chunks.push(words.slice(i, i + chunkSize).join(' '));
+  }
+  return chunks;
+}
+
 /**
- * 3D Character Heading Reveal (matches Era Residence animateTextH)
- * Splits text into words and characters, rotating each character in 3D around the Y-axis.
+ * 3D Character / Word Heading Reveal (matches Era Residence animateTextH)
+ * Animates short display headings per character and longer multi-word headings per word
+ * to preserve crisp 3D Y-axis rotation while keeping DOM and GPU layer counts low.
  * @param props - Heading text, tag, styling, and animation options.
  * @returns Animated heading element.
  */
@@ -44,7 +100,8 @@ export function RevealHeading(props: {
   const Tag = props.as ?? 'h2';
   const words = props.text.split(' ');
   const delay = props.delay ?? 0.12;
-  const stagger = props.stagger ?? 0.025;
+  const useWordMode = props.text.length > 24;
+  const stagger = props.stagger ?? (useWordMode ? 0.045 : 0.025);
   const justifyClass = HEADING_ALIGN_CLASSES[props.align ?? 'center'];
 
   return (
@@ -64,36 +121,33 @@ export function RevealHeading(props: {
         }}
         className={`inline-flex flex-wrap ${justifyClass} [perspective:1000px]`}
       >
-        {words.map((word, wIdx) => (
-          <span key={wIdx} className="inline-block whitespace-nowrap">
-            {splitGraphemes(word).map((char, cIdx) => (
+        {useWordMode
+          ? words.map((word, wIdx) => (
               <motion.span
-                key={cIdx}
-                variants={{
-                  hidden: { opacity: 0, y: '45%', rotateY: 85 },
-                  visible: {
-                    opacity: 1,
-                    y: '0%',
-                    rotateY: 0,
-                    transition: {
-                      duration: 1.1,
-                      ease: ERA_EASE_OUT,
-                    },
-                  },
-                }}
-                className="inline-block origin-bottom"
-                style={{
-                  transform: 'translateZ(0)',
-                  backfaceVisibility: 'hidden',
-                  WebkitBackfaceVisibility: 'hidden',
-                }}
+                key={wIdx}
+                variants={CHAR_3D_VARIANTS}
+                className="inline-block origin-bottom whitespace-nowrap"
+                style={BACKFACE_STYLE}
               >
-                {char}
+                {word}
+                {wIdx < words.length - 1 ? '\u00A0' : ''}
               </motion.span>
+            ))
+          : words.map((word, wIdx) => (
+              <span key={wIdx} className="inline-block whitespace-nowrap">
+                {splitGraphemes(word).map((char, cIdx) => (
+                  <motion.span
+                    key={cIdx}
+                    variants={CHAR_3D_VARIANTS}
+                    className="inline-block origin-bottom"
+                    style={BACKFACE_STYLE}
+                  >
+                    {char}
+                  </motion.span>
+                ))}
+                {wIdx < words.length - 1 ? '\u00A0' : ''}
+              </span>
             ))}
-            {wIdx < words.length - 1 && <span className="inline-block">&nbsp;</span>}
-          </span>
-        ))}
       </motion.span>
     </Tag>
   );
@@ -101,7 +155,8 @@ export function RevealHeading(props: {
 
 /**
  * Masked Paragraph Line Reveal (matches Era Residence animateTextP)
- * Smoothly slides words/lines up from beneath an overflow mask.
+ * Groups words into compact visual phrases to cut DOM and Framer Motion overhead by ~70%
+ * while preserving the identical bottom-up masked wave reveal.
  * @param props - Paragraph text, styling, and animation delay.
  * @returns Animated paragraph element.
  */
@@ -112,7 +167,9 @@ export function RevealParagraph(props: {
   delay?: number;
 }) {
   const words = props.text.split(' ');
+  const phrases = words.length > 12 ? chunkWords(words, 3) : words;
   const delay = props.delay ?? 0.18;
+  const stagger = words.length > 12 ? 0.032 : 0.014;
 
   return (
     <motion.p
@@ -123,7 +180,7 @@ export function RevealParagraph(props: {
         hidden: {},
         visible: {
           transition: {
-            staggerChildren: 0.012,
+            staggerChildren: stagger,
             delayChildren: delay,
           },
         },
@@ -131,33 +188,27 @@ export function RevealParagraph(props: {
       className={props.className}
       style={props.style}
     >
-      {words.map((word, wIdx) => (
-        <span key={wIdx} className="inline-block overflow-hidden pb-0.5">
-          <motion.span
-            variants={{
-              hidden: { opacity: 0, y: '110%' },
-              visible: {
-                opacity: 1,
-                y: '0%',
-                transition: {
-                  duration: 0.95,
-                  ease: ERA_EASE_OUT,
-                },
-              },
-            }}
-            className="inline-block"
-          >
-            {word}
+      {phrases.map((phrase, pIdx) => (
+        <span key={pIdx} className="inline-block overflow-hidden pb-0.5 align-bottom">
+          <motion.span variants={PARAGRAPH_CHUNK_VARIANTS} className="inline-block">
+            {phrase}
+            {pIdx < phrases.length - 1 ? '\u00A0' : ''}
           </motion.span>
-          {wIdx < words.length - 1 && <span className="inline-block">&nbsp;</span>}
         </span>
       ))}
     </motion.p>
   );
 }
 
+function formatLabelUnit(unit: string, idx: number, total: number, useWordMode: boolean): string {
+  if (useWordMode) {
+    return idx < total - 1 ? `${unit}\u00A0` : unit;
+  }
+  return unit === ' ' ? '\u00A0' : unit;
+}
+
 /**
- * 3D Character Label/Tag Reveal (matches Era Residence animateTextA)
+ * 3D Label/Tag Reveal (matches Era Residence animateTextA)
  * For uppercase eyebrow tags, subtitles, dates.
  * @param props - Label text, styling, delay, and alignment options.
  * @returns Animated label span element.
@@ -168,7 +219,8 @@ export function RevealLabel(props: {
   delay?: number;
   align?: 'center' | 'left' | 'right';
 }) {
-  const chars = splitGraphemes(props.text);
+  const useWordMode = props.text.length > 18;
+  const units = useWordMode ? props.text.split(' ') : splitGraphemes(props.text);
   const delay = props.delay ?? 0.08;
   const justifyClass = LABEL_ALIGN_CLASSES[props.align ?? 'center'];
 
@@ -181,31 +233,20 @@ export function RevealLabel(props: {
         hidden: {},
         visible: {
           transition: {
-            staggerChildren: 0.018,
+            staggerChildren: useWordMode ? 0.04 : 0.018,
             delayChildren: delay,
           },
         },
       }}
       className={`inline-flex flex-wrap ${justifyClass} [perspective:800px] ${props.className ?? ''}`}
     >
-      {chars.map((char, idx) => (
+      {units.map((unit, idx) => (
         <motion.span
           key={idx}
-          variants={{
-            hidden: { opacity: 0, rotateX: 85, x: 10 },
-            visible: {
-              opacity: 1,
-              rotateX: 0,
-              x: 0,
-              transition: {
-                duration: 0.85,
-                ease: ERA_EASE_OUT,
-              },
-            },
-          }}
+          variants={LABEL_UNIT_VARIANTS}
           className="inline-block origin-bottom"
         >
-          {char === ' ' ? '\u00A0' : char}
+          {formatLabelUnit(unit, idx, units.length, useWordMode)}
         </motion.span>
       ))}
     </motion.span>

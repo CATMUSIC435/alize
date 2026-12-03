@@ -14,6 +14,21 @@ const isHomePage = (path: string | null) => {
   return routing.locales.some((loc) => cleanPath === `/${loc}`);
 };
 
+function lockPageScroll() {
+  const sbWidth = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+  document.documentElement.style.setProperty('--scrollbar-width', `${sbWidth}px`);
+  document.documentElement.style.overflow = 'hidden';
+  document.body.style.overflow = 'hidden';
+  document.body.style.paddingRight = sbWidth > 0 ? `${sbWidth}px` : '';
+}
+
+function unlockPageScroll() {
+  document.documentElement.style.setProperty('--scrollbar-width', '0px');
+  document.documentElement.style.overflow = '';
+  document.body.style.overflow = '';
+  document.body.style.paddingRight = '';
+}
+
 export function SmoothScroll(props: { children: React.ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
   const pathname = usePathname();
@@ -46,8 +61,7 @@ export function SmoothScroll(props: { children: React.ReactNode }) {
     let cleanup: (() => void) | undefined;
 
     if (isTouchOrReducedMotion) {
-      document.documentElement.style.overflow = '';
-      document.body.style.overflow = '';
+      unlockPageScroll();
     } else {
       const lenis = new Lenis({
         lerp: 0.085,
@@ -70,11 +84,9 @@ export function SmoothScroll(props: { children: React.ReactNode }) {
         typeof window === 'undefined' ? isHome : isHomePage(window.location.pathname);
       if (currentIsHome && !useUIStore.getState().isIntroComplete) {
         lenis.stop();
-        document.documentElement.style.overflow = 'hidden';
-        document.body.style.overflow = 'hidden';
+        lockPageScroll();
       } else {
-        document.documentElement.style.overflow = '';
-        document.body.style.overflow = '';
+        unlockPageScroll();
         lenis.start();
       }
 
@@ -87,8 +99,7 @@ export function SmoothScroll(props: { children: React.ReactNode }) {
         if (typeof window !== 'undefined') {
           Reflect.deleteProperty(window, '__lenis');
         }
-        document.documentElement.style.overflow = '';
-        document.body.style.overflow = '';
+        unlockPageScroll();
         lenis.destroy();
         lenisRef.current = null;
       };
@@ -104,13 +115,11 @@ export function SmoothScroll(props: { children: React.ReactNode }) {
     }
 
     if (!isHome || isIntroComplete) {
-      document.documentElement.style.overflow = '';
-      document.body.style.overflow = '';
+      unlockPageScroll();
       lenisRef.current.start();
       lenisRef.current.resize();
     } else {
-      document.documentElement.style.overflow = 'hidden';
-      document.body.style.overflow = 'hidden';
+      lockPageScroll();
       lenisRef.current.stop();
     }
   }, [isHome, isIntroComplete]);

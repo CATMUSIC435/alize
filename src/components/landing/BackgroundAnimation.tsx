@@ -75,7 +75,6 @@ function getServerSnapshot() {
 }
 
 export function BackgroundAnimation() {
-  const isIntroComplete = useUIStore((state) => state.isIntroComplete);
   const setIsIntroComplete = useUIStore((state) => state.setIsIntroComplete);
   const heroMode = useUIStore((state) => state.heroMode);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -124,14 +123,40 @@ export function BackgroundAnimation() {
     }
   }, [heroMode]);
 
+  const [isOverlayMounted, setIsOverlayMounted] = useState(true);
+
   useEffect(() => {
+    let revealTimer: ReturnType<typeof setTimeout> | undefined;
+    let unmountTimer: ReturnType<typeof setTimeout> | undefined;
+
     if (typeof window !== 'undefined') {
       const isDev = Env.NODE_ENV === 'development';
       const seen = !isDev && sessionStorage.getItem('alize_intro_seen') === 'true';
-      if (window.innerWidth < 768 || seen) {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (window.innerWidth < 768 || seen || reducedMotion) {
         setIsIntroComplete(true);
+        setIsOverlayMounted(false);
+      } else {
+        // Trigger hero typography & header reveal right as the arch sweeps past center (no dead pause)
+        revealTimer = setTimeout(() => {
+          setIsIntroComplete(true);
+          sessionStorage.setItem('alize_intro_seen', 'true');
+        }, 3050);
+
+        unmountTimer = setTimeout(() => {
+          setIsOverlayMounted(false);
+        }, 3650);
       }
     }
+
+    return () => {
+      if (revealTimer) {
+        clearTimeout(revealTimer);
+      }
+      if (unmountTimer) {
+        clearTimeout(unmountTimer);
+      }
+    };
   }, [setIsIntroComplete]);
 
   // Initialize video silently when eligible (Desktop, Chrome mobile, Safari mobile); strictly enforce inline playback
@@ -294,9 +319,9 @@ export function BackgroundAnimation() {
               animate={{ opacity: heroMode === 'day' ? 1 : 0 }}
               transition={{ duration: 1.5, ease: 'easeInOut' }}
             >
-              {/* Image fallback is ALWAYS rendered behind video so hero is never blank/black */}
+              {/* First-frame poster of Continuum-South-Tower.mp4 prevents scene pop-in during arch reveal */}
               <Image
-                src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=70&w=1920"
+                src="/hero-poster.webp"
                 alt="Alizé Residence Đà Nẵng — Căn hộ biển Mỹ Khê ban ngày"
                 fill
                 priority
@@ -364,39 +389,111 @@ export function BackgroundAnimation() {
         </div>
       </motion.div>
 
-      {/* 2. Intro Loading Overlay: Elevated to z-[70] so nothing can overlap it during load */}
+      {/* 2. Intro Loading Overlay: True SVG Arch Mask Reveal (Zero heavy 100vmax box-shadow, clean phase handoff) */}
       <AnimatePresence>
-        {!isIntroComplete && (
+        {isOverlayMounted && (
           <motion.div
             key="intro-overlay"
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="pointer-events-none fixed inset-0 z-[70] hidden overflow-hidden md:block"
           >
-            {/* Static Decorative Outer Frame (Chamfered Corners) - Only during load */}
+            {/* Full-Viewport SVG Arch Portal Cutout Mask */}
+            <svg
+              viewBox="0 0 1440 900"
+              preserveAspectRatio="xMidYMid slice"
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full"
+            >
+              <defs>
+                <mask id="alize-arch-portal-mask">
+                  <rect x="-720" y="-450" width="2880" height="1800" fill="white" />
+                  <motion.g
+                    style={{ transformOrigin: '720px 900px' }}
+                    initial={{ y: 560, scale: 1 }}
+                    animate={{ y: [560, 0, 0, 0], scale: [1, 1, 1, 6.4] }}
+                    transition={{
+                      duration: 3.55,
+                      times: [0, 0.36, 0.56, 1],
+                      ease: [[0.22, 1, 0.36, 1], 'linear', [0.65, 0, 0.2, 1]],
+                      delay: 0.05,
+                    }}
+                  >
+                    <path
+                      d="M 540 900 L 540 580 A 180 180 0 0 1 900 580 L 900 900 Z"
+                      fill="black"
+                    />
+                  </motion.g>
+                </mask>
+              </defs>
+
+              {/* Solid Deep Coastal Navy Backdrop with Clean Arch Cutout */}
+              <rect
+                x="-720"
+                y="-450"
+                width="2880"
+                height="1800"
+                fill="#0D2D40"
+                mask="url(#alize-arch-portal-mask)"
+              />
+
+              {/* Architectural Concentric Arch Strokes (Fade cleanly as portal expands) */}
+              <motion.g
+                style={{ transformOrigin: '720px 900px' }}
+                initial={{ y: 560, scale: 1, opacity: 0.9 }}
+                animate={{
+                  y: [560, 0, 0, 0],
+                  scale: [1, 1, 1, 6.4],
+                  opacity: [0.9, 0.9, 0.9, 0],
+                }}
+                transition={{
+                  duration: 3.55,
+                  times: [0, 0.36, 0.56, 0.84],
+                  ease: [[0.22, 1, 0.36, 1], 'linear', [0.65, 0, 0.2, 1]],
+                  delay: 0.05,
+                }}
+              >
+                <path
+                  d="M 540 900 L 540 580 A 180 180 0 0 1 900 580 L 900 900"
+                  fill="none"
+                  stroke="rgba(255, 255, 255, 0.52)"
+                  strokeWidth="1.25"
+                  vectorEffect="non-scaling-stroke"
+                />
+                <path
+                  d="M 526 900 L 526 580 A 194 194 0 0 1 914 580 L 914 900"
+                  fill="none"
+                  stroke="rgba(255, 255, 255, 0.34)"
+                  strokeWidth="1"
+                  vectorEffect="non-scaling-stroke"
+                />
+                <path
+                  d="M 508 900 L 508 580 A 212 212 0 0 1 932 580 L 932 900"
+                  fill="none"
+                  stroke="rgba(255, 255, 255, 0.2)"
+                  strokeWidth="1"
+                  vectorEffect="non-scaling-stroke"
+                />
+              </motion.g>
+            </svg>
+
+            {/* Static Decorative Outer Frame (Chamfered Corners) */}
             <motion.div
               className="pointer-events-none absolute inset-4 z-20 md:inset-8"
               initial={{ opacity: 0 }}
-              animate={{
-                opacity: [0, 1, 1, 0],
-              }}
+              animate={{ opacity: [0, 1, 1, 0] }}
               transition={{
-                duration: 4,
-                times: [0, 0.22, 0.42, 0.88],
+                duration: 2.9,
+                times: [0, 0.18, 0.62, 1],
                 ease: ['easeOut', 'linear', [0.32, 0.05, 0.15, 1]],
-                delay: 0.08,
+                delay: 0.05,
               }}
             >
-              {/* Top edge */}
               <div className="absolute top-0 right-[24px] left-[24px] h-[1px] bg-white/15" />
-              {/* Bottom edge */}
               <div className="absolute right-[24px] bottom-0 left-[24px] h-[1px] bg-white/15" />
-              {/* Left edge */}
               <div className="absolute top-[24px] bottom-[24px] left-0 w-[1px] bg-white/15" />
-              {/* Right edge */}
               <div className="absolute top-[24px] right-0 bottom-[24px] w-[1px] bg-white/15" />
 
-              {/* Top Left Chamfer */}
               <svg width="24" height="24" className="absolute top-0 left-0" overflow="visible">
                 <line
                   x1="0"
@@ -407,7 +504,6 @@ export function BackgroundAnimation() {
                   strokeWidth="1"
                 />
               </svg>
-              {/* Top Right Chamfer */}
               <svg width="24" height="24" className="absolute top-0 right-0" overflow="visible">
                 <line
                   x1="0"
@@ -418,7 +514,6 @@ export function BackgroundAnimation() {
                   strokeWidth="1"
                 />
               </svg>
-              {/* Bottom Right Chamfer */}
               <svg width="24" height="24" className="absolute right-0 bottom-0" overflow="visible">
                 <line
                   x1="0"
@@ -429,7 +524,6 @@ export function BackgroundAnimation() {
                   strokeWidth="1"
                 />
               </svg>
-              {/* Bottom Left Chamfer */}
               <svg width="24" height="24" className="absolute bottom-0 left-0" overflow="visible">
                 <line
                   x1="0"
@@ -442,24 +536,24 @@ export function BackgroundAnimation() {
               </svg>
             </motion.div>
 
-            {/* Opening Intro Logos (ATG on left, Alizé project in center, DXMD on right) */}
+            {/* Phase 1-2 Opening Logos + Delicate Vertical Progress Hairline (Fade out cleanly BEFORE arch expands) */}
             <motion.div
-              className="pointer-events-none absolute inset-x-0 top-[10vh] z-30 px-6 sm:top-[12vh] sm:px-10 md:top-[13vh] md:px-16 lg:top-[15vh] lg:px-24"
-              initial={{ opacity: 0.01, y: 14 }}
+              className="pointer-events-none absolute inset-x-0 top-[9vh] z-30 flex flex-col items-center px-6 sm:px-10 md:top-[10vh] md:px-16 lg:top-[11vh] lg:px-24"
+              initial={{ opacity: 0.01, y: 12 }}
               animate={{
                 opacity: [0.01, 1, 1, 0],
-                y: [14, 0, 0, -14],
+                y: [12, 0, 0, -14],
               }}
               transition={{
-                duration: 4,
-                times: [0, 0.22, 0.42, 0.88],
+                duration: 2.05,
+                times: [0, 0.24, 0.68, 1],
                 ease: ['easeOut', 'linear', [0.32, 0.05, 0.15, 1]],
-                delay: 0.08,
+                delay: 0.05,
               }}
             >
-              <div className="mx-auto flex w-full max-w-7xl items-start justify-between">
+              <div className="mx-auto flex w-full max-w-7xl items-center justify-between">
                 {/* Left: ATG Group Logo */}
-                <div className="flex w-1/3 translate-y-10 items-center justify-start sm:translate-y-12 md:translate-y-16 lg:translate-y-20 xl:translate-y-24">
+                <div className="flex w-1/3 items-center justify-start">
                   <Image
                     src="/atg-logo.svg"
                     alt="ATG Group"
@@ -467,11 +561,11 @@ export function BackgroundAnimation() {
                     height={170}
                     unoptimized
                     style={{ width: 'auto' }}
-                    className="h-10 max-h-10 w-auto max-w-[150px] object-contain drop-shadow-md sm:h-12 sm:max-h-12 sm:max-w-[180px] md:h-13 md:max-h-13 md:max-w-[210px] lg:h-15 lg:max-h-15 lg:max-w-[250px] xl:h-16 xl:max-h-16 xl:max-w-[280px]"
+                    className="h-10 max-h-10 w-auto max-w-[150px] object-contain drop-shadow-md sm:h-12 sm:max-h-12 sm:max-w-[180px] md:h-13 md:max-h-13 md:max-w-[210px] lg:h-14 lg:max-h-14 lg:max-w-[240px]"
                   />
                 </div>
 
-                {/* Center: Alizé Project Logo (Hero LCP Element) */}
+                {/* Center: Alizé Project Logo */}
                 <div className="flex w-1/3 items-center justify-center">
                   <Image
                     src="/logo-alize.png"
@@ -482,12 +576,12 @@ export function BackgroundAnimation() {
                     fetchPriority="high"
                     loading="eager"
                     style={{ width: 'auto' }}
-                    className="h-20 max-h-20 w-auto max-w-[130px] object-contain brightness-0 drop-shadow-[0_6px_20px_rgba(255,255,255,0.3)] invert sm:h-24 sm:max-h-24 sm:max-w-[150px] md:h-28 md:max-h-28 md:max-w-[190px] lg:h-36 lg:max-h-36 lg:max-w-[230px] xl:h-40 xl:max-h-40 xl:max-w-[260px]"
+                    className="h-20 max-h-20 w-auto max-w-[130px] object-contain brightness-0 drop-shadow-[0_6px_20px_rgba(255,255,255,0.3)] invert sm:h-24 sm:max-h-24 sm:max-w-[150px] md:h-28 md:max-h-28 md:max-w-[185px] lg:h-32 lg:max-h-32 lg:max-w-[210px]"
                   />
                 </div>
 
                 {/* Right: DXMD Logo */}
-                <div className="flex w-1/3 translate-y-10 items-center justify-end sm:translate-y-12 md:translate-y-16 lg:translate-y-20 xl:translate-y-24">
+                <div className="flex w-1/3 items-center justify-end">
                   <Image
                     src="/dxmd-logo.svg"
                     alt="DXMD Vietnam"
@@ -495,65 +589,21 @@ export function BackgroundAnimation() {
                     height={115}
                     unoptimized
                     style={{ width: 'auto' }}
-                    className="h-10 max-h-10 w-auto max-w-[170px] object-contain drop-shadow-md sm:h-12 sm:max-h-12 sm:max-w-[200px] md:h-13 md:max-h-13 md:max-w-[230px] lg:h-15 lg:max-h-15 lg:max-w-[270px] xl:h-16 xl:max-h-16 xl:max-w-[300px]"
+                    className="h-10 max-h-10 w-auto max-w-[170px] object-contain drop-shadow-md sm:h-12 sm:max-h-12 sm:max-w-[200px] md:h-13 md:max-h-13 md:max-w-[230px] lg:h-14 lg:max-h-14 lg:max-w-[260px]"
                   />
                 </div>
               </div>
-            </motion.div>
 
-            {/* GPU Hardware-Accelerated Arch Portal */}
-            <div className="pointer-events-none absolute inset-0 flex items-end justify-center">
-              <div className="origin-bottom scale-[0.65] sm:scale-[0.8] md:scale-100">
+              {/* Delicate Vertical Preloader Progress Hairline */}
+              <div className="mt-6 h-12 w-[1px] overflow-hidden bg-white/15">
                 <motion.div
-                  className="relative overflow-visible"
-                  style={{
-                    width: 350,
-                    height: 525,
-                    borderTopLeftRadius: 175,
-                    borderTopRightRadius: 175,
-                    boxShadow: '0 0 0 100vmax #0D2D40',
-                    willChange: 'transform, opacity',
-                    transformOrigin: '50% 100%',
-                  }}
-                  initial={{ y: 560, scale: 1, opacity: 1 }}
-                  animate={{
-                    y: [560, 0, 0, 0],
-                    scale: [1, 1, 1, 9],
-                    opacity: [1, 1, 1, 0],
-                  }}
-                  transition={{
-                    duration: 4,
-                    times: [0, 0.26, 0.4, 1],
-                    ease: [[0.22, 1, 0.36, 1], 'linear', [0.32, 0.05, 0.15, 1]],
-                    delay: 0.05,
-                  }}
-                  onAnimationComplete={() => {
-                    setIsIntroComplete(true);
-                    if (typeof window !== 'undefined') {
-                      sessionStorage.setItem('alize_intro_seen', 'true');
-                    }
-                  }}
-                >
-                  {/* 5 Concentric Architectural Stroke Rings with gentle fade-out before full expansion */}
-                  <motion.div
-                    animate={{ opacity: [1, 1, 0, 0] }}
-                    transition={{
-                      duration: 4,
-                      times: [0, 0.4, 0.72, 1],
-                      ease: ['linear', 'easeInOut', 'linear'],
-                      delay: 0.05,
-                    }}
-                    className="pointer-events-none absolute inset-0"
-                  >
-                    <div className="pointer-events-none absolute -inset-[12px] bottom-0 rounded-t-[187px] border border-b-0 border-white/45" />
-                    <div className="pointer-events-none absolute -inset-[28px] bottom-0 rounded-t-[203px] border border-b-0 border-white/35" />
-                    <div className="pointer-events-none absolute -inset-[48px] bottom-0 rounded-t-[223px] border border-b-0 border-white/25" />
-                    <div className="pointer-events-none absolute -inset-[72px] bottom-0 rounded-t-[247px] border border-b-0 border-white/15" />
-                    <div className="pointer-events-none absolute -inset-[100px] bottom-0 rounded-t-[275px] border border-b-0 border-white/10" />
-                  </motion.div>
-                </motion.div>
+                  className="h-full w-full origin-top bg-[#E8C59B]"
+                  initial={{ scaleY: 0 }}
+                  animate={{ scaleY: 1 }}
+                  transition={{ duration: 1.3, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+                />
               </div>
-            </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

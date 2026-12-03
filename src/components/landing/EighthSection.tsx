@@ -2,17 +2,16 @@
 
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useTranslations } from 'next-intl';
-import { Pinyon_Script } from 'next/font/google';
 import Image from 'next/image';
 import { useRef } from 'react';
 import { useHomeContent } from '@/components/providers/HomeProvider';
-import { SmartVideo } from '@/components/SmartVideo';
-import { inter, playfair } from '@/utils/Fonts';
+import { BougainvilleaAccent } from '@/components/ui/BougainvilleaAccent';
+import { inter, pinyonScript, playfair } from '@/utils/Fonts';
 import { CircleButton } from './CircleButton';
 import { LazyWebGLSlider } from './LazyWebGLSlider';
 import { RevealHeading, RevealLabel, RevealParagraph } from './RevealText';
 
-const pinyon = Pinyon_Script({ subsets: ['latin'], weight: ['400'] });
+const pinyon = pinyonScript;
 
 export function EighthSection() {
   const tRaw = useTranslations('Index');
@@ -80,15 +79,12 @@ export function EighthSection() {
                 />
               </motion.div>
 
-              {/* Bougainvillea Video Overlay */}
-              <SmartVideo
-                autoPlay
-                loop
-                muted
-                playsInline
-                aria-label="Bougainvillea flowers video"
-                className="safari-video-hide pointer-events-none absolute top-0 right-0 z-30 hidden w-[80%] max-w-[600px] rotate-90 md:block md:w-[100%]"
-                src="/bougainvillea-flowers_04.webm"
+              {/* Bougainvillea Floral Overlay */}
+              <BougainvilleaAccent
+                variant="04"
+                swayDuration="7.6s"
+                swayDelay="-2.5s"
+                className="absolute top-0 right-0 z-30 hidden w-[80%] max-w-[600px] rotate-90 md:block md:w-[100%]"
               />
             </div>
 

@@ -7,7 +7,7 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { useHomeContent } from '@/components/providers/HomeProvider';
-import { SmartVideo } from '@/components/SmartVideo';
+import { BougainvilleaAccent } from '@/components/ui/BougainvilleaAccent';
 import { Link } from '@/libs/I18nNavigation';
 import { inter, playfair } from '@/utils/Fonts';
 import { LazyWebGLSlider } from './LazyWebGLSlider';
@@ -944,16 +944,14 @@ export function SixthSection() {
         </motion.div>
       </motion.div>
 
-      {/* Video Graphic Right Bottom */}
+      {/* Bougainvillea Floral Accent Left Bottom */}
       <div className="pointer-events-none absolute -bottom-10 left-0 z-10 hidden h-[70vh] origin-center -rotate-90 md:-bottom-20 md:bottom-0 md:block">
-        <SmartVideo
-          aria-label="Bougainvillea video"
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="safari-video-hide h-full w-full scale-110 object-contain opacity-90"
-          src="/bougainvillea-flowers_04.webm"
+        <BougainvilleaAccent
+          variant="04"
+          swayDuration="8.2s"
+          swayDelay="-1.5s"
+          className="h-full w-full scale-110"
+          imgClassName="opacity-90"
         />
       </div>
     </section>

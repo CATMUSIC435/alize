@@ -1,7 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { ApartmentDetail } from '@/components/apartments/ApartmentDetail';
-import { ApartmentSidebar } from '@/components/apartments/ApartmentSidebar';
 import { SimilarApartments } from '@/components/apartments/SimilarApartments';
 import { Footer } from '@/components/landing/Footer';
 import { Header } from '@/components/landing/Header';
@@ -227,11 +226,12 @@ export default async function ApartmentDetailPage(props: ApartmentDetailPageProp
       {rankMath?.customJsonLdScripts.map((schema, idx) => (
         <script key={idx} type="application/ld+json" dangerouslySetInnerHTML={{ __html: schema }} />
       ))}
-      <Header alwaysDark={true} />
-      <ApartmentSidebar apartmentId={apartment.id} />
-      <ApartmentDetail data={apartment} />
-      <SeventhSection />
-      <SimilarApartments currentId={apartment.id} apartments={allApartments} />
+      <main className="bg-textured-sand relative min-h-screen w-full">
+        <Header alwaysDark={true} />
+        <ApartmentDetail data={apartment} />
+        <SeventhSection />
+        <SimilarApartments currentId={apartment.id} apartments={allApartments} />
+      </main>
       <NinthSection />
       <TenthSection />
       <Footer />

@@ -26,7 +26,9 @@ const config: KnipConfig = {
   // Dependencies to ignore during analysis
   ignoreDependencies: [
     '@logtape/logtape',
-    '@swc/helpers', // Avoid error in CI: "`npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync."
+    '@swc/helpers', // Avoid error in CI: "`npm ci` can only install packages when your package-json and package-lock.json or npm-shrinkwrap.json are in sync."
+    '@types/three', // Used only by ignored legacy BookSlider3D.tsx
+    'three', // Used only by ignored legacy BookSlider3D.tsx; homepage uses Raw WebGL
   ],
   // Binaries invoked via npx or CI workflows
   ignoreBinaries: ['dotenv', 'production', 'tsx'],

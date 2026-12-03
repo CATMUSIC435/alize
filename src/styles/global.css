@@ -12,6 +12,30 @@
     background-color: #f4efe6;
     background-image: linear-gradient(145deg, #faf7f0 0%, #f3eee3 55%, #e9dfd0 100%);
   }
+
+  .animate-bougainvillea-sway {
+    animation: bougainvillea-sway 7.5s ease-in-out infinite;
+    will-change: transform;
+  }
+}
+
+@keyframes bougainvillea-sway {
+  0%,
+  100% {
+    transform: rotate(0deg) translate3d(0, 0, 0) scale(1);
+  }
+  35% {
+    transform: rotate(1.6deg) translate3d(4px, 2px, 0) scale(1.012);
+  }
+  70% {
+    transform: rotate(-1.2deg) translate3d(-3px, 4px, 0) scale(0.996);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bougainvillea-sway {
+    animation: none;
+  }
 }
 
 /* Lining Figures Override for Playfair Display:

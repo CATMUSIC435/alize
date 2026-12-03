@@ -35,7 +35,7 @@ export function Footer() {
   return (
     <footer
       id="contact"
-      className="bg-textured-sand relative z-10 flex min-h-[80vh] w-full flex-col items-center justify-between overflow-hidden px-6 py-12 text-[#F4F3ED] md:px-12 md:py-20"
+      className="bg-textured-sand relative z-10 flex min-h-[80vh] w-full flex-col items-center justify-between overflow-hidden px-6 py-12 text-[#151926] md:px-12 md:py-20"
     >
       <motion.div
         initial={{ opacity: 0, y: 50 }}
@@ -47,7 +47,7 @@ export function Footer() {
         {/* Center Content */}
         <div className="mt-[10vh] flex w-full flex-col items-center justify-center">
           {/* Flower SVG */}
-          <div className="mb-10 text-[#F4F3ED]">
+          <div className="mb-10 text-[#8B7043]">
             <svg
               width="48"
               height="48"
@@ -161,7 +161,7 @@ export function Footer() {
               <Link
                 href="/privacy"
                 prefetch={false}
-                className="cursor-pointer opacity-80 transition-opacity hover:text-[#E0AC87] hover:opacity-100"
+                className="cursor-pointer opacity-80 transition-colors hover:text-[#8B7043] hover:opacity-100"
               >
                 {t('privacy_policy')}
               </Link>
@@ -169,7 +169,7 @@ export function Footer() {
               <Link
                 href="/terms"
                 prefetch={false}
-                className="cursor-pointer opacity-80 transition-opacity hover:text-[#E0AC87] hover:opacity-100"
+                className="cursor-pointer opacity-80 transition-colors hover:text-[#8B7043] hover:opacity-100"
               >
                 {t('terms_of_use')}
               </Link>
@@ -177,7 +177,7 @@ export function Footer() {
               <Link
                 href="/regulations"
                 prefetch={false}
-                className="cursor-pointer opacity-80 transition-opacity hover:text-[#E0AC87] hover:opacity-100"
+                className="cursor-pointer opacity-80 transition-colors hover:text-[#8B7043] hover:opacity-100"
               >
                 {t('operating_regulations')}
               </Link>

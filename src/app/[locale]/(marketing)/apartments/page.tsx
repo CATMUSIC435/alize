@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ApartmentHero } from '@/components/apartments/ApartmentHero';
 import { ApartmentList } from '@/components/apartments/ApartmentList';
-import { ApartmentSidebar } from '@/components/apartments/ApartmentSidebar';
 import { Footer } from '@/components/landing/Footer';
 import { Header } from '@/components/landing/Header';
 import { NinthSection } from '@/components/landing/NinthSection';
@@ -99,11 +98,8 @@ export default async function ApartmentsPage(props: { params: Promise<{ locale: 
         {/* Fixed Top Header (shared from main page) */}
         <Header alwaysDark={true} />
 
-        {/* Fixed Left Sidebar */}
-        <ApartmentSidebar />
-
-        {/* Hero Section with "APARTMENTS" */}
-        <ApartmentHero />
+        {/* Hero Section with dynamic apartment count */}
+        <ApartmentHero totalCount={apartments.length} />
 
         {/* Interactive List and Filters */}
         <ApartmentList apartments={apartments} />

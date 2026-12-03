@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useHomeContent } from '@/components/providers/HomeProvider';
-import { SmartVideo } from '@/components/SmartVideo';
+import { BougainvilleaAccent } from '@/components/ui/BougainvilleaAccent';
 import { inter, playfair } from '@/utils/Fonts';
 import { RevealHeading, RevealLabel, RevealLine, RevealParagraph } from './RevealText';
 
@@ -155,14 +155,12 @@ export function NinthSection() {
 
       {/* Right side bleeding flowers */}
       <div className="pointer-events-none absolute top-1/3 right-[-10%] z-0 hidden w-[80vw] max-w-[700px] -translate-y-1/2 rotate-y-[175deg] rotate-z-[-40deg] md:right-[-10em] md:block md:w-[55vw] lg:top-1/2 lg:right-[-5%] lg:rotate-z-[-30deg]">
-        <SmartVideo
-          autoPlay
-          loop
-          muted
-          playsInline
-          aria-label="Bougainvillea flowers video"
-          className="safari-video-hide h-full w-full object-cover opacity-90 mix-blend-multiply"
-          src="/bougainvillea-flowers_03.webm"
+        <BougainvilleaAccent
+          variant="03"
+          swayDuration="8.4s"
+          swayDelay="-3s"
+          className="h-full w-full"
+          imgClassName="opacity-90 mix-blend-multiply"
         />
       </div>
     </section>

@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
+import { WaveDivider } from '@/components/ui/WaveDivider';
 import type { NewsArticle } from '@/data/news';
 import { Link } from '@/libs/I18nNavigation';
 import { inter, playfair } from '@/utils/Fonts';
@@ -32,24 +33,44 @@ export function NewsHero(props: { totalArticles?: number; featuredArticle?: News
   const countDisplay = (props.totalArticles ?? 4).toString().padStart(2, '0');
 
   return (
-    <section className="relative w-full overflow-hidden bg-transparent pt-[18vh] pb-[6vh] md:pt-[20vh] md:pb-[8vh]">
+    <section className="relative w-full overflow-hidden bg-transparent pt-[16vh] pb-[6vh] md:pt-[20vh] md:pb-[8vh]">
       <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="relative z-10 mx-auto mt-[8vh] flex w-full max-w-[1400px] flex-col justify-between px-6 md:px-12"
+        className="relative z-10 mx-auto mt-[4vh] flex w-full max-w-[1400px] flex-col justify-between px-6 md:px-12"
       >
+        {/* Breadcrumb Navigation */}
+        <motion.nav
+          aria-label="Breadcrumb"
+          variants={itemVariants}
+          className={`mb-6 flex items-center gap-2 text-[9px] font-bold tracking-[0.2em] text-[#151926]/60 uppercase sm:text-[10px] ${inter.className}`}
+        >
+          <Link href="/" className="transition-colors hover:text-[#8B7043]">
+            {tNews('breadcrumb_home')}
+          </Link>
+          <span className="text-[#8B7043]">/</span>
+          <span className="text-[#8B7043]">{tNews('breadcrumb_journal')}</span>
+        </motion.nav>
+
         {/* Main Hero Row: Title & Count */}
         <div className="flex w-full flex-row items-end justify-between gap-4 pb-4 md:pb-6">
           <motion.div variants={itemVariants}>
-            <span
-              className={`mb-2 block text-[10px] font-bold tracking-[0.25em] text-[#8B7043] uppercase md:text-xs ${inter.className}`}
-            >
-              ALIZÉ {tNews('editorial_journal')}
-            </span>
+            <div className="mb-4 flex items-center gap-3 sm:mb-6">
+              <span className="flex h-2 w-2 items-center justify-center">
+                <span className="absolute h-2.5 w-2.5 animate-ping rounded-full bg-[#8B7043] opacity-60" />
+                <span className="relative h-1.5 w-1.5 rounded-full bg-[#8B7043]" />
+              </span>
+              <span
+                className={`text-[10px] font-bold tracking-[0.28em] text-[#8B7043] uppercase md:text-xs ${inter.className}`}
+              >
+                ALIZÉ • {tNews('editorial_journal')}
+              </span>
+              <span className="h-[1px] w-12 bg-gradient-to-r from-[#8B7043] to-transparent md:w-20" />
+            </div>
+
             <h1
-              className={`text-[9vw] leading-[0.85] whitespace-nowrap text-[#151926] uppercase sm:text-[10vw] md:text-[100px] xl:text-[120px] ${playfair.className}`}
-              style={{ transform: 'scaleY(1.3)', transformOrigin: 'bottom left' }}
+              className={`text-[8vw] leading-none font-normal tracking-tight text-[#151926] uppercase sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
             >
               {t('news')}
             </h1>
@@ -57,8 +78,7 @@ export function NewsHero(props: { totalArticles?: number; featuredArticle?: News
 
           <motion.div variants={itemVariants}>
             <span
-              className={`block shrink-0 text-[9vw] leading-[0.85] tracking-tighter text-[#151926] sm:text-[10vw] md:text-[100px] xl:text-[120px] ${playfair.className}`}
-              style={{ transform: 'scaleY(1.3)', transformOrigin: 'bottom right' }}
+              className={`block shrink-0 text-[8vw] leading-none font-light tracking-tighter text-[#8B7043]/30 sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
             >
               {countDisplay}
             </span>
@@ -68,18 +88,23 @@ export function NewsHero(props: { totalArticles?: number; featuredArticle?: News
         {/* Hairline Divider & Subtitle */}
         <motion.div
           variants={itemVariants}
-          className="mt-6 flex flex-col items-start gap-4 border-t border-[#151926]/15 pt-6 md:flex-row md:items-center md:justify-between"
+          className="mt-4 flex flex-col items-start gap-4 border-t border-[#151926]/15 pt-6 md:flex-row md:items-center md:justify-between"
         >
           <p
-            className={`max-w-2xl text-[10px] leading-relaxed font-medium tracking-[0.15em] text-[#151926]/70 uppercase sm:text-[11px] md:text-xs ${inter.className}`}
+            className={`max-w-2xl text-[10px] leading-relaxed font-medium tracking-[0.15em] text-[#151926]/75 uppercase sm:text-[11px] md:text-xs ${inter.className}`}
           >
             {tNews('journal_subtitle')}
           </p>
           <span
             className={`text-[9px] font-bold tracking-[0.2em] text-[#8B7043] uppercase md:text-[10px] ${inter.className}`}
           >
-            MỸ KHÊ — ĐÀ NẴNG 2026
+            {t('between_marbella')}
           </span>
+        </motion.div>
+
+        {/* Ambient Wave Ripple Divider */}
+        <motion.div variants={itemVariants} className="mt-8 md:mt-10">
+          <WaveDivider color="#8B7043" className="text-[#8B7043]/15" />
         </motion.div>
 
         {/* FEATURED MAIN ARTICLE CARD */}
