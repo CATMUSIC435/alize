@@ -178,6 +178,7 @@ export function ContactForm() {
                 {/* Full Name */}
                 <div className="flex flex-col space-y-2">
                   <label
+                    id="fullName-label"
                     htmlFor="fullName"
                     className={`text-[9px] font-bold tracking-[0.2em] text-[#151926]/70 uppercase sm:text-[10px] ${inter.className}`}
                   >
@@ -185,6 +186,7 @@ export function ContactForm() {
                   </label>
                   <input
                     id="fullName"
+                    aria-labelledby="fullName-label"
                     type="text"
                     required
                     value={formData.fullName}
@@ -200,6 +202,7 @@ export function ContactForm() {
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                   <div className="flex flex-col space-y-2">
                     <label
+                      id="phone-label"
                       htmlFor="phone"
                       className={`text-[9px] font-bold tracking-[0.2em] text-[#151926]/70 uppercase sm:text-[10px] ${inter.className}`}
                     >
@@ -207,6 +210,7 @@ export function ContactForm() {
                     </label>
                     <input
                       id="phone"
+                      aria-labelledby="phone-label"
                       type="tel"
                       required
                       value={formData.phone}
@@ -220,6 +224,7 @@ export function ContactForm() {
 
                   <div className="flex flex-col space-y-2">
                     <label
+                      id="email-label"
                       htmlFor="email"
                       className={`text-[9px] font-bold tracking-[0.2em] text-[#151926]/70 uppercase sm:text-[10px] ${inter.className}`}
                     >
@@ -227,6 +232,7 @@ export function ContactForm() {
                     </label>
                     <input
                       id="email"
+                      aria-labelledby="email-label"
                       type="email"
                       required
                       value={formData.email}
@@ -273,6 +279,7 @@ export function ContactForm() {
                 {/* Preferred Contact Time */}
                 <div className="flex flex-col space-y-2">
                   <label
+                    id="preferredTime-label"
                     htmlFor="preferredTime"
                     className={`text-[9px] font-bold tracking-[0.2em] text-[#151926]/70 uppercase sm:text-[10px] ${inter.className}`}
                   >
@@ -280,6 +287,7 @@ export function ContactForm() {
                   </label>
                   <input
                     id="preferredTime"
+                    aria-labelledby="preferredTime-label"
                     type="text"
                     value={formData.preferredTime}
                     onChange={(e) => {
@@ -293,6 +301,7 @@ export function ContactForm() {
                 {/* Message */}
                 <div className="flex flex-col space-y-2">
                   <label
+                    id="message-label"
                     htmlFor="message"
                     className={`text-[9px] font-bold tracking-[0.2em] text-[#151926]/70 uppercase sm:text-[10px] ${inter.className}`}
                   >
@@ -300,6 +309,7 @@ export function ContactForm() {
                   </label>
                   <textarea
                     id="message"
+                    aria-labelledby="message-label"
                     rows={3}
                     value={formData.message}
                     onChange={(e) => {

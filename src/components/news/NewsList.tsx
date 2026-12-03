@@ -244,6 +244,7 @@ export function NewsList(props: { articles: NewsArticle[]; featuredArticleId?: s
                 </svg>
                 <input
                   type="text"
+                  aria-label={tNews('search_placeholder')}
                   value={searchQuery}
                   onChange={(e) => {
                     setSearchQuery(e.target.value);

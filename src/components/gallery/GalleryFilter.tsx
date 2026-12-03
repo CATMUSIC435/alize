@@ -39,6 +39,7 @@ export function GalleryFilter(props: GalleryFilterProps) {
             <button
               key={cat.id}
               type="button"
+              aria-label={`${cat.label} (${count})`}
               onClick={() => {
                 props.onSelectCategory(cat.id);
               }}

@@ -166,12 +166,14 @@ export function FloorPlateViewer(props: FloorPlateViewerProps) {
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6">
                       {availableUnits.map((unit) => (
-                        <div
+                        <button
                           key={unit.id}
+                          type="button"
+                          aria-label={`${unit.code} - ${unit.name}`}
                           onClick={() => {
                             setInspectedUnit(unit);
                           }}
-                          className="group relative cursor-pointer overflow-hidden rounded-xl border border-[#151926]/15 bg-white p-5 transition-all duration-300 hover:border-[#8B7043] hover:shadow-lg"
+                          className="group relative w-full cursor-pointer overflow-hidden rounded-xl border border-[#151926]/15 bg-white p-5 text-left transition-all duration-300 hover:border-[#8B7043] hover:shadow-lg"
                         >
                           <div className="flex items-center justify-between">
                             <span className="rounded-full bg-[#8B7043]/10 px-2.5 py-0.5 text-[9px] font-bold text-[#8B7043]">
@@ -204,7 +206,7 @@ export function FloorPlateViewer(props: FloorPlateViewerProps) {
                               →
                             </span>
                           </div>
-                        </div>
+                        </button>
                       ))}
                     </div>
                   </div>

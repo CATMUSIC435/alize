@@ -96,6 +96,7 @@ export function FaqAccordionViewer(props: FaqAccordionViewerProps) {
 
           <input
             type="text"
+            aria-label={t('search_placeholder')}
             value={searchQuery}
             onChange={(e) => {
               setSearchQuery(e.target.value);
@@ -191,6 +192,7 @@ export function FaqAccordionViewer(props: FaqAccordionViewerProps) {
                   {/* Accordion Header Toggle */}
                   <button
                     type="button"
+                    aria-label={item.question}
                     onClick={() => {
                       toggleAccordion(item.id);
                     }}

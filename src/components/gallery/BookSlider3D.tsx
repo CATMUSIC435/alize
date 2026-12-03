@@ -411,6 +411,7 @@ export function BookSlider3D() {
   const isInViewRef = useRef(isInView);
   isInViewRef.current = isInView;
 
+  const initialBookRef = useRef({ subtitle: bookSubtitle, pages: bookPages });
   const hoveredPageIndexRef = useRef<number | null>(null);
 
   // Sequential Page Turning Logic (Measured rhythm so each page flips page-by-page)
@@ -539,8 +540,9 @@ export function BookSlider3D() {
         const pageGeometry = createSharedPageGeometry();
 
         const textureLoader = new THREE.TextureLoader();
+        const { subtitle: initialBookSubtitle, pages: initialBookPages } = initialBookRef.current;
         const coverFrontTex = createCoverCanvasTexture(true);
-        const coverBackTex = createCoverCanvasTexture(false, bookSubtitle);
+        const coverBackTex = createCoverCanvasTexture(false, initialBookSubtitle);
 
         const maxAnisotropy = Math.min(activeRenderer.capabilities.getMaxAnisotropy(), 16);
         const setupTexture = (tex: THREE.Texture) => {
@@ -582,7 +584,7 @@ export function BookSlider3D() {
           return tex;
         };
 
-        for (const [index, pageItem] of bookPages.entries()) {
+        for (const [index, pageItem] of initialBookPages.entries()) {
           const bones = createPageBones();
           const skeleton = new THREE.Skeleton(bones);
 
@@ -772,7 +774,7 @@ export function BookSlider3D() {
   };
 
   // Direct Click on 3D Stage
-  const handleStageClick = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleStageClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     const hovered = hoveredPageIndexRef.current;
     if (hovered !== null) {
       const isOpened = delayedPage > hovered;
@@ -798,14 +800,30 @@ export function BookSlider3D() {
       className="relative flex h-[640px] w-full flex-col justify-end overflow-hidden bg-transparent select-none sm:h-[740px] md:h-[820px] lg:h-[900px]"
     >
       {/* 3D WebGL Canvas Layer - 100% Transparent, floating on site sand background */}
-      <div onClick={handleStageClick} className="absolute inset-0 z-0" title={t('book_title_attr')}>
+      <button
+        type="button"
+        aria-label={t('book_title_attr')}
+        onClick={handleStageClick}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            handleNextPage();
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            handlePrevPage();
+          }
+        }}
+        className="absolute inset-0 z-0 m-0 h-full w-full border-0 bg-transparent p-0 focus:outline-none"
+        title={t('book_title_attr')}
+      >
         <canvas
           ref={canvasRef}
+          aria-label={t('book_title_attr')}
           className={`h-full w-full transition-opacity duration-700 ${
             isReady && !isContextLost ? 'opacity-100' : 'opacity-0'
           }`}
         />
-      </div>
+      </button>
 
       {/* Bottom Minimal Navigation Bar (No background, no rounded corners) */}
       <div className="relative z-10 mx-auto mb-4 flex w-full max-w-5xl flex-col items-center gap-3 px-4 sm:mb-6 sm:px-6">
