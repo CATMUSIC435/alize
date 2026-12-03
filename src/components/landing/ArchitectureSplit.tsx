@@ -103,30 +103,28 @@ export function ArchitectureSplit() {
           className="pointer-events-none absolute top-[26vh] left-1/2 z-20 flex w-full items-center justify-center px-4 will-change-transform md:top-[24vh]"
         >
           <h2
-            className={`w-full text-center text-[12vw] leading-none font-medium tracking-tighter whitespace-nowrap text-white uppercase sm:text-[12.5vw] md:text-[11vw] ${playfair.className}`}
-            style={{ transform: 'scaleY(1.12)', textShadow: '0 20px 40px rgba(0,0,0,0.6)' }}
+            className={`w-full text-center text-[12vw] leading-none font-medium tracking-tight whitespace-nowrap text-white uppercase sm:text-[12.5vw] md:text-[11vw] ${playfair.className}`}
+            style={{ textShadow: '0 20px 40px rgba(0,0,0,0.55)' }}
           >
             {t('architecture')}
           </h2>
         </motion.div>
 
-        {/* Foreground Flowers (Videos with transparency) */}
+        {/* Foreground Surging Ocean Waves parting outward as the architecture expands */}
         <motion.div
           style={{
             x: leftFlowerX,
             scale: leftFlowerScale,
             opacity: flowersOpacity,
             visibility: flowersVisibility,
-            rotateX: 175,
-            transformPerspective: 1000,
           }}
-          className="pointer-events-none absolute bottom-0 left-[-10vw] z-30 hidden w-[80vw] max-w-[700px] will-change-transform md:left-[-5vw] md:block md:w-[80vw]"
+          className="pointer-events-none absolute bottom-2 left-[-4vw] z-30 hidden w-[42vw] max-w-[480px] will-change-transform md:block"
         >
           <BougainvilleaAccent
             variant="01"
             swayDuration="7.8s"
             className="h-full w-full"
-            imgClassName="opacity-90 mix-blend-multiply"
+            imgClassName="opacity-95"
           />
         </motion.div>
 
@@ -137,18 +135,16 @@ export function ArchitectureSplit() {
             scale: rightFlowerScale,
             opacity: flowersOpacity,
             visibility: flowersVisibility,
-            rotateY: -170,
-            rotateZ: -37,
             willChange: 'transform',
           }}
-          className="pointer-events-none absolute top-1/4 right-[-15vw] z-30 hidden w-[70vw] max-w-[700px] will-change-transform md:right-[-5vw] md:block md:w-[60vw]"
+          className="pointer-events-none absolute top-[18%] right-[-4vw] z-30 hidden w-[42vw] max-w-[480px] -scale-x-100 will-change-transform md:block"
         >
           <BougainvilleaAccent
-            variant="03"
+            variant="02"
             swayDuration="8.6s"
             swayDelay="-2.2s"
             className="h-full w-full"
-            imgClassName="opacity-90 mix-blend-multiply"
+            imgClassName="opacity-95"
           />
         </motion.div>
 
@@ -161,11 +157,9 @@ export function ArchitectureSplit() {
             {/* Left Text */}
             <div className="flex w-full flex-col justify-start md:w-2/3 lg:w-3/5">
               <h3
-                className={`max-w-[90vw] text-[18px] leading-[1.4] font-medium text-white uppercase sm:text-[22px] md:max-w-[50vw] md:text-[2.2vw] md:leading-[1.3] xl:text-[1.8vw] ${playfair.className}`}
+                className={`max-w-[90vw] text-[18px] leading-[1.4] font-medium text-white uppercase sm:text-[22px] md:max-w-[50vw] md:text-[2.3vw] md:leading-[1.32] xl:text-[1.9vw] ${playfair.className}`}
                 style={{
-                  transform: 'scaleY(1.08)',
-                  transformOrigin: 'left bottom',
-                  textShadow: '0 10px 25px rgba(0,0,0,0.7)',
+                  textShadow: '0 10px 25px rgba(0,0,0,0.65)',
                 }}
               >
                 {t('architecture_split_title')}

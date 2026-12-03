@@ -5,8 +5,9 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useRef } from 'react';
 import { useHomeContent } from '@/components/providers/HomeProvider';
-import { inter, playfair } from '@/utils/Fonts';
+import { lexendPeta, playfair } from '@/utils/Fonts';
 import { CircleButton } from './CircleButton';
+import { ALIZE_EASE, RevealLabel } from './RevealText';
 
 export function TenthSection() {
   const tRaw = useTranslations('Index');
@@ -40,7 +41,11 @@ export function TenthSection() {
   const exitScale = useTransform(exitProgress, [0, 0.75, 1], [1, 0.42, 0.32]);
 
   return (
-    <section ref={targetRef} className="bg-textured-sand relative h-[200vh] w-full">
+    <section
+      ref={targetRef}
+      data-nav-theme="light"
+      className="relative h-[200vh] w-full bg-[#0D2D40]"
+    >
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         <motion.div
           style={{ scale: exitScale }}
@@ -67,24 +72,45 @@ export function TenthSection() {
             style={{ y: textY, opacity: textOpacity }}
             className="absolute inset-0 flex flex-col items-center justify-center"
           >
-            <h2
-              className={`text-center text-[12vw] leading-[0.95] font-medium tracking-tight text-white uppercase md:text-[9vw] lg:text-[7vw] ${playfair.className}`}
-              style={{ transform: 'scaleY(1.2)', textShadow: '0 10px 30px rgba(0,0,0,0.3)' }}
+            <motion.h2
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.15 }}
+              variants={{
+                hidden: {},
+                visible: {
+                  transition: { staggerChildren: 0.1, delayChildren: 0.08 },
+                },
+              }}
+              className={`text-center text-[12vw] leading-[1.04] font-medium tracking-tight text-white uppercase md:text-[9vw] lg:text-[7.5vw] ${playfair.className}`}
+              style={{ textShadow: '0 10px 30px rgba(0,0,0,0.32)' }}
             >
               {t('perfect_sea_views')
                 .split('\n')
                 .map((line, i) => (
-                  <span key={i} className="block">
-                    {line}
+                  <span key={i} className="-my-[0.12em] block overflow-hidden py-[0.12em]">
+                    <motion.span
+                      variants={{
+                        hidden: { opacity: 0, y: '108%' },
+                        visible: {
+                          opacity: 1,
+                          y: '0%',
+                          transition: { duration: 0.85, ease: ALIZE_EASE },
+                        },
+                      }}
+                      className="block will-change-transform"
+                    >
+                      {line}
+                    </motion.span>
                   </span>
                 ))}
-            </h2>
-            <p
-              className={`mt-10 text-[8px] font-bold tracking-[0.4em] text-white uppercase md:mt-12 md:text-[10px] md:tracking-[0.5em] ${inter.className}`}
-              style={{ textShadow: '0 5px 15px rgba(0,0,0,0.3)' }}
+            </motion.h2>
+            <div
+              className={`mt-10 text-[9px] font-medium tracking-[0.2em] text-[#F0EBE1] uppercase md:mt-12 md:text-[11px] md:tracking-[0.24em] ${lexendPeta.className}`}
+              style={{ textShadow: '0 5px 15px rgba(13,45,64,0.45)' }}
             >
-              {t('from_rooftop_terraces')}
-            </p>
+              <RevealLabel text={t('from_rooftop_terraces')} delay={0.28} />
+            </div>
           </motion.div>
 
           {/* Button Content (Second half of scroll) */}

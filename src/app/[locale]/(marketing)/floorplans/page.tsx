@@ -10,6 +10,8 @@ import { TenthSection } from '@/components/landing/TenthSection';
 import { getWpFloorLevels, getWpSiteSettings, getWpUnitTypologies } from '@/libs/wordpress/api';
 import {
   buildApartmentComplexJsonLd,
+  buildBreadcrumbJsonLd,
+  formatSeoTitle,
   getI18nAlternates,
   getLocalizedKeywords,
   getNormalizedPageUrl,
@@ -30,7 +32,7 @@ export async function generateMetadata(props: FloorplansPageProps): Promise<Meta
   const description = t('meta_description');
 
   return {
-    title,
+    title: formatSeoTitle(title),
     description,
     keywords: getLocalizedKeywords('floorplans', locale),
     alternates,
@@ -67,29 +69,43 @@ export default async function FloorplansPage(props: FloorplansPageProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
 
-  const [t, levels, units, settings] = await Promise.all([
+  const [t, tMenu, levels, units, settings] = await Promise.all([
     getTranslations({ locale, namespace: 'FloorplansPage' }),
+    getTranslations({ locale, namespace: 'Menu' }),
     getWpFloorLevels(locale),
     getWpUnitTypologies(locale),
     getWpSiteSettings(),
   ]);
 
+  const canonicalUrl = getNormalizedPageUrl('/floorplans', locale);
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'RealEstateListing',
-    inLanguage: locale,
-    name: t('meta_title'),
-    description: t('meta_description'),
-    url: getNormalizedPageUrl('/floorplans', locale),
-    containedInPlace: buildApartmentComplexJsonLd({
-      locale,
-      overrides: {
-        name: settings.name,
-        telephone: settings.telephone,
-        email: settings.email,
-        address: settings.address,
+    '@graph': [
+      {
+        '@type': 'RealEstateListing',
+        '@id': `${canonicalUrl}#webpage`,
+        inLanguage: locale,
+        name: t('meta_title'),
+        description: t('meta_description'),
+        url: canonicalUrl,
+        containedInPlace: buildApartmentComplexJsonLd({
+          locale,
+          overrides: {
+            name: settings.name,
+            telephone: settings.telephone,
+            email: settings.email,
+            address: settings.address,
+          },
+        }),
       },
-    }),
+      buildBreadcrumbJsonLd(
+        [
+          { name: tMenu('home'), item: getNormalizedPageUrl('', locale) },
+          { name: tMenu('floorplans'), item: canonicalUrl },
+        ],
+        `${canonicalUrl}#breadcrumb`,
+      ),
+    ],
   };
 
   return (

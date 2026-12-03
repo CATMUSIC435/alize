@@ -17,6 +17,7 @@ import { getBaseUrl } from '@/utils/Helpers';
 import {
   buildApartmentComplexJsonLd,
   buildOrganizationJsonLd,
+  formatSeoTitle,
   getI18nAlternates,
   getLocalizedKeywords,
   getOpenGraphLocales,
@@ -85,7 +86,7 @@ export async function generateMetadata(props: {
   const { ogImage } = home.media;
 
   return {
-    title: metaTitle,
+    title: formatSeoTitle(metaTitle),
     description: metaDescription,
     keywords: getLocalizedKeywords('home', locale),
     alternates,
@@ -211,7 +212,10 @@ export default async function EraResidencePage(props: { params: Promise<{ locale
         The hero section is now <header> within the page 
       */}
         <main className="relative w-full max-w-full">
-          <header className="relative h-[165vh] w-full max-w-full overflow-x-clip md:h-[200vh]">
+          <header
+            data-nav-theme="light"
+            className="relative h-[165vh] w-full max-w-full overflow-x-clip md:h-[200vh]"
+          >
             {/* Background is globally fixed to stay behind all sections */}
             <BackgroundAnimation />
 

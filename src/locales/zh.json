@@ -206,7 +206,21 @@
     "project_product_types_label": "产品类型",
     "project_product_types_val": "高级公寓、顶层复式、天际别墅",
     "project_handover_label": "预计交付",
-    "project_handover_val": "2026年"
+    "project_handover_val": "2026年",
+    "project_overview_subtitle_line1": "海滨奢华酒店式公寓典范",
+    "project_overview_subtitle_line2": "坐落美溪海滩之畔",
+    "project_overview_quote_line1": "臻享滨海度假生活典范",
+    "project_overview_quote_line2": "置身岘港美溪海滩璀璨核心。",
+    "project_spec_location_label": "黄金区位",
+    "project_spec_location_val": "美溪海滩一线",
+    "project_spec_operator_label": "项目发展商",
+    "project_spec_area_label": "占地面积",
+    "project_spec_scale_label": "建筑规模",
+    "project_spec_scale_val": "地上39层",
+    "project_spec_products_label": "多元产品",
+    "project_spec_products_val": "公寓、复式、顶层公馆",
+    "project_spec_handover_label": "预计交付",
+    "project_overview_footer_tagline": "每一刻皆洋溢浩瀚海洋的气息"
   },
   "Counter": {
     "meta_title": "Alizé Residence",

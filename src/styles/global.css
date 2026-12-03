@@ -3,14 +3,30 @@
 @import 'tailwindcss';
 
 @layer utilities {
+  /* Official Alizé Ivory (#F0EBE1) matte architectural canvas */
   .bg-textured-sand {
     background-color: #f0ebe1;
-    background-image: linear-gradient(to right, #f0ebe1 0%, #ebd0b3 50%, #e1ac88 100%);
+    background-image: none;
   }
 
   .bg-sand-card {
-    background-color: #f4efe6;
-    background-image: linear-gradient(145deg, #faf7f0 0%, #f3eee3 55%, #e9dfd0 100%);
+    background-color: #f8f5ee;
+    background-image: linear-gradient(155deg, #fcfaf6 0%, #f7f3ea 60%, #f0ebe1 100%);
+  }
+
+  .shadow-era-hover {
+    transition:
+      box-shadow 0.9s cubic-bezier(0.25, 1, 0.5, 1),
+      transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .shadow-era-hover:hover {
+    box-shadow:
+      0 224px 63px rgba(13, 45, 64, 0),
+      0 143px 57px rgba(13, 45, 64, 0.015),
+      0 81px 48px rgba(13, 45, 64, 0.04),
+      0 36px 36px rgba(13, 45, 64, 0.065),
+      0 9px 20px rgba(13, 45, 64, 0.08);
   }
 
   .animate-bougainvillea-sway {
@@ -38,33 +54,12 @@
   }
 }
 
-/* Lining Figures Override for Playfair Display:
-   Google Fonts' Playfair Display uses oldstyle figures (numbers 3, 5, 7, 9 drop below baseline).
-   We override digits 0-9 and numerical symbols (+, -, –, —, (, ), /, ., ,, :) with high-contrast serif lining figures (Times New Roman / Times / serif)
-   so all numbers across the entire codebase align straight on the baseline. */
-@font-face {
-  font-family: 'Playfair Display';
-  src: local('Times New Roman'), local('Times'), local('serif');
-  font-style: italic;
-  font-weight: 100 900;
-  unicode-range:
-    U+0030-0039, U+002B, U+0028, U+0029, U+002D, U+2013, U+2014, U+002F, U+002E, U+002C, U+003A;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Playfair Display';
-  src: local('Times New Roman'), local('Times'), local('serif');
-  font-style: normal;
-  font-weight: 100 900;
-  unicode-range:
-    U+0030-0039, U+002B, U+0028, U+0029, U+002D, U+2013, U+2014, U+002F, U+002E, U+002C, U+003A;
-  font-display: swap;
-}
-
 :root {
   color-scheme: light;
   supported-color-schemes: light;
+  --alize-deep-blue: #0d2d40;
+  --alize-mist-breeze: #b2d4cd;
+  --alize-ivory: #f0ebe1;
 }
 
 * {

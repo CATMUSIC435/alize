@@ -206,7 +206,21 @@
     "project_product_types_label": "Cơ cấu sản phẩm",
     "project_product_types_val": "Căn hộ cao cấp, Penthouse, Duplex",
     "project_handover_label": "Thời gian bàn giao dự kiến",
-    "project_handover_val": "2026"
+    "project_handover_val": "2026",
+    "project_overview_subtitle_line1": "TUYỆT TÁC CĂN HỘ KHÁCH SẠN",
+    "project_overview_subtitle_line2": "BÊN BỜ BIỂN MỸ KHÊ",
+    "project_overview_quote_line1": "Chạm đến chuẩn mực sống nghỉ dưỡng",
+    "project_overview_quote_line2": "giữa tâm điểm biển Mỹ Khê, Đà Nẵng.",
+    "project_spec_location_label": "Vị trí đắc địa",
+    "project_spec_location_val": "Mặt biển Mỹ Khê",
+    "project_spec_operator_label": "Đơn vị phát triển",
+    "project_spec_area_label": "Quỹ đất",
+    "project_spec_scale_label": "Quy mô",
+    "project_spec_scale_val": "39 tầng nổi",
+    "project_spec_products_label": "Sản phẩm đa dạng",
+    "project_spec_products_val": "Căn hộ, Duplex, Penthouse",
+    "project_spec_handover_label": "Bàn giao dự kiến",
+    "project_overview_footer_tagline": "NƠI MỖI KHOẢNH KHẮC ĐỀU MANG HƠI THỞ ĐẠI DƯƠNG"
   },
   "Counter": {
     "meta_title": "Alizé Residence",

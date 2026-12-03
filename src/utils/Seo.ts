@@ -1,5 +1,17 @@
+import type { Metadata } from 'next';
 import { routing } from '@/libs/I18nRouting';
 import { getBaseUrl, getI18nPath } from '@/utils/Helpers';
+
+/**
+ * Formats a page title for Next.js metadata without duplicating the brand suffix when
+ * `RootLayout` applies its `%s | Alizé Residence` template.
+ * @param rawTitle Raw page title from translations, WordPress, or Rank Math.
+ * @returns Absolute title object if the brand name is already present, otherwise the plain title.
+ */
+export const formatSeoTitle = (rawTitle: string): Metadata['title'] => {
+  const trimmed = rawTitle.trim();
+  return /Aliz[eé]\s+Residence/iu.test(trimmed) ? { absolute: trimmed } : trimmed;
+};
 
 const LOCALE_TO_OG: Record<string, string> = {
   vi: 'vi_VN',

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getBaseUrl } from '@/utils/Helpers';
+import { formatSeoTitle } from '@/utils/Seo';
 import { getWordPressBaseUrl, WP_CACHE_TAGS, wpFetch } from './client';
 
 export type ParsedRankMathSeo = {
@@ -374,10 +375,12 @@ export function mergeRankMathMetadata(fallback: Metadata, rm: ParsedRankMathSeo 
     return fallback;
   }
 
-  const title = nonEmpty(rm.title) ?? fallback.title;
+  const rawRmTitle = nonEmpty(rm.title);
+  const title = rawRmTitle ? formatSeoTitle(rawRmTitle) : fallback.title;
   const description = nonEmpty(rm.description) ?? fallback.description;
   const keywords = mergeKeywordLists(rm.focusKeywords, fallback.keywords) ?? fallback.keywords;
-  const fallbackTitleStr = typeof title === 'string' ? title : undefined;
+  const fallbackTitleStr =
+    rawRmTitle ?? (typeof fallback.title === 'string' ? fallback.title : undefined);
   const fallbackDescStr = typeof description === 'string' ? description : undefined;
 
   const existingOg: NonNullable<Metadata['openGraph']> = fallback.openGraph ?? {};

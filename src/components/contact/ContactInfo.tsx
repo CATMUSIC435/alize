@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { inter, playfair } from '@/utils/Fonts';
+import { inter, lexendPeta, playfair } from '@/utils/Fonts';
 
 const clipPathPolygon =
   'polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px)';
@@ -21,20 +21,20 @@ export function ContactInfo() {
   return (
     <aside aria-label="Contact Information" className="w-full lg:sticky lg:top-32">
       <div className="w-full drop-shadow-md filter">
-        <div className="bg-[#D6D3C8] p-[1px]" style={{ clipPath: clipPathPolygon }}>
+        <div className="bg-[#0D2D40]/14 p-[1px]" style={{ clipPath: clipPathPolygon }}>
           <div
-            className="flex flex-col bg-[#F4F3ED] p-6 sm:p-10"
+            className="flex flex-col bg-[#F8F5EE] p-6 sm:p-10"
             style={{ clipPath: clipPathPolygon }}
           >
             {/* Title */}
-            <div className="border-b border-[#151926]/10 pb-6">
+            <div className="border-b border-[#0D2D40]/10 pb-6">
               <span
-                className={`text-[9px] font-bold tracking-[0.25em] text-[#8B7043] uppercase md:text-[10px] ${inter.className}`}
+                className={`text-[9px] font-semibold tracking-[0.16em] text-[#356963] uppercase md:text-[10px] ${lexendPeta.className}`}
               >
                 ALIZÉ CONCIERGE
               </span>
               <h2
-                className={`mt-2 text-2xl font-medium tracking-tight text-[#151926] uppercase sm:text-3xl ${playfair.className}`}
+                className={`mt-2 text-2xl font-normal tracking-[0.02em] text-[#0D2D40] uppercase sm:text-3xl ${playfair.className}`}
               >
                 {t('info_card_title')}
               </h2>
@@ -45,20 +45,20 @@ export function ContactInfo() {
               {/* Hotlines */}
               <div className="flex flex-col">
                 <span
-                  className={`text-[9px] font-bold tracking-[0.2em] text-[#151926]/50 uppercase sm:text-[10px] ${inter.className}`}
+                  className={`text-[9px] font-bold tracking-[0.2em] text-[#0D2D40]/50 uppercase sm:text-[10px] ${inter.className}`}
                 >
                   {t('hotline_label')}
                 </span>
                 <div className="mt-1 flex flex-col gap-1">
                   <a
                     href="tel:+84965355355"
-                    className={`text-base font-semibold tracking-wide text-[#151926] transition-colors hover:text-[#8B7043] sm:text-lg ${inter.className}`}
+                    className={`text-base font-semibold tracking-wide text-[#0D2D40] transition-colors duration-300 hover:text-[#356963] sm:text-lg ${inter.className}`}
                   >
                     +84 (965) 355-355
                   </a>
                   <a
                     href="tel:+84901234567"
-                    className={`text-sm text-[#151926]/80 transition-colors hover:text-[#8B7043] ${inter.className}`}
+                    className={`text-sm text-[#0D2D40]/80 transition-colors duration-300 hover:text-[#356963] ${inter.className}`}
                   >
                     +84 (0) 90 123 4567
                   </a>
@@ -68,13 +68,13 @@ export function ContactInfo() {
               {/* Email */}
               <div className="flex flex-col">
                 <span
-                  className={`text-[9px] font-bold tracking-[0.2em] text-[#151926]/50 uppercase sm:text-[10px] ${inter.className}`}
+                  className={`text-[9px] font-bold tracking-[0.2em] text-[#0D2D40]/50 uppercase sm:text-[10px] ${inter.className}`}
                 >
                   {t('email_card_label')}
                 </span>
                 <a
                   href="mailto:contact@alize-residence.com"
-                  className={`mt-1 text-sm font-medium text-[#151926] underline decoration-[#8B7043]/50 underline-offset-4 transition-colors hover:text-[#8B7043] sm:text-base ${inter.className}`}
+                  className={`mt-1 text-sm font-medium text-[#0D2D40] underline decoration-[#4D9694]/60 underline-offset-4 transition-colors duration-300 hover:text-[#356963] sm:text-base ${inter.className}`}
                 >
                   contact@alize-residence.com
                 </a>
@@ -83,12 +83,12 @@ export function ContactInfo() {
               {/* Address */}
               <div className="flex flex-col">
                 <span
-                  className={`text-[9px] font-bold tracking-[0.2em] text-[#151926]/50 uppercase sm:text-[10px] ${inter.className}`}
+                  className={`text-[9px] font-bold tracking-[0.2em] text-[#0D2D40]/50 uppercase sm:text-[10px] ${inter.className}`}
                 >
                   {t('address_label')}
                 </span>
                 <p
-                  className={`mt-1 text-xs leading-relaxed text-[#151926]/80 sm:text-sm ${inter.className}`}
+                  className={`mt-1 text-xs leading-relaxed text-[#0D2D40]/80 sm:text-sm ${inter.className}`}
                 >
                   {t('address_value')}
                 </p>
@@ -97,25 +97,27 @@ export function ContactInfo() {
               {/* Hours */}
               <div className="flex flex-col">
                 <span
-                  className={`text-[9px] font-bold tracking-[0.2em] text-[#151926]/50 uppercase sm:text-[10px] ${inter.className}`}
+                  className={`text-[9px] font-bold tracking-[0.2em] text-[#0D2D40]/50 uppercase sm:text-[10px] ${inter.className}`}
                 >
                   {t('hours_label')}
                 </span>
                 <p
-                  className={`mt-1 text-xs leading-relaxed text-[#151926]/80 sm:text-sm ${inter.className}`}
+                  className={`mt-1 text-xs leading-relaxed text-[#0D2D40]/80 sm:text-sm ${inter.className}`}
                 >
                   {t('hours_value')}
                 </p>
               </div>
 
               {/* VIP Chauffeur Service */}
-              <div className="border border-[#8B7043]/20 bg-[#ebd0b3]/20 p-4">
+              <div className="border border-[#B2D4CD]/60 bg-[#B2D4CD]/22 p-4">
                 <span
-                  className={`text-[9px] font-bold tracking-[0.2em] text-[#8B7043] uppercase sm:text-[10px] ${inter.className}`}
+                  className={`text-[9px] font-semibold tracking-[0.14em] text-[#356963] uppercase sm:text-[10px] ${lexendPeta.className}`}
                 >
                   {t('vip_service_label')}
                 </span>
-                <p className={`mt-1 text-xs leading-relaxed text-[#151926]/75 ${inter.className}`}>
+                <p
+                  className={`mt-1.5 text-xs leading-relaxed text-[#0D2D40]/80 ${inter.className}`}
+                >
                   {t('vip_service_desc')}
                 </p>
               </div>
@@ -126,11 +128,11 @@ export function ContactInfo() {
                   href={googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`flex w-full items-center justify-center gap-2 border border-[#151926]/20 bg-white/70 py-3.5 text-center text-[10px] font-bold tracking-[0.2em] text-[#151926] uppercase transition-all duration-300 hover:border-[#151926] hover:bg-white sm:text-xs ${inter.className}`}
+                  className={`group flex w-full items-center justify-center gap-2 border border-[#0D2D40]/22 bg-white/75 py-3.5 text-center text-[10px] font-bold tracking-[0.18em] text-[#0D2D40] uppercase transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#0D2D40] hover:bg-[#0D2D40] hover:text-[#F0EBE1] active:scale-[0.98] sm:text-xs ${inter.className}`}
                   style={{ clipPath: dropdownClip }}
                 >
                   <svg
-                    className="h-4 w-4 text-[#8B7043]"
+                    className="h-4 w-4 text-[#356963] transition-colors duration-300 group-hover:text-[#B2D4CD]"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"

@@ -41,8 +41,7 @@ export function SimilarApartments({
       {/* SIMILAR OPTIONS Title */}
       <div className="mb-24 flex w-full flex-col items-center px-6 text-center md:mb-32">
         <h2
-          className={`flex flex-col items-center text-[8vw] leading-[0.8] font-medium tracking-tighter text-[#151926] uppercase md:text-[6vw] ${playfair.className}`}
-          style={{ transform: 'scaleY(1.3)' }}
+          className={`flex flex-col items-center text-[8vw] leading-[0.95] font-medium tracking-tight text-[#151926] uppercase md:text-[6.2vw] ${playfair.className}`}
         >
           {t('similar_options')}
         </h2>

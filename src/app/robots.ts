@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { getBaseUrl } from '@/utils/Helpers';
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = getBaseUrl();
+  const baseUrl = getBaseUrl().replace(/\/+$/u, '');
 
   return {
     rules: [

@@ -261,6 +261,37 @@ export function MenuOverlay() {
             </div>
           </div>
 
+          {/* Right-Side Atmospheric Blurred Hover Backdrop (Desktop) */}
+          <div
+            aria-hidden="true"
+            style={{
+              maskImage:
+                'linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.42) 30%, rgba(0, 0, 0, 0.9) 70%, black 100%)',
+              WebkitMaskImage:
+                'linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.42) 30%, rgba(0, 0, 0, 0.9) 70%, black 100%)',
+            }}
+            className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-[64%] overflow-hidden select-none lg:block"
+          >
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeItem.id}
+                initial={{ opacity: 0, scale: 1.06 }}
+                animate={{ opacity: 1, scale: 1.01 }}
+                exit={{ opacity: 0, scale: 1.04 }}
+                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                className="relative h-full w-full"
+              >
+                <Image
+                  src={activeItem.image}
+                  alt=""
+                  fill
+                  sizes="64vw"
+                  className="scale-[1.03] object-cover opacity-[0.62] blur-[1.5px] brightness-[1.06] saturate-[0.98]"
+                />
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
           {/* Subtle Ambient Undulating Ocean Wave Lines in Menu Background */}
           <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-25 select-none">
             <svg
@@ -291,39 +322,27 @@ export function MenuOverlay() {
 
           {/* Inner Content Container - Viewport fitted on desktop, cleanly scrollable on compact devices */}
           <div className="relative z-10 flex h-full w-full flex-col justify-between overflow-x-hidden overflow-y-auto">
-            {/* TOP HEADER ROW - STICKY TO STAY VISIBLE ON ANY VIEWPORT HEIGHT */}
-            <div className="sticky top-0 z-50 flex w-full shrink-0 items-center justify-between border-b border-[#151926]/10 bg-[#F0EBE1]/95 px-6 py-3 backdrop-blur-sm sm:px-10 md:px-14 lg:py-3.5">
+            {/* TOP HEADER ROW - COLOR-UNIFIED WITH SAND BACKGROUND */}
+            <div className="max-lg:bg-textured-sand/95 sticky top-0 z-50 flex w-full shrink-0 items-center justify-between border-b border-[#151926]/10 px-6 py-3 max-lg:backdrop-blur-sm sm:px-10 md:px-14 lg:bg-transparent lg:py-4">
               {/* Left Brand Identity */}
-              <div className="flex items-center gap-4">
+              <div className="flex items-center">
                 <Link
                   href="/"
                   prefetch={false}
+                  aria-label="Alizé Residence"
                   onClick={() => {
                     handleItemClick('/');
                   }}
-                  className="flex items-center gap-3 transition-opacity hover:opacity-80"
+                  className="block transition-opacity hover:opacity-80"
                 >
-                  <div className="relative h-8 w-7 md:h-9 md:w-8">
-                    <Image
-                      src="/logo-alize.png"
-                      alt="Alizé Logo"
-                      fill
-                      sizes="36px"
-                      className="object-contain"
-                    />
-                  </div>
-                  <div className="flex flex-col">
-                    <span
-                      className={`text-xs font-bold tracking-[0.25em] text-[#8B7043] uppercase md:text-sm ${inter.className}`}
-                    >
-                      ALIZÉ
-                    </span>
-                    <span
-                      className={`text-[8px] tracking-[0.3em] text-[#151926]/50 uppercase md:text-[9px] ${inter.className}`}
-                    >
-                      RESIDENCE
-                    </span>
-                  </div>
+                  <Image
+                    src="/logo-alize.png"
+                    alt="Alizé Logo"
+                    width={80}
+                    height={160}
+                    style={{ height: 'auto' }}
+                    className="h-auto w-12 max-w-[48px] object-contain sm:w-14 sm:max-w-[56px] md:w-16 md:max-w-[64px] lg:w-20 lg:max-w-[80px]"
+                  />
                 </Link>
               </div>
 
@@ -582,183 +601,162 @@ export function MenuOverlay() {
                 </div>
               </nav>
 
-              {/* RIGHT COLUMN: DYNAMIC PREVIEW & CONTACT SPOTLIGHT (36%) */}
-              <div className="mt-6 hidden w-full flex-col lg:mt-0 lg:flex lg:w-[38%] xl:w-[36%]">
-                <div className="w-full">
-                  <div className="bg-[#D6D3C8] p-[1px]" style={{ clipPath: clipPathPolygon }}>
-                    <div
-                      className="relative overflow-hidden bg-[#F4F3ED] p-5 sm:p-6 lg:p-5 xl:p-6"
-                      style={{ clipPath: clipPathPolygon }}
+              {/* RIGHT COLUMN: EDITORIAL SPOTLIGHT & CONCIERGE OVER BLURRED BACKDROP (40%) */}
+              <div className="mt-6 hidden w-full flex-col lg:mt-0 lg:flex lg:w-[40%] xl:w-[38%]">
+                <div className="relative flex flex-col border-l border-[#8B7043]/40 py-4 pl-10 [text-shadow:0_1px_14px_rgba(246,240,230,0.95),0_0_24px_rgba(246,240,230,0.85)] xl:pl-14">
+                  {/* Top Tagline & Oversized Editorial Index */}
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-2 w-2 items-center justify-center">
+                      <span className="absolute h-2.5 w-2.5 animate-ping rounded-full bg-[#8B7043] opacity-60" />
+                      <span className="relative h-1.5 w-1.5 rounded-full bg-[#8B7043]" />
+                    </span>
+                    <span
+                      className={`text-[9.5px] font-bold tracking-[0.26em] text-[#735932] uppercase xl:text-[10px] ${inter.className}`}
                     >
-                      {/* Dynamic Preview Image */}
-                      <div
-                        className="relative aspect-[16/9.5] w-full overflow-hidden"
-                        style={{ clipPath: clipPathPolygon }}
+                      {navigation.tagline}
+                    </span>
+                  </div>
+
+                  {/* Active Hover Item Editorial Echo */}
+                  <div className="mt-5 min-h-[124px] xl:min-h-[136px]">
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={activeItem.id}
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -8 }}
+                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                       >
-                        <AnimatePresence mode="wait">
-                          <motion.div
-                            key={activeItem.id}
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            transition={{ duration: 0.3, ease: 'easeOut' }}
-                            className="relative h-full w-full"
-                          >
-                            <Image
-                              src={activeItem.image}
-                              alt={activeItem.title}
-                              fill
-                              sizes="(max-width: 1200px) 40vw, 30vw"
-                              className="object-cover"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#151926]/85 via-[#151926]/20 to-transparent" />
-                          </motion.div>
-                        </AnimatePresence>
-
-                        {/* Gold Badge */}
-                        <div className="absolute top-4 left-4 z-10 flex items-center gap-2 rounded-full border border-[#8B7043]/40 bg-[#151926]/90 px-3 py-1 backdrop-blur-md">
-                          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#E0AC87]" />
+                        <div className="flex items-baseline gap-2.5">
                           <span
-                            className={`text-[8px] font-bold tracking-[0.2em] text-[#E0AC87] uppercase md:text-[9px] ${inter.className}`}
+                            className={`text-5xl leading-none font-light tracking-tight text-[#8B7043]/55 xl:text-6xl ${playfair.className}`}
                           >
-                            {navigation.tagline}
+                            {activeItem.number}
+                          </span>
+                          <span
+                            className={`text-[11px] font-bold tracking-[0.25em] text-[#151926]/45 uppercase ${inter.className}`}
+                          >
+                            / {menuItems.length.toString().padStart(2, '0')}
                           </span>
                         </div>
 
-                        {/* Dynamic caption inside preview */}
-                        <div className="absolute right-4 bottom-4 left-4 z-10">
-                          <span
-                            className={`block text-[8px] font-bold tracking-[0.2em] text-[#E0AC87] uppercase md:text-[9px] ${inter.className}`}
+                        <h3
+                          className={`mt-3 text-2xl leading-tight font-medium tracking-wide text-[#151926] uppercase xl:text-[28px] ${playfair.className}`}
+                        >
+                          {activeItem.title}
+                        </h3>
+
+                        {activeItem.sub && (
+                          <p
+                            className={`mt-1.5 text-[10px] leading-relaxed font-semibold tracking-[0.2em] text-[#735932] uppercase xl:text-[11px] ${inter.className}`}
                           >
-                            {activeItem.number} / {menuItems.length.toString().padStart(2, '0')}
-                          </span>
-                          <h3
-                            className={`text-base font-medium text-white uppercase sm:text-lg ${playfair.className}`}
-                          >
-                            {activeItem.title}
-                          </h3>
-                        </div>
+                            {activeItem.sub}
+                          </p>
+                        )}
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
+
+                  {/* Sculpted Wave Divider */}
+                  <svg
+                    width="140"
+                    height="12"
+                    viewBox="0 0 140 12"
+                    fill="none"
+                    aria-hidden="true"
+                    className="my-6 text-[#8B7043]/65"
+                  >
+                    <path
+                      d="M 1 6 C 24 1, 46 11, 70 6 C 94 1, 116 11, 139 6"
+                      stroke="currentColor"
+                      strokeWidth="1.25"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+
+                  {/* Elevated Concierge Contact Hierarchy */}
+                  <div className="flex flex-col space-y-5">
+                    <div>
+                      <span
+                        className={`block text-[9.5px] font-bold tracking-[0.26em] text-[#151926]/55 uppercase ${inter.className}`}
+                      >
+                        {tMenu('inquiry')}
+                      </span>
+                      <a
+                        href={`tel:${navigation.contact.phone}`}
+                        className={`mt-1 inline-block text-2xl font-medium tracking-wider text-[#151926] transition-colors hover:text-[#8B7043] xl:text-[30px] ${playfair.className}`}
+                      >
+                        {navigation.contact.displayPhone}
+                      </a>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-4 border-t border-[#151926]/12 pt-4">
+                      <div>
+                        <span
+                          className={`block text-[9px] font-bold tracking-[0.25em] text-[#151926]/55 uppercase ${inter.className}`}
+                        >
+                          {tMenu('email')}
+                        </span>
+                        <a
+                          href={`mailto:${navigation.contact.email}`}
+                          className={`mt-1 inline-block text-xs font-semibold tracking-[0.14em] text-[#151926] transition-colors hover:text-[#8B7043] xl:text-[13px] ${inter.className}`}
+                        >
+                          {navigation.contact.email}
+                        </a>
                       </div>
 
-                      {/* Direct Concierge Contact Row */}
-                      <div className="mt-4 flex flex-col space-y-2.5 border-t border-[#151926]/10 pt-3.5">
-                        <div className="flex items-center justify-between text-xs">
-                          <span
-                            className={`text-[9px] tracking-[0.2em] text-[#151926]/50 uppercase ${inter.className}`}
-                          >
-                            {tMenu('inquiry')}
-                          </span>
-                          <a
-                            href={`tel:${navigation.contact.phone}`}
-                            className={`text-[10px] font-bold tracking-[0.15em] text-[#8B7043] transition-colors hover:text-[#151926] ${inter.className}`}
-                          >
-                            {navigation.contact.displayPhone}
-                          </a>
-                        </div>
+                      <div>
+                        <span
+                          className={`block text-[9px] font-bold tracking-[0.25em] text-[#151926]/55 uppercase ${inter.className}`}
+                        >
+                          {tMenu('location_label')}
+                        </span>
+                        <a
+                          href={navigation.contact.mapUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`mt-1 inline-flex items-center gap-1.5 text-xs leading-relaxed font-medium tracking-[0.06em] text-[#151926]/85 transition-colors hover:text-[#8B7043] xl:text-[13px] ${inter.className}`}
+                        >
+                          <span>{navigation.contact.address}</span>
+                          <span className="text-[10px] text-[#8B7043]">↗</span>
+                        </a>
+                      </div>
+                    </div>
 
-                        <div className="flex items-center justify-between text-xs">
-                          <span
-                            className={`text-[9px] tracking-[0.2em] text-[#151926]/50 uppercase ${inter.className}`}
-                          >
-                            {tMenu('email')}
-                          </span>
-                          <a
-                            href={`mailto:${navigation.contact.email}`}
-                            className={`text-[10px] font-bold tracking-[0.15em] text-[#151926]/80 transition-colors hover:text-[#8B7043] ${inter.className}`}
-                          >
-                            {navigation.contact.email}
-                          </a>
-                        </div>
-
-                        <div className="flex items-center justify-between pt-0.5 text-xs">
-                          <span
-                            className={`shrink-0 text-[9px] tracking-[0.2em] text-[#151926]/50 uppercase ${inter.className}`}
-                          >
-                            {tMenu('location_label')}
-                          </span>
-                          <a
-                            href={navigation.contact.mapUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={`text-right text-[10px] tracking-[0.1em] text-[#151926]/80 transition-colors hover:text-[#8B7043] ${inter.className}`}
-                          >
-                            {navigation.contact.address}
-                          </a>
-                        </div>
-
-                        {/* Language Selector Inside Menu */}
-                        <div className="mt-3 flex items-center justify-between border-t border-[#151926]/10 pt-3">
-                          <span
-                            className={`text-[9px] font-bold tracking-[0.2em] text-[#151926]/50 uppercase ${inter.className}`}
-                          >
-                            {tMenu('language')}
-                          </span>
-                          <div className="flex items-center gap-2">
-                            {languages.map((l) => {
-                              const isActive = l === locale;
-                              return (
-                                <Link
-                                  key={l}
-                                  href={pathname}
-                                  locale={l}
-                                  prefetch={false}
-                                  onClick={() => {
-                                    setIsMenuOpen(false);
-                                  }}
-                                  className={`cursor-pointer px-2.5 py-1 text-[9px] font-bold tracking-[0.15em] uppercase transition-all ${
-                                    isActive
-                                      ? 'border border-[#8B7043] bg-[#8B7043] text-white shadow-sm'
-                                      : 'border border-[#151926]/15 bg-white/50 text-[#151926]/70 hover:border-[#151926] hover:text-[#151926]'
-                                  } ${inter.className}`}
-                                  style={{ clipPath: dropdownClip }}
-                                >
-                                  {l}
-                                </Link>
-                              );
-                            })}
-                          </div>
-                        </div>
+                    {/* Refined Language Selector */}
+                    <div className="flex items-center justify-between border-t border-[#151926]/12 pt-5">
+                      <span
+                        className={`text-[9.5px] font-bold tracking-[0.25em] text-[#151926]/55 uppercase ${inter.className}`}
+                      >
+                        {tMenu('language')}
+                      </span>
+                      <div className="flex items-center gap-2">
+                        {languages.map((l) => {
+                          const isActive = l === locale;
+                          return (
+                            <Link
+                              key={l}
+                              href={pathname}
+                              locale={l}
+                              prefetch={false}
+                              onClick={() => {
+                                setIsMenuOpen(false);
+                              }}
+                              className={`cursor-pointer px-3 py-1.5 text-[10px] font-bold tracking-[0.18em] uppercase transition-all ${
+                                isActive
+                                  ? 'border border-[#151926] bg-[#151926] text-[#E0AC87] shadow-sm'
+                                  : 'border border-[#151926]/20 bg-[#FAF7F0]/60 text-[#151926]/80 backdrop-blur-sm hover:border-[#8B7043] hover:bg-[#FAF7F0] hover:text-[#151926]'
+                              } ${inter.className}`}
+                              style={{ clipPath: dropdownClip }}
+                            >
+                              {l}
+                            </Link>
+                          );
+                        })}
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            </div>
-
-            {/* BOTTOM FOOTER BAR */}
-            <div className="relative z-10 flex w-full shrink-0 flex-col items-center justify-between gap-3 border-t border-[#151926]/10 bg-[#F0EBE1]/70 px-6 py-3 text-center backdrop-blur-sm sm:px-10 md:flex-row md:px-14 md:py-3.5 md:text-left">
-              {/* Localized Coordinates */}
-              <div
-                className={`text-[8.5px] font-bold tracking-[0.25em] text-[#151926]/50 uppercase md:text-[9.5px] ${inter.className}`}
-              >
-                {navigation.coordinates}
-              </div>
-
-              {/* Social & Direct Links */}
-              <div
-                className={`flex items-center gap-6 text-[8.5px] font-bold tracking-[0.2em] text-[#151926]/70 uppercase md:gap-8 md:text-[9.5px] ${inter.className}`}
-              >
-                {navigation.socials.map((soc) => (
-                  <a
-                    key={soc.id}
-                    href={soc.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="transition-colors hover:text-[#8B7043]"
-                  >
-                    {soc.label}
-                  </a>
-                ))}
-                <Link
-                  href={navigation.quickLink.href}
-                  prefetch={false}
-                  onClick={() => {
-                    setIsMenuOpen(false);
-                  }}
-                  className="font-bold text-[#8B7043] transition-colors hover:text-[#151926]"
-                >
-                  {navigation.quickLink.label}
-                </Link>
               </div>
             </div>
           </div>

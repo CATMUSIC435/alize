@@ -206,7 +206,21 @@
     "project_product_types_label": "Product types",
     "project_product_types_val": "Luxury apartments, Penthouse, Duplex",
     "project_handover_label": "Estimated handover",
-    "project_handover_val": "2026"
+    "project_handover_val": "2026",
+    "project_overview_subtitle_line1": "MASTERPIECE HOTEL & RESIDENCES",
+    "project_overview_subtitle_line2": "ALONG MY KHE BEACHFRONT",
+    "project_overview_quote_line1": "Embrace the pinnacle of resort living",
+    "project_overview_quote_line2": "at the heart of My Khe Beach, Da Nang.",
+    "project_spec_location_label": "Prime location",
+    "project_spec_location_val": "My Khe Beachfront",
+    "project_spec_operator_label": "Project developer",
+    "project_spec_area_label": "Land area",
+    "project_spec_scale_label": "Scale",
+    "project_spec_scale_val": "39 storeys",
+    "project_spec_products_label": "Diverse collection",
+    "project_spec_products_val": "Apartments, Duplex, Penthouse",
+    "project_spec_handover_label": "Estimated handover",
+    "project_overview_footer_tagline": "WHERE EVERY MOMENT CARRIES THE BREATH OF THE OCEAN"
   },
   "Counter": {
     "meta_title": "Alizé Residence",

@@ -188,8 +188,8 @@ const DEFAULT_RAW_ITEMS: RawWpNavItem[] = [
   {
     id: 'sales-kit',
     href: '/sales-kit',
-    enabled: true,
-    show_in_footer: true,
+    enabled: false,
+    show_in_footer: false,
     title_vi: 'TÀI LIỆU BÁN HÀNG',
     title_en: 'SALES KIT & BROCHURE',
     title_zh: '销售资料包',

@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useHomeContent } from '@/components/providers/HomeProvider';
-import { inter, playfair } from '@/utils/Fonts';
+import { lexendPeta, playfair } from '@/utils/Fonts';
 import { RevealHeading, RevealLabel, RevealLine, RevealParagraph } from './RevealText';
 
 export function ThirdSection() {
@@ -12,7 +12,10 @@ export function ThirdSection() {
   const t = (key: Parameters<typeof tRaw>[0]) => text(key, tRaw(key));
 
   return (
-    <section className="relative min-h-[600px] w-full overflow-hidden bg-[#151926] md:min-h-[800px] lg:h-screen">
+    <section
+      data-nav-theme="light"
+      className="relative min-h-[600px] w-full overflow-hidden bg-[#0D2D40] md:min-h-[800px] lg:h-screen"
+    >
       {/* Background Image */}
       <div className="absolute inset-0 h-full w-full">
         <Image
@@ -22,10 +25,10 @@ export function ThirdSection() {
           className="object-cover object-center"
           sizes="100vw"
         />
-        {/* Top Fade matching the sand gradient to blend sections seamlessly */}
-        <div className="pointer-events-none absolute top-0 left-0 z-10 h-24 w-full bg-gradient-to-b from-[#EBD0B3] via-[#EBD0B3]/40 to-transparent md:h-64"></div>
+        {/* Top Fade matching SecondSection's Alizé Mist Breeze #B2D4CD */}
+        <div className="pointer-events-none absolute top-0 left-0 z-10 h-24 w-full bg-gradient-to-b from-[#B2D4CD] via-[#B2D4CD]/40 to-transparent md:h-56"></div>
         {/* Soft Gradient Overlay for better text readability */}
-        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#0D2D40]/90 via-[#0D2D40]/30 to-transparent"></div>
       </div>
 
       {/* Vision Content */}
@@ -34,26 +37,26 @@ export function ThirdSection() {
           as="h2"
           align="left"
           text={t('pool_quote_title')}
-          className={`text-2xl leading-tight font-medium tracking-tight text-white uppercase sm:text-4xl md:text-5xl lg:text-[54px] ${playfair.className}`}
+          className={`text-2xl leading-tight font-normal tracking-[0.04em] text-white uppercase sm:text-4xl md:text-5xl lg:text-[56px] ${playfair.className}`}
         />
         <RevealParagraph
           text={t('pool_quote_desc')}
-          delay={0.25}
-          className={`mt-3 max-w-2xl text-base leading-relaxed font-light text-white/90 sm:text-xl md:mt-5 md:text-2xl ${playfair.className}`}
+          delay={0.22}
+          className={`mt-3 max-w-2xl text-base leading-relaxed font-normal text-[#F0EBE1]/92 sm:text-xl md:mt-5 md:text-2xl ${playfair.className}`}
         />
         <div className="mt-5 flex items-center gap-3.5 md:mt-7">
           <RevealLine
             direction="horizontal"
-            className="h-[1px] w-8 bg-white/50 md:w-12"
-            delay={0.4}
+            className="h-[1px] w-8 bg-[#B2D4CD]/75 md:w-12"
+            delay={0.36}
           />
           <a
             href={media.thirdAuthorUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`text-xs font-normal tracking-[0.2em] text-white/80 uppercase transition-opacity hover:underline hover:opacity-100 sm:text-sm ${inter.className}`}
+            className={`text-[10px] font-medium tracking-[0.12em] text-[#B2D4CD] uppercase transition-opacity hover:underline hover:opacity-100 sm:text-[11px] ${lexendPeta.className}`}
           >
-            <RevealLabel text={t('pool_quote_author')} delay={0.45} align="left" />
+            <RevealLabel text={t('pool_quote_author')} delay={0.4} align="left" />
           </a>
         </div>
       </div>

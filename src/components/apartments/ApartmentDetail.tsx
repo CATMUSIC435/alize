@@ -167,8 +167,7 @@ export function ApartmentDetail(props: { data: ApartmentData }) {
 
                     {/* Big Bold Title */}
                     <h1
-                      className={`text-6xl leading-none font-medium tracking-tight text-[#151926] uppercase sm:text-7xl xl:text-[82px] ${playfair.className}`}
-                      style={{ transform: 'scaleY(1.1)', transformOrigin: 'bottom left' }}
+                      className={`text-6xl leading-none font-medium tracking-tight text-[#151926] uppercase sm:text-7xl xl:text-[84px] ${playfair.className}`}
                     >
                       NO. {props.data.number}
                     </h1>

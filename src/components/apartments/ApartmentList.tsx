@@ -329,8 +329,7 @@ export function ApartmentList(props: { apartments?: ApartmentData[] }) {
 
             <div className="absolute inset-0 flex flex-col justify-end p-10">
               <h3
-                className={`mb-6 text-5xl tracking-tighter text-white uppercase md:text-6xl ${playfair.className}`}
-                style={{ transform: 'scaleY(1.3)', transformOrigin: 'bottom left' }}
+                className={`mb-6 text-4xl leading-[1.08] tracking-tight text-white uppercase md:text-5xl ${playfair.className}`}
               >
                 {t('boutique_concept')}
               </h3>

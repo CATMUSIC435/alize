@@ -11,6 +11,7 @@ import { getWpLegalDocs, getWpSiteSettings } from '@/libs/wordpress/api';
 import {
   buildApartmentComplexJsonLd,
   buildBreadcrumbJsonLd,
+  formatSeoTitle,
   getI18nAlternates,
   getLocalizedKeywords,
   getNormalizedPageUrl,
@@ -36,7 +37,7 @@ export async function generateMetadata(props: LegalPageProps): Promise<Metadata>
   const description = t('meta_description');
 
   return {
-    title,
+    title: formatSeoTitle(title),
     description,
     keywords: getLocalizedKeywords('legal', locale),
     alternates,

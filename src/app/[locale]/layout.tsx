@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import { NavigationProvider } from '@/components/providers/NavigationProvider';
 import { routing } from '@/libs/I18nRouting';
 import { getWpNavigation } from '@/libs/wordpress/navigation';
-import { inter, playfair } from '@/utils/Fonts';
+import { inter, lexendPeta, playfair } from '@/utils/Fonts';
 import { getBaseUrl } from '@/utils/Helpers';
 import { getLocalizedKeywords, getOpenGraphLocales } from '@/utils/Seo';
 import '@/styles/global.css';
@@ -134,7 +134,7 @@ export default async function RootLayout(props: {
         <link rel="dns-prefetch" href="https://atservice.com.vn" />
       </head>
       <body
-        className={`bg-textured-sand relative w-full max-w-[100vw] antialiased ${inter.variable} ${playfair.variable}`}
+        className={`bg-textured-sand relative w-full max-w-[100vw] antialiased ${inter.variable} ${playfair.variable} ${lexendPeta.variable}`}
         style={{ colorScheme: 'light' }}
       >
         <NextIntlClientProvider>

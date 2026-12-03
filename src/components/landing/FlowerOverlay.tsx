@@ -6,46 +6,40 @@ import { BougainvilleaAccent } from '@/components/ui/BougainvilleaAccent';
 export function FlowerOverlay() {
   return (
     <motion.div
-      className="pointer-events-none absolute inset-0 z-0 hidden opacity-80 md:block"
+      className="pointer-events-none absolute inset-0 z-0 hidden opacity-70 md:block"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 2, delay: 1 }}
+      transition={{ duration: 1.4, delay: 0.3 }}
     >
-      {/* 01: Top-Left corner (Concept Section) */}
+      {/* 01: Top-Left surging triple wave burst framing The Concept */}
       <BougainvilleaAccent
         variant="01"
-        swayDuration="7.5s"
-        className="absolute top-[1%] left-[1%] w-[50vw] max-w-[600px] -translate-x-[15%] -translate-y-[15%]"
+        swayDuration="7.4s"
+        className="absolute top-[1%] left-[-4%] w-[38vw] max-w-[460px]"
       />
 
-      {/* 02: Middle Right (Between Image and Timeline) */}
+      {/* 02: Middle-Right mirrored twin ocean swell surging inward */}
       <BougainvilleaAccent
         variant="02"
         swayDuration="8.4s"
         swayDelay="-1.8s"
-        className="absolute top-[14%] right-[-4%] w-[50vw] max-w-[750px] translate-x-[20%] rotate-90 md:w-[60vw] lg:top-0"
+        className="absolute top-[22%] right-[-4%] w-[40vw] max-w-[480px] -scale-x-100"
       />
 
-      <BougainvilleaAccent
-        variant="02"
-        swayDuration="8.8s"
-        swayDelay="-3.2s"
-        className="absolute top-[16%] left-[-8%] w-[50vw] max-w-[750px] translate-x-[20%] rotate-90 rotate-x-[-180deg] md:w-[60vw] lg:top-[8%] lg:hidden"
-      />
-
+      {/* 03: Mid-Left surging triple wave beside the vertical timeline */}
       <BougainvilleaAccent
         variant="03"
         swayDuration="7.8s"
         swayDelay="-2.4s"
-        className="absolute top-[52%] left-[-9%] w-[50vw] max-w-[750px] rotate-z-[-40deg] lg:top-[45%]"
+        className="absolute top-[54%] left-[-4%] w-[38vw] max-w-[460px]"
       />
 
-      {/* 04: Bottom Left (Timeline end) */}
+      {/* 04: Bottom-Right mirrored twin swell closing the timeline */}
       <BougainvilleaAccent
-        variant="03"
-        swayDuration="9s"
-        swayDelay="-4.1s"
-        className="absolute bottom-[2%] left-0 w-[50vw] max-w-[700px] -translate-x-[20%] -scale-y-100 rotate-180 rotate-y-[-180deg] rotate-z-[-25deg]"
+        variant="04"
+        swayDuration="8.8s"
+        swayDelay="-3.6s"
+        className="absolute right-[-4%] bottom-[3%] w-[40vw] max-w-[480px] -scale-x-100"
       />
     </motion.div>
   );

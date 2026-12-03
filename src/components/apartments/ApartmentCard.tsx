@@ -32,32 +32,32 @@ export function ApartmentCard(props: { data: ApartmentData }) {
   return (
     <Link
       href={`/apartments/${props.data.id}`}
-      className="group relative block w-full cursor-pointer drop-shadow-md filter transition-all duration-500 hover:drop-shadow-2xl"
+      className="shadow-era-hover group relative block w-full cursor-pointer transition-all duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 active:scale-[0.985]"
     >
       <div
-        className="h-full w-full bg-[#D6D3C8] p-[1px] transition-colors duration-500 group-hover:bg-[#8B7043]/40"
+        className="h-full w-full bg-[#0D2D40]/14 p-[1px] transition-colors duration-500 group-hover:bg-[#4D9694]/65"
         style={{ clipPath: clipPathPolygon }}
       >
         <div
-          className="flex h-full w-full flex-col items-center justify-between bg-[#F4F3ED] p-8 transition-colors duration-500 group-hover:bg-[#FCFBF8] md:p-12"
+          className="flex h-full w-full flex-col items-center justify-between bg-[#F8F5EE] p-8 transition-colors duration-500 group-hover:bg-[#FFFFFF] md:p-12"
           style={{ clipPath: clipPathPolygon }}
         >
           {/* TOP SECTION */}
           <div className="mb-10 flex w-full flex-col items-center text-center">
             <h3
-              className={`mb-2 text-[11px] font-bold tracking-[0.2em] text-[#151926] uppercase md:text-xs ${inter.className}`}
+              className={`mb-2 text-[11px] font-bold tracking-[0.2em] text-[#0D2D40] uppercase transition-colors duration-300 group-hover:text-[#356963] md:text-xs ${inter.className}`}
             >
               {getTypologyLabel(props.data.typology)}
             </h3>
             <p
-              className={`text-[9px] tracking-[0.2em] text-[#151926]/60 uppercase md:text-[10px] ${inter.className}`}
+              className={`text-[9px] tracking-[0.2em] text-[#0D2D40]/60 uppercase md:text-[10px] ${inter.className}`}
             >
               {t('completion')}: {props.data.completion}
             </p>
           </div>
 
           {/* IMAGE SECTION */}
-          <div className="relative mb-10 aspect-[4/3] w-full transition-transform duration-700 group-hover:scale-105">
+          <div className="relative mb-10 aspect-[4/3] w-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105">
             <Image
               src={props.data.image}
               alt={`Căn hộ No. ${props.data.number} (${props.data.area}m²) - Alizé Residence Đà Nẵng`}
@@ -71,14 +71,14 @@ export function ApartmentCard(props: { data: ApartmentData }) {
           {/* BOTTOM SECTION */}
           <div className="mt-auto flex w-full flex-col items-center text-center">
             <p
-              className={`mb-6 text-[9px] font-bold tracking-[0.2em] text-[#151926] uppercase md:text-[10px] ${inter.className}`}
+              className={`mb-6 text-[9px] font-bold tracking-[0.2em] text-[#0D2D40] uppercase md:text-[10px] ${inter.className}`}
             >
               Nº {props.data.number} <span className="mx-2 opacity-50">.</span> {t('block')}{' '}
               {props.data.block} <span className="mx-2 opacity-50">.</span> {props.data.floor}{' '}
               {t('floor')}
             </p>
 
-            <h2 className={`mb-4 text-4xl text-[#151926] md:text-5xl ${playfair.className}`}>
+            <h2 className={`mb-4 text-4xl text-[#0D2D40] md:text-5xl ${playfair.className}`}>
               {props.data.bedrooms}{' '}
               <span className="font-sans text-[0.4em] tracking-[0.2em] uppercase">{t('bed')}</span>{' '}
               <span className="mx-2 text-[0.8em] font-light opacity-30">/</span> {props.data.area}{' '}
@@ -87,7 +87,7 @@ export function ApartmentCard(props: { data: ApartmentData }) {
 
             {props.data.terrace ? (
               <p
-                className={`text-[10px] font-bold tracking-[0.2em] text-[#151926] uppercase md:text-[11px] ${inter.className}`}
+                className={`text-[10px] font-bold tracking-[0.2em] text-[#356963] uppercase md:text-[11px] ${inter.className}`}
               >
                 + {props.data.terrace} M² {t('terrace')}
               </p>

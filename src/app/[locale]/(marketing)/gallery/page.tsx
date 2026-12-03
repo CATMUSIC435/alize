@@ -7,13 +7,15 @@ import { Header } from '@/components/landing/Header';
 import { NinthSection } from '@/components/landing/NinthSection';
 import { SmoothScroll } from '@/components/landing/SmoothScroll';
 import { TenthSection } from '@/components/landing/TenthSection';
-import { getWpGalleryItems } from '@/libs/wordpress/api';
-import { getBaseUrl, getI18nPath } from '@/utils/Helpers';
+import { getWpGalleryItems, getWpSiteSettings } from '@/libs/wordpress/api';
 import {
+  buildBreadcrumbJsonLd,
+  buildOrganizationJsonLd,
+  formatSeoTitle,
   getI18nAlternates,
   getLocalizedKeywords,
+  getNormalizedPageUrl,
   getOpenGraphLocales,
-  LOCAL_BUSINESS_CONFIG,
 } from '@/utils/Seo';
 
 type GalleryPageProps = {
@@ -30,7 +32,7 @@ export async function generateMetadata(props: GalleryPageProps): Promise<Metadat
   const description = t('meta_description');
 
   return {
-    title,
+    title: formatSeoTitle(title),
     description,
     keywords: getLocalizedKeywords('gallery', locale),
     alternates,
@@ -67,30 +69,40 @@ export default async function GalleryPage(props: GalleryPageProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
 
-  const [t, items] = await Promise.all([
+  const [t, tMenu, items, settings] = await Promise.all([
     getTranslations({ locale, namespace: 'GalleryPage' }),
+    getTranslations({ locale, namespace: 'Menu' }),
     getWpGalleryItems(locale),
+    getWpSiteSettings(),
   ]);
-  const baseUrl = getBaseUrl();
-  const routePath = '/gallery';
+  const canonicalUrl = getNormalizedPageUrl('/gallery', locale);
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'ImageGallery',
-    inLanguage: locale,
-    name: t('meta_title'),
-    description: t('meta_description'),
-    url: `${baseUrl}${getI18nPath(routePath, locale)}`,
-    publisher: {
-      '@type': 'RealEstateAgent',
-      name: LOCAL_BUSINESS_CONFIG.name,
-      alternateName: LOCAL_BUSINESS_CONFIG.alternateName,
-      url: baseUrl,
-      telephone: LOCAL_BUSINESS_CONFIG.telephone,
-      hasMap: LOCAL_BUSINESS_CONFIG.hasMap,
-      address: LOCAL_BUSINESS_CONFIG.address,
-      geo: LOCAL_BUSINESS_CONFIG.geo,
-    },
+    '@graph': [
+      {
+        '@type': 'ImageGallery',
+        '@id': `${canonicalUrl}#webpage`,
+        inLanguage: locale,
+        name: t('meta_title'),
+        description: t('meta_description'),
+        url: canonicalUrl,
+        breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+        publisher: buildOrganizationJsonLd({
+          name: settings.name,
+          telephone: settings.telephone,
+          email: settings.email,
+          address: settings.address,
+        }),
+      },
+      buildBreadcrumbJsonLd(
+        [
+          { name: tMenu('home'), item: getNormalizedPageUrl('', locale) },
+          { name: tMenu('gallery'), item: canonicalUrl },
+        ],
+        `${canonicalUrl}#breadcrumb`,
+      ),
+    ],
   };
 
   return (

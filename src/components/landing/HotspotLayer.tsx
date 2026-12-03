@@ -31,14 +31,12 @@ export function HotspotLayer() {
       className="pointer-events-none absolute inset-0 z-30 h-[120vh] w-full"
       style={{ opacity, pointerEvents, y, willChange: 'transform' }}
     >
-      {/* Hotspot 1: Left Architectural Staircase */}
-      <Hotspot x="18%" y="44%" title={t('crafted')} description={t('stone_desc')} />
+      {/* Right-side architectural hotspots kept clear of both Overview & top-right Header */}
+      <Hotspot x="89%" y="38%" title={t('crafted')} description={t('stone_desc')} />
 
-      {/* Hotspot 2: Kitchen Island */}
-      <Hotspot x="60%" y="38%" title={t('crafted')} description={t('stone_desc')} />
+      <Hotspot x="93%" y="54%" title={t('crafted')} description={t('stone_desc')} />
 
-      {/* Hotspot 3: Sunlit Outdoor Terrace */}
-      <Hotspot x="82%" y="48%" title={t('crafted')} description={t('stone_desc')} />
+      <Hotspot x="89%" y="69%" title={t('crafted')} description={t('stone_desc')} />
     </motion.div>
   );
 }

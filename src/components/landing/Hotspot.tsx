@@ -41,9 +41,15 @@ function HotspotCardContent(props: {
             props.onClose();
           }}
           aria-label="Close"
-          className="absolute -top-1 -right-1 z-20 flex h-8 w-8 items-center justify-center rounded-full text-[#151926]/60 transition-colors hover:bg-black/5 hover:text-[#151926]"
+          className="group/close absolute -top-1 -right-1 z-20 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#0D2D40]/60 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#0D2D40]/8 hover:text-[#0D2D40] active:scale-90"
         >
-          <svg width="15" height="15" viewBox="0 0 14 14" fill="none">
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 14 14"
+            fill="none"
+            className="transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/close:rotate-90"
+          >
             <path
               d="M1 1L13 13M1 13L13 1"
               stroke="currentColor"
@@ -53,12 +59,12 @@ function HotspotCardContent(props: {
           </svg>
         </button>
         <h2
-          className={`text-xl leading-snug tracking-tight text-[#151926] uppercase sm:text-4xl sm:leading-tight ${playfair.className}`}
+          className={`text-xl leading-snug tracking-[0.02em] text-[#0D2D40] uppercase sm:text-4xl sm:leading-tight ${playfair.className}`}
         >
           {props.title}
         </h2>
         <p
-          className={`mt-4 text-xs leading-[1.6] font-light text-[#2D3346] sm:mt-6 sm:text-[13px] ${inter.className}`}
+          className={`mt-4 text-xs leading-[1.7] font-light text-[#0D2D40]/82 sm:mt-6 sm:text-[13.5px] ${inter.className}`}
         >
           {props.description}
         </p>
@@ -78,7 +84,7 @@ function HotspotBeacon(props: { isCardOpen: boolean }) {
         transition={{ duration: 0.25, ease: 'easeOut' }}
         className="relative flex h-10 w-10 items-center justify-center"
       >
-        <div className="bg-sand-card absolute inset-0 rounded-full border-2 border-[#151926]/40 shadow-xl" />
+        <div className="bg-sand-card absolute inset-0 rounded-full border-2 border-[#0D2D40]/35 shadow-xl" />
         <svg
           width="14"
           height="14"
@@ -88,7 +94,7 @@ function HotspotBeacon(props: { isCardOpen: boolean }) {
         >
           <path
             d="M2 2L12 12M2 12L12 2"
-            stroke="#151926"
+            stroke="#0D2D40"
             strokeWidth="1.75"
             strokeLinecap="round"
           />
@@ -103,19 +109,19 @@ function HotspotBeacon(props: { isCardOpen: boolean }) {
       initial={{ scale: 0.5, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       exit={{ scale: 0.5, opacity: 0 }}
-      transition={{ duration: 0.25, ease: 'easeOut' }}
+      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
       className="pointer-events-none absolute flex h-10 w-10 items-center justify-center"
     >
-      {[0, 0.6, 1.2].map((delay, index) => (
+      {[0, 0.7, 1.4].map((delay, index) => (
         <motion.div
           key={`ring-${index}`}
-          className="absolute inset-0 rounded-full border border-white/60"
-          animate={{ scale: [1, 2.5], opacity: [0.6, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: 'easeOut', delay }}
+          className="absolute inset-0 rounded-full border border-[#B2D4CD]/80"
+          animate={{ scale: [1, 2.55], opacity: [0.7, 0] }}
+          transition={{ duration: 2.2, repeat: Infinity, ease: 'easeOut', delay }}
         />
       ))}
-      <div className="absolute inset-0 rounded-full border border-white/80 bg-white/5 backdrop-blur-[1px]" />
-      <div className="relative z-10 h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_10px_2px_rgba(255,255,255,0.8)]" />
+      <div className="absolute inset-0 rounded-full border border-[#F0EBE1]/85 bg-[#0D2D40]/20 backdrop-blur-[2px] transition-all duration-300 group-hover/pin:scale-110 group-hover/pin:border-[#B2D4CD]" />
+      <div className="relative z-10 h-2.5 w-2.5 rounded-full bg-[#F0EBE1] shadow-[0_0_12px_3px_rgba(178,212,205,0.9)]" />
     </motion.div>
   );
 }
@@ -138,18 +144,21 @@ export function Hotspot(props: { x: string; y: string; title?: string; descripti
       }}
     >
       {/* Interaction target (Dot or Active state) */}
-      <button
+      <motion.button
         type="button"
+        whileHover={{ scale: 1.1 }}
+        whileTap={{ scale: 0.9 }}
+        transition={{ type: 'spring', stiffness: 320, damping: 22 }}
         onClick={() => {
           setIsHovered((prev) => !prev);
         }}
         aria-label={isHovered ? 'Close hotspot' : 'Open hotspot'}
-        className="relative flex h-14 w-14 cursor-pointer items-center justify-center focus:outline-none"
+        className="group/pin relative flex h-14 w-14 cursor-pointer items-center justify-center focus:outline-none"
       >
         <AnimatePresence mode="wait">
           <HotspotBeacon isCardOpen={isHovered} />
         </AnimatePresence>
-      </button>
+      </motion.button>
 
       {/* Desktop Popup Card */}
       <div className="hidden md:block">

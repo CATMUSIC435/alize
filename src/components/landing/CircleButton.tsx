@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { Link } from '@/libs/I18nNavigation';
-import { inter } from '@/utils/Fonts';
+import { lexendPeta } from '@/utils/Fonts';
 
 export function CircleButton(props: {
   text: string;
@@ -30,24 +30,32 @@ export function CircleButton(props: {
   const isLight = props.variant === 'light';
 
   const defaultClasses =
-    'group flex items-center justify-center rounded-full border backdrop-blur-sm transition-all duration-500 overflow-hidden relative';
+    'group flex items-center justify-center rounded-full border backdrop-blur-[2px] transition-all duration-700 overflow-hidden relative';
 
   const colorClasses = isLight
-    ? 'border-white/30 bg-transparent text-white group-hover:border-white/60'
-    : 'border-[#151926]/20 bg-transparent text-[#151926] group-hover:border-[#151926]/40';
+    ? 'border-white/40 bg-transparent text-white hover:border-[#B2D4CD]'
+    : 'border-[#0D2D40]/25 bg-transparent text-[#0D2D40] hover:border-[#0D2D40] hover:text-[#F0EBE1]';
 
-  // Subtle glowing text outline and halo on hover
-  const textHoverStyle = isLight
-    ? '[-webkit-text-stroke:0px_transparent] [paint-order:stroke_fill] group-hover:[-webkit-text-stroke:0.5px_rgba(255,255,255,0.85)] group-hover:[text-shadow:0_0_12px_rgba(255,255,255,0.9),0_0_4px_rgba(255,255,255,0.9)]'
-    : '[-webkit-text-stroke:0px_transparent] [paint-order:stroke_fill] group-hover:[-webkit-text-stroke:0.75px_rgba(255,255,255,0.85)] group-hover:[text-shadow:0_0_10px_rgba(255,255,255,0.85),0_0_2px_rgba(255,255,255,0.95),-1px_-1px_0_rgba(255,255,255,0.65),1px_-1px_0_rgba(255,255,255,0.65),-1px_1px_0_rgba(255,255,255,0.65),1px_1px_0_rgba(255,255,255,0.65)]';
+  // Official Alizé Deep Blue / Mist Breeze curved hover sweep
+  const sweepFill = (
+    <span
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-0 z-0 translate-y-full rounded-t-[100%] transition-all duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-0 group-hover:rounded-none ${
+        isLight ? 'bg-[#B2D4CD]/22' : 'bg-[#0D2D40]'
+      }`}
+    />
+  );
 
   // Rendering text normally allows natural wrapping based on the container width (w-[80%])
   const content = (
-    <span
-      className={`relative z-10 w-[80%] text-center text-[9px] leading-relaxed font-bold tracking-[0.2em] uppercase transition-all duration-500 group-hover:scale-105 md:text-[11px] ${textHoverStyle} ${inter.className}`}
-    >
-      {props.text}
-    </span>
+    <>
+      {sweepFill}
+      <span
+        className={`relative z-10 w-[82%] text-center text-[8px] leading-relaxed font-medium tracking-[0.12em] uppercase transition-colors duration-500 md:text-[9.5px] ${lexendPeta.className}`}
+      >
+        {props.text}
+      </span>
+    </>
   );
 
   const sizeClasses = `flex-shrink-0 h-32 w-32 sm:h-40 sm:w-40 md:h-56 md:w-56 lg:h-[250px] lg:w-[250px] ${props.className ?? ''}`;
@@ -61,9 +69,10 @@ export function CircleButton(props: {
     className: mergedClasses,
     style: { cursor: 'pointer' },
     animate: { x: position.x, y: position.y },
-    transition: { type: 'spring' as const, stiffness: 150, damping: 15, mass: 0.1 },
+    transition: { type: 'spring' as const, stiffness: 175, damping: 18, mass: 0.24 },
     initial: 'rest',
     whileHover: 'hover',
+    whileTap: { scale: 0.94 },
   };
 
   const backgroundFill = (
@@ -79,7 +88,7 @@ export function CircleButton(props: {
         r="49.5"
         fill="none"
         strokeWidth="1.5"
-        className={isLight ? 'stroke-white' : 'stroke-[#151926]'}
+        className={isLight ? 'stroke-[#B2D4CD]' : 'stroke-[#0D2D40]'}
         transform="rotate(-153 50 50)"
         variants={{
           rest: { pathLength: 0.1, opacity: 1 },
@@ -94,7 +103,7 @@ export function CircleButton(props: {
         r="49.5"
         fill="none"
         strokeWidth="1.5"
-        className={isLight ? 'stroke-white' : 'stroke-[#151926]'}
+        className={isLight ? 'stroke-[#B2D4CD]' : 'stroke-[#0D2D40]'}
         transform="rotate(27 50 50)"
         variants={{
           rest: { pathLength: 0.1, opacity: 1 },

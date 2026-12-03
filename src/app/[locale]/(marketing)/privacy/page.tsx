@@ -6,6 +6,7 @@ import { getRankMathSeo, mergeRankMathMetadata } from '@/libs/wordpress/seo';
 import {
   buildApartmentComplexJsonLd,
   buildBreadcrumbJsonLd,
+  formatSeoTitle,
   getI18nAlternates,
   getLocalizedKeywords,
   getNormalizedPageUrl,
@@ -34,7 +35,7 @@ export async function generateMetadata(props: PrivacyPageProps): Promise<Metadat
   const description = t('meta_description');
 
   const fallbackMeta: Metadata = {
-    title,
+    title: formatSeoTitle(title),
     description,
     keywords: getLocalizedKeywords('privacy', locale),
     alternates,

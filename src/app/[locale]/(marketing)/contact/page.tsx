@@ -14,6 +14,7 @@ import { getBaseUrl } from '@/utils/Helpers';
 import {
   buildBreadcrumbJsonLd,
   buildOrganizationJsonLd,
+  formatSeoTitle,
   getI18nAlternates,
   getLocalizedKeywords,
   getNormalizedPageUrl,
@@ -39,7 +40,7 @@ export async function generateMetadata(props: ContactPageProps): Promise<Metadat
   const og = getOpenGraphLocales(locale);
 
   return {
-    title,
+    title: formatSeoTitle(title),
     description,
     keywords: getLocalizedKeywords('contact', locale),
     alternates,

@@ -18,6 +18,7 @@ import { getRankMathSeo, mergeRankMathMetadata } from '@/libs/wordpress/seo';
 import { getBaseUrl } from '@/utils/Helpers';
 import {
   buildBreadcrumbJsonLd,
+  formatSeoTitle,
   getI18nAlternates,
   getNormalizedPageUrl,
   getOpenGraphLocales,
@@ -66,14 +67,14 @@ export async function generateMetadata(props: NewsDetailPageProps): Promise<Meta
     };
   }
 
-  const title = `${article.title} | Alizé Residence Đà Nẵng`;
+  const { title } = article;
   const description = article.excerpt;
   const alternates = getI18nAlternates(`/news/${article.slug}`, locale);
   const og = getOpenGraphLocales(locale);
   const extraKeywords = EXTRA_NEWS_KEYWORDS_BY_LOCALE[locale] ?? DEFAULT_EXTRA_NEWS_KEYWORDS;
 
   const fallbackMeta: Metadata = {
-    title,
+    title: formatSeoTitle(title),
     description,
     keywords: [...article.tags, ...extraKeywords],
     alternates,

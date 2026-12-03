@@ -105,19 +105,19 @@ export function ContactForm() {
 
   return (
     <div className="w-full drop-shadow-md filter">
-      <div className="bg-[#D6D3C8] p-[1px]" style={{ clipPath: clipPathPolygon }}>
+      <div className="bg-[#0D2D40]/14 p-[1px]" style={{ clipPath: clipPathPolygon }}>
         <div
-          className="flex flex-col bg-[#F4F3ED] p-6 sm:p-10 lg:p-12"
+          className="flex flex-col bg-[#F8F5EE] p-6 sm:p-10 lg:p-12"
           style={{ clipPath: clipPathPolygon }}
         >
           {/* Card Header */}
-          <div className="border-b border-[#151926]/10 pb-6">
+          <div className="border-b border-[#0D2D40]/10 pb-6">
             <h2
-              className={`text-2xl font-medium tracking-tight text-[#151926] uppercase sm:text-3xl ${playfair.className}`}
+              className={`text-2xl font-normal tracking-[0.02em] text-[#0D2D40] uppercase sm:text-3xl ${playfair.className}`}
             >
               {t('form_card_title')}
             </h2>
-            <p className={`mt-2 text-xs text-[#151926]/70 sm:text-sm ${inter.className}`}>
+            <p className={`mt-2 text-xs text-[#0D2D40]/72 sm:text-sm ${inter.className}`}>
               {t('form_card_subtitle')}
             </p>
           </div>
@@ -181,7 +181,7 @@ export function ContactForm() {
                     htmlFor="fullName"
                     className={`text-[9px] font-bold tracking-[0.2em] text-[#151926]/70 uppercase sm:text-[10px] ${inter.className}`}
                   >
-                    {t('full_name_label')} <span className="text-[#8B7043]">*</span>
+                    {t('full_name_label')} <span className="text-[#356963]">*</span>
                   </label>
                   <input
                     id="fullName"
@@ -192,8 +192,7 @@ export function ContactForm() {
                       setFormData({ ...formData, fullName: e.target.value });
                     }}
                     placeholder={t('full_name_placeholder')}
-                    className={`border border-[#151926]/15 bg-white/70 px-4 py-3 text-xs text-[#151926] placeholder-[#151926]/35 transition-colors focus:border-[#8B7043] focus:bg-white focus:outline-none sm:text-sm ${inter.className}`}
-                    style={{ clipPath: dropdownClip }}
+                    className={`border-0 border-b border-[#14233C]/22 bg-transparent px-0 py-3 text-xs text-[#14233C] placeholder-[#14233C]/35 transition-colors focus:border-[#356963] focus:outline-none sm:text-sm ${inter.className}`}
                   />
                 </div>
 
@@ -204,7 +203,7 @@ export function ContactForm() {
                       htmlFor="phone"
                       className={`text-[9px] font-bold tracking-[0.2em] text-[#151926]/70 uppercase sm:text-[10px] ${inter.className}`}
                     >
-                      {t('phone_label')} <span className="text-[#8B7043]">*</span>
+                      {t('phone_label')} <span className="text-[#356963]">*</span>
                     </label>
                     <input
                       id="phone"
@@ -215,8 +214,7 @@ export function ContactForm() {
                         setFormData({ ...formData, phone: e.target.value });
                       }}
                       placeholder={t('phone_placeholder')}
-                      className={`border border-[#151926]/15 bg-white/70 px-4 py-3 text-xs text-[#151926] placeholder-[#151926]/35 transition-colors focus:border-[#8B7043] focus:bg-white focus:outline-none sm:text-sm ${inter.className}`}
-                      style={{ clipPath: dropdownClip }}
+                      className={`border-0 border-b border-[#14233C]/22 bg-transparent px-0 py-3 text-xs text-[#14233C] placeholder-[#14233C]/35 transition-colors focus:border-[#356963] focus:outline-none sm:text-sm ${inter.className}`}
                     />
                   </div>
 
@@ -225,7 +223,7 @@ export function ContactForm() {
                       htmlFor="email"
                       className={`text-[9px] font-bold tracking-[0.2em] text-[#151926]/70 uppercase sm:text-[10px] ${inter.className}`}
                     >
-                      {t('email_label')} <span className="text-[#8B7043]">*</span>
+                      {t('email_label')} <span className="text-[#356963]">*</span>
                     </label>
                     <input
                       id="email"
@@ -236,8 +234,7 @@ export function ContactForm() {
                         setFormData({ ...formData, email: e.target.value });
                       }}
                       placeholder={t('email_placeholder')}
-                      className={`border border-[#151926]/15 bg-white/70 px-4 py-3 text-xs text-[#151926] placeholder-[#151926]/35 transition-colors focus:border-[#8B7043] focus:bg-white focus:outline-none sm:text-sm ${inter.className}`}
-                      style={{ clipPath: dropdownClip }}
+                      className={`border-0 border-b border-[#14233C]/22 bg-transparent px-0 py-3 text-xs text-[#14233C] placeholder-[#14233C]/35 transition-colors focus:border-[#356963] focus:outline-none sm:text-sm ${inter.className}`}
                     />
                   </div>
                 </div>
@@ -259,10 +256,10 @@ export function ContactForm() {
                           onClick={() => {
                             setSelectedTypology(item.id);
                           }}
-                          className={`cursor-pointer border px-3 py-2.5 text-center text-[9px] font-bold tracking-[0.1em] uppercase transition-all sm:text-[10px] ${
+                          className={`cursor-pointer border px-3 py-2.5 text-center text-[9px] font-bold tracking-[0.1em] uppercase transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-95 sm:text-[10px] ${
                             isSelected
-                              ? 'border-[#8B7043] bg-[#8B7043] text-white'
-                              : 'border-[#151926]/15 bg-white/60 text-[#151926]/75 hover:border-[#151926]/30 hover:bg-white'
+                              ? 'border-[#0D2D40] bg-[#0D2D40] text-[#F0EBE1]'
+                              : 'border-[#0D2D40]/18 bg-white/65 text-[#0D2D40]/75 hover:border-[#4D9694]/65 hover:bg-white'
                           } ${inter.className}`}
                           style={{ clipPath: dropdownClip }}
                         >
@@ -289,8 +286,7 @@ export function ContactForm() {
                       setFormData({ ...formData, preferredTime: e.target.value });
                     }}
                     placeholder={t('preferred_time_placeholder')}
-                    className={`border border-[#151926]/15 bg-white/70 px-4 py-3 text-xs text-[#151926] placeholder-[#151926]/35 transition-colors focus:border-[#8B7043] focus:bg-white focus:outline-none sm:text-sm ${inter.className}`}
-                    style={{ clipPath: dropdownClip }}
+                    className={`border-0 border-b border-[#14233C]/22 bg-transparent px-0 py-3 text-xs text-[#14233C] placeholder-[#14233C]/35 transition-colors focus:border-[#356963] focus:outline-none sm:text-sm ${inter.className}`}
                   />
                 </div>
 
@@ -304,14 +300,13 @@ export function ContactForm() {
                   </label>
                   <textarea
                     id="message"
-                    rows={4}
+                    rows={3}
                     value={formData.message}
                     onChange={(e) => {
                       setFormData({ ...formData, message: e.target.value });
                     }}
                     placeholder={t('message_placeholder')}
-                    className={`resize-none border border-[#151926]/15 bg-white/70 px-4 py-3 text-xs text-[#151926] placeholder-[#151926]/35 transition-colors focus:border-[#8B7043] focus:bg-white focus:outline-none sm:text-sm ${inter.className}`}
-                    style={{ clipPath: dropdownClip }}
+                    className={`resize-none border-0 border-b border-[#14233C]/22 bg-transparent px-0 py-3 text-xs text-[#14233C] placeholder-[#14233C]/35 transition-colors focus:border-[#356963] focus:outline-none sm:text-sm ${inter.className}`}
                   />
                 </div>
 
@@ -328,13 +323,16 @@ export function ContactForm() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className={`group relative flex w-full cursor-pointer items-center justify-center overflow-hidden py-4 text-[10px] font-bold tracking-[0.2em] text-white uppercase transition-all duration-300 disabled:opacity-50 sm:text-xs ${inter.className}`}
-                    style={{ clipPath: dropdownClip, backgroundColor: '#151926' }}
+                    className={`group relative flex w-full cursor-pointer items-center justify-center overflow-hidden border border-[#0D2D40] bg-[#0D2D40] py-4 text-[10px] font-bold tracking-[0.22em] text-[#F0EBE1] uppercase transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.985] disabled:opacity-50 sm:text-xs ${inter.className}`}
+                    style={{ clipPath: dropdownClip }}
                   >
-                    <span className="relative z-10 transition-colors duration-300 group-hover:text-white">
+                    <span className="relative z-10 transition-colors duration-500 group-hover:text-white">
                       {isSubmitting ? t('submitting_button') : t('submit_button')}
                     </span>
-                    <div className="absolute inset-0 z-0 bg-[#8B7043] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 z-0 translate-y-full rounded-t-[100%] bg-[#356963] transition-all duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-0 group-hover:rounded-none"
+                    />
                   </button>
 
                   <p

@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { useRef, useEffect } from 'react';
 import { useHomeContent } from '@/components/providers/HomeProvider';
 import { useUIStore } from '@/store/useUIStore';
-import { inter, playfair } from '@/utils/Fonts';
+import { inter, lexendPeta, playfair } from '@/utils/Fonts';
 import { LazyWebGLSlider } from './LazyWebGLSlider';
 import { RevealHeading, RevealLabel, RevealLine, RevealParagraph } from './RevealText';
 import { SandRipples } from './SandRipples';
@@ -38,13 +38,13 @@ export function SecondSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative z-40 mt-[10vh] flex min-h-screen w-full flex-col bg-transparent md:mt-[15vh] lg:min-h-[140vh]"
+      className="relative z-40 mt-0 flex min-h-screen w-full flex-col bg-transparent lg:min-h-[140vh]"
     >
       <motion.div
         className="relative z-10 mx-auto flex w-full flex-col items-center"
         style={{ y: contentY, willChange: 'transform' }}
       >
-        {/* Unified SVG Curve and Text - Perfect Semi-Circle */}
+        {/* Unified SVG Curve and Text - Perfect Semi-Circle (Official Alizé Mist Breeze #B2D4CD) */}
         <svg
           viewBox="0 0 1920 960"
           className="-mb-[1px] block h-auto w-full"
@@ -54,34 +54,30 @@ export function SecondSection() {
           <defs>
             {/* Path specifically for text, without the Z closing line, so 50% is perfectly at the top arc */}
             <path id="curve-text-path" d="M 0,960 A 960,960 0 0,1 1920,960" />
-
-            {/* Gradient matching the bg-textured-sand class */}
-            <linearGradient id="sandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#F0EBE1" />
-              <stop offset="50%" stopColor="#EBD0B3" />
-              <stop offset="100%" stopColor="#E1AC88" />
-            </linearGradient>
           </defs>
 
-          {/* Sand background curve (Perfect Semi-Circle) */}
-          <path d="M 0,960 A 960,960 0 0,1 1920,960 Z" fill="url(#sandGrad)" />
+          {/* Alizé Mist Breeze background curve (PANTONE 573 UP #B2D4CD) */}
+          <path d="M 0,960 A 960,960 0 0,1 1920,960 Z" fill="#B2D4CD" />
 
-          {/* Text following the curve, pushed down (dy) to sit inside the blue area */}
+          {/* Text following the curve in official Arsenal ALL CAPS */}
           <text
-            className={`fill-[#151926] uppercase ${playfair.className} text-[56px] sm:text-[62px] md:text-[68px]`}
-            style={{ letterSpacing: '0.18em' }}
+            className={`fill-[#0D2D40] uppercase ${playfair.className} text-[54px] sm:text-[60px] md:text-[66px]`}
+            style={{ letterSpacing: '0.16em' }}
           >
             <textPath href="#curve-text-path" startOffset="50%" textAnchor="middle">
-              <tspan dy="120">{t('three_reasons')}</tspan>
+              <tspan dy="122">{t('three_reasons')}</tspan>
             </textPath>
           </text>
         </svg>
         {/* Project Map Background */}
-        {/* Solid blue background for the rest of the section */}
-        <div className="bg-textured-sand relative flex w-full flex-col items-center px-4 pt-0 pb-24 md:px-16 md:pb-48">
+        {/* Solid Alizé Mist Breeze background matching the rising arch seamlessly */}
+        <div
+          data-nav-theme="dark"
+          className="relative flex w-full flex-col items-center bg-[#B2D4CD] px-4 pt-0 pb-20 md:px-16 md:pb-36"
+        >
           <SandRipples position="left" />
           <SandRipples position="right" />
-          <div className="relative h-[30vh] w-full md:h-[50vh]">
+          <div className="relative h-[30vh] w-full md:h-[46vh]">
             <div className="pointer-events-none relative z-10 aspect-[2560/1440] w-full max-w-[1600px] overflow-visible md:-mt-[25vw]">
               <Image
                 src="/map.png"
@@ -92,11 +88,10 @@ export function SecondSection() {
               />
             </div>
           </div>
-          {/* Wrapper to pull content UP into the empty blue space of the SVG semi-circle */}
-          {/* On mobile, we pull up much less because the curve is physically shorter (only 50vw tall) */}
+          {/* Wrapper to pull content UP into the empty Mist Breeze space of the SVG semi-circle */}
           <div className="relative z-20 flex w-full flex-col items-center">
             {/* Center Logo & Vertical Line */}
-            <div className="mb-24 flex flex-col items-center md:mb-48">
+            <div className="mb-20 flex flex-col items-center md:mb-36">
               <div className="mb-6 flex justify-center md:mb-8">
                 <Image
                   src="/logo-alize.png"
@@ -109,7 +104,7 @@ export function SecondSection() {
               </div>
 
               <div
-                className={`flex items-center gap-4 text-xs font-bold tracking-[0.2em] text-[#151926] uppercase md:gap-6 md:text-xs ${inter.className}`}
+                className={`flex items-center gap-4 text-[10px] font-medium tracking-[0.14em] text-[#0D2D40] uppercase md:gap-6 md:text-[11px] ${lexendPeta.className}`}
               >
                 <RevealLabel text={`${t('costa')} — ${t('del_sol')}`} />
               </div>
@@ -117,12 +112,12 @@ export function SecondSection() {
               {/* Animated Vertical Line */}
               <RevealLine
                 direction="vertical"
-                className="my-12 h-24 w-[1px] bg-[#151926]/30 md:my-8 md:h-32 lg:h-48"
+                className="my-10 h-20 w-[1px] bg-[#0D2D40]/30 md:my-8 md:h-28 lg:h-40"
               />
 
               <RevealParagraph
                 text={t('trade_wind_story')}
-                className={`max-w-[680px] px-4 text-center text-sm leading-[1.8] font-light tracking-wide text-[#2D3346] sm:text-base sm:leading-[1.85] md:text-[17px] md:leading-[1.9] ${inter.className}`}
+                className={`max-w-[680px] px-4 text-center text-sm leading-[1.85] font-light tracking-wide text-[#0D2D40]/85 sm:text-base sm:leading-[1.9] md:text-[17px] md:leading-[1.95] ${inter.className}`}
               />
             </div>
 
@@ -131,7 +126,7 @@ export function SecondSection() {
               <RevealHeading
                 as="h2"
                 text={t('real_life_location')}
-                className={`mb-14 max-w-[1150px] px-6 text-center text-2xl leading-[1.4] font-normal tracking-tight text-[#151926] sm:text-3xl sm:leading-[1.35] md:mb-24 md:text-4xl md:leading-[1.3] lg:text-[48px] lg:leading-[1.28] xl:text-[54px] xl:leading-[1.25] ${playfair.className}`}
+                className={`mb-12 max-w-[1120px] px-6 text-center text-2xl leading-[1.35] font-normal tracking-[0.02em] text-[#0D2D40] uppercase sm:text-3xl sm:leading-[1.3] md:mb-20 md:text-4xl md:leading-[1.24] lg:text-[48px] lg:leading-[1.22] xl:text-[54px] xl:leading-[1.2] ${playfair.className}`}
               />
 
               {/* Image Slider Component wrapped with fade/y animation */}
@@ -139,8 +134,8 @@ export function SecondSection() {
                 className="flex w-full justify-center"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
-                transition={{ duration: 0.8, ease: 'easeOut' }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               >
                 <LazyWebGLSlider
                   images={media.secondSliderImages}
@@ -153,20 +148,20 @@ export function SecondSection() {
               {/* Location Heading & Description Paragraphs */}
               <RevealLabel
                 text={t('location_heading')}
-                className={`mt-12 text-center text-xs font-bold tracking-[0.25em] text-[#151926] uppercase sm:text-sm md:mt-16 md:text-base ${inter.className}`}
+                className={`mt-12 text-center text-[10px] font-semibold tracking-[0.14em] text-[#0D2D40] uppercase sm:text-[11px] md:mt-16 md:text-xs ${lexendPeta.className}`}
               />
 
               <div
-                className={`mt-6 max-w-[680px] space-y-4 px-4 text-center text-sm leading-[1.85] font-light text-[#2D3346] sm:text-base sm:leading-[1.9] md:text-[16px] md:leading-[1.95] ${inter.className}`}
+                className={`mt-6 max-w-[680px] space-y-4 px-4 text-center text-sm leading-[1.85] font-light text-[#0D2D40]/85 sm:text-base sm:leading-[1.9] md:text-[16px] md:leading-[1.95] ${inter.className}`}
               >
                 <RevealParagraph text={t('location_desc_1')} />
-                <RevealParagraph text={t('location_desc_2')} delay={0.3} />
+                <RevealParagraph text={t('location_desc_2')} delay={0.24} />
               </div>
             </div>
           </div>{' '}
           {/* End of content wrapper */}
         </div>{' '}
-        {/* End of solid blue background div */}
+        {/* End of solid Mist Breeze background div */}
       </motion.div>
     </section>
   );

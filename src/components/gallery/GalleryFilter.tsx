@@ -43,23 +43,23 @@ export function GalleryFilter(props: GalleryFilterProps) {
                 props.onSelectCategory(cat.id);
               }}
               style={{ clipPath: tabPolygon }}
-              className={`group relative cursor-pointer px-4 py-2.5 transition-all duration-300 md:px-6 md:py-3 ${
+              className={`group relative cursor-pointer px-4 py-2.5 transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-95 md:px-6 md:py-3 ${
                 isActive
-                  ? 'border border-[#8B7043] bg-[#151926] text-[#E0AC87] shadow-lg shadow-[#151926]/15'
-                  : 'border border-[#151926]/15 bg-white/70 text-[#151926]/75 hover:border-[#8B7043]/50 hover:bg-white hover:text-[#151926]'
+                  ? 'border border-[#0D2D40] bg-[#0D2D40] text-[#F0EBE1] shadow-lg shadow-[#0D2D40]/18'
+                  : 'border border-[#0D2D40]/15 bg-[#F8F5EE]/85 text-[#0D2D40]/75 hover:-translate-y-0.5 hover:border-[#4D9694]/65 hover:bg-white hover:text-[#0D2D40]'
               }`}
             >
               <div className="flex items-center gap-2.5">
                 <span
-                  className={`text-[10px] font-bold tracking-[0.2em] uppercase transition-colors md:text-xs ${inter.className} ${
-                    isActive ? 'text-[#E0AC87]' : 'text-[#151926]'
+                  className={`text-[10px] font-bold tracking-[0.18em] uppercase transition-colors md:text-xs ${inter.className} ${
+                    isActive ? 'text-[#F0EBE1]' : 'text-[#0D2D40]'
                   }`}
                 >
                   {cat.label}
                 </span>
                 <span
                   className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold transition-colors ${
-                    isActive ? 'bg-[#E0AC87]/20 text-[#E0AC87]' : 'bg-[#151926]/8 text-[#151926]/60'
+                    isActive ? 'bg-[#B2D4CD]/22 text-[#B2D4CD]' : 'bg-[#0D2D40]/8 text-[#0D2D40]/60'
                   }`}
                 >
                   {count}

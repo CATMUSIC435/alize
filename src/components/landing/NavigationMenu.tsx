@@ -8,6 +8,7 @@ import { Link, usePathname } from '@/libs/I18nNavigation';
 import { useUIStore } from '@/store/useUIStore';
 import { inter, playfair } from '@/utils/Fonts';
 import { MenuOverlay } from './MenuOverlay';
+import { RollingNavText } from './RevealText';
 
 const languages = ['vi', 'en', 'zh'];
 
@@ -30,6 +31,8 @@ export function NavigationMenu({ isDark }: { isDark?: boolean }) {
   const isMenuOpen = useUIStore((state) => state.isMenuOpen);
   const setIsMenuOpen = useUIStore((state) => state.setIsMenuOpen);
   const [isLangOpen, setIsLangOpen] = useState(false);
+  const [isPrimaryHovered, setIsPrimaryHovered] = useState(false);
+  const [isSecondaryHovered, setIsSecondaryHovered] = useState(false);
 
   const primaryCta = splitPrimaryCtaLabel(navigation.headerCta.primaryLabel);
   const { primaryHref } = navigation.headerCta;
@@ -43,31 +46,38 @@ export function NavigationMenu({ isDark }: { isDark?: boolean }) {
           {/* Menu and Language Switcher */}
           <div className="mt-1 flex flex-col items-end gap-3">
             {/* Custom Animated Hamburger Menu */}
-            <button
+            <motion.button
               type="button"
+              whileHover={{ scale: 1.06 }}
+              whileTap={{ scale: 0.92 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 22 }}
               aria-label={isMenuOpen ? 'Close Menu' : 'Open Menu'}
               aria-expanded={isMenuOpen}
               aria-controls="alize-menu-overlay"
               onClick={() => {
                 setIsMenuOpen(!isMenuOpen);
               }}
-              className="group flex h-8 w-8 cursor-pointer flex-col items-end justify-center gap-[5px] transition-opacity hover:opacity-70 focus:outline-none"
+              className="group flex h-8 w-8 cursor-pointer flex-col items-end justify-center gap-[5px] transition-opacity duration-300 hover:opacity-75 focus:outline-none"
             >
               <div
-                className={`h-[2px] bg-current transition-all duration-300 ${
+                className={`h-[2px] bg-current transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                   isMenuOpen ? 'w-7 translate-y-[3.5px] rotate-45' : 'w-8 group-hover:w-6'
                 }`}
               />
               <div
-                className={`h-[2px] bg-current transition-all duration-300 ${
+                className={`h-[2px] bg-current transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                   isMenuOpen ? 'w-7 -translate-y-[3.5px] -rotate-45' : 'w-6 group-hover:w-8'
                 }`}
               />
-            </button>
+            </motion.button>
 
             {/* Custom Interactive Language Selector */}
             <motion.div
-              className={`group mt-1 flex cursor-pointer items-center gap-2 overflow-hidden rounded-full border p-2 backdrop-blur-md transition-colors md:mt-2 md:gap-3 md:px-3 md:py-1.5 ${isDark ? 'border-[#151926]/20 bg-[#151926]/5 hover:bg-[#151926]/10' : 'border-white/20 bg-white/5 hover:bg-white/10'}`}
+              className={`group mt-1 flex cursor-pointer items-center gap-2 overflow-hidden rounded-full border p-2 backdrop-blur-md transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-95 md:mt-2 md:gap-3 md:px-3 md:py-1.5 ${
+                isDark
+                  ? 'border-[#0D2D40]/22 bg-[#0D2D40]/6 text-[#0D2D40] hover:border-[#0D2D40]/45 hover:bg-[#0D2D40]/12'
+                  : 'border-white/30 bg-[#0D2D40]/28 text-white hover:border-[#B2D4CD]/75 hover:bg-[#0D2D40]/45'
+              }`}
               initial="collapsed"
               animate={isLangOpen ? 'expanded' : 'collapsed'}
               whileHover="expanded"
@@ -91,7 +101,7 @@ export function NavigationMenu({ isDark }: { isDark?: boolean }) {
                 strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="transition-transform duration-700 ease-in-out group-hover:rotate-180"
+                className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-180"
               >
                 <circle cx="12" cy="12" r="10"></circle>
                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
@@ -109,8 +119,8 @@ export function NavigationMenu({ isDark }: { isDark?: boolean }) {
                   collapsed: { width: 0, opacity: 0, paddingLeft: 0, marginLeft: 0 },
                   expanded: { width: 'auto', opacity: 1, paddingLeft: 12, marginLeft: 4 },
                 }}
-                transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
-                className={`flex items-center gap-3 overflow-hidden border-l whitespace-nowrap ${isDark ? 'border-[#151926]/20' : 'border-white/20'}`}
+                transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+                className={`flex items-center gap-3 overflow-hidden border-l whitespace-nowrap ${isDark ? 'border-[#0D2D40]/20' : 'border-white/25'}`}
               >
                 {languages
                   .filter((l) => l !== locale)
@@ -120,7 +130,7 @@ export function NavigationMenu({ isDark }: { isDark?: boolean }) {
                       href={pathname}
                       locale={l}
                       prefetch={false}
-                      className="text-[9px] font-bold tracking-[0.2em] uppercase opacity-50 transition-opacity hover:opacity-100 md:text-[10px]"
+                      className="text-[9px] font-bold tracking-[0.2em] uppercase opacity-60 transition-opacity duration-300 hover:opacity-100 md:text-[10px]"
                     >
                       {l}
                     </Link>
@@ -129,29 +139,47 @@ export function NavigationMenu({ isDark }: { isDark?: boolean }) {
             </motion.div>
           </div>
 
-          {/* Editable Header CTA Links */}
+          {/* Editable Header CTA Links (Era Residence underline + rolling split-flap hover) */}
           <div className="flex flex-col items-end gap-2 text-right md:gap-3">
             <Link
               href={primaryHref}
               prefetch={false}
               aria-label={navigation.headerCta.primaryLabel}
-              className={`text-xs leading-tight uppercase transition-opacity hover:opacity-70 sm:text-base md:text-[28px] md:leading-none ${playfair.className}`}
+              onMouseEnter={() => {
+                setIsPrimaryHovered(true);
+              }}
+              onMouseLeave={() => {
+                setIsPrimaryHovered(false);
+              }}
+              className={`border-b pb-1.5 text-xs leading-tight uppercase transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.97] sm:text-base md:text-[26px] md:leading-[1.08] ${
+                isDark
+                  ? 'border-[#0D2D40]/35 text-[#0D2D40] hover:border-[#0D2D40]'
+                  : 'border-white/40 text-white hover:border-[#B2D4CD]'
+              } ${playfair.className}`}
             >
-              {primaryCta.first}
-              {primaryCta.rest && (
-                <>
-                  <br />
-                  {primaryCta.rest}
-                </>
-              )}
+              <span className="flex flex-col items-end">
+                <RollingNavText text={primaryCta.first} isHovered={isPrimaryHovered} />
+                {primaryCta.rest && (
+                  <RollingNavText text={primaryCta.rest} isHovered={isPrimaryHovered} />
+                )}
+              </span>
             </Link>
-            <div className="mt-1 flex flex-col items-end gap-1">
+            <div className="mt-0.5 flex flex-col items-end gap-1">
               <Link
                 href={secondaryHref}
                 prefetch={false}
-                className={`text-[8px] font-bold tracking-[0.2em] uppercase transition-opacity hover:opacity-70 md:text-[9px] ${inter.className}`}
+                onMouseEnter={() => {
+                  setIsSecondaryHovered(true);
+                }}
+                onMouseLeave={() => {
+                  setIsSecondaryHovered(false);
+                }}
+                className={`text-[8px] font-bold tracking-[0.22em] uppercase transition-opacity hover:opacity-80 md:text-[9.5px] ${inter.className}`}
               >
-                {navigation.headerCta.secondaryLabel}
+                <RollingNavText
+                  text={navigation.headerCta.secondaryLabel}
+                  isHovered={isSecondaryHovered}
+                />
               </Link>
             </div>
           </div>

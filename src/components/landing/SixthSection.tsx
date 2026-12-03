@@ -7,13 +7,15 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { useHomeContent } from '@/components/providers/HomeProvider';
+import { AlizeSkyVoidMark } from '@/components/ui/AlizeBrandMotifs';
 import { BougainvilleaAccent } from '@/components/ui/BougainvilleaAccent';
 import { Link } from '@/libs/I18nNavigation';
-import { inter, playfair } from '@/utils/Fonts';
+import { inter, lexendPeta, playfair } from '@/utils/Fonts';
 import { LazyWebGLSlider } from './LazyWebGLSlider';
+import { ALIZE_EASE, RevealHeading, RevealLine } from './RevealText';
 
-// Era Residence Custom Curves: Out [0.25, 1, 0.5, 1], In [0.5, 0, 0.75, 0]
-const EASE_OUT = [0.25, 1, 0.5, 1] as const;
+// Architectural Easing Curves
+const EASE_OUT = ALIZE_EASE;
 const EASE_IN = [0.5, 0, 0.75, 0] as const;
 
 type SixthSlideDefault = {
@@ -216,55 +218,53 @@ export function SixthSection() {
     };
   }, [mobileEmblaApi]);
 
-  // Left Column Specifications Animation (starts after image wipe is well underway)
+  // Left Column Specifications Animation (starts after image wipe is underway)
   const specsVariants: Variants = {
-    initial: { opacity: 0, y: 25 },
+    initial: { opacity: 0, y: 20 },
     animate: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.6, delay: 0.45, ease: EASE_OUT },
+      transition: { duration: 0.65, delay: 0.34, ease: EASE_OUT },
     },
     exit: {
       opacity: 0,
-      y: -15,
-      transition: { duration: 0.25, ease: EASE_IN },
+      y: -12,
+      transition: { duration: 0.24, ease: EASE_IN },
     },
   };
 
   // Right Column Description & Button Animation
   const descVariants: Variants = {
-    initial: { opacity: 0, y: 20 },
+    initial: { opacity: 0, y: 18 },
     animate: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.6, delay: 0.5, ease: EASE_OUT },
+      transition: { duration: 0.65, delay: 0.4, ease: EASE_OUT },
     },
     exit: {
       opacity: 0,
-      y: -12,
-      transition: { duration: 0.25, ease: EASE_IN },
+      y: -10,
+      transition: { duration: 0.24, ease: EASE_IN },
     },
   };
 
-  // Title 3D Character Flip Animation (starts at 0.45s with smooth stagger)
-  const charVariants: Variants = {
-    initial: { opacity: 0, y: 30, rotateY: 85 },
+  // Title Masked Baseline Word Reveal (GPU-only, crisp Vietnamese diacritics)
+  const titleWordVariants: Variants = {
+    initial: { opacity: 0, y: '108%' },
     animate: (i: number) => ({
       opacity: 1,
-      y: 0,
-      rotateY: 0,
+      y: '0%',
       transition: {
-        duration: 0.7,
-        delay: 0.45 + i * 0.02,
+        duration: 0.72,
+        delay: 0.3 + i * 0.045,
         ease: EASE_OUT,
       },
     }),
     exit: {
       opacity: 0,
-      y: -15,
-      rotateY: -35,
+      y: '-40%',
       transition: {
-        duration: 0.25,
+        duration: 0.24,
         ease: EASE_IN,
       },
     },
@@ -275,7 +275,8 @@ export function SixthSection() {
   return (
     <section
       ref={sectionRef}
-      className="sixth-section-clip relative z-20 -mt-[40px] w-full overflow-hidden bg-[#B1C6D4] pb-[100px] text-[#151926] md:-mt-[80px]"
+      data-nav-theme="dark"
+      className="sixth-section-clip relative z-20 -mt-[40px] w-full overflow-hidden bg-[#B2D4CD] pb-[80px] text-[#0D2D40] md:-mt-[80px]"
     >
       <style
         dangerouslySetInnerHTML={{
@@ -293,8 +294,8 @@ export function SixthSection() {
       />
       {/* Slider Section */}
       <div className="ld:pt-[160px] relative min-h-0 w-full pt-12 md:min-h-[100vh] md:pt-20">
-        {/* MOBILE CAROUSEL (< 768px): Tailored luxury experience with rich cards, specs & animations */}
-        <div className="flex w-full flex-col items-center px-4 pt-2 pb-6 md:hidden">
+        {/* MOBILE & TABLET CAROUSEL (< 1024px): Tailored luxury experience with rich cards, specs & animations */}
+        <div className="mx-auto flex w-full max-w-[680px] flex-col items-center px-4 pt-2 pb-6 lg:hidden">
           {/* Mobile Header: Tag & Animated Slide Title */}
           <div className="mb-3 flex flex-col items-center text-center">
             <span
@@ -311,7 +312,6 @@ export function SixthSection() {
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                   className={`text-2xl font-medium tracking-tight whitespace-nowrap text-[#151926] uppercase ${playfair.className}`}
-                  style={{ transform: 'scaleY(1.15)' }}
                 >
                   {slides[selectedIndex]?.title}
                 </motion.h3>
@@ -514,7 +514,7 @@ export function SixthSection() {
           </div>
         </div>
 
-        {/* DESKTOP CAROUSEL (>= 768px): Era Residence Signature 3-Column Architecture */}
+        {/* DESKTOP CAROUSEL (>= 1024px): Era Residence Signature 3-Column Architecture */}
         <div
           onMouseEnter={() => {
             setIsPaused(true);
@@ -522,7 +522,7 @@ export function SixthSection() {
           onMouseLeave={() => {
             setIsPaused(false);
           }}
-          className="mx-auto hidden h-full min-h-[72vh] w-full max-w-[1400px] flex-col items-center justify-center px-8 pt-10 md:flex md:flex-row md:justify-between md:px-[6vw] lg:px-[8vw]"
+          className="mx-auto hidden h-full min-h-[72vh] w-full max-w-[1400px] flex-row items-center justify-between px-[6vw] pt-10 lg:flex xl:px-[8vw]"
         >
           {/* Left Column (Stats / Specifications) */}
           <div className="relative z-30 mb-8 flex h-full w-full flex-col justify-center md:mb-0 md:w-[20%]">
@@ -543,8 +543,7 @@ export function SixthSection() {
                       {t('bedrooms_label')}
                     </p>
                     <p
-                      className={`mt-2 text-4xl text-[#151926] lg:text-5xl ${playfair.className}`}
-                      style={{ transform: 'scaleY(1.25)', transformOrigin: 'left' }}
+                      className={`mt-2 text-4xl font-normal text-[#151926] lg:text-5xl ${playfair.className}`}
                     >
                       {slides[selectedIndex]?.bedrooms}
                     </p>
@@ -556,8 +555,7 @@ export function SixthSection() {
                       {t('area_up_to_label')}
                     </p>
                     <p
-                      className={`mt-2 text-2xl whitespace-nowrap text-[#151926] lg:text-3xl ${playfair.className}`}
-                      style={{ transform: 'scaleY(1.25)', transformOrigin: 'left' }}
+                      className={`mt-2 text-2xl font-normal whitespace-nowrap text-[#151926] lg:text-3xl ${playfair.className}`}
                     >
                       {slides[selectedIndex]?.area}
                     </p>
@@ -601,44 +599,34 @@ export function SixthSection() {
                   exit={{ opacity: 0, transition: { duration: 0.25 } }}
                 >
                   <h2
-                    className={`flex justify-center text-[4vw] leading-none tracking-tight whitespace-nowrap text-[#151926] uppercase transition-transform duration-300 group-hover:scale-[1.02] lg:text-[4.5vw] ${playfair.className}`}
+                    className={`flex justify-center text-[4.2vw] leading-[1.15] tracking-[0.04em] whitespace-nowrap text-[#0D2D40] uppercase transition-transform duration-300 group-hover:scale-[1.02] lg:text-[4.8vw] ${playfair.className}`}
                     style={{
-                      transform: 'scaleY(1.2)',
-                      textShadow: '0 1px 12px #B1C6D4',
+                      textShadow: '0 1px 16px #B2D4CD',
                       WebkitFontSmoothing: 'antialiased',
-                      WebkitBackfaceVisibility: 'hidden',
-                      transformOrigin: 'center center',
                     }}
                   >
-                    {((slides[selectedIndex]?.title ?? '').match(/[\s\S]/gu) ?? []).map(
-                      (char, i) => {
-                        if (char === ' ') {
-                          return (
-                            <span key={i} className="inline-block w-[1.3vw]">
-                              &nbsp;
-                            </span>
-                          );
-                        }
-                        return (
+                    {(slides[selectedIndex]?.title ?? '')
+                      .trim()
+                      .split(/\s+/u)
+                      .filter(Boolean)
+                      .map((word, i, arr) => (
+                        <span
+                          key={i}
+                          className="-my-[0.14em] inline-block overflow-hidden py-[0.14em]"
+                        >
                           <motion.span
-                            key={i}
                             custom={i}
-                            variants={charVariants}
+                            variants={titleWordVariants}
                             initial="initial"
                             animate="animate"
                             exit="exit"
-                            className="inline-block"
-                            style={{
-                              transform: 'translateZ(0)',
-                              backfaceVisibility: 'hidden',
-                              WebkitBackfaceVisibility: 'hidden',
-                            }}
+                            className="inline-block will-change-transform"
                           >
-                            {char}
+                            {word}
+                            {i < arr.length - 1 ? '\u00A0' : ''}
                           </motion.span>
-                        );
-                      },
-                    )}
+                        </span>
+                      ))}
                   </h2>
                 </motion.div>
               </AnimatePresence>
@@ -647,14 +635,14 @@ export function SixthSection() {
             {/* Controls (Era Residence Exact Structure: [ < 01 ] ─── [ 02 > ] / 03) */}
             <div
               data-slider="pag"
-              className="pointer-events-auto absolute -bottom-16 left-1/2 z-30 flex -translate-x-1/2 items-center gap-6 md:-bottom-24 md:gap-8"
+              className="pointer-events-auto absolute -bottom-16 left-1/2 z-30 flex -translate-x-1/2 items-center gap-5 whitespace-nowrap md:-bottom-24 md:gap-7"
             >
-              {/* Prev Button with Arrow + Current Slide Number */}
+              {/* Prev Button with Arrow */}
               <button
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous Slide"
-                className="group flex cursor-pointer items-center gap-3 text-[#151926]/75 transition-colors duration-300 hover:text-[#151926]"
+                className="group flex shrink-0 cursor-pointer items-center gap-3 text-[#0D2D40]/75 transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:text-[#0D2D40] active:scale-95"
               >
                 <svg
                   width="24"
@@ -679,15 +667,18 @@ export function SixthSection() {
                   />
                 </svg>
                 <span
-                  className={`text-[12px] font-medium tracking-widest text-[#151926] ${inter.className}`}
+                  className={`inline-flex shrink-0 items-baseline gap-1.5 text-[12px] font-medium tracking-widest whitespace-nowrap text-[#151926] ${inter.className}`}
                 >
-                  {String(selectedIndex + 1).padStart(2, '0')}
+                  <span>{String(selectedIndex + 1).padStart(2, '0')}</span>
+                  <span className="text-[11px] font-light text-[#151926]/55">
+                    / {String(slides.length).padStart(2, '0')}
+                  </span>
                 </span>
               </button>
 
               {/* Progress Bar (6-second linear auto-play timer) */}
               <div
-                className="relative h-[2px] w-24 overflow-hidden rounded-full bg-[#151926]/20 md:w-36 lg:w-44"
+                className="relative h-[2px] w-24 shrink-0 overflow-hidden rounded-full bg-[#151926]/20 md:w-36 lg:w-44"
                 title="Auto-play progress"
               >
                 <motion.div
@@ -708,10 +699,10 @@ export function SixthSection() {
                 type="button"
                 onClick={handleNext}
                 aria-label="Next Slide"
-                className="group flex cursor-pointer items-center gap-3 text-[#151926]/75 transition-colors duration-300 hover:text-[#151926]"
+                className="group flex shrink-0 cursor-pointer items-center gap-3 whitespace-nowrap text-[#0D2D40]/75 transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:text-[#0D2D40] active:scale-95"
               >
                 <span
-                  className={`text-[12px] font-medium tracking-widest text-[#151926] ${inter.className}`}
+                  className={`shrink-0 text-[12px] font-medium tracking-widest whitespace-nowrap text-[#151926] ${inter.className}`}
                 >
                   {String(nextIndex + 1).padStart(2, '0')}
                 </span>
@@ -738,13 +729,6 @@ export function SixthSection() {
                   />
                 </svg>
               </button>
-
-              {/* Total Slides Count */}
-              <span
-                className={`text-[11px] font-light tracking-widest text-[#151926]/80 ${inter.className}`}
-              >
-                / {String(slides.length).padStart(2, '0')}
-              </span>
             </div>
           </div>
 
@@ -768,7 +752,7 @@ export function SixthSection() {
                   <div className="mt-8">
                     <Link
                       href="/apartments"
-                      className={`group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-[#151926] px-6 py-2.5 text-[9px] font-bold tracking-[0.16em] text-[#151926] uppercase transition-colors duration-500 hover:text-white ${inter.className}`}
+                      className={`group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-[#0D2D40] px-6 py-2.5 text-[8.5px] font-medium tracking-[0.14em] text-[#0D2D40] uppercase transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:text-[#F0EBE1] active:scale-[0.96] ${lexendPeta.className}`}
                     >
                       <span className="relative z-10">{slides[selectedIndex]?.buttonText}</span>
                       <svg
@@ -793,7 +777,7 @@ export function SixthSection() {
                           strokeLinejoin="round"
                         />
                       </svg>
-                      <div className="absolute inset-0 -translate-y-full bg-[#151926] transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:translate-y-0" />
+                      <div className="absolute inset-0 translate-y-full rounded-t-[100%] bg-[#0D2D40] transition-all duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-0 group-hover:rounded-none" />
                     </Link>
                   </div>
                 </motion.div>
@@ -804,56 +788,21 @@ export function SixthSection() {
       </div>
 
       {/* Text Section Below Slider */}
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        whileHover="hover"
-        viewport={{ once: true, margin: '-10%' }}
-        variants={{
-          hidden: {},
-          visible: { transition: { staggerChildren: 0.2 } },
-        }}
-        className="relative flex min-h-[50vh] w-full flex-col items-center justify-center overflow-hidden pt-8 pb-16"
-      >
+      <div className="relative flex min-h-[46vh] w-full flex-col items-center justify-center overflow-hidden pt-16 pb-20 md:pt-24">
         {/* Content */}
         <div className="relative z-20 flex w-full max-w-[1200px] cursor-default flex-col items-center text-center md:px-6 md:pr-6 md:pl-16">
-          {/* Vertical Line & Small Text */}
-          <motion.div
-            variants={{
-              hidden: { opacity: 0, y: 20 },
-              visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: 'easeOut' } },
-            }}
-            className="mb-16 flex flex-col items-center md:mb-24"
-          >
-            <div>
-              <svg
-                width="40"
-                height="40"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M12 2C12 2 15 5 15 9C15 11 13.5 12 12 12C10.5 12 9 11 9 9C9 5 12 2 12 2Z"
-                  fill="currentColor"
-                />
-                <path
-                  d="M12 22C12 22 9 19 9 15C9 13 10.5 12 12 12C13.5 12 15 13 15 15C15 19 12 22 12 22Z"
-                  fill="currentColor"
-                />
-                <path
-                  d="M22 12C22 12 19 9 15 9C13 9 12 10.5 12 12C12 13.5 13 15 15 15C19 15 22 12 22 12Z"
-                  fill="currentColor"
-                />
-                <path
-                  d="M2 12C2 12 5 15 9 15C11 15 12 13.5 12 12C12 10.5 11 9 9 9C5 9 2 12 2 12Z"
-                  fill="currentColor"
-                />
-              </svg>
+          {/* Sky-Void Emblem, Vertical Line & Small Text */}
+          <div className="mb-14 flex flex-col items-center md:mb-20">
+            <div className="mb-5">
+              <AlizeSkyVoidMark tone="deepBlue" size={38} />
             </div>
-            <div className="mb-6 h-24 w-[1px] bg-[#151926]/30 md:h-40"></div>
+            <RevealLine
+              direction="vertical"
+              className="mb-6 h-20 w-[1px] bg-[#0D2D40]/30 md:h-32"
+              delay={0.12}
+            />
             <p
-              className={`max-w-[200px] text-[9px] font-bold tracking-[0.2em] whitespace-pre-line text-[#151926] uppercase md:max-w-none ${inter.className}`}
+              className={`max-w-[260px] text-[9px] font-medium tracking-[0.14em] whitespace-pre-line text-[#0D2D40] uppercase md:max-w-none md:text-[10px] ${lexendPeta.className}`}
             >
               {text('a_place_to_live', '')
                 ? text('a_place_to_live', '').replaceAll(/<br\s*\/?>\s*(?:<\/br>)?/giu, '\n')
@@ -861,97 +810,30 @@ export function SixthSection() {
                     br: () => <br />,
                   })}
             </p>
-          </motion.div>
+          </div>
 
-          {/* Large Serif Text */}
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-10%' }}
-            variants={{
-              hidden: {},
-              visible: {
-                transition: { staggerChildren: 0.05, delayChildren: 0.2 },
-              },
-            }}
-          >
-            <h2
-              className={`mb-16 max-w-[1200px] px-4 text-center text-[18px] leading-[1.4] tracking-tight text-[#151926] uppercase sm:text-[22px] md:mb-24 md:text-[3vw] md:leading-[1.1] md:tracking-tighter lg:text-[40px] ${playfair.className} origin-top [transform:scaleY(1)] md:[transform:scaleY(1.3)]`}
-            >
-              <span className="inline-flex flex-wrap justify-center gap-x-[0.25em] gap-y-[0.15em]">
-                {t('residences_range')
-                  .split(' ')
-                  .map((word, i) => (
-                    <span key={i} className="inline-block overflow-hidden pb-1">
-                      <motion.span
-                        className="inline-block origin-bottom"
-                        variants={{
-                          hidden: { opacity: 0, y: '100%' },
-                          visible: {
-                            opacity: 1,
-                            y: '0%',
-                            transition: { duration: 1, ease: [0.2, 0.65, 0.3, 0.9] },
-                          },
-                        }}
-                      >
-                        {word}
-                      </motion.span>
-                    </span>
-                  ))}
-              </span>
-            </h2>
-          </motion.div>
+          {/* Large Architectural Heading */}
+          <RevealHeading
+            as="h2"
+            text={t('residences_range')}
+            delay={0.12}
+            stagger={0.02}
+            className={`mb-14 max-w-[1120px] px-4 text-center text-[20px] leading-[1.35] tracking-[0.02em] text-[#0D2D40] uppercase sm:text-[24px] md:mb-18 md:text-[3.1vw] md:leading-[1.18] lg:text-[42px] ${playfair.className}`}
+          />
+
+          {/* Bottom Architectural Sky-Void Seal */}
+          <AlizeSkyVoidMark tone="deepBlue" size={34} />
         </div>
+      </div>
 
-        {/* Bottom Logo */}
-        <motion.div
-          variants={{
-            hidden: { opacity: 0, scale: 0.5, rotate: -45 },
-            visible: {
-              opacity: 1,
-              scale: 1,
-              rotate: 0,
-              transition: { duration: 1, ease: 'backOut' },
-            },
-            hover: { rotate: 360, transition: { duration: 4, repeat: Infinity, ease: 'linear' } },
-          }}
-          className="absolute bottom-16 left-1/2 -translate-x-1/2 text-[#151926]"
-        >
-          <svg
-            width="40"
-            height="40"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M12 2C12 2 15 5 15 9C15 11 13.5 12 12 12C10.5 12 9 11 9 9C9 5 12 2 12 2Z"
-              fill="currentColor"
-            />
-            <path
-              d="M12 22C12 22 9 19 9 15C9 13 10.5 12 12 12C13.5 12 15 13 15 15C15 19 12 22 12 22Z"
-              fill="currentColor"
-            />
-            <path
-              d="M22 12C22 12 19 9 15 9C13 9 12 10.5 12 12C12 13.5 13 15 15 15C19 15 22 12 22 12Z"
-              fill="currentColor"
-            />
-            <path
-              d="M2 12C2 12 5 15 9 15C11 15 12 13.5 12 12C12 10.5 11 9 9 9C5 9 2 12 2 12Z"
-              fill="currentColor"
-            />
-          </svg>
-        </motion.div>
-      </motion.div>
-
-      {/* Bougainvillea Floral Accent Left Bottom */}
-      <div className="pointer-events-none absolute -bottom-10 left-0 z-10 hidden h-[70vh] origin-center -rotate-90 md:-bottom-20 md:bottom-0 md:block">
+      {/* Surging Chill-Beach Ocean Wave Accent Left Bottom (upright on Mist Breeze) */}
+      <div className="pointer-events-none absolute bottom-0 left-[-3%] z-10 hidden w-[36vw] max-w-[440px] md:block">
         <BougainvilleaAccent
           variant="04"
+          tone="onMist"
           swayDuration="8.2s"
           swayDelay="-1.5s"
-          className="h-full w-full scale-110"
-          imgClassName="opacity-90"
+          className="h-full w-full"
         />
       </div>
     </section>

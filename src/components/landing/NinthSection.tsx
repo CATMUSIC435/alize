@@ -5,8 +5,8 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useHomeContent } from '@/components/providers/HomeProvider';
 import { BougainvilleaAccent } from '@/components/ui/BougainvilleaAccent';
-import { inter, playfair } from '@/utils/Fonts';
-import { RevealHeading, RevealLabel, RevealLine, RevealParagraph } from './RevealText';
+import { inter, lexendPeta, playfair } from '@/utils/Fonts';
+import { ALIZE_EASE, RevealHeading, RevealLabel, RevealLine, RevealParagraph } from './RevealText';
 
 export function NinthSection() {
   const tRaw = useTranslations('Index');
@@ -38,16 +38,19 @@ export function NinthSection() {
   ];
 
   return (
-    <section className="bg-textured-sand relative flex w-full flex-col items-center justify-start overflow-x-clip py-24 text-[#151926] md:py-40">
+    <section
+      data-nav-theme="dark"
+      className="bg-textured-sand relative flex w-full flex-col items-center justify-start overflow-x-clip py-20 text-[#0D2D40] md:py-32"
+    >
       {/* Top indicator with subtle vertical line */}
       <div className="top-20 z-20 flex flex-col items-center justify-center md:top-28">
         <RevealLabel
           text={t('developer_partners')}
-          className={`text-[10px] font-bold tracking-[0.25em] text-[#8B7043] uppercase md:text-xs ${inter.className}`}
+          className={`text-[9.5px] font-semibold tracking-[0.16em] text-[#356963] uppercase md:text-[11px] ${lexendPeta.className}`}
         />
         <RevealLine
           direction="vertical"
-          className="my-6 h-12 w-[1px] bg-[#151926]/25 md:my-8 md:h-20"
+          className="my-6 h-12 w-[1px] bg-[#0D2D40]/25 md:my-8 md:h-20"
         />
       </div>
 
@@ -56,55 +59,54 @@ export function NinthSection() {
         <RevealHeading
           as="h2"
           text={t('at_group_title')}
-          className={`text-2xl font-medium tracking-tight text-[#151926] uppercase sm:text-3xl md:text-4xl lg:text-[44px] lg:leading-[1.25] ${playfair.className}`}
+          className={`text-2xl font-normal tracking-[0.02em] text-[#0D2D40] uppercase sm:text-3xl md:text-4xl lg:text-[46px] lg:leading-[1.2] ${playfair.className}`}
         />
 
         <div
-          className={`mt-6 space-y-4 text-sm leading-[1.85] font-light text-[#2D3346] sm:text-base sm:leading-[1.9] md:mt-8 md:text-[16px] md:leading-[1.9] ${inter.className}`}
+          className={`mt-6 space-y-4 text-sm leading-[1.85] font-light text-[#0D2D40]/82 sm:text-base sm:leading-[1.9] md:mt-8 md:text-[16px] md:leading-[1.9] ${inter.className}`}
         >
           <RevealParagraph text={t('at_group_desc_1')} />
-          <RevealParagraph text={t('at_group_desc_2')} delay={0.28} />
+          <RevealParagraph text={t('at_group_desc_2')} delay={0.24} />
         </div>
       </div>
 
       {/* Interactive Pillars & Key Project Information */}
-      <div className="relative z-10 mt-20 flex w-full max-w-[1000px] flex-col items-center px-6 md:mt-28">
-        <div className="w-full divide-y divide-[#151926]/15 border-y border-[#151926]/15">
+      <div className="relative z-10 mt-16 flex w-full max-w-[1000px] flex-col items-center px-6 md:mt-24">
+        <div className="group/pillars w-full divide-y divide-[#0D2D40]/14 border-y border-[#0D2D40]/14">
           {items.map((item, idx) => {
             const isOpen = openIndex === idx;
 
             return (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 25 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.6, delay: idx * 0.08, ease: 'easeOut' }}
-                className="group w-full cursor-pointer py-6 transition-colors duration-300 md:py-8"
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.72, delay: idx * 0.08, ease: ALIZE_EASE }}
+                className="group w-full cursor-pointer py-6 transition-all duration-300 group-hover/pillars:opacity-40 hover:!opacity-100 md:py-8"
                 onClick={() => {
                   setOpenIndex(isOpen ? null : idx);
                 }}
               >
                 <div className="flex w-full items-center justify-between select-none">
-                  <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-baseline sm:gap-6">
+                  <div className="flex flex-col items-start gap-1.5 sm:flex-row sm:items-baseline sm:gap-6">
                     <span
-                      className={`text-[10px] font-bold tracking-[0.2em] text-[#8B7043] uppercase md:text-xs ${inter.className}`}
+                      className={`text-[9px] font-medium tracking-[0.12em] text-[#356963] uppercase md:text-[10px] ${lexendPeta.className}`}
                     >
                       {item.label}
                     </span>
                     <h3
-                      className={`text-2xl font-medium tracking-tight text-[#151926] uppercase transition-colors duration-300 group-hover:text-[#8B7043] sm:text-3xl md:text-4xl lg:text-[40px] ${playfair.className}`}
-                      style={{ transform: 'scaleY(1.15)', transformOrigin: 'left center' }}
+                      className={`text-2xl font-normal tracking-[0.02em] text-[#0D2D40] uppercase transition-colors duration-300 group-hover:text-[#356963] sm:text-3xl md:text-4xl lg:text-[42px] ${playfair.className}`}
                     >
                       {item.value}
                     </h3>
                   </div>
 
                   <span
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ease-out ${
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-active:scale-92 ${
                       isOpen
-                        ? 'border-[#151926] bg-[#151926] text-white'
-                        : 'border-[#151926]/20 text-[#151926] group-hover:border-[#151926] group-hover:bg-[#151926] group-hover:text-white'
+                        ? 'border-[#0D2D40] bg-[#0D2D40] text-[#F0EBE1]'
+                        : 'border-[#0D2D40]/22 text-[#0D2D40] group-hover:border-[#0D2D40] group-hover:bg-[#0D2D40] group-hover:text-[#F0EBE1]'
                     }`}
                   >
                     <svg
@@ -153,14 +155,14 @@ export function NinthSection() {
         </div>
       </div>
 
-      {/* Right side bleeding flowers */}
-      <div className="pointer-events-none absolute top-1/3 right-[-10%] z-0 hidden w-[80vw] max-w-[700px] -translate-y-1/2 rotate-y-[175deg] rotate-z-[-40deg] md:right-[-10em] md:block md:w-[55vw] lg:top-1/2 lg:right-[-5%] lg:rotate-z-[-30deg]">
+      {/* Right-side surging ocean wave accent tucked cleanly clear of editorial text */}
+      <div className="pointer-events-none absolute top-[18%] right-[-4%] z-0 hidden w-[34vw] max-w-[420px] -scale-x-100 md:block">
         <BougainvilleaAccent
-          variant="03"
+          variant="01"
           swayDuration="8.4s"
           swayDelay="-3s"
           className="h-full w-full"
-          imgClassName="opacity-90 mix-blend-multiply"
+          imgClassName="opacity-85"
         />
       </div>
     </section>

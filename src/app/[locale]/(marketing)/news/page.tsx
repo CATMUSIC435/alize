@@ -11,6 +11,7 @@ import { getWpNewsArticles, getWpSiteSettings } from '@/libs/wordpress/api';
 import { getBaseUrl } from '@/utils/Helpers';
 import {
   buildBreadcrumbJsonLd,
+  formatSeoTitle,
   getI18nAlternates,
   getLocalizedKeywords,
   getNormalizedPageUrl,
@@ -31,7 +32,7 @@ export async function generateMetadata(props: NewsPageProps): Promise<Metadata> 
   const og = getOpenGraphLocales(locale);
 
   return {
-    title,
+    title: formatSeoTitle(title),
     description,
     keywords: getLocalizedKeywords('news', locale),
     alternates,

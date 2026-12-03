@@ -224,12 +224,18 @@ export function BackgroundAnimation() {
 
   const { scrollY } = useScroll();
 
-  const heroThresholdRef = useRef(2200);
+  const heroThresholdRef = useRef(2700);
+  const [heroHideThreshold, setHeroHideThreshold] = useState(2700);
 
   useEffect(() => {
     const updateThreshold = () => {
       const isMobile = window.innerWidth < 768;
-      heroThresholdRef.current = isMobile ? window.innerHeight * 1.8 : window.innerHeight * 2.3;
+      // Keep Hero background 100% visible until SecondSection's 2:1 semi-circle arch has fully cleared the viewport
+      const headerHeight = isMobile ? window.innerHeight * 1.65 : window.innerHeight * 2;
+      const archHeight = window.innerWidth * 0.5;
+      const threshold = Math.round(headerHeight + archHeight + 120);
+      heroThresholdRef.current = threshold;
+      setHeroHideThreshold(threshold);
     };
     updateThreshold();
     window.addEventListener('resize', updateThreshold, { passive: true });
@@ -288,22 +294,22 @@ export function BackgroundAnimation() {
   }, [scrollY, canPlayVideo, shouldLoadVideo, heroMode]);
 
   // Direct numeric range transforms to avoid layout queries during scroll
-  const y = useTransform(scrollY, [0, 1000], ['0%', '-15%']);
-  const scaleOnScroll = useTransform(scrollY, [0, 1000], [1, 1.4]);
-  const backgroundOpacity = useTransform(scrollY, [1400, 2200], [1, 0]);
-  // Release fixed full-viewport GPU compositor layer once completely faded out
-  const backgroundVisibility = useTransform(scrollY, (v) => (v > 2300 ? 'hidden' : 'visible'));
+  const y = useTransform(scrollY, [0, 1200], ['0%', '-15%']);
+  const scaleOnScroll = useTransform(scrollY, [0, 1200], [1, 1.35]);
+  // Stay 100% opaque while SecondSection's semi-circle arch glides over the Hero; hide only after solid coverage
+  const backgroundVisibility = useTransform(scrollY, (v) =>
+    v > heroHideThreshold ? 'hidden' : 'visible',
+  );
 
   return (
     <>
       {/* 1. Persistent Background Image/Video (Stays behind all sections at z-0) */}
       <motion.div
-        className="pointer-events-none fixed inset-0 z-0 h-[100dvh] w-full max-w-full overflow-hidden bg-[#0D2D40] md:h-[120vh]"
+        className="pointer-events-none fixed inset-0 z-0 h-[120vh] w-full max-w-full overflow-hidden bg-[#0D2D40]"
         style={{
           y,
-          opacity: backgroundOpacity,
           visibility: backgroundVisibility,
-          willChange: 'transform, opacity',
+          willChange: 'transform',
         }}
       >
         <div className="relative h-full w-full max-w-full overflow-hidden">

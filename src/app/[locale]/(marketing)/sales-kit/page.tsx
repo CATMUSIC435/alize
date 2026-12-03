@@ -11,6 +11,7 @@ import { getWpSalesKitItems, getWpSiteSettings } from '@/libs/wordpress/api';
 import {
   buildApartmentComplexJsonLd,
   buildBreadcrumbJsonLd,
+  formatSeoTitle,
   getI18nAlternates,
   getLocalizedKeywords,
   getNormalizedPageUrl,
@@ -36,7 +37,7 @@ export async function generateMetadata(props: SalesKitPageProps): Promise<Metada
   const description = t('meta_description');
 
   return {
-    title,
+    title: formatSeoTitle(title),
     description,
     keywords: getLocalizedKeywords('sales', locale),
     alternates,

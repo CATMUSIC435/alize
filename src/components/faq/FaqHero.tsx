@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { SandRipples } from '@/components/landing/SandRipples';
 import { WaveDivider } from '@/components/ui/WaveDivider';
 import { Link } from '@/libs/I18nNavigation';
-import { inter, playfair } from '@/utils/Fonts';
+import { inter, lexendPeta, playfair } from '@/utils/Fonts';
 
 type FaqHeroProps = {
   faqCount?: number;
@@ -49,13 +49,13 @@ export function FaqHero(props: FaqHeroProps) {
         {/* Breadcrumb Navigation */}
         <motion.div
           variants={itemVariants}
-          className="mb-6 flex items-center gap-2 text-[9px] font-bold tracking-[0.2em] text-[#151926]/60 uppercase sm:text-[10px]"
+          className={`mb-6 flex items-center gap-2 text-[9px] font-medium tracking-[0.16em] text-[#0D2D40]/60 uppercase sm:text-[10px] ${lexendPeta.className}`}
         >
-          <Link href="/" className="transition-colors hover:text-[#8B7043]">
+          <Link href="/" className="transition-colors duration-300 hover:text-[#356963]">
             {t('breadcrumb_home')}
           </Link>
-          <span className="text-[#8B7043]">/</span>
-          <span className="text-[#8B7043]">{t('breadcrumb_faq')}</span>
+          <span className="text-[#4D9694]">/</span>
+          <span className="text-[#356963]">{t('breadcrumb_faq')}</span>
         </motion.div>
 
         {/* Typographic Title & Item Count */}
@@ -63,19 +63,19 @@ export function FaqHero(props: FaqHeroProps) {
           <motion.div variants={itemVariants}>
             <div className="mb-4 flex items-center gap-3 sm:mb-6">
               <span className="flex h-2 w-2 items-center justify-center">
-                <span className="absolute h-2.5 w-2.5 animate-ping rounded-full bg-[#8B7043] opacity-60" />
-                <span className="relative h-1.5 w-1.5 rounded-full bg-[#8B7043]" />
+                <span className="absolute h-2.5 w-2.5 animate-ping rounded-full bg-[#4D9694] opacity-60" />
+                <span className="relative h-1.5 w-1.5 rounded-full bg-[#356963]" />
               </span>
               <span
-                className={`text-[10px] font-bold tracking-[0.28em] text-[#8B7043] uppercase md:text-xs ${inter.className}`}
+                className={`text-[9.5px] font-semibold tracking-[0.16em] text-[#356963] uppercase md:text-[11px] ${lexendPeta.className}`}
               >
                 ALIZÉ • {t('hero_badge')}
               </span>
-              <span className="h-[1px] w-12 bg-gradient-to-r from-[#8B7043] to-transparent md:w-20" />
+              <span className="h-[1px] w-12 bg-gradient-to-r from-[#4D9694] to-transparent md:w-20" />
             </div>
 
             <h1
-              className={`text-[8vw] leading-none font-normal tracking-tight text-[#151926] uppercase sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
+              className={`text-[8vw] leading-none font-normal tracking-[0.02em] text-[#0D2D40] uppercase sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
             >
               {t('hero_heading')}
             </h1>
@@ -83,7 +83,7 @@ export function FaqHero(props: FaqHeroProps) {
 
           <motion.div variants={itemVariants}>
             <span
-              className={`block shrink-0 text-[8vw] leading-none font-light tracking-tighter text-[#8B7043]/30 sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
+              className={`block shrink-0 text-[8vw] leading-none font-light tracking-tighter text-[#356963]/30 sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
             >
               {countDisplay}
             </span>
@@ -93,23 +93,23 @@ export function FaqHero(props: FaqHeroProps) {
         {/* Narrative & Curated Tag */}
         <motion.div
           variants={itemVariants}
-          className="mt-4 flex flex-col items-start gap-4 border-t border-[#151926]/15 pt-6 md:flex-row md:items-center md:justify-between"
+          className="mt-4 flex flex-col items-start gap-4 border-t border-[#0D2D40]/15 pt-6 md:flex-row md:items-center md:justify-between"
         >
           <p
-            className={`max-w-2xl text-[10px] leading-relaxed font-medium tracking-[0.15em] text-[#151926]/75 uppercase sm:text-[11px] md:text-xs ${inter.className}`}
+            className={`max-w-2xl text-[10px] leading-relaxed font-medium tracking-[0.14em] text-[#0D2D40]/75 uppercase sm:text-[11px] md:text-xs ${inter.className}`}
           >
             {t('hero_description')}
           </p>
           <span
-            className={`text-[9px] font-bold tracking-[0.2em] text-[#8B7043] uppercase md:text-[10px] ${inter.className}`}
+            className={`text-[9px] font-medium tracking-[0.14em] text-[#356963] uppercase md:text-[10px] ${lexendPeta.className}`}
           >
             {t('hero_curated_sub')}
           </span>
         </motion.div>
 
-        {/* Ambient Wave Ripple Divider */}
-        <motion.div variants={itemVariants} className="mt-8 md:mt-12">
-          <WaveDivider color="#8B7043" className="text-[#8B7043]/15" />
+        {/* Ambient Chill-Beach Wave Line Divider */}
+        <motion.div variants={itemVariants} className="mt-6 md:mt-8">
+          <WaveDivider />
         </motion.div>
       </motion.div>
     </section>

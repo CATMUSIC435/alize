@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { useHomeContent } from '@/components/providers/HomeProvider';
 import { inter } from '@/utils/Fonts';
+import { ALIZE_EASE } from './RevealText';
 
 export function FifthSection() {
   const tRaw = useTranslations('Index');
@@ -91,6 +92,7 @@ export function FifthSection() {
   return (
     <section
       ref={sectionRef}
+      data-nav-theme="light"
       onMouseEnter={() => {
         setIsPaused(true);
       }}
@@ -99,7 +101,7 @@ export function FifthSection() {
       }}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="relative h-[100vh] w-full overflow-hidden bg-gradient-to-b from-[#F4F3EC] via-[#78A8D8] to-[#78A8D8]"
+      className="relative h-[100vh] w-full overflow-hidden bg-gradient-to-b from-[#F5F3EE] via-[#78A8D8] to-[#78A8D8]"
     >
       {/* Background Landscape Crossfade Carousel */}
       <div className="absolute inset-0 z-0">
@@ -218,11 +220,33 @@ export function FifthSection() {
       </motion.div>
 
       {/* Location Text Overlay & Interactive Scene Switcher */}
-      <div className="absolute right-[7vw] bottom-[12vh] z-30 flex w-[280px] flex-col items-start text-white select-none sm:w-[320px] md:right-[8vw] md:bottom-[15vh] md:w-[360px] lg:bottom-[16vh]">
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.25 }}
+        variants={{
+          hidden: {},
+          visible: {
+            transition: { staggerChildren: 0.09, delayChildren: 0.14 },
+          },
+        }}
+        className="absolute right-[7vw] bottom-[12vh] z-30 flex w-[280px] flex-col items-start text-white select-none sm:w-[320px] md:right-[8vw] md:bottom-[15vh] md:w-[360px] lg:bottom-[16vh]"
+      >
         {landmarks.map((landmark, idx) => {
           const isActive = idx === currentIndex;
           return (
-            <div key={landmark.id} className="flex flex-col items-start">
+            <motion.div
+              key={landmark.id}
+              variants={{
+                hidden: { opacity: 0, x: 20 },
+                visible: {
+                  opacity: 1,
+                  x: 0,
+                  transition: { duration: 0.72, ease: ALIZE_EASE },
+                },
+              }}
+              className="flex flex-col items-start"
+            >
               {idx > 0 && (
                 <div
                   className={`my-2.5 ml-1 h-[22px] w-[1px] transition-opacity duration-300 ${
@@ -244,22 +268,36 @@ export function FifthSection() {
                 }}
                 title="Bấm để chuyển cảnh"
                 aria-label={`Chuyển sang ${landmark.title}`}
-                className="group flex cursor-pointer items-center text-left focus:outline-none"
+                className="group relative flex cursor-pointer items-center gap-2.5 text-left focus:outline-none"
               >
+                <span className="relative flex h-2 w-2 shrink-0 items-center justify-center">
+                  <span
+                    className={`h-1 w-1 rounded-full bg-white transition-opacity duration-300 ${
+                      isActive ? 'opacity-100' : 'opacity-35 group-hover:opacity-75'
+                    }`}
+                  />
+                  {isActive && (
+                    <motion.span
+                      layoutId="fifthLandmarkRing"
+                      transition={{ duration: 0.5, ease: ALIZE_EASE }}
+                      className="absolute inset-0 rounded-full border border-white/80"
+                    />
+                  )}
+                </span>
                 <h3
                   className={`text-[10px] leading-snug tracking-widest whitespace-nowrap uppercase transition-all duration-300 md:text-[12px] ${
                     isActive
                       ? 'font-bold text-white opacity-100'
-                      : 'font-normal text-white opacity-50 hover:opacity-85'
+                      : 'font-normal text-white opacity-55 hover:opacity-90'
                   } ${inter.className}`}
                 >
                   {landmark.title}
                 </h3>
               </button>
-            </div>
+            </motion.div>
           );
         })}
-      </div>
+      </motion.div>
     </section>
   );
 }

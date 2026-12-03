@@ -9,7 +9,9 @@ import { SmoothScroll } from '@/components/landing/SmoothScroll';
 import { TenthSection } from '@/components/landing/TenthSection';
 import { getWpApartments, getWpSiteSettings } from '@/libs/wordpress/api';
 import {
+  buildBreadcrumbJsonLd,
   buildOrganizationJsonLd,
+  formatSeoTitle,
   getI18nAlternates,
   getLocalizedKeywords,
   getNormalizedPageUrl,
@@ -28,7 +30,7 @@ export async function generateMetadata(props: {
   const og = getOpenGraphLocales(locale);
 
   return {
-    title,
+    title: formatSeoTitle(title),
     description,
     keywords: getLocalizedKeywords('apartments', locale),
     alternates,
@@ -65,27 +67,42 @@ export default async function ApartmentsPage(props: { params: Promise<{ locale: 
   // Required by next-intl for SSR routing
   const { locale } = await props.params;
   setRequestLocale(locale);
-  const [t, apartments, settings] = await Promise.all([
+  const [t, tMenu, apartments, settings] = await Promise.all([
     getTranslations({ locale, namespace: 'ApartmentsPage' }),
+    getTranslations({ locale, namespace: 'Menu' }),
     getWpApartments(locale),
     getWpSiteSettings(),
   ]);
 
+  const canonicalUrl = getNormalizedPageUrl('/apartments', locale);
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    inLanguage: locale,
-    name: t('meta_title'),
-    description: t('meta_description'),
-    url: getNormalizedPageUrl('/apartments', locale),
-    mainEntity: buildOrganizationJsonLd({
-      name: settings.name,
-      telephone: settings.telephone,
-      email: settings.email,
-      address: settings.address,
-      image:
-        'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200',
-    }),
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${canonicalUrl}#webpage`,
+        inLanguage: locale,
+        name: t('meta_title'),
+        description: t('meta_description'),
+        url: canonicalUrl,
+        breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+        mainEntity: buildOrganizationJsonLd({
+          name: settings.name,
+          telephone: settings.telephone,
+          email: settings.email,
+          address: settings.address,
+          image:
+            'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200',
+        }),
+      },
+      buildBreadcrumbJsonLd(
+        [
+          { name: tMenu('home'), item: getNormalizedPageUrl('', locale) },
+          { name: tMenu('apartments'), item: canonicalUrl },
+        ],
+        `${canonicalUrl}#breadcrumb`,
+      ),
+    ],
   };
 
   return (

@@ -61,7 +61,7 @@ export function Header(props: { alwaysDark?: boolean }) {
         delay: props.alwaysDark ? 0 : 0.08,
         ease: [0.16, 1, 0.3, 1],
       }}
-      className={`pointer-events-none fixed top-0 left-0 z-50 flex w-full items-start justify-between p-4 pr-[calc(1rem+var(--scrollbar-width,0px))] transition-colors duration-700 md:p-8 md:pr-[calc(2rem+var(--scrollbar-width,0px))] ${isDark ? 'text-[#151926]' : 'text-white'}`}
+      className={`pointer-events-none fixed top-0 left-0 z-50 flex w-full items-start justify-between p-4 pr-[calc(1rem+var(--scrollbar-width,0px))] transition-colors duration-700 md:p-8 md:pr-[calc(2rem+var(--scrollbar-width,0px))] ${isDark ? 'text-[#0D2D40]' : 'text-white'}`}
     >
       {/* Left side: Logo */}
       <div className="pointer-events-auto ml-2 md:ml-4">
@@ -80,7 +80,7 @@ export function Header(props: { alwaysDark?: boolean }) {
             priority
             loading="eager"
             style={{ height: 'auto' }}
-            className="h-auto w-12 max-w-[48px] object-contain md:w-16 md:max-w-[64px] lg:w-20 lg:max-w-[80px]"
+            className={`h-auto w-12 max-w-[48px] object-contain transition-[filter] duration-500 md:w-16 md:max-w-[64px] lg:w-20 lg:max-w-[80px] ${isDark ? '' : 'brightness-0 drop-shadow-[0_2px_10px_rgba(5,12,24,0.55)] invert'}`}
           />
         </Link>
       </div>

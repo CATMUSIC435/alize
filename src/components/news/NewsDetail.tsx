@@ -218,7 +218,7 @@ export function NewsDetail(props: { article: NewsArticle }) {
         {/* 2-COLUMN LUXURY EDITORIAL LAYOUT */}
         <div className="flex flex-col gap-12 lg:flex-row xl:gap-20">
           {/* LEFT COLUMN: SCROLLABLE EDITORIAL STORY (65%) */}
-          <main className="flex w-full flex-col lg:w-[62%] xl:w-[65%]">
+          <div className="flex w-full flex-col lg:w-[62%] xl:w-[65%]">
             {/* Main Cover Image */}
             <div
               className="relative mb-12 aspect-[16/10] w-full overflow-hidden drop-shadow-xl filter"
@@ -265,7 +265,7 @@ export function NewsDetail(props: { article: NewsArticle }) {
                 ))}
               </div>
             </div>
-          </main>
+          </div>
 
           {/* RIGHT COLUMN: STICKY METADATA & ACTIONS (35%) */}
           <aside

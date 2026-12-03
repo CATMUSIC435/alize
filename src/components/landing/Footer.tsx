@@ -3,10 +3,11 @@
 import { motion } from 'framer-motion';
 import { useLocale, useTranslations } from 'next-intl';
 import { useNavigation } from '@/components/providers/NavigationProvider';
+import { AlizeSkyVoidMark } from '@/components/ui/AlizeBrandMotifs';
 import { Link } from '@/libs/I18nNavigation';
-import { inter, playfair } from '@/utils/Fonts';
+import { inter, lexendPeta, playfair } from '@/utils/Fonts';
 import { LOCAL_BUSINESS_CONFIG } from '@/utils/Seo';
-import { RevealHeading, RevealLabel } from './RevealText';
+import { ALIZE_EASE, RevealHeading, RevealLabel } from './RevealText';
 
 function isLenisScrollable(
   value: unknown,
@@ -35,74 +36,49 @@ export function Footer() {
   return (
     <footer
       id="contact"
-      className="bg-textured-sand relative z-10 flex min-h-[80vh] w-full flex-col items-center justify-between overflow-hidden px-6 py-12 text-[#151926] md:px-12 md:py-20"
+      data-nav-theme="light"
+      className="relative z-10 flex min-h-[76vh] w-full flex-col items-center justify-between overflow-hidden bg-[#0D2D40] px-6 py-12 text-[#F0EBE1] md:px-12 md:py-16"
     >
       <motion.div
-        initial={{ opacity: 0, y: 50 }}
+        initial={{ opacity: 0, y: 36 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-100px' }}
-        transition={{ duration: 1.2, ease: 'easeOut' }}
-        className="flex h-full w-full flex-grow flex-col items-center justify-between"
+        viewport={{ once: true, amount: 0.08 }}
+        transition={{ duration: 0.95, ease: ALIZE_EASE }}
+        className="relative z-10 flex h-full w-full flex-grow flex-col items-center justify-between"
       >
         {/* Center Content */}
-        <div className="mt-[10vh] flex w-full flex-col items-center justify-center">
-          {/* Flower SVG */}
-          <div className="mb-10 text-[#8B7043]">
-            <svg
-              width="48"
-              height="48"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M12 2C12 2 15 5 15 9C15 11 13.5 12 12 12C10.5 12 9 11 9 9C9 5 12 2 12 2Z"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              />
-              <path
-                d="M12 22C12 22 9 19 9 15C9 13 10.5 12 12 12C13.5 12 15 13 15 15C15 19 12 22 12 22Z"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              />
-              <path
-                d="M22 12C22 12 19 9 15 9C13 9 12 10.5 12 12C12 13.5 13 15 15 15C19 15 22 12 22 12Z"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              />
-              <path
-                d="M2 12C2 12 5 15 9 15C11 15 12 13.5 12 12C12 10.5 11 9 9 9C5 9 2 12 2 12Z"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              />
-              <path
-                d="M12 2C12 2 13.5 5 13.5 9C13.5 11 12.5 12 12 12C11.5 12 10.5 11 10.5 9C10.5 5 12 2 12 2Z"
-                fill="currentColor"
-                opacity="0.5"
-              />
-            </svg>
+        <div className="mt-[6vh] flex w-full flex-col items-center justify-center">
+          {/* Official Alizé Sky-Void Architectural Emblem (Mist Breeze on Deep Blue) */}
+          <div className="mb-9">
+            <AlizeSkyVoidMark tone="mistBreeze" size={52} />
           </div>
 
           {/* Large Phone Number (Clickable tel: link for Local SEO & mobile conversion) */}
           <a
             href={`tel:${navigation.contact.phone}`}
             aria-label={`Call ${LOCAL_BUSINESS_CONFIG.name} Hotline ${navigation.contact.displayPhone}`}
-            className="transition-opacity hover:opacity-85"
+            className="text-[#F0EBE1] transition-colors duration-300 hover:text-[#B2D4CD]"
           >
             <RevealHeading
               as="h2"
               text={navigation.contact.displayPhone}
-              className={`text-[12vw] leading-none tracking-tighter md:text-[10vw] lg:text-[8vw] ${playfair.className}`}
-              style={{ transform: 'scaleY(1.3)' }}
+              className={`text-[9.2vw] leading-none font-normal tracking-[0.03em] sm:text-[8.5vw] md:text-[8vw] lg:text-[7vw] ${playfair.className}`}
             />
           </a>
 
           {/* Sales Office Info with External Google Maps Citation */}
           <div
-            className={`mt-16 flex flex-col items-center text-center text-[9px] font-bold tracking-[0.15em] uppercase md:mt-24 md:text-[11px] ${inter.className}`}
+            className={`mt-14 flex flex-col items-center text-center text-[10px] font-medium tracking-[0.14em] uppercase md:mt-20 md:text-[11px] ${inter.className}`}
           >
-            <RevealLabel text={t('sales_office')} className="mb-3 tracking-[0.2em]" />
-            <a
+            <RevealLabel
+              text={t('sales_office')}
+              className={`mb-3 text-[9px] tracking-[0.16em] text-[#B2D4CD] md:text-[10px] ${lexendPeta.className}`}
+            />
+            <motion.a
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.72, delay: 0.16, ease: ALIZE_EASE }}
               href={navigation.contact.mapUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -114,70 +90,89 @@ export function Footer() {
                 <span>{t('address_line_2')}</span>
                 <span className="text-[8px] opacity-60 md:text-[9px]">↗</span>
               </p>
-            </a>
+            </motion.a>
           </div>
 
           {/* Footer Navigation Links synchronized with WordPress Menu settings */}
-          <nav
+          <motion.nav
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={{
+              hidden: {},
+              visible: {
+                transition: { staggerChildren: 0.04, delayChildren: 0.22 },
+              },
+            }}
             aria-label="Footer navigation"
-            className={`mt-12 flex max-w-4xl flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[9px] font-bold tracking-[0.2em] uppercase md:mt-16 md:gap-x-8 md:text-[10px] ${inter.className}`}
+            className={`group/footernav mt-12 flex max-w-4xl flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[9px] font-bold tracking-[0.2em] uppercase md:mt-16 md:gap-x-8 md:text-[10px] ${inter.className}`}
           >
-            {navigation.footerItems.map((item) =>
-              item.isExternal ? (
-                <a
-                  key={item.id}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition-opacity hover:opacity-70"
-                >
-                  {item.title}
-                </a>
-              ) : (
-                <Link
-                  key={item.id}
-                  href={item.href}
-                  prefetch={false}
-                  className="transition-opacity hover:opacity-70"
-                >
-                  {item.title}
-                </Link>
-              ),
-            )}
-          </nav>
+            {navigation.footerItems.map((item) => (
+              <motion.span
+                key={item.id}
+                variants={{
+                  hidden: { opacity: 0, y: 12 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: 0.62, ease: ALIZE_EASE },
+                  },
+                }}
+              >
+                {item.isExternal ? (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-opacity duration-300 group-hover/footernav:opacity-35 hover:!opacity-100"
+                  >
+                    {item.title}
+                  </a>
+                ) : (
+                  <Link
+                    href={item.href}
+                    prefetch={false}
+                    className="transition-opacity duration-300 group-hover/footernav:opacity-35 hover:!opacity-100"
+                  >
+                    {item.title}
+                  </Link>
+                )}
+              </motion.span>
+            ))}
+          </motion.nav>
         </div>
 
-        {/* Bottom Info Row */}
+        {/* Bottom Info Row (inset left on desktop so ScrollIndicator never overlaps copyright text) */}
         <div
-          className={`mt-32 flex w-full flex-col items-start justify-between text-[8px] font-bold tracking-widest uppercase md:mt-48 md:flex-row md:items-end md:text-[10px] ${inter.className}`}
+          className={`mt-20 flex w-full flex-col items-start justify-between pl-0 text-[9px] font-semibold tracking-widest uppercase md:mt-28 md:flex-row md:items-end md:pl-20 md:text-[10px] ${inter.className}`}
         >
           {/* Left Side */}
-          <div className="flex flex-col space-y-8 md:space-y-12">
+          <div className="flex flex-col space-y-6 md:space-y-10">
             <div className="flex flex-col space-y-1">
               <p>{t('era_residence')}</p>
-              <p>{t('all_rights_reserved')}</p>
+              <p className="text-[#F0EBE1]/70">{t('all_rights_reserved')}</p>
             </div>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[8px] md:text-[9.5px]">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[8.5px] md:text-[9.5px]">
               <Link
                 href="/privacy"
                 prefetch={false}
-                className="cursor-pointer opacity-80 transition-colors hover:text-[#8B7043] hover:opacity-100"
+                className="cursor-pointer opacity-75 transition-colors hover:text-[#B2D4CD] hover:opacity-100"
               >
                 {t('privacy_policy')}
               </Link>
-              <span className="opacity-40">•</span>
+              <span className="opacity-35">•</span>
               <Link
                 href="/terms"
                 prefetch={false}
-                className="cursor-pointer opacity-80 transition-colors hover:text-[#8B7043] hover:opacity-100"
+                className="cursor-pointer opacity-75 transition-colors hover:text-[#B2D4CD] hover:opacity-100"
               >
                 {t('terms_of_use')}
               </Link>
-              <span className="opacity-40">•</span>
+              <span className="opacity-35">•</span>
               <Link
                 href="/regulations"
                 prefetch={false}
-                className="cursor-pointer opacity-80 transition-colors hover:text-[#8B7043] hover:opacity-100"
+                className="cursor-pointer opacity-75 transition-colors hover:text-[#B2D4CD] hover:opacity-100"
               >
                 {t('operating_regulations')}
               </Link>
@@ -185,24 +180,25 @@ export function Footer() {
           </div>
 
           {/* Right Side */}
-          <div className="mt-16 flex w-full flex-col items-start space-y-12 md:mt-0 md:w-auto md:items-end">
+          <div className="mt-14 flex w-full flex-col items-start space-y-10 md:mt-0 md:w-auto md:items-end">
             <button
               type="button"
               onClick={handleScrollTop}
               aria-label="Back to top"
-              className="mb-2 cursor-pointer opacity-80 transition-transform duration-500 hover:rotate-180 hover:opacity-100 focus:outline-none"
+              className="group mb-2 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#B2D4CD]/40 text-[#B2D4CD] transition-all duration-500 hover:-translate-y-1 hover:border-[#B2D4CD] hover:bg-[#B2D4CD] hover:text-[#0D2D40] focus:outline-none"
             >
               <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
+                className="transition-transform duration-300 group-hover:-translate-y-0.5"
               >
                 <path
-                  d="M12 4C14.2091 4 16.2091 4.89543 17.6569 6.34315L19 7.68629M19 7.68629V4M19 7.68629H15.3137M5.34315 17.6569C6.79086 19.1046 8.79086 20 11 20C15.4183 20 19 16.4183 19 12M12 20V16.3137M5.34315 17.6569L4 16.3137M5.34315 17.6569H9.02944"
+                  d="M8 13V3M8 3L3.5 7.5M8 3L12.5 7.5"
                   stroke="currentColor"
-                  strokeWidth="1.5"
+                  strokeWidth="1.4"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
