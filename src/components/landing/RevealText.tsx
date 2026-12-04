@@ -291,15 +291,19 @@ export function RollingNavText(props: { text: string; isHovered: boolean; classN
       </span>
 
       {/* Duplicate line - rolls up into view from bottom on hover */}
-      <span className="pointer-events-none absolute inset-0 inline-flex py-[0.12em]">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 inline-flex py-[0.12em]"
+      >
         {chars.map((char, idx) => (
           <motion.span
             key={idx}
-            initial={{ y: '115%', opacity: 0 }}
-            animate={{
-              y: props.isHovered ? '0%' : '115%',
-              opacity: props.isHovered ? 1 : 0,
-            }}
+            initial={{ y: '115%', opacity: 0, visibility: 'hidden' }}
+            animate={
+              props.isHovered
+                ? { y: '0%', opacity: 1, visibility: 'visible' }
+                : { y: '115%', opacity: 0, transitionEnd: { visibility: 'hidden' } }
+            }
             transition={{
               duration: 0.42,
               ease: ALIZE_EASE,

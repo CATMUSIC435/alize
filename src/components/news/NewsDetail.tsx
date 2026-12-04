@@ -411,7 +411,7 @@ export function NewsDetail(props: { article: NewsArticle }) {
                   <span
                     className={`block text-[9px] font-bold tracking-[0.25em] text-[#E0AC87] uppercase md:text-[10px] ${inter.className}`}
                   >
-                    ALIZE RESIDENCE
+                    ALIZÉ RESIDENCE
                   </span>
                   <h4
                     className={`mt-2 mb-4 text-xl font-medium text-white uppercase ${playfair.className}`}

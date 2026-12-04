@@ -29,7 +29,7 @@ export const SALES_KIT_ITEMS: SalesKitItem[] = [
     title: 'E-Brochure Kiến Trúc Độc Bản Alizé Residence 4K',
     category: 'brochure',
     description:
-      'Ấn phẩm nghệ thuật tổng quan dự án, triết lý kiến trúc đón gió Tín Phong từ AEDAS, tiện ích 5 sao và 25 tuyệt phẩm căn hộ biển.',
+      'Ấn phẩm nghệ thuật tổng quan dự án, triết lý kiến trúc đón gió Tín Phong từ Aedas, tiện ích 5 sao và 25 tuyệt phẩm căn hộ biển.',
     fileFormat: 'PDF',
     fileSize: '48.5 MB',
     releaseDate: 'Tháng 09/2026',
@@ -45,7 +45,7 @@ export const SALES_KIT_ITEMS: SalesKitItem[] = [
       en: {
         title: 'Alizé Residence Exclusive 4K Architectural Monograph',
         description:
-          'Comprehensive artistic project monograph, AEDAS trade-wind architectural philosophy, 5-star amenities, and 25 beachfront master residences.',
+          'Comprehensive artistic project monograph, Aedas trade-wind architectural philosophy, 5-star amenities, and 25 beachfront master residences.',
         badge: 'OFFICIAL MONOGRAPH',
         highlights: [
           'International graphic design publication rendered in ultra-sharp 4K print resolution.',
@@ -56,11 +56,11 @@ export const SALES_KIT_ITEMS: SalesKitItem[] = [
       zh: {
         title: 'Alizé Residence 4K 超高清官方建筑画册',
         description:
-          '全景展示项目概况、AEDAS 信风仿生建筑哲学、五星级奢华度假配套及 25 套传世海景豪宅。',
+          '全景展示项目概况、Aedas 信风仿生建筑哲学、五星级奢华度假配套及 25 套传世海景豪宅。',
         badge: '官方珍藏版画册',
         highlights: [
           '国际顶尖排版与印刷标准，4K 超高精度全彩视觉呈现。',
-          '深度解析当代地中海美学与 AEDAS 仿生波浪流动立面。',
+          '深度解析当代地中海美学与 Aedas 仿生波浪流动立面。',
           '全套实景渲染效果图，含 39 层天际无边际泳池及海景顶奢套房。',
         ],
       },

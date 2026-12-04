@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useHomeContent } from '@/components/providers/HomeProvider';
 import { BougainvilleaAccent } from '@/components/ui/BougainvilleaAccent';
+import { Link } from '@/libs/I18nNavigation';
 import { inter, lexendPeta, playfair } from '@/utils/Fonts';
 import { ALIZE_EASE, RevealHeading, RevealLabel, RevealLine, RevealParagraph } from './RevealText';
 
@@ -34,6 +35,8 @@ export function NinthSection() {
       label: t('license_obtained'),
       value: t('license_obtained_val'),
       detail: t('license_obtained_detail'),
+      ctaHref: '/legal',
+      ctaLabel: t('view_legal_dossier'),
     },
   ];
 
@@ -96,7 +99,7 @@ export function NinthSection() {
                       {item.label}
                     </span>
                     <h3
-                      className={`text-2xl font-normal tracking-[0.02em] text-[#0D2D40] uppercase transition-colors duration-300 group-hover:text-[#356963] sm:text-3xl md:text-4xl lg:text-[42px] ${playfair.className}`}
+                      className={`text-2xl font-normal tracking-[0.02em] text-[#0D2D40] transition-colors duration-300 group-hover:text-[#356963] sm:text-3xl md:text-4xl lg:text-[42px] ${playfair.className}`}
                     >
                       {item.value}
                     </h3>
@@ -146,6 +149,19 @@ export function NinthSection() {
                       >
                         {item.detail}
                       </p>
+                      {item.ctaHref && item.ctaLabel && (
+                        <Link
+                          href={item.ctaHref}
+                          prefetch={false}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                          }}
+                          className={`mt-4 inline-flex items-center gap-2 border-b border-[#0D2D40]/40 pb-1 text-[10px] font-semibold tracking-[0.14em] text-[#0D2D40] uppercase transition-colors hover:border-[#356963] hover:text-[#356963] ${lexendPeta.className}`}
+                        >
+                          <span>{item.ctaLabel}</span>
+                          <span aria-hidden="true">→</span>
+                        </Link>
+                      )}
                     </div>
                   </div>
                 </div>

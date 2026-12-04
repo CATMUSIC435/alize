@@ -105,6 +105,16 @@ export function FourthSection() {
       cy: 336,
     },
     {
+      id: 'ba-na-hills',
+      label: t('timeline_ba_na'),
+      time: t('timeline_ba_na_time'),
+      description: t('timeline_ba_na_desc'),
+      x: 132,
+      y: 172,
+      cx: 274,
+      cy: 178,
+    },
+    {
       id: 'my-son',
       label: t('timeline_my_son'),
       time: t('timeline_my_son_time'),

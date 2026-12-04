@@ -192,6 +192,8 @@ export function InvestmentPolicyModal(props: {
   residenceArea: string;
   title: string;
   subtitle: string;
+  tenureTitle: string;
+  tenureVal: string;
   revenueTitle: string;
   revenueVal: string;
   paymentTitle: string;
@@ -251,6 +253,18 @@ export function InvestmentPolicyModal(props: {
             </p>
 
             <div className="mt-6 space-y-4 border-y border-[#0D2D40]/15 py-5">
+              <div>
+                <p
+                  className={`text-[9px] font-semibold tracking-[0.14em] text-[#356963] uppercase ${lexendPeta.className}`}
+                >
+                  {props.tenureTitle}
+                </p>
+                <p
+                  className={`mt-1 text-sm font-medium text-[#0D2D40] sm:text-base ${inter.className}`}
+                >
+                  {props.tenureVal}
+                </p>
+              </div>
               <div>
                 <p
                   className={`text-[9px] font-semibold tracking-[0.14em] text-[#356963] uppercase ${lexendPeta.className}`}

@@ -32,7 +32,7 @@ type SixthSlideDefault = {
 const SIXTH_SLIDE_DEFAULTS: readonly SixthSlideDefault[] = [
   {
     bedrooms: '3',
-    area: '178 — 202 M²',
+    area: '142 — 202 M²',
     descKey: 'slide_1_desc',
     btnKey: 'slide_1_btn',
     titleKey: 'slide_1_title',
@@ -41,7 +41,7 @@ const SIXTH_SLIDE_DEFAULTS: readonly SixthSlideDefault[] = [
   },
   {
     bedrooms: '2-3',
-    area: '124 — 243 M²',
+    area: '124 — 244 M²',
     descKey: 'slide_2_desc',
     btnKey: 'slide_2_btn',
     titleKey: 'slide_2_title',
@@ -321,7 +321,7 @@ export function SixthSection() {
         }}
       />
       {/* Slider Section */}
-      <div className="ld:pt-[160px] relative min-h-0 w-full pt-12 md:min-h-[100vh] md:pt-20">
+      <div className="relative min-h-0 w-full pt-12 md:min-h-[100vh] md:pt-24 lg:pt-[152px]">
         {/* MOBILE & TABLET CAROUSEL (< 1024px): Tailored luxury experience with rich cards, specs & animations */}
         <div className="mx-auto flex w-full max-w-[680px] flex-col items-center px-4 pt-2 pb-6 lg:hidden">
           {/* Mobile Header: Tag & Animated Slide Title */}
@@ -879,6 +879,8 @@ export function SixthSection() {
         residenceArea={activeSlide.area}
         title={t('policy_modal_title')}
         subtitle={t('policy_modal_subtitle')}
+        tenureTitle={t('policy_tenure_title')}
+        tenureVal={t('policy_tenure_val')}
         revenueTitle={t('policy_revenue_title')}
         revenueVal={t('policy_revenue_val')}
         paymentTitle={t('policy_payment_title')}

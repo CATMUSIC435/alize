@@ -36,23 +36,23 @@ export const GALLERY_ITEMS: GalleryItem[] = [
       'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=85&w=1920',
     title: 'Mặt đứng lượn sóng đón gió Tín Phong',
     description:
-      'Thiết kế kiến trúc khí động học bởi AEDAS với đường nét ban công uốn lượn mềm mại như những đợt sóng Mỹ Khê.',
+      'Thiết kế kiến trúc khí động học bởi Aedas với đường nét ban công uốn lượn mềm mại như những đợt sóng Mỹ Khê.',
     categoryLabel: 'Kiến trúc',
     aspectRatio: 'wide',
     location: 'Mặt tiền Võ Nguyên Giáp, Mỹ Khê, Đà Nẵng',
-    photographer: 'AEDAS Studio & DXMD',
+    photographer: 'Aedas Studio & DXMD',
     featured: true,
     translations: {
       en: {
         title: 'Undulating Wind-Sculpted Façade',
         description:
-          'Aerodynamic architectural design by AEDAS featuring organic wave-like balconies echoing the coastal tides of My Khe.',
+          'Aerodynamic architectural design by Aedas featuring organic wave-like balconies echoing the coastal tides of My Khe.',
         categoryLabel: 'Architecture',
         location: 'Vo Nguyen Giap Boulevard, My Khe Beach, Da Nang',
       },
       zh: {
         title: '信风雕塑的流线型外立面',
-        description: 'AEDAS 操刀的空气动力学建筑设计，流线型波浪阳台与美溪海滩的海浪律动相互呼应。',
+        description: 'Aedas 操刀的空气动力学建筑设计，流线型波浪阳台与美溪海滩的海浪律动相互呼应。',
         categoryLabel: '建筑外观',
         location: '岘港美溪海滩武元甲大道第一排',
       },
@@ -353,7 +353,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     categoryLabel: 'Kiến trúc',
     aspectRatio: 'tall',
     location: 'Chi tiết hoàn thiện mặt ngoài',
-    photographer: 'AEDAS Materials Lab',
+    photographer: 'Aedas Materials Lab',
     translations: {
       en: {
         title: 'Natural Travertine Architectural Detailing',

@@ -66,6 +66,10 @@ const TenthSection = dynamic(async () => {
   const mod = await import('@/components/landing/TenthSection');
   return mod.TenthSection;
 });
+const HomeLeadSection = dynamic(async () => {
+  const mod = await import('@/components/landing/HomeLeadSection');
+  return mod.HomeLeadSection;
+});
 const Footer = dynamic(async () => {
   const mod = await import('@/components/landing/Footer');
   return mod.Footer;
@@ -263,6 +267,9 @@ export default async function EraResidencePage(props: { params: Promise<{ locale
 
           {/* Tenth Section: Perfect Sea Views Parallax */}
           <TenthSection />
+
+          {/* Direct Homepage Lead Capture Section */}
+          <HomeLeadSection />
         </main>
 
         {/* Footer should semantically live outside of <main> */}
