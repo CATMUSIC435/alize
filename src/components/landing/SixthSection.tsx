@@ -659,7 +659,7 @@ export function SixthSection() {
                   exit={{ opacity: 0, transition: { duration: 0.25 } }}
                 >
                   <h2
-                    className={`flex justify-center text-[4.2vw] leading-[1.15] tracking-[0.04em] whitespace-nowrap text-[#0D2D40] uppercase transition-transform duration-300 group-hover:scale-[1.02] lg:text-[4.8vw] ${playfair.className}`}
+                    className={`flex justify-center text-[4.2vw] leading-[1.24] tracking-[0.04em] whitespace-nowrap text-[#0D2D40] uppercase transition-transform duration-300 group-hover:scale-[1.02] lg:text-[4.8vw] ${playfair.className}`}
                     style={{
                       textShadow: '0 1px 16px #B2D4CD',
                       WebkitFontSmoothing: 'antialiased',
@@ -672,7 +672,7 @@ export function SixthSection() {
                       .map((word, i, arr) => (
                         <span
                           key={i}
-                          className="-my-[0.14em] inline-block overflow-hidden py-[0.14em]"
+                          className="-my-[0.22em] inline-block overflow-hidden py-[0.22em]"
                         >
                           <motion.span
                             custom={i}

@@ -46,12 +46,12 @@ export function EighthSection() {
                 transition: { staggerChildren: 0.1, delayChildren: 0.06 },
               },
             }}
-            className={`flex flex-col items-center text-[9.5vw] leading-[1.06] font-normal tracking-[0.03em] text-[#0D2D40] uppercase md:text-[8.2vw] md:leading-[0.98] ${playfair.className}`}
+            className={`flex flex-col items-center text-[9.5vw] leading-[1.16] font-normal tracking-[0.03em] text-[#0D2D40] uppercase md:text-[8.2vw] md:leading-[1.12] ${playfair.className}`}
           >
             {t('the_space')
               .split('\n')
               .map((line, i) => (
-                <span key={i} className="-my-[0.12em] block overflow-hidden py-[0.12em]">
+                <span key={i} className="-my-[0.2em] block overflow-hidden py-[0.2em]">
                   <motion.span
                     variants={{
                       hidden: { opacity: 0, y: '108%' },
@@ -111,8 +111,8 @@ export function EighthSection() {
             </div>
 
             {/* Upgrades List */}
-            <div className="mt-16 flex w-full justify-start pl-8 md:mt-16 md:pl-[8vw]">
-              <div className="max-w-[400px]">
+            <div className="mt-16 flex w-full justify-start pr-6 pl-8 md:mt-16 md:pr-4 md:pl-[8vw]">
+              <div className="max-w-[480px]">
                 <RevealLabel
                   text={t('optional_upgrades')}
                   align="left"

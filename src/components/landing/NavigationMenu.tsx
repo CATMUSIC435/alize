@@ -43,7 +43,7 @@ export function NavigationMenu(props: { isDark?: boolean; isCompact?: boolean })
           props.isCompact ? 'mt-0' : 'mt-0 md:mt-2'
         }`}
       >
-        <div className="flex items-center gap-5 md:gap-7">
+        <div className="flex items-center gap-3 sm:gap-5 md:gap-7">
           {/* Menu and Language Switcher */}
           <div
             className={`flex items-center gap-3 transition-all duration-500 ${
@@ -150,7 +150,9 @@ export function NavigationMenu(props: { isDark?: boolean; isCompact?: boolean })
           {/* Editable Header CTA Links (Single DOM text node with luxury sliding underline) */}
           <div
             className={`flex items-end text-right transition-all duration-500 ${
-              props.isCompact ? 'flex-row items-center gap-4 md:gap-6' : 'flex-col gap-2 md:gap-3'
+              props.isCompact
+                ? 'flex-col gap-1 sm:flex-row sm:items-center sm:gap-5 md:gap-6'
+                : 'flex-col gap-2 md:gap-3'
             }`}
           >
             <Link

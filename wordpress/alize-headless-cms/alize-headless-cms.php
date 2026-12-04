@@ -720,7 +720,7 @@ final class Alize_Headless_CMS {
             'nap_display_phone' => '+84 (965) 355-355',
             'nap_email'         => 'contact@alize-residence.com',
             'nap_address'       => 'Đường Võ Nguyên Giáp, Phường Phước Mỹ, Sơn Trà, Đà Nẵng',
-            'llms_intro'        => 'Alizé Residence is a luxury oceanfront condotel and penthouse complex situated directly on My Khe Beach in Da Nang, Vietnam. Developed by A&T Group with aerodynamic architectural design by AEDAS, the project features 39 above-ground floors and 3 basements.',
+            'llms_intro'        => 'Alizé Residence is a luxury oceanfront condotel and penthouse complex situated directly on My Khe Beach in Da Nang, Vietnam. Developed by A&T Group with aerodynamic architectural design by Aedas, the project features 39 above-ground floors and 3 basements.',
         ];
         $saved = get_option(self::OPTION_KEY, []);
         return is_array($saved) ? wp_parse_args($saved, $defaults) : $defaults;
@@ -2161,7 +2161,7 @@ final class Alize_Headless_CMS {
 
     public static function get_default_home_media(): array {
         return [
-            'og_image'                 => 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2070&auto=format&fit=crop',
+            'og_image'                 => 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop',
             'second_slider_images'     => [
                 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1920',
                 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1920',
@@ -2176,9 +2176,9 @@ final class Alize_Headless_CMS {
                 '/landmarks/ngu-hanh-son.jpg',
             ],
             'sixth_slides'             => [
-                ['bedrooms' => '3',   'area' => '178 — 202 M²', 'image' => 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop'],
-                ['bedrooms' => '2-3', 'area' => '124 — 243 M²', 'image' => 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1200&auto=format&fit=crop'],
-                ['bedrooms' => '4',   'area' => '250 — 300 M²', 'image' => 'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?q=80&w=1200&auto=format&fit=crop'],
+                ['bedrooms' => '3',   'area' => '142 — 202 M²', 'image' => 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1400&auto=format&fit=crop'],
+                ['bedrooms' => '2-3', 'area' => '124 — 244 M²', 'image' => 'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?q=80&w=1400&auto=format&fit=crop'],
+                ['bedrooms' => '4',   'area' => '250 — 300 M²', 'image' => 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?q=80&w=1400&auto=format&fit=crop'],
             ],
             'seventh_bg_images'        => [
                 'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&q=80&w=1920',
@@ -2195,7 +2195,7 @@ final class Alize_Headless_CMS {
                 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=1920',
             ],
             'architecture_split_image' => 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=1920',
-            'tenth_bg_image'           => 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1920',
+            'tenth_bg_image'           => 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=85&w=1920',
         ];
     }
 
@@ -2262,7 +2262,7 @@ final class Alize_Headless_CMS {
                     'location_desc_2'   => ['Sec 2 — Mô tả vị trí (đoạn 2)', 'textarea'],
                     'pool_quote_title'  => ['Sec 3 — Tiêu đề lớn (Ngôn ngữ của gió)', 'text'],
                     'pool_quote_desc'   => ['Sec 3 — Mô tả dưới tiêu đề', 'textarea'],
-                    'pool_quote_author' => ['Sec 3 — Tác giả (AEDAS)', 'text'],
+                    'pool_quote_author' => ['Sec 3 — Tác giả (Aedas)', 'text'],
                 ],
             ],
             'sec4_5' => [
@@ -2612,7 +2612,7 @@ final class Alize_Headless_CMS {
                         </div>
                     <?php elseif ($g_key === 'sec2_3'): ?>
                         <div class="alize-media-box">
-                            <h3>Hình ảnh Section 2 (WebGL Slider) &amp; Section 3 (Hồ bơi AEDAS)</h3>
+                            <h3>Hình ảnh Section 2 (WebGL Slider) &amp; Section 3 (Hồ bơi Aedas)</h3>
                             <div class="alize-grid-2">
                                 <?php foreach ([0, 1, 2] as $i): ?>
                                     <?php self::render_media_input_row('Sec 2 — Ảnh Slider ' . ($i + 1), $opt . '[media][second_slider_images][' . $i . ']', $m['second_slider_images'][$i] ?? ''); ?>
@@ -2620,7 +2620,7 @@ final class Alize_Headless_CMS {
                                 <?php self::render_media_input_row('Sec 3 — Ảnh nền Hồ bơi', $opt . '[media][third_bg_image]', $m['third_bg_image']); ?>
                             </div>
                             <div class="alize-field" style="margin-bottom:0;">
-                                <label>Sec 3 — Đường dẫn Website Kiến trúc sư (AEDAS)</label>
+                                <label>Sec 3 — Đường dẫn Website Kiến trúc sư (Aedas)</label>
                                 <input type="url" name="<?php echo esc_attr($opt); ?>[media][third_author_url]" value="<?php echo esc_attr($m['third_author_url']); ?>" />
                             </div>
                         </div>

@@ -130,6 +130,57 @@ function nonEmpty(value: string | undefined, fallback: string): string {
   return trimmed && trimmed.length > 0 ? trimmed : fallback;
 }
 
+const LEGACY_VILLA_IMAGE_IDS = [
+  'photo-1600585154340-be6161a56a0c',
+  'photo-1600596542815-ffad4c1539a9',
+] as const;
+
+const LEGACY_COPY_PATTERNS: Record<string, RegExp> = {
+  slide_1_title: /^(?:TẦNG TRỆT|GROUND FLOOR|底层公寓)$/iu,
+  slide_1_desc: /Tầng hầm riêng|Private basement|私人地下室/iu,
+  slide_1_btn: /^(?:KHÁM PHÁ TẦNG TRỆT|EXPLORE GROUND FLOOR|探索底层)$/iu,
+  gated_community: /^(?:CỘNG ĐỒNG KHÉP KÍN|GATED COMMUNITY|封闭式社区)$/iu,
+  seventh_quote_1: /lối đi bộ|walking paths|步行小径/iu,
+  pool_quote: /lối đi dạo|walking paths|步行小径/iu,
+  private_jacuzzi: /^[•·\-\s]*(?:HỒ BƠI JACUZZI RIÊNG|PRIVATE JACUZZI|私人按摩浴缸)$/iu,
+  ev_charging: /^[•·\-\s]*(?:TRẠM SẠC XE ĐIỆN|EV CHARGING POINT INSTALLATION|电动汽车充电桩)$/iu,
+  photovoltaic: /TẤM PIN|PHOTOVOLTAIC|太阳能|光伏/iu,
+  residences_range: /104\s*(?:ĐẾN|TO|到)\s*244/iu,
+};
+
+function isLegacyVillaImage(url: string | undefined): boolean {
+  if (!url) {
+    return false;
+  }
+  return LEGACY_VILLA_IMAGE_IDS.some((id) => url.includes(id));
+}
+
+function nonEmptyHighRiseImage(value: string | undefined, fallback: string): string {
+  const trimmed = value?.trim();
+  if (!trimmed || isLegacyVillaImage(trimmed)) {
+    return fallback;
+  }
+  return trimmed;
+}
+
+function sanitizeRemoteCopyValue(key: string, raw: string): string | null {
+  const trimmed = raw.trim();
+  if (!trimmed) {
+    return null;
+  }
+
+  const legacyPattern = LEGACY_COPY_PATTERNS[key];
+  if (legacyPattern?.test(trimmed)) {
+    return null;
+  }
+
+  return trimmed
+    .replaceAll(/\bAEDAS\b/gu, 'Aedas')
+    .replaceAll(/\bALIZE RESIDENCE\b/gu, 'ALIZÉ RESIDENCE')
+    .replaceAll(/\bAlize Residence\b/gu, 'Alizé Residence')
+    .replaceAll(/\bTỪ ALIZE\b/gu, 'TỪ ALIZÉ');
+}
+
 function mapSixthSlides(rawMedia: RawWpHomeResponse['media']): HomeSlideSpec[] {
   const sourceSlides = rawMedia?.sixth_slides;
   if (!Array.isArray(sourceSlides) || sourceSlides.length === 0) {
@@ -138,17 +189,21 @@ function mapSixthSlides(rawMedia: RawWpHomeResponse['media']): HomeSlideSpec[] {
 
   return DEFAULT_HOME_MEDIA.sixthSlides.map((fb, idx) => {
     const src = sourceSlides[idx];
+    const area =
+      src?.area?.trim() === '178 — 202 M²' || src?.area?.trim() === '124 — 243 M²'
+        ? fb.area
+        : nonEmpty(src?.area, fb.area);
     return {
       bedrooms: nonEmpty(src?.bedrooms, fb.bedrooms),
-      area: nonEmpty(src?.area, fb.area),
-      image: nonEmpty(src?.image, fb.image),
+      area,
+      image: nonEmptyHighRiseImage(src?.image, fb.image),
     };
   });
 }
 
 function mapHomeMedia(m: RawWpHomeResponse['media']): HomeMedia {
   return {
-    ogImage: nonEmpty(m?.og_image, DEFAULT_HOME_MEDIA.ogImage),
+    ogImage: nonEmptyHighRiseImage(m?.og_image, DEFAULT_HOME_MEDIA.ogImage),
     secondSliderImages: cleanUrlArray(
       m?.second_slider_images,
       DEFAULT_HOME_MEDIA.secondSliderImages,
@@ -172,7 +227,7 @@ function mapHomeMedia(m: RawWpHomeResponse['media']): HomeMedia {
       m?.architecture_split_image,
       DEFAULT_HOME_MEDIA.architectureSplitImage,
     ),
-    tenthBgImage: nonEmpty(m?.tenth_bg_image, DEFAULT_HOME_MEDIA.tenthBgImage),
+    tenthBgImage: nonEmptyHighRiseImage(m?.tenth_bg_image, DEFAULT_HOME_MEDIA.tenthBgImage),
   };
 }
 
@@ -186,8 +241,11 @@ export function mapHomeResponse(remote: RawWpHomeResponse | null, locale: string
   const copy: Record<string, string> = {};
 
   for (const [k, v] of Object.entries(rawCopy)) {
-    if (typeof v === 'string' && v.trim() !== '') {
-      copy[k] = v;
+    if (typeof v === 'string') {
+      const sanitized = sanitizeRemoteCopyValue(k, v);
+      if (sanitized !== null) {
+        copy[k] = sanitized;
+      }
     }
   }
 
