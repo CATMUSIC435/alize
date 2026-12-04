@@ -4,8 +4,10 @@ import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { Env } from '@/libs/Env';
 import { useUIStore } from '@/store/useUIStore';
+
+// Module-scoped flag: resets on every hard page load/reload while skipping replay during SPA navigation
+let hasPlayedIntroInSession = false;
 
 function subscribeVideoEligibility(onStoreChange: () => void) {
   return () => {
@@ -125,24 +127,26 @@ export function BackgroundAnimation() {
     }
   }, [heroMode]);
 
-  const [isOverlayMounted, setIsOverlayMounted] = useState(true);
+  const [isOverlayMounted, setIsOverlayMounted] = useState(() => !hasPlayedIntroInSession);
 
   useEffect(() => {
     let revealTimer: ReturnType<typeof setTimeout> | undefined;
     let unmountTimer: ReturnType<typeof setTimeout> | undefined;
 
     if (typeof window !== 'undefined') {
-      const isDev = Env.NODE_ENV === 'development';
-      const seen = !isDev && sessionStorage.getItem('alize_intro_seen') === 'true';
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (window.innerWidth < 768 || seen || reducedMotion) {
+      if (hasPlayedIntroInSession || reducedMotion) {
+        hasPlayedIntroInSession = true;
         setIsIntroComplete(true);
         setIsOverlayMounted(false);
       } else {
+        setIsIntroComplete(false);
+        setIsOverlayMounted(true);
+
         // Trigger hero typography & header reveal right as the arch sweeps past center (no dead pause)
         revealTimer = setTimeout(() => {
+          hasPlayedIntroInSession = true;
           setIsIntroComplete(true);
-          sessionStorage.setItem('alize_intro_seen', 'true');
         }, 3050);
 
         unmountTimer = setTimeout(() => {
@@ -372,7 +376,9 @@ export function BackgroundAnimation() {
                   className={`pointer-events-none absolute inset-0 block h-full max-h-full w-full max-w-full object-cover object-center transition-opacity duration-500 select-none ${isVideoPlaying ? 'opacity-100' : 'opacity-0'}`}
                 />
               )}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D2D40]/38 via-transparent to-[#0D2D40]/18 md:from-[#0D2D40]/28 md:to-[#0D2D40]/12" />
+              {/* Multi-zone editorial scrim: luminous sea horizon + crisp contrast behind hero copy & header */}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0D2D40]/42 via-[#0D2D40]/16 to-[#0D2D40]/72 md:from-[#0D2D40]/34 md:via-[#0D2D40]/14 md:to-[#0D2D40]/66" />
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_78%_44%_at_50%_68%,rgba(13,45,64,0.48)_0%,rgba(13,45,64,0)_76%)]" />
             </motion.div>
 
             {/* Night Villa Image */}
@@ -404,7 +410,7 @@ export function BackgroundAnimation() {
             key="intro-overlay"
             exit={{ opacity: 0 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-none fixed inset-0 z-[70] hidden overflow-hidden md:block"
+            className="pointer-events-none fixed inset-0 z-[70] block overflow-hidden"
           >
             {/* Full-Viewport SVG Arch Portal Cutout Mask */}
             <svg
@@ -414,24 +420,24 @@ export function BackgroundAnimation() {
               className="pointer-events-none absolute inset-0 h-full w-full"
             >
               <defs>
-                <mask id="alize-arch-portal-mask">
+                <mask
+                  id="alize-arch-portal-mask"
+                  maskUnits="userSpaceOnUse"
+                  maskContentUnits="userSpaceOnUse"
+                  x="-720"
+                  y="-450"
+                  width="2880"
+                  height="1800"
+                >
                   <rect x="-720" y="-450" width="2880" height="1800" fill="white" />
-                  <motion.g
-                    style={{ transformOrigin: '720px 900px' }}
-                    initial={{ y: 560, scale: 1 }}
-                    animate={{ y: [560, 0, 0, 0], scale: [1, 1, 1, 6.4] }}
-                    transition={{
-                      duration: 3.55,
-                      times: [0, 0.36, 0.56, 1],
-                      ease: [[0.22, 1, 0.36, 1], 'linear', [0.65, 0, 0.2, 1]],
-                      delay: 0.05,
-                    }}
-                  >
-                    <path
-                      d="M 540 900 L 540 580 A 180 180 0 0 1 900 580 L 900 900 Z"
-                      fill="black"
-                    />
-                  </motion.g>
+                  <g transform="translate(720 900)">
+                    <g className="animate-intro-arch">
+                      <path
+                        d="M -180 0 L -180 -320 A 180 180 0 0 1 180 -320 L 180 0 Z"
+                        fill="black"
+                      />
+                    </g>
+                  </g>
                 </mask>
               </defs>
 
@@ -446,43 +452,31 @@ export function BackgroundAnimation() {
               />
 
               {/* Architectural Concentric Arch Strokes (Fade cleanly as portal expands) */}
-              <motion.g
-                style={{ transformOrigin: '720px 900px' }}
-                initial={{ y: 560, scale: 1, opacity: 0.9 }}
-                animate={{
-                  y: [560, 0, 0, 0],
-                  scale: [1, 1, 1, 6.4],
-                  opacity: [0.9, 0.9, 0.9, 0],
-                }}
-                transition={{
-                  duration: 3.55,
-                  times: [0, 0.36, 0.56, 0.84],
-                  ease: [[0.22, 1, 0.36, 1], 'linear', [0.65, 0, 0.2, 1]],
-                  delay: 0.05,
-                }}
-              >
-                <path
-                  d="M 540 900 L 540 580 A 180 180 0 0 1 900 580 L 900 900"
-                  fill="none"
-                  stroke="rgba(255, 255, 255, 0.52)"
-                  strokeWidth="1.25"
-                  vectorEffect="non-scaling-stroke"
-                />
-                <path
-                  d="M 526 900 L 526 580 A 194 194 0 0 1 914 580 L 914 900"
-                  fill="none"
-                  stroke="rgba(255, 255, 255, 0.34)"
-                  strokeWidth="1"
-                  vectorEffect="non-scaling-stroke"
-                />
-                <path
-                  d="M 508 900 L 508 580 A 212 212 0 0 1 932 580 L 932 900"
-                  fill="none"
-                  stroke="rgba(255, 255, 255, 0.2)"
-                  strokeWidth="1"
-                  vectorEffect="non-scaling-stroke"
-                />
-              </motion.g>
+              <g transform="translate(720 900)">
+                <g className="animate-intro-arch-strokes">
+                  <path
+                    d="M -180 0 L -180 -320 A 180 180 0 0 1 180 -320 L 180 0"
+                    fill="none"
+                    stroke="rgba(255, 255, 255, 0.52)"
+                    strokeWidth="1.25"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                  <path
+                    d="M -194 0 L -194 -320 A 194 194 0 0 1 194 -320 L 194 0"
+                    fill="none"
+                    stroke="rgba(255, 255, 255, 0.34)"
+                    strokeWidth="1"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                  <path
+                    d="M -212 0 L -212 -320 A 212 212 0 0 1 212 -320 L 212 0"
+                    fill="none"
+                    stroke="rgba(255, 255, 255, 0.2)"
+                    strokeWidth="1"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                </g>
+              </g>
             </svg>
 
             {/* Static Decorative Outer Frame (Chamfered Corners) */}

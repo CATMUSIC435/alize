@@ -56,6 +56,7 @@ export function ArchitectureSplit() {
     <div
       id="concept"
       ref={containerRef}
+      data-nav-theme="light"
       className="bg-textured-sand relative h-[280vh] w-full md:h-[300vh]"
     >
       <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden">
@@ -169,11 +170,11 @@ export function ArchitectureSplit() {
               </h3>
 
               <div
-                className={`mt-6 flex flex-col space-y-2 text-[10px] font-bold tracking-[0.2em] text-white/90 uppercase md:mt-8 md:text-[11px] ${inter.className}`}
+                className={`mt-6 flex flex-col space-y-2 text-[10px] font-bold tracking-[0.2em] text-white/90 md:mt-8 md:text-[11px] ${inter.className}`}
                 style={{ textShadow: '0 4px 10px rgba(0,0,0,0.8)' }}
               >
                 <span className="text-[#E0D7C5]">{t('architecture_split_author')}</span>
-                <span className="text-white/80">{t('architecture_split_studio')}</span>
+                <span className="text-white/80 uppercase">{t('architecture_split_studio')}</span>
               </div>
             </div>
 

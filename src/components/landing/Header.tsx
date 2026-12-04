@@ -85,7 +85,7 @@ export function Header(props: { alwaysDark?: boolean }) {
         delay: props.alwaysDark ? 0 : 0.08,
         ease: [0.16, 1, 0.3, 1],
       }}
-      className={`pointer-events-none fixed top-0 left-0 z-50 flex w-full items-center justify-between transition-all duration-500 ${
+      className={`pointer-events-none fixed top-0 left-0 z-50 flex w-full items-center justify-between transition-[background-color,border-color,padding,box-shadow,color] duration-500 ${
         isScrolled
           ? 'px-4 py-2.5 pr-[calc(1rem+var(--scrollbar-width,0px))] md:px-8 md:py-3.5 md:pr-[calc(2rem+var(--scrollbar-width,0px))]'
           : 'items-start p-4 pr-[calc(1rem+var(--scrollbar-width,0px))] md:p-8 md:pr-[calc(2rem+var(--scrollbar-width,0px))]'

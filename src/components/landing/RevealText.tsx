@@ -267,7 +267,7 @@ export function RollingNavText(props: { text: string; isHovered: boolean; classN
 
   return (
     <span
-      className={`relative -my-[0.12em] inline-flex overflow-hidden py-[0.12em] ${props.className ?? ''}`}
+      className={`relative -my-[0.14em] inline-flex overflow-hidden py-[0.14em] ${props.className ?? ''}`}
     >
       {/* Primary line - rolls up out of view on hover */}
       <span className="inline-flex">
@@ -275,7 +275,7 @@ export function RollingNavText(props: { text: string; isHovered: boolean; classN
           <motion.span
             key={idx}
             animate={{
-              y: props.isHovered ? '-115%' : '0%',
+              y: props.isHovered ? '-135%' : '0%',
               opacity: props.isHovered ? 0 : 1,
             }}
             transition={{
@@ -290,31 +290,29 @@ export function RollingNavText(props: { text: string; isHovered: boolean; classN
         ))}
       </span>
 
-      {/* Duplicate line - rolls up into view from bottom on hover */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 inline-flex py-[0.12em]"
-      >
-        {chars.map((char, idx) => (
-          <motion.span
-            key={idx}
-            initial={{ y: '115%', opacity: 0, visibility: 'hidden' }}
-            animate={
-              props.isHovered
-                ? { y: '0%', opacity: 1, visibility: 'visible' }
-                : { y: '115%', opacity: 0, transitionEnd: { visibility: 'hidden' } }
-            }
-            transition={{
-              duration: 0.42,
-              ease: ALIZE_EASE,
-              delay: idx * 0.012,
-            }}
-            className="inline-block will-change-transform"
-          >
-            {char === ' ' ? '\u00A0' : char}
-          </motion.span>
-        ))}
-      </span>
+      {/* Duplicate line - mounted only while hovered so DOM text is never duplicated at rest */}
+      {props.isHovered && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 inline-flex py-[0.14em]"
+        >
+          {chars.map((char, idx) => (
+            <motion.span
+              key={idx}
+              initial={{ y: '135%', opacity: 0 }}
+              animate={{ y: '0%', opacity: 1 }}
+              transition={{
+                duration: 0.42,
+                ease: ALIZE_EASE,
+                delay: idx * 0.012,
+              }}
+              className="inline-block will-change-transform"
+            >
+              {char === ' ' ? '\u00A0' : char}
+            </motion.span>
+          ))}
+        </span>
+      )}
     </span>
   );
 }

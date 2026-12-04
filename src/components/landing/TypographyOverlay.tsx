@@ -48,7 +48,7 @@ const AnimatedWords = (props: {
                 },
               },
             }}
-            className="inline-block max-md:!transform-none max-md:!opacity-100"
+            className="inline-block"
           >
             {word}
             {wordIndex < words.length - 1 && '\u00A0'}
@@ -99,7 +99,7 @@ export function TypographyOverlay() {
 
       {/* Horizontal Text Row (Bottom Center) */}
       <motion.div
-        className="pointer-events-none absolute bottom-4 mx-auto flex w-full max-w-[1400px] items-center justify-between px-4 max-md:!transform-none max-md:!opacity-100 sm:bottom-6 sm:px-8 md:bottom-8 md:px-12 lg:bottom-10 lg:px-16"
+        className="pointer-events-none absolute bottom-4 mx-auto flex w-full max-w-[1400px] items-center justify-between px-4 sm:bottom-6 sm:px-8 md:bottom-8 md:px-12 lg:bottom-10 lg:px-16"
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: isIntroComplete ? 1 : 0, y: isIntroComplete ? 0 : 18 }}
         transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
@@ -110,7 +110,7 @@ export function TypographyOverlay() {
 
         {/* Day / Night Animated Slider */}
         <div
-          className={`pointer-events-auto flex w-1/2 items-center justify-center gap-2 select-none min-[380px]:gap-2.5 sm:w-1/3 sm:gap-3 md:gap-4 ${inter.className}`}
+          className={`pointer-events-auto flex items-center justify-center gap-2 rounded-full border border-white/18 bg-[#0D2D40]/34 px-3 py-1.5 backdrop-blur-sm select-none min-[380px]:gap-2.5 sm:gap-3 sm:px-4 md:gap-4 md:px-5 md:py-2 ${inter.className}`}
         >
           {/* Day Button */}
           <button

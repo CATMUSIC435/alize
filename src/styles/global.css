@@ -32,6 +32,62 @@
   .animate-bougainvillea-sway {
     animation: bougainvillea-sway 7.5s ease-in-out infinite;
   }
+
+  .animate-intro-arch {
+    transform-origin: 0 0;
+    animation: alize-intro-arch 3.55s 0.05s both;
+    will-change: transform;
+  }
+
+  .animate-intro-arch-strokes {
+    transform-origin: 0 0;
+    animation: alize-intro-arch-strokes 3.55s 0.05s both;
+    will-change: transform, opacity;
+  }
+}
+
+@keyframes alize-intro-arch {
+  0% {
+    transform: translateY(560px) scale(1);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  36% {
+    transform: translateY(0) scale(1);
+    animation-timing-function: linear;
+  }
+  56% {
+    transform: translateY(0) scale(1);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1);
+  }
+  100% {
+    transform: translateY(0) scale(6.8);
+  }
+}
+
+@keyframes alize-intro-arch-strokes {
+  0% {
+    transform: translateY(560px) scale(1);
+    opacity: 0.9;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  36% {
+    transform: translateY(0) scale(1);
+    opacity: 0.9;
+    animation-timing-function: linear;
+  }
+  56% {
+    transform: translateY(0) scale(1);
+    opacity: 0.9;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1);
+  }
+  84% {
+    transform: translateY(0) scale(5.4);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(6.8);
+    opacity: 0;
+  }
 }
 
 @keyframes bougainvillea-sway {
@@ -48,7 +104,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-bougainvillea-sway {
+  .animate-bougainvillea-sway,
+  .animate-intro-arch,
+  .animate-intro-arch-strokes {
     animation: none;
   }
 }

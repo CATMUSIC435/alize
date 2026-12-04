@@ -8,7 +8,6 @@ import { Link, usePathname } from '@/libs/I18nNavigation';
 import { useUIStore } from '@/store/useUIStore';
 import { inter, playfair } from '@/utils/Fonts';
 import { MenuOverlay } from './MenuOverlay';
-import { RollingNavText } from './RevealText';
 
 const languages = ['vi', 'en', 'zh'];
 
@@ -31,8 +30,6 @@ export function NavigationMenu(props: { isDark?: boolean; isCompact?: boolean })
   const isMenuOpen = useUIStore((state) => state.isMenuOpen);
   const setIsMenuOpen = useUIStore((state) => state.setIsMenuOpen);
   const [isLangOpen, setIsLangOpen] = useState(false);
-  const [isPrimaryHovered, setIsPrimaryHovered] = useState(false);
-  const [isSecondaryHovered, setIsSecondaryHovered] = useState(false);
 
   const primaryCta = splitPrimaryCtaLabel(navigation.headerCta.primaryLabel);
   const { primaryHref } = navigation.headerCta;
@@ -150,7 +147,7 @@ export function NavigationMenu(props: { isDark?: boolean; isCompact?: boolean })
             </motion.div>
           </div>
 
-          {/* Editable Header CTA Links (Era Residence underline + rolling split-flap hover) */}
+          {/* Editable Header CTA Links (Single DOM text node with luxury sliding underline) */}
           <div
             className={`flex items-end text-right transition-all duration-500 ${
               props.isCompact ? 'flex-row items-center gap-4 md:gap-6' : 'flex-col gap-2 md:gap-3'
@@ -159,36 +156,22 @@ export function NavigationMenu(props: { isDark?: boolean; isCompact?: boolean })
             <Link
               href={primaryHref}
               prefetch={false}
-              aria-label={navigation.headerCta.primaryLabel}
-              onMouseEnter={() => {
-                setIsPrimaryHovered(true);
-              }}
-              onMouseLeave={() => {
-                setIsPrimaryHovered(false);
-              }}
-              className={`border-b uppercase transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.97] ${
+              className={`group relative border-b uppercase transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.97] ${
                 props.isCompact
                   ? 'pb-0.5 text-xs leading-tight sm:text-sm md:text-[17px] md:leading-tight'
                   : 'pb-1.5 text-xs leading-tight sm:text-base md:text-[26px] md:leading-[1.08]'
               } ${
                 props.isDark
-                  ? 'border-[#0D2D40]/35 text-[#0D2D40] hover:border-[#0D2D40]'
-                  : 'border-white/40 text-white hover:border-[#B2D4CD]'
+                  ? 'border-[#0D2D40]/35 text-[#0D2D40] hover:border-[#0D2D40] hover:opacity-80'
+                  : 'border-white/45 text-white hover:border-[#B2D4CD] hover:text-[#B2D4CD]'
               } ${playfair.className}`}
             >
               {props.isCompact ? (
-                <span aria-hidden="true" className="inline-flex">
-                  <RollingNavText
-                    text={navigation.headerCta.primaryLabel}
-                    isHovered={isPrimaryHovered}
-                  />
-                </span>
+                <span>{navigation.headerCta.primaryLabel}</span>
               ) : (
-                <span aria-hidden="true" className="flex flex-col items-end">
-                  <RollingNavText text={primaryCta.first} isHovered={isPrimaryHovered} />
-                  {primaryCta.rest && (
-                    <RollingNavText text={primaryCta.rest} isHovered={isPrimaryHovered} />
-                  )}
+                <span className="flex flex-col items-end">
+                  <span>{primaryCta.first}</span>
+                  {primaryCta.rest && <span>{primaryCta.rest}</span>}
                 </span>
               )}
             </Link>
@@ -196,21 +179,9 @@ export function NavigationMenu(props: { isDark?: boolean; isCompact?: boolean })
               <Link
                 href={secondaryHref}
                 prefetch={false}
-                aria-label={navigation.headerCta.secondaryLabel}
-                onMouseEnter={() => {
-                  setIsSecondaryHovered(true);
-                }}
-                onMouseLeave={() => {
-                  setIsSecondaryHovered(false);
-                }}
-                className={`text-[8px] font-bold tracking-[0.22em] uppercase transition-opacity hover:opacity-80 md:text-[9.5px] ${inter.className}`}
+                className={`text-[8px] font-bold tracking-[0.22em] uppercase transition-opacity hover:opacity-75 md:text-[9.5px] ${inter.className}`}
               >
-                <span aria-hidden="true" className="inline-flex">
-                  <RollingNavText
-                    text={navigation.headerCta.secondaryLabel}
-                    isHovered={isSecondaryHovered}
-                  />
-                </span>
+                {navigation.headerCta.secondaryLabel}
               </Link>
             </div>
           </div>

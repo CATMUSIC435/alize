@@ -13,7 +13,7 @@ export function NinthSection() {
   const tRaw = useTranslations('Index');
   const { text } = useHomeContent();
   const t = (key: Parameters<typeof tRaw>[0]) => text(key, tRaw(key));
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(3);
 
   const items = [
     {
