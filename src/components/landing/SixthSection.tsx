@@ -12,6 +12,7 @@ import { BougainvilleaAccent } from '@/components/ui/BougainvilleaAccent';
 import { Link } from '@/libs/I18nNavigation';
 import { inter, lexendPeta, playfair } from '@/utils/Fonts';
 import { LazyWebGLSlider } from './LazyWebGLSlider';
+import { InvestmentPolicyModal, ResidenceMiniBlueprint } from './ResidenceMiniBlueprint';
 import { ALIZE_EASE, RevealHeading, RevealLine } from './RevealText';
 
 // Architectural Easing Curves
@@ -24,6 +25,8 @@ type SixthSlideDefault = {
   descKey: 'slide_1_desc' | 'slide_2_desc' | 'slide_3_desc';
   btnKey: 'slide_1_btn' | 'slide_2_btn' | 'slide_3_btn';
   titleKey: 'slide_1_title' | 'slide_2_title' | 'slide_3_title';
+  viewKey: 'slide_1_view' | 'slide_2_view' | 'slide_3_view';
+  highlightsKey: 'slide_1_highlights' | 'slide_2_highlights' | 'slide_3_highlights';
 };
 
 const SIXTH_SLIDE_DEFAULTS: readonly SixthSlideDefault[] = [
@@ -33,6 +36,8 @@ const SIXTH_SLIDE_DEFAULTS: readonly SixthSlideDefault[] = [
     descKey: 'slide_1_desc',
     btnKey: 'slide_1_btn',
     titleKey: 'slide_1_title',
+    viewKey: 'slide_1_view',
+    highlightsKey: 'slide_1_highlights',
   },
   {
     bedrooms: '2-3',
@@ -40,6 +45,8 @@ const SIXTH_SLIDE_DEFAULTS: readonly SixthSlideDefault[] = [
     descKey: 'slide_2_desc',
     btnKey: 'slide_2_btn',
     titleKey: 'slide_2_title',
+    viewKey: 'slide_2_view',
+    highlightsKey: 'slide_2_highlights',
   },
   {
     bedrooms: '4',
@@ -47,13 +54,20 @@ const SIXTH_SLIDE_DEFAULTS: readonly SixthSlideDefault[] = [
     descKey: 'slide_3_desc',
     btnKey: 'slide_3_btn',
     titleKey: 'slide_3_title',
+    viewKey: 'slide_3_view',
+    highlightsKey: 'slide_3_highlights',
   },
 ];
 
 function buildSixthSlides(
   sixthSlides: { bedrooms: string; area: string; image: string }[],
   resolveText: (
-    key: SixthSlideDefault['descKey'] | SixthSlideDefault['btnKey'] | SixthSlideDefault['titleKey'],
+    key:
+      | SixthSlideDefault['descKey']
+      | SixthSlideDefault['btnKey']
+      | SixthSlideDefault['titleKey']
+      | SixthSlideDefault['viewKey']
+      | SixthSlideDefault['highlightsKey'],
   ) => string,
 ) {
   return SIXTH_SLIDE_DEFAULTS.map((defaults, idx) => {
@@ -65,12 +79,15 @@ function buildSixthSlides(
       description: resolveText(defaults.descKey),
       buttonText: resolveText(defaults.btnKey),
       title: resolveText(defaults.titleKey),
+      view: resolveText(defaults.viewKey),
+      highlights: resolveText(defaults.highlightsKey),
     };
   });
 }
 
 export function SixthSection() {
   const tRaw = useTranslations('Index');
+  const tAlt = useTranslations('MediaAlt');
   const { text, media } = useHomeContent();
   const t = (key: Parameters<typeof tRaw>[0]) => text(key, tRaw(key));
   const [mobileEmblaRef, mobileEmblaApi] = useEmblaCarousel({
@@ -79,11 +96,22 @@ export function SixthSection() {
   });
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [isPolicyOpen, setIsPolicyOpen] = useState(false);
   const [progressKey, setProgressKey] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
 
   const slideImages = media.sixthSlides.map((s) => s.image);
   const slides = buildSixthSlides(media.sixthSlides, t);
+  const activeSlide = slides[selectedIndex] ?? {
+    bedrooms: '',
+    area: '',
+    image: '',
+    description: '',
+    buttonText: '',
+    title: '',
+    view: '',
+    highlights: '',
+  };
 
   const handleNext = () => {
     setSelectedIndex((curr) => {
@@ -313,7 +341,7 @@ export function SixthSection() {
                   transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                   className={`text-2xl font-medium tracking-tight whitespace-nowrap text-[#151926] uppercase ${playfair.className}`}
                 >
-                  {slides[selectedIndex]?.title}
+                  {activeSlide.title}
                 </motion.h3>
               </AnimatePresence>
             </div>
@@ -400,7 +428,7 @@ export function SixthSection() {
             <button
               type="button"
               onClick={scrollPrev}
-              aria-label="Previous slide"
+              aria-label={tAlt('prev_slide')}
               className="flex h-10 w-10 cursor-pointer items-center justify-center text-[#151926]/70 transition-colors hover:text-[#151926] active:scale-90"
             >
               <svg width="24" height="10" viewBox="0 0 28 10" fill="none" className="rotate-180">
@@ -450,7 +478,7 @@ export function SixthSection() {
             <button
               type="button"
               onClick={scrollNext}
-              aria-label="Next slide"
+              aria-label={tAlt('next_slide')}
               className="flex h-10 w-10 cursor-pointer items-center justify-center text-[#151926]/70 transition-colors hover:text-[#151926] active:scale-90"
             >
               <svg width="24" height="10" viewBox="0 0 28 10" fill="none">
@@ -472,8 +500,13 @@ export function SixthSection() {
             </button>
           </div>
 
-          {/* Slide Description & Action Button */}
+          {/* Slide Description, Mini Blueprint & Tiered Action Buttons */}
           <div className="mt-3 flex w-full flex-col items-center px-4 text-center">
+            <p
+              className={`mb-2 text-[10px] font-semibold tracking-[0.12em] text-[#0D2D40]/75 uppercase ${inter.className}`}
+            >
+              {activeSlide.highlights}
+            </p>
             <div className="relative flex min-h-[48px] w-full items-center justify-center">
               <AnimatePresence mode="wait">
                 <motion.p
@@ -482,39 +515,57 @@ export function SixthSection() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.3 }}
-                  className={`text-xs leading-relaxed font-light text-[#151926]/90 ${inter.className}`}
+                  className={`text-xs leading-relaxed font-light text-[#0D2D40]/90 ${inter.className}`}
                 >
-                  {slides[selectedIndex]?.description}
+                  {activeSlide.description}
                 </motion.p>
               </AnimatePresence>
             </div>
 
-            <Link
-              href="/apartments"
-              className={`mt-4 inline-flex items-center gap-2.5 rounded-full border border-[#151926] bg-[#151926] px-6 py-2.5 text-[10px] font-bold tracking-[0.14em] text-white uppercase shadow-md transition-all active:scale-95 ${inter.className}`}
-            >
-              <span>{slides[selectedIndex]?.buttonText}</span>
-              <svg width="14" height="8" viewBox="0 0 28 10" fill="none" className="text-white">
-                <path
-                  d="M23 1L27 5L23 9"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M27 5H1"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </Link>
+            <div className="mt-4 w-full max-w-[280px] text-left">
+              <ResidenceMiniBlueprint
+                variantIndex={selectedIndex}
+                label={t('floorplan_preview_label')}
+                viewLabel={activeSlide.view}
+              />
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/apartments"
+                className={`inline-flex items-center gap-2.5 rounded-full border border-[#0D2D40] bg-[#0D2D40] px-6 py-2.5 text-[10px] font-bold tracking-[0.14em] text-[#F0EBE1] uppercase shadow-md transition-all active:scale-95 ${inter.className}`}
+              >
+                <span>{activeSlide.buttonText}</span>
+                <svg
+                  width="14"
+                  height="8"
+                  viewBox="0 0 28 10"
+                  fill="none"
+                  className="text-[#F0EBE1]"
+                >
+                  <path
+                    d="M23 1L27 5L23 9M27 5H1"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </Link>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsPolicyOpen(true);
+                }}
+                className={`cursor-pointer rounded-full border border-[#0D2D40]/40 bg-transparent px-4 py-2.5 text-[9.5px] font-semibold tracking-[0.12em] text-[#0D2D40] uppercase transition-colors hover:border-[#0D2D40] hover:bg-[#0D2D40]/8 ${inter.className}`}
+              >
+                {t('investment_policy_cta')}
+              </button>
+            </div>
           </div>
         </div>
 
-        {/* DESKTOP CAROUSEL (>= 1024px): Era Residence Signature 3-Column Architecture */}
+        {/* DESKTOP CAROUSEL (>= 1024px): Enriched 3-Column Architecture with Blueprint & Policy */}
         <div
           onMouseEnter={() => {
             setIsPaused(true);
@@ -522,11 +573,11 @@ export function SixthSection() {
           onMouseLeave={() => {
             setIsPaused(false);
           }}
-          className="mx-auto hidden h-full min-h-[72vh] w-full max-w-[1400px] flex-row items-center justify-between px-[6vw] pt-10 lg:flex xl:px-[8vw]"
+          className="mx-auto hidden h-full min-h-[72vh] w-full max-w-[1440px] flex-row items-center justify-between px-[5vw] pt-10 lg:flex xl:px-[6.5vw]"
         >
-          {/* Left Column (Stats / Specifications) */}
-          <div className="relative z-30 mb-8 flex h-full w-full flex-col justify-center md:mb-0 md:w-[20%]">
-            <div className="relative flex h-[160px] w-full flex-col justify-center md:h-[220px]">
+          {/* Left Column (Stats + Architectural Mini-Blueprint Schematic) */}
+          <div className="relative z-30 mb-8 flex h-full w-full flex-col justify-center md:mb-0 md:w-[22%] md:pr-6">
+            <div className="relative flex min-h-[340px] w-full flex-col justify-center">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={selectedIndex}
@@ -534,39 +585,48 @@ export function SixthSection() {
                   initial="initial"
                   animate="animate"
                   exit="exit"
-                  className="absolute left-0 w-full space-y-10"
+                  className="w-full space-y-6"
                 >
-                  <div>
-                    <p
-                      className={`text-[10px] font-bold tracking-[0.24em] text-[#151926]/75 uppercase ${inter.className}`}
-                    >
-                      {t('bedrooms_label')}
-                    </p>
-                    <p
-                      className={`mt-2 text-4xl font-normal text-[#151926] lg:text-5xl ${playfair.className}`}
-                    >
-                      {slides[selectedIndex]?.bedrooms}
-                    </p>
+                  <div className="flex items-end justify-between gap-4 border-b border-[#0D2D40]/15 pb-4">
+                    <div>
+                      <p
+                        className={`text-[9px] font-bold tracking-[0.22em] text-[#0D2D40]/70 uppercase ${inter.className}`}
+                      >
+                        {t('bedrooms_label')}
+                      </p>
+                      <p
+                        className={`mt-1 text-3xl font-normal text-[#0D2D40] xl:text-4xl ${playfair.className}`}
+                      >
+                        {activeSlide.bedrooms}
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <p
+                        className={`text-[9px] font-bold tracking-[0.22em] text-[#0D2D40]/70 uppercase ${inter.className}`}
+                      >
+                        {t('area_up_to_label')}
+                      </p>
+                      <p
+                        className={`mt-1 text-xl font-normal whitespace-nowrap text-[#0D2D40] xl:text-2xl ${playfair.className}`}
+                      >
+                        {activeSlide.area}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <p
-                      className={`text-[10px] font-bold tracking-[0.24em] text-[#151926]/75 uppercase ${inter.className}`}
-                    >
-                      {t('area_up_to_label')}
-                    </p>
-                    <p
-                      className={`mt-2 text-2xl font-normal whitespace-nowrap text-[#151926] lg:text-3xl ${playfair.className}`}
-                    >
-                      {slides[selectedIndex]?.area}
-                    </p>
-                  </div>
+
+                  {/* Architectural Mini-Floorplan Preview */}
+                  <ResidenceMiniBlueprint
+                    variantIndex={selectedIndex}
+                    label={t('floorplan_preview_label')}
+                    viewLabel={activeSlide.view}
+                  />
                 </motion.div>
               </AnimatePresence>
             </div>
           </div>
 
           {/* Center Column (WebGL Liquid Wave Slider) */}
-          <div className="relative z-10 mb-28 h-[55vh] w-full md:mb-0 md:h-[65vh] md:w-[58%] lg:h-[72vh]">
+          <div className="relative z-10 mb-28 h-[55vh] w-full md:mb-0 md:h-[65vh] md:w-[54%] lg:h-[72vh]">
             {/* Decoupled shadow backing plate */}
             <div className="pointer-events-none absolute inset-0 shadow-[0_20px_45px_rgba(21,25,38,0.12)]" />
             <div className="relative h-full w-full overflow-hidden">
@@ -605,7 +665,7 @@ export function SixthSection() {
                       WebkitFontSmoothing: 'antialiased',
                     }}
                   >
-                    {(slides[selectedIndex]?.title ?? '')
+                    {activeSlide.title
                       .trim()
                       .split(/\s+/u)
                       .filter(Boolean)
@@ -732,9 +792,9 @@ export function SixthSection() {
             </div>
           </div>
 
-          {/* Right Column (Description & Luxury CTA) */}
-          <div className="relative z-30 mt-0 flex w-full flex-col justify-center md:w-[20%] md:pl-8 lg:pl-10">
-            <div className="relative flex h-[180px] w-full flex-col justify-center md:h-[220px]">
+          {/* Right Column (Highlights, Description & Tiered Primary/Secondary CTAs) */}
+          <div className="relative z-30 mt-0 flex w-full flex-col justify-center md:w-[24%] md:pl-7 lg:pl-9">
+            <div className="relative flex min-h-[300px] w-full flex-col justify-center">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={selectedIndex}
@@ -742,19 +802,31 @@ export function SixthSection() {
                   initial="initial"
                   animate="animate"
                   exit="exit"
-                  className="absolute left-0 flex w-full flex-col"
+                  className="flex w-full flex-col"
                 >
-                  <p
-                    className={`text-xs leading-relaxed font-light text-[#151926]/90 lg:text-[13px] ${inter.className}`}
+                  <span
+                    className={`mb-2.5 text-[8.5px] font-semibold tracking-[0.14em] text-[#356963] uppercase ${lexendPeta.className}`}
                   >
-                    {slides[selectedIndex]?.description}
+                    {t('panorama_label')}
+                  </span>
+                  <p
+                    className={`mb-3 text-xs font-medium tracking-[0.02em] text-[#0D2D40] ${inter.className}`}
+                  >
+                    {activeSlide.highlights}
                   </p>
-                  <div className="mt-8">
+                  <p
+                    className={`text-xs leading-relaxed font-light text-[#0D2D40]/85 lg:text-[13px] ${inter.className}`}
+                  >
+                    {activeSlide.description}
+                  </p>
+
+                  {/* Primary Solid CTA */}
+                  <div className="mt-6 flex flex-col items-start gap-3">
                     <Link
                       href="/apartments"
-                      className={`group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-[#0D2D40] px-6 py-2.5 text-[8.5px] font-medium tracking-[0.14em] text-[#0D2D40] uppercase transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:text-[#F0EBE1] active:scale-[0.96] ${lexendPeta.className}`}
+                      className={`group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-[#0D2D40] bg-[#0D2D40] px-5 py-2.5 text-[8.5px] font-medium tracking-[0.13em] text-[#F0EBE1] uppercase shadow-[0_10px_24px_rgba(13,45,64,0.16)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#356963] hover:bg-[#356963] active:scale-[0.96] ${lexendPeta.className}`}
                     >
-                      <span className="relative z-10">{slides[selectedIndex]?.buttonText}</span>
+                      <span className="relative z-10">{activeSlide.buttonText}</span>
                       <svg
                         width="14"
                         height="8"
@@ -763,22 +835,33 @@ export function SixthSection() {
                         className="relative z-10 transition-transform duration-300 ease-out group-hover:translate-x-1"
                       >
                         <path
-                          d="M23 1L27 5L23 9"
-                          stroke="currentColor"
-                          strokeWidth="1.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                        <path
-                          d="M27 5H1"
+                          d="M23 1L27 5L23 9M27 5H1"
                           stroke="currentColor"
                           strokeWidth="1.5"
                           strokeLinecap="round"
                           strokeLinejoin="round"
                         />
                       </svg>
-                      <div className="absolute inset-0 translate-y-full rounded-t-[100%] bg-[#0D2D40] transition-all duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-0 group-hover:rounded-none" />
                     </Link>
+
+                    {/* Secondary Action Strip: Floorplan & Policy Modal */}
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsPolicyOpen(true);
+                        }}
+                        className={`cursor-pointer border-b border-[#0D2D40]/40 pb-0.5 text-[9px] font-semibold tracking-[0.12em] text-[#0D2D40] uppercase transition-colors hover:border-[#356963] hover:text-[#356963] ${inter.className}`}
+                      >
+                        {t('investment_policy_cta')}
+                      </button>
+                      <Link
+                        href="/floorplans"
+                        className={`border-b border-transparent pb-0.5 text-[9px] font-semibold tracking-[0.12em] text-[#0D2D40]/70 uppercase transition-colors hover:border-[#0D2D40]/40 hover:text-[#0D2D40] ${inter.className}`}
+                      >
+                        {t('view_floorplan_cta')}
+                      </Link>
+                    </div>
                   </div>
                 </motion.div>
               </AnimatePresence>
@@ -786,6 +869,26 @@ export function SixthSection() {
           </div>
         </div>
       </div>
+
+      <InvestmentPolicyModal
+        open={isPolicyOpen}
+        onClose={() => {
+          setIsPolicyOpen(false);
+        }}
+        residenceTitle={activeSlide.title}
+        residenceArea={activeSlide.area}
+        title={t('policy_modal_title')}
+        subtitle={t('policy_modal_subtitle')}
+        revenueTitle={t('policy_revenue_title')}
+        revenueVal={t('policy_revenue_val')}
+        paymentTitle={t('policy_payment_title')}
+        paymentVal={t('policy_payment_val')}
+        handoverTitle={t('policy_handover_title')}
+        handoverVal={t('policy_handover_val')}
+        closeLabel={t('policy_close')}
+        ctaContact={t('policy_cta_contact')}
+        ctaFloorplans={t('policy_cta_floorplans')}
+      />
 
       {/* Text Section Below Slider */}
       <div className="relative flex min-h-[46vh] w-full flex-col items-center justify-center overflow-hidden pt-16 pb-20 md:pt-24">

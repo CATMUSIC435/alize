@@ -1,6 +1,7 @@
 'use client';
 
 import { AnimatePresence, motion } from 'framer-motion';
+import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { inter } from '@/utils/Fonts';
@@ -24,6 +25,7 @@ export function SimpleSlider(props: {
   autoplay?: boolean;
   className?: string;
 }) {
+  const tAlt = useTranslations('MediaAlt');
   const isControlled = props.activeIndex !== undefined;
   const [internalIndex, setInternalIndex] = useState(0);
   const currentIndex = isControlled ? (props.activeIndex ?? 0) : internalIndex;
@@ -134,7 +136,7 @@ export function SimpleSlider(props: {
             >
               <Image
                 src={currentImageSrc}
-                alt="Slider View"
+                alt={tAlt('gallery_slide')}
                 fill
                 sizes="(max-width: 1024px) 100vw, 1200px"
                 className="object-cover"

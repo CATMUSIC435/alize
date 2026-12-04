@@ -11,6 +11,7 @@ import { CircleButton } from './CircleButton';
 
 export function ArchitectureSplit() {
   const tRaw = useTranslations('Index');
+  const tAlt = useTranslations('MediaAlt');
   const { text, media } = useHomeContent();
   const t = (key: Parameters<typeof tRaw>[0]) => text(key, tRaw(key));
   const containerRef = useRef<HTMLDivElement>(null);
@@ -74,7 +75,7 @@ export function ArchitectureSplit() {
             <div className="absolute top-0 left-0 h-full w-screen">
               <Image
                 src={media.architectureSplitImage}
-                alt="Kiến trúc đón gió Tín Phong AEDAS — Alizé Residence Đà Nẵng"
+                alt={tAlt('architecture_wind')}
                 fill
                 sizes="100vw"
                 className="object-cover object-center"
@@ -91,7 +92,7 @@ export function ArchitectureSplit() {
             <div className="absolute top-0 right-0 h-full w-screen">
               <Image
                 src={media.architectureSplitImage}
-                alt="Mặt đứng gợn sóng biển Mỹ Khê — Alizé Residence Đà Nẵng"
+                alt={tAlt('architecture_facade')}
                 fill
                 sizes="100vw"
                 className="object-cover object-center"

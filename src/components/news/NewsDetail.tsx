@@ -14,6 +14,7 @@ const clipPathPolygon =
 export function NewsDetail(props: { article: NewsArticle }) {
   const t = useTranslations('Index');
   const tNews = useTranslations('NewsPage');
+  const tAlt = useTranslations('MediaAlt');
   const [copied, setCopied] = useState(false);
 
   const shareWithWebApi = async () => {
@@ -114,7 +115,7 @@ export function NewsDetail(props: { article: NewsArticle }) {
             >
               <Image
                 src={block.src}
-                alt={block.alt ?? 'Minh họa bài viết Alizé'}
+                alt={block.alt ?? tAlt('article_illustration')}
                 fill
                 sizes="(max-width: 1024px) 100vw, 65vw"
                 className="object-cover"

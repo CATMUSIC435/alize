@@ -8,6 +8,7 @@ import { RevealHeading, RevealLabel, RevealLine, RevealParagraph } from './Revea
 
 export function ThirdSection() {
   const tRaw = useTranslations('Index');
+  const tAlt = useTranslations('MediaAlt');
   const { text, media } = useHomeContent();
   const t = (key: Parameters<typeof tRaw>[0]) => text(key, tRaw(key));
 
@@ -20,15 +21,15 @@ export function ThirdSection() {
       <div className="absolute inset-0 h-full w-full">
         <Image
           src={media.thirdBgImage}
-          alt="Hồ bơi vô cực tầm nhìn biển Mỹ Khê tại Alizé Residence Đà Nẵng"
+          alt={tAlt('infinity_pool')}
           fill
           className="object-cover object-center"
           sizes="100vw"
         />
         {/* Top Fade matching SecondSection's Alizé Mist Breeze #B2D4CD */}
-        <div className="pointer-events-none absolute top-0 left-0 z-10 h-24 w-full bg-gradient-to-b from-[#B2D4CD] via-[#B2D4CD]/40 to-transparent md:h-56"></div>
-        {/* Soft Gradient Overlay for better text readability */}
-        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#0D2D40]/90 via-[#0D2D40]/30 to-transparent"></div>
+        <div className="pointer-events-none absolute top-0 left-0 z-10 h-24 w-full bg-gradient-to-b from-[#B2D4CD] via-[#B2D4CD]/35 to-transparent md:h-48"></div>
+        {/* Sunlit bottom-focused vignette preserving crisp daylight ocean clarity */}
+        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#0D2D40]/72 via-[#0D2D40]/12 to-transparent"></div>
       </div>
 
       {/* Vision Content */}

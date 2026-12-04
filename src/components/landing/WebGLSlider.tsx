@@ -1,6 +1,7 @@
 'use client';
 
 import { motion, useInView } from 'framer-motion';
+import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePrefersReducedMotion, useWebGLTransition } from '@/hooks';
@@ -149,6 +150,7 @@ export function WebGLSlider(props: WebGLSliderProps) {
     };
   }, [props.autoplay, isInView, goToNext]);
 
+  const tAlt = useTranslations('MediaAlt');
   const formattedIndex = String(currentIndex + 1).padStart(2, '0');
   const { containerClasses, viewportClasses, controlsClasses } = getSliderClasses(props);
   const fallbackImageSrc = props.images[currentIndex] ?? props.images[0] ?? '';
@@ -162,7 +164,7 @@ export function WebGLSlider(props: WebGLSliderProps) {
         {fallbackImageSrc && (
           <Image
             src={fallbackImageSrc}
-            alt="Slider View"
+            alt={tAlt('gallery_slide')}
             fill
             sizes="(max-width: 1024px) 100vw, 1200px"
             className="object-cover transition-opacity duration-700"
@@ -173,7 +175,7 @@ export function WebGLSlider(props: WebGLSliderProps) {
         {/* WebGL Canvas: Fades in smoothly once textures are compiled */}
         <canvas
           ref={canvasRef}
-          aria-label="WebGL Interactive View"
+          aria-label={tAlt('interactive_view')}
           className={`absolute inset-0 z-10 block h-full w-full transition-opacity duration-700 ${
             showCanvas ? 'opacity-100' : 'pointer-events-none opacity-0'
           }`}

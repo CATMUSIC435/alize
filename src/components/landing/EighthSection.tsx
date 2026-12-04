@@ -15,6 +15,7 @@ const pinyon = pinyonScript;
 
 export function EighthSection() {
   const tRaw = useTranslations('Index');
+  const tAlt = useTranslations('MediaAlt');
   const { text, media } = useHomeContent();
   const t = (key: Parameters<typeof tRaw>[0]) => text(key, tRaw(key));
   const sectionRef = useRef<HTMLElement>(null);
@@ -93,7 +94,7 @@ export function EighthSection() {
               >
                 <Image
                   src={media.eighthTerraceImage}
-                  alt="Sân hiên nghỉ dưỡng ven biển Alizé Residence Đà Nẵng"
+                  alt={tAlt('terrace_retreat')}
                   fill
                   sizes="(max-width: 768px) 80vw, 35vw"
                   className="object-cover"
@@ -164,7 +165,7 @@ export function EighthSection() {
             >
               <Image
                 src={media.eighthBalconyImage}
-                alt="Ban công toàn cảnh biển Mỹ Khê tại Alizé Residence Đà Nẵng"
+                alt={tAlt('balcony_panorama')}
                 fill
                 sizes="(max-width: 768px) 100vw, 55vw"
                 className="object-cover object-center"
@@ -187,9 +188,9 @@ export function EighthSection() {
                 />
               </div>
 
-              {/* Massive Circle Button */}
+              {/* Primary Magnetic Circle CTA */}
               <div className="mt-14 flex justify-start md:mt-20 md:ml-[10%]">
-                <CircleButton text={t('view_available')} href="/apartments" variant="dark" />
+                <CircleButton text={t('view_available')} href="/apartments" variant="primary" />
               </div>
             </div>
           </motion.div>

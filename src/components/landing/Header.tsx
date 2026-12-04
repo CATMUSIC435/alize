@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { Link, usePathname } from '@/libs/I18nNavigation';
 import { useUIStore } from '@/store/useUIStore';
@@ -27,6 +28,7 @@ async function playVideoSilently(video: HTMLVideoElement) {
 }
 
 export function Header(props: { alwaysDark?: boolean }) {
+  const tAlt = useTranslations('MediaAlt');
   const headerTheme = useUIStore((state) => state.headerTheme);
   const isIntroComplete = useUIStore((state) => state.isIntroComplete);
   const isDark = props.alwaysDark ?? headerTheme === 'dark';
@@ -74,7 +76,7 @@ export function Header(props: { alwaysDark?: boolean }) {
         >
           <Image
             src="/logo-alize.png"
-            alt="Alize Logo"
+            alt={tAlt('logo_alize')}
             width={80}
             height={160}
             priority

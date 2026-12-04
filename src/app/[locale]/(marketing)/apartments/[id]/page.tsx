@@ -18,6 +18,7 @@ import { getRankMathSeo, mergeRankMathMetadata } from '@/libs/wordpress/seo';
 import {
   buildApartmentComplexJsonLd,
   buildBreadcrumbJsonLd,
+  formatSeoTitle,
   getI18nAlternates,
   getNormalizedPageUrl,
   getOpenGraphLocales,
@@ -85,7 +86,7 @@ export async function generateMetadata(props: ApartmentDetailPageProps) {
   const keywords = getApartmentKeywords(locale, apartment.number, apartment.bedrooms);
 
   const fallbackMeta = {
-    title,
+    title: formatSeoTitle(title),
     description,
     keywords,
     alternates,

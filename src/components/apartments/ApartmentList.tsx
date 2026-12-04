@@ -22,6 +22,7 @@ export function ApartmentList(props: { apartments?: ApartmentData[] }) {
   const apartmentsSource =
     props.apartments && props.apartments.length > 0 ? props.apartments : APARTMENTS_DATA;
   const t = useTranslations('Index');
+  const tAlt = useTranslations('MediaAlt');
 
   const getTypologyLabel = (typ: string) => {
     switch (typ) {
@@ -319,7 +320,7 @@ export function ApartmentList(props: { apartments?: ApartmentData[] }) {
           >
             <Image
               src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=800"
-              alt="Boutique Concept"
+              alt={tAlt('boutique_concept')}
               fill
               sizes="(max-width: 768px) 100vw, 33vw"
               className="object-cover transition-transform duration-700 group-hover:scale-105"

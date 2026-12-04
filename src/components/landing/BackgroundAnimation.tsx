@@ -1,6 +1,7 @@
 'use client';
 
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
+import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Env } from '@/libs/Env';
@@ -75,6 +76,7 @@ function getServerSnapshot() {
 }
 
 export function BackgroundAnimation() {
+  const tAlt = useTranslations('MediaAlt');
   const setIsIntroComplete = useUIStore((state) => state.setIsIntroComplete);
   const heroMode = useUIStore((state) => state.heroMode);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -328,7 +330,7 @@ export function BackgroundAnimation() {
               {/* First-frame poster of Continuum-South-Tower.mp4 prevents scene pop-in during arch reveal */}
               <Image
                 src="/hero-poster.webp"
-                alt="Alizé Residence Đà Nẵng — Căn hộ biển Mỹ Khê ban ngày"
+                alt={tAlt('hero_exterior_day')}
                 fill
                 priority
                 fetchPriority="high"
@@ -370,7 +372,7 @@ export function BackgroundAnimation() {
                   className={`pointer-events-none absolute inset-0 block h-full max-h-full w-full max-w-full object-cover object-center transition-opacity duration-500 select-none ${isVideoPlaying ? 'opacity-100' : 'opacity-0'}`}
                 />
               )}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/30 md:from-black/40 md:to-black/20" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D2D40]/38 via-transparent to-[#0D2D40]/18 md:from-[#0D2D40]/28 md:to-[#0D2D40]/12" />
             </motion.div>
 
             {/* Night Villa Image */}
@@ -383,13 +385,13 @@ export function BackgroundAnimation() {
               {(hasRequestedNight || heroMode === 'night') && (
                 <Image
                   src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=70&w=1920"
-                  alt="Alizé Residence Đà Nẵng — Căn hộ biển Mỹ Khê ban đêm"
+                  alt={tAlt('hero_exterior_night')}
                   fill
                   sizes="100vw"
                   className="object-cover object-center"
                 />
               )}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D2D40]/80 via-transparent to-black/50 md:from-[#0D2D40]/60 md:to-black/40" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D2D40]/68 via-transparent to-[#0D2D40]/36 md:from-[#0D2D40]/52 md:to-[#0D2D40]/28" />
             </motion.div>
           </motion.div>
         </div>

@@ -1,101 +1,26 @@
 'use client';
 
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useRef } from 'react';
 import { useHomeContent } from '@/components/providers/HomeProvider';
 import { AlizeSkyVoidMark } from '@/components/ui/AlizeBrandMotifs';
+import { Link } from '@/libs/I18nNavigation';
 import { inter, lexendPeta, pinyonScript, playfair } from '@/utils/Fonts';
 import { CircleButton } from './CircleButton';
+import type { ConnectivityMilestone } from './ConnectivityMapSection';
+import { ConnectivityMapSection } from './ConnectivityMapSection';
 import { FlowerOverlay } from './FlowerOverlay';
 import { ALIZE_EASE, RevealHeading, RevealLabel, RevealParagraph } from './RevealText';
 
 const cursive = pinyonScript;
 
-// Helper component for vertical timeline points
-function VerticalTimelinePoint(props: {
-  label: string;
-  time: string;
-  description: string;
-  align?: 'left' | 'right';
-  top: string;
-}) {
-  const isLeft = props.align === 'left';
-
-  return (
-    <div
-      className={`absolute flex w-full items-center justify-between md:justify-center ${isLeft ? 'flex-row' : 'flex-row-reverse'}`}
-      style={{ top: props.top, transform: 'translateY(-50%)' }}
-    >
-      {/* Spacer for one side on desktop */}
-      <div className="hidden w-1/2 md:block" />
-
-      {/* The Dot on the central timeline */}
-      <div className="absolute top-1/2 left-[15px] z-20 flex h-4 w-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#F0EBE1] ring-1 ring-[#0D2D40] md:left-1/2">
-        <motion.div
-          initial={{ scale: 0 }}
-          whileInView={{ scale: 1 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.5, ease: ALIZE_EASE }}
-          className="h-2 w-2 rounded-full bg-[#0D2D40] md:h-2.5 md:w-2.5"
-        />
-      </div>
-
-      {/* The Content Card */}
-      <motion.div
-        initial={{ opacity: 0, x: isLeft ? -28 : 28 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.78, ease: ALIZE_EASE }}
-        className={`flex w-[calc(100%-40px)] md:w-[45%] ${isLeft ? 'md:justify-end md:pr-12' : 'md:justify-start md:pl-12'} ml-10 md:ml-0`}
-      >
-        <div className="shadow-era-hover relative flex min-h-[160px] w-full max-w-[340px] flex-col justify-between bg-[#F8F5EE] p-5 transition-all duration-700 hover:-translate-y-1 hover:bg-white md:min-h-[200px] md:max-w-[420px] md:p-8">
-          {/* Inner Decorative Chamfered Border */}
-          <div
-            className="pointer-events-none absolute inset-2 bg-[#0D2D40]/16"
-            style={{
-              clipPath:
-                'polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px)',
-            }}
-          >
-            <div
-              className="absolute inset-[1px] bg-[#F8F5EE]"
-              style={{
-                clipPath:
-                  'polygon(11px 0, calc(100% - 11px) 0, 100% 11px, 100% calc(100% - 11px), calc(100% - 11px) 100%, 11px 100%, 0 calc(100% - 11px), 0 11px)',
-              }}
-            ></div>
-          </div>
-
-          {/* Content */}
-          <div className="relative z-10 flex h-full flex-col justify-between">
-            <div>
-              <h3
-                className={`text-xl leading-snug tracking-[0.02em] text-[#0D2D40] uppercase md:text-2xl ${playfair.className}`}
-              >
-                {props.label}
-              </h3>
-              <p
-                className={`mt-1.5 text-[9px] font-medium tracking-[0.12em] text-[#0D2D40]/55 uppercase md:mt-2 md:text-[10px] ${lexendPeta.className}`}
-              >
-                {props.time}
-              </p>
-            </div>
-            <p
-              className={`mt-4 text-[12px] leading-[1.65] font-light text-[#0D2D40]/80 normal-case md:mt-6 md:text-[14px] ${inter.className}`}
-            >
-              {props.description}
-            </p>
-          </div>
-        </div>
-      </motion.div>
-    </div>
-  );
-}
-
 export function FourthSection() {
   const tRaw = useTranslations('Index');
+  const tAlt = useTranslations('MediaAlt');
+  const locale = useLocale();
+  const isCjk = locale === 'zh';
   const { text, media } = useHomeContent();
   const t = (key: Parameters<typeof tRaw>[0]) => text(key, tRaw(key));
 
@@ -105,57 +30,89 @@ export function FourthSection() {
     target: imageContainerRef,
     offset: ['start end', 'end start'],
   });
-  const imageY = useTransform(scrollYProgress, [0, 1], ['-15%', '15%']);
+  const imageY = useTransform(scrollYProgress, [0, 1], ['-12%', '12%']);
 
-  const timelineItems = [
+  const goldenMileLines = isCjk
+    ? [
+        { text: `${t('new_text')}${t('golden_text')}`, offsetClass: '' },
+        { text: t('mile_text'), offsetClass: 'lg:ml-[0.65em]' },
+      ].filter((line) => line.text.trim().length > 0)
+    : [
+        { text: t('new_text'), offsetClass: '' },
+        { text: t('golden_text'), offsetClass: 'lg:ml-[0.85em]' },
+        { text: t('mile_text'), offsetClass: '' },
+      ].filter((line) => line.text.trim().length > 0);
+
+  const connectivityMilestones: ConnectivityMilestone[] = [
     {
-      top: '0%',
-      align: 'left' as const,
+      id: 'love-bridge',
       label: t('timeline_love_bridge'),
       time: t('timeline_love_bridge_time'),
       description: t('timeline_love_bridge_desc'),
+      x: 368,
+      y: 214,
+      cx: 392,
+      cy: 204,
     },
     {
-      top: '16.67%',
-      align: 'right' as const,
+      id: 'admin-center',
       label: t('timeline_admin_center'),
       time: t('timeline_admin_center_time'),
       description: t('timeline_admin_center_desc'),
+      x: 342,
+      y: 176,
+      cx: 382,
+      cy: 184,
     },
     {
-      top: '33.33%',
-      align: 'left' as const,
+      id: 'cham-museum',
       label: t('timeline_cham_museum'),
       time: t('timeline_cham_museum_time'),
       description: t('timeline_cham_museum_desc'),
+      x: 350,
+      y: 256,
+      cx: 386,
+      cy: 250,
     },
     {
-      top: '50%',
-      align: 'right' as const,
+      id: 'marble-mountains',
       label: t('timeline_marble_mountains'),
       time: t('timeline_marble_mountains_time'),
       description: t('timeline_marble_mountains_desc'),
+      x: 446,
+      y: 332,
+      cx: 440,
+      cy: 278,
     },
     {
-      top: '66.67%',
-      align: 'left' as const,
+      id: 'son-tra',
       label: t('timeline_son_tra'),
       time: t('timeline_son_tra_time'),
       description: t('timeline_son_tra_desc'),
+      x: 492,
+      y: 112,
+      cx: 472,
+      cy: 162,
     },
     {
-      top: '83.33%',
-      align: 'right' as const,
+      id: 'hoi-an',
       label: t('timeline_hoi_an'),
       time: t('timeline_hoi_an_time'),
       description: t('timeline_hoi_an_desc'),
+      x: 486,
+      y: 432,
+      cx: 470,
+      cy: 336,
     },
     {
-      top: '100%',
-      align: 'left' as const,
+      id: 'my-son',
       label: t('timeline_my_son'),
       time: t('timeline_my_son_time'),
       description: t('timeline_my_son_desc'),
+      x: 188,
+      y: 468,
+      cx: 312,
+      cy: 392,
     },
   ];
 
@@ -164,51 +121,59 @@ export function FourthSection() {
       data-nav-theme="dark"
       className="bg-textured-sand relative z-20 w-full overflow-hidden"
     >
-      {/* Background Flowers spanning the whole section */}
+      {/* Background Coastal Accents */}
       <div className="pointer-events-none absolute inset-0 z-0">
         <FlowerOverlay />
       </div>
 
       {/*
-        BLOCK 1: The Concept 
+        BLOCK 1: The Concept
       */}
-      <div className="relative flex min-h-[82vh] w-full flex-col items-center justify-center px-4 py-20 md:py-28">
+      <div className="relative flex min-h-[76vh] w-full flex-col items-center justify-center px-4 py-20 md:py-28">
         <div className="relative z-10 flex w-full max-w-4xl flex-col items-center justify-center">
           <RevealLabel
             text={t('the_concept')}
-            className={`mb-10 text-[9.5px] font-semibold tracking-[0.16em] text-[#0D2D40] uppercase md:text-[11px] ${lexendPeta.className}`}
+            className={`mb-8 text-[9.5px] font-semibold tracking-[0.16em] text-[#0D2D40] uppercase md:text-[11px] ${lexendPeta.className}`}
           />
 
           <RevealHeading
             as="h2"
             text={t('concept_title')}
-            className={`max-w-[1120px] text-center text-[24px] leading-[1.32] tracking-[0.02em] text-[#0D2D40] uppercase sm:text-[30px] md:text-[3.8vw] md:leading-[1.12] lg:text-[52px] ${playfair.className}`}
+            className={`max-w-[980px] text-center font-normal text-[#0D2D40] uppercase ${
+              isCjk
+                ? 'text-[28px] leading-[1.3] tracking-[0.06em] sm:text-[36px] lg:text-[48px]'
+                : 'text-[24px] leading-[1.26] tracking-[0.02em] sm:text-[32px] md:text-[3.8vw] md:leading-[1.12] lg:text-[52px]'
+            } ${playfair.className}`}
           />
 
           <RevealParagraph
             text={t('concept_desc')}
             delay={0.22}
-            className={`mt-9 max-w-[680px] px-4 text-center text-sm leading-[1.85] font-light text-[#0D2D40]/82 sm:text-base sm:leading-[1.9] md:mt-12 md:text-[17px] md:leading-[1.95] ${inter.className}`}
+            className={`mt-8 max-w-[660px] px-4 text-center text-sm leading-[1.85] font-light text-[#0D2D40]/82 sm:text-base sm:leading-[1.9] md:mt-10 md:text-[17px] md:leading-[1.95] ${inter.className}`}
           />
 
-          <div className="mt-14 md:mt-18">
+          <div className="mt-12 md:mt-16">
             <AlizeSkyVoidMark tone="deepBlue" size={44} />
           </div>
         </div>
       </div>
 
       {/*
-        BLOCK 2: New Golden Mile & Image 
+        BLOCK 2: New Golden Mile & Editorial 12-Column Swiss Grid
       */}
-      <div className="relative w-full py-10 md:py-24">
-        <div className="mx-auto flex w-full max-w-[1400px] flex-col items-center justify-between gap-12 px-5 sm:px-8 md:pr-10 md:pl-24 lg:flex-row">
-          {/* Left Text */}
-          <div className="flex w-full flex-col items-start pt-4 lg:w-1/2 lg:pt-0">
-            <RevealLabel
-              text={t('spain')}
-              align="left"
-              className={`mb-4 text-[10px] font-semibold tracking-[0.18em] text-[#0D2D40] uppercase md:mb-7 md:text-[11.5px] ${lexendPeta.className}`}
-            />
+      <div className="relative z-10 w-full py-12 md:py-24">
+        <div className="mx-auto grid w-full max-w-[1380px] grid-cols-1 items-center gap-10 px-5 sm:px-8 md:pr-10 md:pl-24 lg:grid-cols-12 lg:gap-12">
+          {/* Left 6 Cols: Tight Locale-Tuned Typography + Editorial Copy + Tiered CTAs */}
+          <div className="flex w-full flex-col items-start lg:col-span-6">
+            <div className="mb-5 flex items-center gap-3 md:mb-7">
+              <span className="h-px w-8 bg-[#356963]" aria-hidden="true" />
+              <RevealLabel
+                text={t('spain')}
+                align="left"
+                className={`text-[10px] font-semibold tracking-[0.18em] text-[#356963] uppercase md:text-[11px] ${lexendPeta.className}`}
+              />
+            </div>
+
             <motion.h2
               initial="hidden"
               whileInView="visible"
@@ -219,16 +184,16 @@ export function FourthSection() {
                   transition: { staggerChildren: 0.1, delayChildren: 0.06 },
                 },
               }}
-              className={`flex flex-col items-start text-left text-[11vw] leading-[1.04] font-normal tracking-[0.01em] text-[#0D2D40] uppercase sm:text-[9vw] md:text-[8vw] lg:text-[6.6vw] lg:leading-[0.96] xl:text-[96px] ${playfair.className}`}
+              className={`flex flex-col items-start text-left font-normal text-[#0D2D40] uppercase ${
+                isCjk
+                  ? 'text-[11vw] leading-[1.12] tracking-[0.05em] sm:text-[8.5vw] lg:text-[5.2vw] xl:text-[74px]'
+                  : 'text-[10.5vw] leading-[1.02] tracking-[0.01em] sm:text-[8.5vw] md:text-[7.2vw] lg:text-[5.6vw] lg:leading-[0.98] xl:text-[84px]'
+              } ${playfair.className}`}
             >
-              {[
-                { text: t('new_text'), offsetClass: '' },
-                { text: t('golden_text'), offsetClass: 'lg:ml-[1.15em]' },
-                { text: t('mile_text'), offsetClass: '' },
-              ].map((line, idx) => (
+              {goldenMileLines.map((line, idx) => (
                 <span
                   key={idx}
-                  className={`-my-[0.12em] block overflow-hidden py-[0.12em] ${line.offsetClass}`}
+                  className={`-my-[0.1em] block overflow-hidden py-[0.1em] ${line.offsetClass}`}
                 >
                   <motion.span
                     variants={{
@@ -247,73 +212,112 @@ export function FourthSection() {
               ))}
             </motion.h2>
 
-            <div className="mt-10 max-w-[420px] md:mt-20">
+            {/* Tight Editorial Sub-block directly anchored under headline */}
+            <div className="mt-8 w-full max-w-[520px] border-t border-[#0D2D40]/15 pt-7 md:mt-10 md:pt-8">
               <RevealHeading
                 as="h3"
                 align="left"
                 text={t('between_marbella')}
                 delay={0.12}
-                className={`mb-4 text-xl tracking-[0.02em] text-[#0D2D40] uppercase md:mb-5 md:text-3xl ${playfair.className}`}
+                className={`mb-3.5 text-lg tracking-[0.03em] text-[#0D2D40] uppercase md:mb-4 md:text-2xl ${playfair.className}`}
               />
               <RevealParagraph
                 text={t('between_marbella_desc')}
                 delay={0.22}
-                className={`text-[13px] leading-relaxed font-light text-[#0D2D40]/85 md:text-[15px] ${inter.className}`}
+                className={`text-[13.5px] leading-[1.8] font-light text-[#0D2D40]/82 md:text-[15px] ${inter.className}`}
               />
             </div>
 
-            <div className="mt-10 md:mt-14">
+            {/* Clear CTA Hierarchy: Primary Magnetic Filled Circle + Secondary Editorial Text Link */}
+            <div className="mt-9 flex flex-wrap items-center gap-6 md:mt-11 md:gap-8">
               <CircleButton
                 text={t('view_available')}
                 href="/apartments"
-                variant="dark"
+                variant="primary"
+                size="md"
                 className="pointer-events-auto"
               />
+              <Link
+                href="/floorplans"
+                className={`group inline-flex items-center gap-3 border-b border-[#0D2D40]/35 pb-2 text-[10px] font-semibold tracking-[0.15em] text-[#0D2D40] uppercase transition-colors duration-300 hover:border-[#356963] hover:text-[#356963] ${lexendPeta.className}`}
+              >
+                <span>{t('explore_floorplans')}</span>
+                <svg
+                  width="18"
+                  height="8"
+                  viewBox="0 0 28 10"
+                  fill="none"
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover:translate-x-1.5"
+                >
+                  <path
+                    d="M23 1L27 5L23 9M27 5H1"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </Link>
             </div>
           </div>
 
-          {/* Right Image */}
-          <div className="flex w-full justify-center lg:w-1/2 lg:justify-end">
-            <div
-              ref={imageContainerRef}
-              className="relative h-[52vh] w-full max-w-[600px] overflow-hidden bg-[#B2D4CD]/25 sm:h-[60vh] lg:h-[78vh]"
-            >
-              <motion.div
-                style={{ y: imageY }}
-                className="absolute inset-0 -top-[15%] -bottom-[15%] h-[130%] w-full"
+          {/* Right 6 Cols: Sunlit Architectural Parallax Frame */}
+          <div className="flex w-full justify-center lg:col-span-6 lg:justify-end">
+            <div className="relative w-full max-w-[620px]">
+              <div
+                ref={imageContainerRef}
+                className="relative h-[50vh] w-full overflow-hidden bg-[#B2D4CD]/25 shadow-[0_28px_64px_rgba(13,45,64,0.12)] sm:h-[58vh] lg:h-[74vh]"
               >
-                <Image
-                  src={media.fourthParallaxImage}
-                  alt="Không gian ban công hướng biển Mỹ Khê tại Alizé Residence Đà Nẵng"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-              </motion.div>
+                <motion.div
+                  style={{ y: imageY }}
+                  className="absolute inset-0 -top-[12%] -bottom-[12%] h-[124%] w-full will-change-transform"
+                >
+                  <Image
+                    src={media.fourthParallaxImage}
+                    alt={tAlt('ocean_balcony')}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 48vw"
+                  />
+                </motion.div>
+              </div>
+              <div className="mt-3 flex items-center justify-between text-[9px] font-medium tracking-[0.14em] text-[#0D2D40]/60 uppercase">
+                <span className={lexendPeta.className}>{t('coordinates_badge')}</span>
+                <span className={inter.className}>VO NGUYEN GIAP BLVD</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
       {/*
-        BLOCK 3: Vertical Timeline 
+        BLOCK 3: Interactive Da Nang – Hoi An Coastal Connectivity Map
       */}
-      <div className="relative w-full py-16 md:py-24">
-        <div className="mx-auto w-full max-w-[1200px] px-4 md:px-8">
-          {/* Timeline Title */}
-          <div className="mb-16 flex flex-col items-center justify-center text-center md:mb-28">
+      <div className="relative z-10 w-full py-16 md:py-24">
+        <div className="mx-auto w-full max-w-[1380px] px-5 sm:px-8 md:pr-10 md:pl-24">
+          {/* Section Title */}
+          <div className="mb-10 flex flex-col items-center justify-center text-center md:mb-14">
             <RevealHeading
               as="h2"
               text={t('the_coast_wanted')}
-              className={`text-center text-[7vw] leading-tight tracking-[0.02em] text-[#0D2D40] uppercase sm:text-[5vw] lg:text-[64px] ${playfair.className}`}
+              className={`text-center leading-tight tracking-[0.02em] text-[#0D2D40] uppercase ${
+                isCjk
+                  ? 'text-[7.5vw] sm:text-[5vw] lg:text-[52px]'
+                  : 'text-[7vw] sm:text-[5vw] lg:text-[60px]'
+              } ${playfair.className}`}
             />
             {Boolean(t('yours')) && (
               <motion.span
-                initial={{ opacity: 0, y: 20, rotate: -5 }}
-                whileInView={{ opacity: 1, y: 0, rotate: -3 }}
+                initial={{ opacity: 0, y: 20, rotate: -4 }}
+                whileInView={{ opacity: 1, y: 0, rotate: -2 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.9, delay: 0.18, ease: ALIZE_EASE }}
-                className={`mt-4 block text-[12vw] leading-none tracking-normal text-[#0D2D40]/90 lowercase will-change-transform md:mt-2 md:text-[7vw] lg:text-[90px] ${cursive.className}`}
+                className={`mt-3 block leading-none tracking-normal text-[#0D2D40]/90 will-change-transform md:mt-1 ${
+                  isCjk
+                    ? 'text-2xl tracking-[0.14em] md:text-3xl'
+                    : `text-[11vw] lowercase md:text-[6.5vw] lg:text-[84px] ${cursive.className}`
+                }`}
               >
                 {t('yours')}
               </motion.span>
@@ -321,58 +325,18 @@ export function FourthSection() {
             <RevealParagraph
               text={t('this_year')}
               delay={0.24}
-              className={`mt-4 max-w-[680px] text-center text-sm font-light tracking-wide text-[#0D2D40]/80 sm:text-base md:mt-6 md:text-[17px] md:tracking-wider ${inter.className}`}
+              className={`mt-4 max-w-[680px] text-center text-sm font-light tracking-wide text-[#0D2D40]/80 sm:text-base md:mt-5 md:text-[17px] ${inter.className}`}
             />
           </div>
 
-          {/* Timeline Container */}
-          <div className="relative mt-20 mb-14 h-[1760px] w-full sm:h-[1860px] md:mb-20 md:h-[2120px]">
-            {/* The Wavy Double SVG Line inspired by Alizé coastal contours */}
-            <div className="absolute top-0 bottom-0 left-[15px] z-0 w-[40px] -translate-x-1/2 md:left-1/2 md:w-[280px]">
-              <svg
-                className="absolute inset-0 h-full w-full overflow-visible"
-                preserveAspectRatio="none"
-                viewBox="0 0 100 1200"
-              >
-                <motion.path
-                  initial={{ pathLength: 0 }}
-                  whileInView={{ pathLength: 1 }}
-                  viewport={{ once: true, margin: '0px' }}
-                  transition={{ duration: 2.6, delay: 0.15, ease: 'easeInOut' }}
-                  d="M 55 0 C 125 70 125 130 55 200 C -15 270 -15 330 55 400 C 125 470 125 530 55 600 C -15 670 -15 730 55 800 C 125 870 125 930 55 1000 C -15 1070 -15 1130 55 1200"
-                  fill="none"
-                  stroke="#B2D4CD"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                />
-                <motion.path
-                  initial={{ pathLength: 0 }}
-                  whileInView={{ pathLength: 1 }}
-                  viewport={{ once: true, margin: '0px' }}
-                  transition={{ duration: 2.4, ease: 'easeInOut' }}
-                  d="M 50 0 C 120 70 120 130 50 200 C -20 270 -20 330 50 400 C 120 470 120 530 50 600 C -20 670 -20 730 50 800 C 120 870 120 930 50 1000 C -20 1070 -20 1130 50 1200"
-                  fill="none"
-                  stroke="#0D2D40"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </div>
-
-            {/* Timeline Points */}
-            <div className="absolute inset-0 z-10 w-full">
-              {timelineItems.map((item, index) => (
-                <VerticalTimelinePoint
-                  key={index}
-                  top={item.top}
-                  align={item.align}
-                  label={item.label}
-                  time={item.time}
-                  description={item.description}
-                />
-              ))}
-            </div>
-          </div>
+          <ConnectivityMapSection
+            badge={t('map_badge')}
+            hint={t('map_hint')}
+            originLabel={t('map_origin_label')}
+            originSub={t('map_origin_sub')}
+            routeFromLabel={t('map_route_from')}
+            milestones={connectivityMilestones}
+          />
         </div>
       </div>
     </section>

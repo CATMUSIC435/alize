@@ -15,6 +15,7 @@ export function ApartmentDetail(props: { data: ApartmentData }) {
   const t = useTranslations('Index');
   const tMenu = useTranslations('Menu');
   const tApt = useTranslations('ApartmentDetailPage');
+  const tAlt = useTranslations('MediaAlt');
   const [activeTab, setActiveTab] = useState<'info' | 'benefits'>('info');
 
   const getTypologyLabel = (typ: string) => {
@@ -89,7 +90,7 @@ export function ApartmentDetail(props: { data: ApartmentData }) {
                     <div className="relative h-full w-full">
                       <Image
                         src={props.data.image}
-                        alt={`Floor plan for apartment ${props.data.number}`}
+                        alt={tAlt('apartment_floorplan', { number: props.data.number })}
                         fill
                         priority
                         sizes="(max-width: 1024px) 100vw, 62vw"
@@ -122,7 +123,10 @@ export function ApartmentDetail(props: { data: ApartmentData }) {
                   >
                     <Image
                       src={img}
-                      alt={`Apartment ${props.data.number} perspective ${idx + 1}`}
+                      alt={tAlt('apartment_perspective', {
+                        number: props.data.number,
+                        index: idx + 1,
+                      })}
                       fill
                       sizes="(max-width: 1024px) 100vw, 62vw"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"

@@ -59,11 +59,11 @@ export function SeventhSection() {
           noRounded
         />
 
-        {/* Soft Gradient Overlay for better text readability */}
-        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#0D2D40]/85 via-[#0D2D40]/20 to-transparent"></div>
-        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-[#0D2D40]/45 via-transparent to-[#0D2D40]/60"></div>
+        {/* Sunlit bottom-focused vignette keeping architectural photography luminous */}
+        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#0D2D40]/72 via-[#0D2D40]/12 to-transparent"></div>
+        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-[#0D2D40]/28 via-transparent to-[#0D2D40]/42"></div>
         {/* Seamless bottom blend into Alizé Deep Blue #0D2D40 */}
-        <div className="pointer-events-none absolute right-0 bottom-0 left-0 z-10 h-48 bg-gradient-to-b from-transparent to-[#0D2D40]"></div>
+        <div className="pointer-events-none absolute right-0 bottom-0 left-0 z-10 h-40 bg-gradient-to-b from-transparent to-[#0D2D40]"></div>
       </motion.div>
 
       {/* Absolute positioning for Amenities List (Top Right on mobile, Middle Right on desktop) */}

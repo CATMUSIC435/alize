@@ -16,6 +16,7 @@ const dropdownClip =
 
 export function NewsList(props: { articles: NewsArticle[]; featuredArticleId?: string }) {
   const tNews = useTranslations('NewsPage');
+  const tAlt = useTranslations('MediaAlt');
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
   const [sortBy, setSortBy] = useState<string>('NEWEST');
   const [searchQuery, setSearchQuery] = useState('');
@@ -279,7 +280,7 @@ export function NewsList(props: { articles: NewsArticle[]; featuredArticleId?: s
             >
               <Image
                 src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=1200"
-                alt="Alizé Architectural Philosophy"
+                alt={tAlt('architecture_showcase')}
                 fill
                 sizes="(max-width: 1024px) 100vw, 33vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-105"

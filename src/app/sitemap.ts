@@ -4,6 +4,7 @@ import { APARTMENTS_DATA } from '@/data/apartments';
 import { getLocalizedArticles } from '@/data/news';
 import { routing } from '@/libs/I18nRouting';
 import { getWpApartments, getWpNewsArticles } from '@/libs/wordpress/api';
+import { getWpNavigation } from '@/libs/wordpress/navigation';
 import { getBaseUrl, getI18nPath } from '@/utils/Helpers';
 
 export const revalidate = 3600;
@@ -29,12 +30,25 @@ async function withTimeout<T>(promise: Promise<T>, fallback: T, timeoutMs = 2500
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = getBaseUrl().replace(/\/+$/u, '');
-  const [apartments, newsArticles] = await Promise.all([
+  const [apartments, newsArticles, navigation] = await Promise.all([
     withTimeout(getWpApartments(), APARTMENTS_DATA),
     withTimeout(getWpNewsArticles('vi'), getLocalizedArticles('vi')),
+    withTimeout(getWpNavigation('vi'), null),
   ]);
 
-  const staticRoutes: {
+  const enabledNavPaths = new Set((navigation?.items ?? []).map((item) => item.href));
+  const managedNavPaths = new Set([
+    '/apartments',
+    '/floorplans',
+    '/gallery',
+    '/news',
+    '/legal',
+    '/sales-kit',
+    '/faq',
+    '/contact',
+  ]);
+
+  const allStaticRoutes: {
     path: string;
     priority: number;
     changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'];
@@ -52,6 +66,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/terms', priority: 0.6, changeFrequency: 'monthly' },
     { path: '/regulations', priority: 0.6, changeFrequency: 'monthly' },
   ];
+  const staticRoutes = allStaticRoutes.filter(
+    (route) => !navigation || !managedNavPaths.has(route.path) || enabledNavPaths.has(route.path),
+  );
 
   const formatUrl = (path: string, locale: string) => {
     const locPath = getI18nPath(path, locale);

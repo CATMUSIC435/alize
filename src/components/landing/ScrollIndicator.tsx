@@ -7,7 +7,7 @@ import {
   useScroll,
   useTransform,
 } from 'framer-motion';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useUIStore } from '@/store/useUIStore';
 import { inter } from '@/utils/Fonts';
@@ -36,6 +36,8 @@ function scrollToTarget(target: number) {
 
 export function ScrollIndicator() {
   const t = useTranslations('Index');
+  const locale = useLocale();
+  const isCjk = locale === 'zh';
   const isIntroComplete = useUIStore((state) => state.isIntroComplete);
   const headerTheme = useUIStore((state) => state.headerTheme);
   const [isAtBottom, setIsAtBottom] = useState(false);
@@ -98,9 +100,16 @@ export function ScrollIndicator() {
         aria-label={t('scroll')}
         className="pointer-events-auto flex cursor-pointer flex-col items-center transition-opacity hover:opacity-75 focus:outline-none active:scale-95"
       >
-        <div className="mb-4 flex h-20 items-center justify-center">
+        <div className="mb-3 flex min-h-[56px] items-center justify-center">
           <span
-            className={`rotate-90 text-[8px] font-bold tracking-[0.3em] whitespace-nowrap uppercase transition-colors duration-500 md:text-[10px] ${textClass}`}
+            style={
+              isCjk
+                ? { writingMode: 'vertical-rl', textOrientation: 'upright' }
+                : { writingMode: 'vertical-rl', textOrientation: 'mixed' }
+            }
+            className={`text-[9px] font-semibold whitespace-nowrap transition-colors duration-500 md:text-[10px] ${
+              isCjk ? 'tracking-[0.35em]' : 'tracking-[0.28em] uppercase'
+            } ${textClass}`}
           >
             {t('scroll')}
           </span>

@@ -13,6 +13,7 @@ import { SandRipples } from './SandRipples';
 
 export function SecondSection() {
   const tRaw = useTranslations('Index');
+  const tAlt = useTranslations('MediaAlt');
   const { text, media } = useHomeContent();
   const t = (key: Parameters<typeof tRaw>[0]) => text(key, tRaw(key));
   const sectionRef = useRef<HTMLElement>(null);
@@ -81,7 +82,7 @@ export function SecondSection() {
             <div className="pointer-events-none relative z-10 aspect-[2560/1440] w-full max-w-[1600px] overflow-visible md:-mt-[25vw]">
               <Image
                 src="/map.png"
-                alt="Bản đồ vị trí Alizé Residence trên đường Võ Nguyên Giáp, bãi biển Mỹ Khê, Đà Nẵng"
+                alt={tAlt('location_map')}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1280px) 100vw, 1200px"
                 className="object-contain object-top"
@@ -95,7 +96,7 @@ export function SecondSection() {
               <div className="mb-6 flex justify-center md:mb-8">
                 <Image
                   src="/logo-alize.png"
-                  alt="Alizé Logo"
+                  alt={tAlt('logo_alize')}
                   width={140}
                   height={168}
                   style={{ width: 'auto' }}

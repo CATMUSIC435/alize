@@ -11,6 +11,7 @@ const clipPathPolygon =
 
 export function ApartmentCard(props: { data: ApartmentData }) {
   const t = useTranslations('Index');
+  const tAlt = useTranslations('MediaAlt');
 
   const getTypologyLabel = (typ: string) => {
     switch (typ) {
@@ -60,7 +61,7 @@ export function ApartmentCard(props: { data: ApartmentData }) {
           <div className="relative mb-10 aspect-[4/3] w-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105">
             <Image
               src={props.data.image}
-              alt={`Căn hộ No. ${props.data.number} (${props.data.area}m²) - Alizé Residence Đà Nẵng`}
+              alt={tAlt('apartment_card', { number: props.data.number, area: props.data.area })}
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               className="object-contain"

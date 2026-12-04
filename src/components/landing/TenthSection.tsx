@@ -11,6 +11,7 @@ import { ALIZE_EASE, RevealLabel } from './RevealText';
 
 export function TenthSection() {
   const tRaw = useTranslations('Index');
+  const tAlt = useTranslations('MediaAlt');
   const { text, media } = useHomeContent();
   const t = (key: Parameters<typeof tRaw>[0]) => text(key, tRaw(key));
   const targetRef = useRef<HTMLDivElement>(null);
@@ -58,13 +59,13 @@ export function TenthSection() {
           >
             <Image
               src={media.tenthBgImage}
-              alt="Tầm nhìn toàn cảnh đại dương Mỹ Khê từ Alizé Residence Đà Nẵng"
+              alt={tAlt('ocean_panorama')}
               fill
               sizes="100vw"
               className="object-cover"
             />
-            {/* Subtle overlay to make text more readable */}
-            <div className="absolute inset-0 bg-black/15" />
+            {/* Sunlit edge vignette keeping ocean horizon crisp and luminous */}
+            <div className="absolute inset-0 bg-gradient-to-b from-[#0D2D40]/18 via-transparent to-[#0D2D40]/32" />
           </motion.div>
 
           {/* Text Content (Moves up and fades out cleanly before button arrives) */}
