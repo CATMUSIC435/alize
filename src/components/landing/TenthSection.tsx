@@ -30,11 +30,11 @@ export function TenthSection() {
 
   // Animations based on scroll position
 
-  const textY = useTransform(scrollYProgress, [0, 0.45], ['0%', '-30%']);
-  const textOpacity = useTransform(scrollYProgress, [0.35, 0.55], [1, 0]);
+  const textY = useTransform(scrollYProgress, [0, 0.45], ['0%', '-14%']);
+  const textOpacity = useTransform(scrollYProgress, [0.42, 0.62], [1, 0]);
 
-  const buttonOpacity = useTransform(scrollYProgress, [0.5, 0.75], [0, 1]);
-  const buttonScale = useTransform(scrollYProgress, [0.5, 0.75], [0.85, 1]);
+  const buttonOpacity = useTransform(scrollYProgress, [0.55, 0.78], [0, 1]);
+  const buttonScale = useTransform(scrollYProgress, [0.55, 0.78], [0.85, 1]);
 
   const imageScale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
   const imageY = useTransform(scrollYProgress, [0, 1], ['0%', '5%']);
@@ -64,32 +64,32 @@ export function TenthSection() {
               sizes="100vw"
               className="object-cover"
             />
-            {/* Sunlit edge vignette keeping ocean horizon crisp and luminous */}
-            <div className="absolute inset-0 bg-gradient-to-b from-[#0D2D40]/18 via-transparent to-[#0D2D40]/32" />
+            {/* Balanced maritime vignette keeping ocean horizon luminous and display headline crisp */}
+            <div className="absolute inset-0 bg-gradient-to-b from-[#0D2D40]/42 via-[#0D2D40]/20 to-[#0D2D40]/56" />
           </motion.div>
 
           {/* Text Content (Moves up and fades out cleanly before button arrives) */}
           <motion.div
             style={{ y: textY, opacity: textOpacity }}
-            className="absolute inset-0 flex flex-col items-center justify-center"
+            className="absolute inset-0 flex flex-col items-center justify-center px-6"
           >
             <motion.h2
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, amount: 0.15 }}
+              viewport={{ once: true, amount: 0.1 }}
               variants={{
                 hidden: {},
                 visible: {
                   transition: { staggerChildren: 0.1, delayChildren: 0.08 },
                 },
               }}
-              className={`text-center text-[12vw] leading-[1.04] font-medium tracking-tight text-white uppercase md:text-[9vw] lg:text-[7.5vw] ${playfair.className}`}
-              style={{ textShadow: '0 10px 30px rgba(0,0,0,0.32)' }}
+              className={`text-center text-[11vw] leading-[1.22] font-medium tracking-tight text-white uppercase md:text-[8.5vw] md:leading-[1.18] lg:text-[7.2vw] ${playfair.className}`}
+              style={{ textShadow: '0 10px 30px rgba(13,45,64,0.45)' }}
             >
               {t('perfect_sea_views')
                 .split('\n')
                 .map((line, i) => (
-                  <span key={i} className="-my-[0.12em] block overflow-hidden py-[0.12em]">
+                  <span key={i} className="-my-[0.22em] block overflow-hidden py-[0.22em]">
                     <motion.span
                       variants={{
                         hidden: { opacity: 0, y: '108%' },

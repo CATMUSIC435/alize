@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { AlizeSkyVoidMark } from '@/components/ui/AlizeBrandMotifs';
+import { Link } from '@/libs/I18nNavigation';
 import { inter, lexendPeta, playfair } from '@/utils/Fonts';
 import { ALIZE_EASE, RevealHeading, RevealLabel, RevealParagraph } from './RevealText';
 
@@ -76,7 +77,7 @@ export function HomeLeadSection() {
     <section
       id="register"
       data-nav-theme="dark"
-      className="bg-textured-sand relative z-20 w-full border-t border-[#0D2D40]/12 px-5 py-20 text-[#0D2D40] sm:px-8 md:py-28 lg:px-16"
+      className="bg-textured-sand relative z-20 w-full scroll-mt-24 border-t border-[#0D2D40]/12 px-5 py-20 text-[#0D2D40] sm:px-8 md:py-28 lg:px-16"
     >
       <div className="mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
         {/* Left Editorial Pitch */}
@@ -116,6 +117,25 @@ export function HomeLeadSection() {
               </li>
             ))}
           </ul>
+
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2.5">
+            <Link
+              href="/legal"
+              prefetch={false}
+              className={`inline-flex items-center gap-2 border-b border-[#0D2D40]/35 pb-1 text-[9.5px] font-semibold tracking-[0.14em] text-[#0D2D40] uppercase transition-colors hover:border-[#356963] hover:text-[#356963] ${lexendPeta.className}`}
+            >
+              <span>{t('view_legal_dossier')}</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+            <Link
+              href="/contact"
+              prefetch={false}
+              className={`inline-flex items-center gap-2 border-b border-[#0D2D40]/25 pb-1 text-[9.5px] font-semibold tracking-[0.14em] text-[#0D2D40]/75 uppercase transition-colors hover:border-[#356963] hover:text-[#356963] ${lexendPeta.className}`}
+            >
+              <span>{t('book_a_call_now')}</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
 
         {/* Right Compact Lead Form Card */}

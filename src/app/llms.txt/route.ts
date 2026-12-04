@@ -54,7 +54,7 @@ export async function GET() {
     email: LOCAL_BUSINESS_CONFIG.email,
     address: `${LOCAL_BUSINESS_CONFIG.address.streetAddress}, ${LOCAL_BUSINESS_CONFIG.address.addressLocality}, ${LOCAL_BUSINESS_CONFIG.address.addressRegion}`,
     llmsIntro:
-      'Alizé Residence is a luxury oceanfront condotel and penthouse complex situated directly on My Khe Beach in Da Nang, Vietnam. Developed by A&T Group with aerodynamic architectural design by AEDAS, the project features 39 above-ground floors and 3 basements.',
+      'Alizé Residence is a luxury oceanfront condotel and penthouse complex situated directly on My Khe Beach in Da Nang, Vietnam. Developed by A&T Group with aerodynamic architectural design by Aedas, the project features 39 above-ground floors and 3 basements.',
   };
 
   const [settings, articles, apartments, faqs, legalDocs, units, levels, salesKit] =
@@ -136,7 +136,7 @@ export async function GET() {
 
 - **Project Name**: ${settings.name}
 - **Developer**: A&T Group & DXMD Vietnam
-- **Architectural Design**: AEDAS
+- **Architectural Design**: Aedas
 - **Address**: ${settings.address}
 - **Coordinates**: 16.0617° N, 108.2435° E (My Khe Beach, Son Tra, Da Nang, Vietnam)
 - **Hotline**: ${settings.displayPhone} (${settings.telephone})

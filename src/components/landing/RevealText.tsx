@@ -44,6 +44,73 @@ const LABEL_MASK_VARIANTS = {
   },
 } as const;
 
+const CJK_REGEX = /[\u3000-\u303F\u3400-\u4DBF\u4E00-\u9FFF\uFF00-\uFFEF]/u;
+const OPENING_PUNCT_REGEX = /^[“‘（《「『【(]+$/u;
+const CLOSING_PUNCT_REGEX = /^[，。、；：！？…—”’）》」』】),.!?;:]+$/u;
+
+type RevealToken = {
+  text: string;
+  trailingSpace: boolean;
+};
+
+/**
+ * Splits a line into wrap-safe reveal tokens for both space-delimited scripts (VI/EN)
+ * and unspaced CJK text while keeping numbers, Latin words, and punctuation paired.
+ * @param line - Single line of text to tokenize.
+ * @returns Ordered reveal tokens with trailing space flags.
+ */
+export function splitRevealTokens(line: string): RevealToken[] {
+  const trimmed = line.trim();
+  if (!trimmed) {
+    return [];
+  }
+
+  if (!CJK_REGEX.test(trimmed)) {
+    const words = trimmed.split(/\s+/u).filter(Boolean);
+    return words.map((word, idx) => ({
+      text: word,
+      trailingSpace: idx < words.length - 1,
+    }));
+  }
+
+  const rawParts = trimmed.match(/[A-Za-z0-9\u00C0-\u024F\u1E00-\u1EFF&.%+-]+|\s+|[\s\S]/gu) ?? [];
+  const tokens: RevealToken[] = [];
+  let pendingPrefix = '';
+
+  for (const part of rawParts) {
+    if (/^\s+$/u.test(part)) {
+      const prev = tokens.at(-1);
+      if (prev) {
+        prev.trailingSpace = true;
+      }
+      continue;
+    }
+
+    if (OPENING_PUNCT_REGEX.test(part)) {
+      pendingPrefix += part;
+      continue;
+    }
+
+    const prev = tokens.at(-1);
+    if (CLOSING_PUNCT_REGEX.test(part) && prev && !prev.trailingSpace && pendingPrefix === '') {
+      prev.text += part;
+      continue;
+    }
+
+    tokens.push({
+      text: `${pendingPrefix}${part}`,
+      trailingSpace: false,
+    });
+    pendingPrefix = '';
+  }
+
+  if (pendingPrefix) {
+    tokens.push({ text: pendingPrefix, trailingSpace: false });
+  }
+
+  return tokens;
+}
+
 const graphemeSegmenter =
   typeof Intl !== 'undefined' && 'Segmenter' in Intl
     ? new Intl.Segmenter(undefined, { granularity: 'grapheme' })
@@ -75,12 +142,15 @@ export function RevealHeading(props: {
   const prefersReducedMotion = useReducedMotion();
   const Tag = props.as ?? 'h2';
   const lines = props.text.split('\n');
-  const totalWords = lines.reduce(
-    (sum, line) => sum + line.trim().split(/\s+/u).filter(Boolean).length,
-    0,
-  );
+  const tokenizedLines = lines.map((line) => splitRevealTokens(line));
+  const totalTokens = tokenizedLines.reduce((sum, tokens) => sum + tokens.length, 0);
   const delay = props.delay ?? 0.08;
-  const defaultStagger = totalWords > 14 ? 0.02 : 0.036;
+  let defaultStagger = 0.036;
+  if (totalTokens > 24) {
+    defaultStagger = 0.012;
+  } else if (totalTokens > 14) {
+    defaultStagger = 0.02;
+  }
   const stagger = props.stagger ?? defaultStagger;
   const justifyClass = HEADING_ALIGN_CLASSES[props.align ?? 'center'];
 
@@ -107,32 +177,29 @@ export function RevealHeading(props: {
             },
           },
         }}
-        className={`inline-flex flex-wrap indent-0 ${justifyClass}`}
+        className={`inline-flex max-w-full flex-wrap indent-0 ${justifyClass}`}
       >
-        {lines.map((line, lineIdx) => {
-          const words = line.trim().split(/\s+/u).filter(Boolean);
-          return (
-            <React.Fragment key={lineIdx}>
-              {words.map((word, wIdx) => (
-                <span
-                  key={`${lineIdx}-${wIdx}`}
-                  className="-my-[0.14em] inline-block overflow-hidden py-[0.14em] align-bottom"
+        {tokenizedLines.map((tokens, lineIdx) => (
+          <React.Fragment key={lineIdx}>
+            {tokens.map((token, wIdx) => (
+              <span
+                key={`${lineIdx}-${wIdx}`}
+                className="-my-[0.14em] inline-block overflow-hidden py-[0.14em] align-bottom"
+              >
+                <motion.span
+                  variants={WORD_MASK_VARIANTS}
+                  className="inline-block whitespace-nowrap"
                 >
-                  <motion.span
-                    variants={WORD_MASK_VARIANTS}
-                    className="inline-block whitespace-nowrap"
-                  >
-                    {word}
-                    {wIdx < words.length - 1 ? '\u00A0' : ''}
-                  </motion.span>
-                </span>
-              ))}
-              {lineIdx < lines.length - 1 ? (
-                <span aria-hidden="true" className="h-0 basis-full" />
-              ) : null}
-            </React.Fragment>
-          );
-        })}
+                  {token.text}
+                  {token.trailingSpace ? '\u00A0' : ''}
+                </motion.span>
+              </span>
+            ))}
+            {lineIdx < tokenizedLines.length - 1 ? (
+              <span aria-hidden="true" className="h-0 basis-full" />
+            ) : null}
+          </React.Fragment>
+        ))}
       </motion.span>
     </Tag>
   );

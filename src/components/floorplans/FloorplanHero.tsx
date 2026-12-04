@@ -134,9 +134,9 @@ export function FloorplanHero() {
                   <div className="absolute top-4 left-4 z-10 flex items-center gap-2 rounded-full border border-[#B2D4CD]/45 bg-[#0D2D40]/90 px-3.5 py-1.5 backdrop-blur-md">
                     <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#B2D4CD]" />
                     <span
-                      className={`text-[8px] font-medium tracking-[0.14em] text-[#B2D4CD] uppercase md:text-[9px] ${lexendPeta.className}`}
+                      className={`text-[8px] font-medium tracking-[0.14em] text-[#B2D4CD] md:text-[9px] ${lexendPeta.className}`}
                     >
-                      AEDAS WAVEFORM ARCHITECTURE
+                      Aedas WAVEFORM ARCHITECTURE
                     </span>
                   </div>
 

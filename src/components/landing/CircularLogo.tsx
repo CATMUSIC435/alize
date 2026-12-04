@@ -4,7 +4,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { inter } from '@/utils/Fonts';
 
 export function CircularLogo() {
-  const text = 'ALIZE · ALIZE · ALIZE · ALIZE · ';
+  const text = 'ALIZÉ · ALIZÉ · ALIZÉ · ALIZÉ · ';
   // eslint-disable-next-line unicorn/prefer-spread
   const characters = text.split('');
 

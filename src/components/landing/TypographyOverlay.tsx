@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useHomeContent } from '@/components/providers/HomeProvider';
 import { useUIStore } from '@/store/useUIStore';
 import { inter, playfair, playfairItalic } from '@/utils/Fonts';
+import { splitRevealTokens } from './RevealText';
 
 /**
  * Renders words with smooth baseline slide-up and fade-in without character jitter.
@@ -17,11 +18,11 @@ const AnimatedWords = (props: {
   delay?: number;
   className?: string;
 }) => {
-  const words = props.text.split(' ');
+  const tokens = splitRevealTokens(props.text);
 
   return (
     <motion.span
-      className={`inline-flex flex-wrap justify-center ${props.className ?? ''}`}
+      className={`inline-flex max-w-full flex-wrap justify-center ${props.className ?? ''}`}
       initial="hidden"
       animate={props.active ? 'visible' : 'hidden'}
       variants={{
@@ -34,7 +35,7 @@ const AnimatedWords = (props: {
         },
       }}
     >
-      {words.map((word, wordIndex) => (
+      {tokens.map((token, wordIndex) => (
         <span key={wordIndex} className="inline-block overflow-hidden py-0.5">
           <motion.span
             variants={{
@@ -50,8 +51,8 @@ const AnimatedWords = (props: {
             }}
             className="inline-block"
           >
-            {word}
-            {wordIndex < words.length - 1 && '\u00A0'}
+            {token.text}
+            {token.trailingSpace && '\u00A0'}
           </motion.span>
         </span>
       ))}

@@ -7,7 +7,7 @@ import { useHomeContent } from '@/components/providers/HomeProvider';
 import { lexendPeta, playfair } from '@/utils/Fonts';
 import { CircleButton } from './CircleButton';
 import { LazyWebGLSlider } from './LazyWebGLSlider';
-import { ALIZE_EASE } from './RevealText';
+import { ALIZE_EASE, splitRevealTokens } from './RevealText';
 
 export function SeventhSection() {
   const tRaw = useTranslations('Index');
@@ -164,31 +164,28 @@ export function SeventhSection() {
                   <p
                     className={`text-sm leading-[1.35] tracking-tight text-white uppercase sm:text-base md:text-[2.1vw] lg:text-[26px] ${playfair.className}`}
                   >
-                    <span className="flex w-full flex-wrap justify-start gap-x-[0.22em] gap-y-[0.12em] md:gap-y-[0.25em]">
-                      {(quotes[activeIdx] ?? '')
-                        .trim()
-                        .split(/\s+/u)
-                        .filter(Boolean)
-                        .map((word, i) => (
-                          <span
-                            key={i}
-                            className={`-my-[0.14em] inline-block overflow-hidden py-[0.14em] ${i === 0 ? 'ml-6 md:ml-16' : ''}`}
+                    <span className="flex w-full flex-wrap justify-start gap-y-[0.12em] md:gap-y-[0.25em]">
+                      {splitRevealTokens(quotes[activeIdx] ?? '').map((token, i) => (
+                        <span
+                          key={i}
+                          className={`-my-[0.14em] inline-block overflow-hidden py-[0.14em] ${i === 0 ? 'ml-6 md:ml-16' : ''}`}
+                        >
+                          <motion.span
+                            className="inline-block origin-bottom will-change-transform"
+                            variants={{
+                              hidden: { opacity: 0, y: '108%' },
+                              visible: {
+                                opacity: 1,
+                                y: '0%',
+                                transition: { duration: 0.68, ease: ALIZE_EASE },
+                              },
+                            }}
                           >
-                            <motion.span
-                              className="inline-block origin-bottom will-change-transform"
-                              variants={{
-                                hidden: { opacity: 0, y: '108%' },
-                                visible: {
-                                  opacity: 1,
-                                  y: '0%',
-                                  transition: { duration: 0.68, ease: ALIZE_EASE },
-                                },
-                              }}
-                            >
-                              {word}
-                            </motion.span>
-                          </span>
-                        ))}
+                            {token.text}
+                            {token.trailingSpace ? '\u00A0' : ''}
+                          </motion.span>
+                        </span>
+                      ))}
                     </span>
                   </p>
                 </motion.div>

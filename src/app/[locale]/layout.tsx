@@ -55,7 +55,7 @@ export async function generateMetadata(props: {
       siteName: 'Alizé Residence',
       images: [
         {
-          url: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1200&auto=format&fit=crop',
+          url: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop',
           width: 1200,
           height: 630,
           alt: t('default_title'),
@@ -65,7 +65,7 @@ export async function generateMetadata(props: {
     twitter: {
       card: 'summary_large_image',
       images: [
-        'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1200&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop',
       ],
     },
     icons: [

@@ -54,7 +54,7 @@ export type RawWpHomeResponse = {
 
 const DEFAULT_HOME_MEDIA: HomeMedia = {
   ogImage:
-    'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2070&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop',
   secondSliderImages: [
     'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1920',
     'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1920',
@@ -109,7 +109,7 @@ const DEFAULT_HOME_MEDIA: HomeMedia = {
   architectureSplitImage:
     'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=1920',
   tenthBgImage:
-    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1920',
+    'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=85&w=1920',
 };
 
 export const DEFAULT_HOME_CONTENT: HomeContent = {

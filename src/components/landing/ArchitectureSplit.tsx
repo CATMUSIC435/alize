@@ -57,7 +57,7 @@ export function ArchitectureSplit() {
       id="concept"
       ref={containerRef}
       data-nav-theme="light"
-      className="bg-textured-sand relative h-[280vh] w-full md:h-[300vh]"
+      className="bg-textured-sand relative h-[280vh] w-full scroll-mt-24 md:h-[300vh]"
     >
       <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden">
         {/* Split Image Container */}

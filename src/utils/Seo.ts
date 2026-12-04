@@ -92,7 +92,7 @@ const KEYWORDS_BY_PAGE: Record<string, Record<string, string[]>> = {
       'Branded Residences Vietnam',
       'Da Nang oceanfront condos',
       'Vietnam coastal property investment',
-      'AEDAS architecture Da Nang',
+      'Aedas architecture Da Nang',
     ],
     zh: [
       'Alizé Residence',
@@ -101,7 +101,7 @@ const KEYWORDS_BY_PAGE: Record<string, Record<string, string[]>> = {
       '美溪海滩一线公寓',
       '越南品牌住宅',
       '岘港高端房地产投资',
-      'AEDAS 建筑设计岘港',
+      'Aedas 建筑设计岘港',
       '越南海滨度假公寓',
     ],
   },
@@ -317,14 +317,14 @@ const KEYWORDS_BY_PAGE: Record<string, Record<string, string[]>> = {
     vi: [
       'Điều khoản sử dụng Alizé Residence',
       'Quy định sử dụng website Alizé',
-      'Bản quyền kiến trúc AEDAS Alizé',
+      'Bản quyền kiến trúc Aedas Alizé',
     ],
     en: [
       'Alizé Residence terms of use',
       'Terms and conditions Alizé',
-      'AEDAS architecture copyright',
+      'Aedas architecture copyright',
     ],
-    zh: ['Alizé Residence 网站使用条款', 'AEDAS 建筑知识产权声明', '岘港 Alizé 免责声明'],
+    zh: ['Alizé Residence 网站使用条款', 'Aedas 建筑知识产权声明', '岘港 Alizé 免责声明'],
   },
   regulations: {
     vi: [
@@ -507,7 +507,7 @@ export const buildOrganizationJsonLd = (overrides?: LocalSeoOverrides) => {
     knowsAbout: [
       'Luxury Beachfront Condotel Da Nang',
       'My Khe Beach Branded Residences',
-      'Mediterranean Aerodynamic Architecture by AEDAS',
+      'Mediterranean Aerodynamic Architecture by Aedas',
       'Vietnam Coastal Real Estate Investment',
     ],
     ...(sameAs.length > 0 ? { sameAs } : {}),

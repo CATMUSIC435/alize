@@ -37,7 +37,7 @@ export function Footer() {
     <footer
       id="contact"
       data-nav-theme="light"
-      className="relative z-10 flex min-h-[76vh] w-full flex-col items-center justify-between overflow-hidden bg-[#0D2D40] px-6 py-12 text-[#F0EBE1] md:px-12 md:py-16"
+      className="relative z-10 flex min-h-[76vh] w-full scroll-mt-24 flex-col items-center justify-between overflow-hidden bg-[#0D2D40] px-6 py-12 text-[#F0EBE1] md:px-12 md:py-16"
     >
       <motion.div
         initial={{ opacity: 0, y: 36 }}
