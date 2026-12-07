@@ -215,7 +215,7 @@ export default async function EraResidencePage(props: { params: Promise<{ locale
         Semantic HTML Fix: Wrap all primary page content in <main> 
         The hero section is now <header> within the page 
       */}
-        <main className="relative w-full max-w-full">
+        <main id="alize-scroll-root" className="relative w-full max-w-full">
           <header
             data-nav-theme="light"
             className="relative h-[165vh] w-full max-w-full overflow-x-clip md:h-[200vh]"
@@ -233,7 +233,7 @@ export default async function EraResidencePage(props: { params: Promise<{ locale
             <Header />
 
             {/* Scrolling Content - Absolute positioned relative to header so it scrolls up naturally */}
-            <div className="absolute top-0 left-0 w-full">
+            <div className="pointer-events-none absolute top-0 left-0 w-full">
               <TypographyOverlay />
             </div>
           </header>

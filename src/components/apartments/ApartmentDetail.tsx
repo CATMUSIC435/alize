@@ -325,7 +325,7 @@ export function ApartmentDetail(props: { data: ApartmentData }) {
                               animate={{ opacity: 1, y: 0 }}
                               exit={{ opacity: 0, y: -6 }}
                               transition={{ duration: 0.2 }}
-                              className={`text-xs leading-relaxed text-[#151926]/80 sm:text-sm ${inter.className}`}
+                              className={`text-left text-xs leading-relaxed text-[#151926]/80 sm:text-sm ${inter.className}`}
                             >
                               {props.data.description ?? '-'}
                             </motion.p>
@@ -337,7 +337,7 @@ export function ApartmentDetail(props: { data: ApartmentData }) {
                               animate={{ opacity: 1, y: 0 }}
                               exit={{ opacity: 0, y: -6 }}
                               transition={{ duration: 0.2 }}
-                              className="flex flex-wrap gap-2"
+                              className="flex flex-wrap justify-start gap-2 text-left"
                             >
                               {Array.isArray(props.data.benefits) ? (
                                 props.data.benefits.map((benefit, idx) => (
@@ -350,7 +350,7 @@ export function ApartmentDetail(props: { data: ApartmentData }) {
                                 ))
                               ) : (
                                 <span
-                                  className={`text-xs leading-relaxed text-[#151926]/80 ${inter.className}`}
+                                  className={`block text-left text-xs leading-relaxed text-[#151926]/80 ${inter.className}`}
                                 >
                                   {props.data.benefits ?? '-'}
                                 </span>
@@ -374,9 +374,25 @@ export function ApartmentDetail(props: { data: ApartmentData }) {
                         onClick={() => {
                           window.print();
                         }}
-                        className={`flex items-center justify-center gap-2 rounded-full border border-[#151926]/20 bg-white/60 px-6 py-4 text-[10px] font-bold tracking-[0.2em] text-[#151926] uppercase transition-all duration-300 hover:border-[#151926] hover:bg-white md:text-xs ${inter.className}`}
+                        className={`group flex cursor-pointer items-center justify-center gap-2.5 rounded-full border border-[#8B7043]/65 bg-[#FAF7F0] px-6 py-4 text-[10px] font-bold tracking-[0.2em] text-[#151926] uppercase shadow-sm transition-all duration-300 hover:border-[#8B7043] hover:bg-[#8B7043] hover:text-white active:scale-[0.98] md:text-xs ${inter.className}`}
                       >
-                        {t('pdf')}
+                        <svg
+                          width="15"
+                          height="15"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                          className="shrink-0 text-[#8B7043] transition-all duration-300 group-hover:translate-y-0.5 group-hover:text-white"
+                        >
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                          <polyline points="7 10 12 15 17 10" />
+                          <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        <span>{t('pdf')}</span>
                       </button>
                     </div>
 

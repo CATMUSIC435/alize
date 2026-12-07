@@ -38,7 +38,7 @@ export function ThirdSection() {
           as="h2"
           align="left"
           text={t('pool_quote_title')}
-          className={`text-2xl leading-tight font-normal tracking-[0.04em] text-white uppercase sm:text-4xl md:text-5xl lg:text-[56px] ${playfair.className}`}
+          className={`text-2xl leading-tight font-normal tracking-[0.015em] text-white uppercase sm:text-4xl md:text-5xl lg:text-[56px] ${playfair.className}`}
         />
         <RevealParagraph
           text={t('pool_quote_desc')}

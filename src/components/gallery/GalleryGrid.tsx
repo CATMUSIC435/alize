@@ -76,6 +76,7 @@ export function GalleryGrid(props: { items: GalleryItem[] }) {
         >
           {filteredItems.map((item, index) => {
             const isFeatured = item.featured && index === 0;
+            const isVideo = item.category === 'video' || Boolean(item.videoUrl);
 
             return (
               <motion.div
@@ -116,8 +117,15 @@ export function GalleryGrid(props: { items: GalleryItem[] }) {
                         className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                       />
 
-                      {/* Multi-layered Cinematic Gradient */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#151926]/90 via-[#151926]/20 to-transparent transition-opacity duration-300 group-hover:opacity-95" />
+                      {/* Consistent Text Scrim for High-Contrast Captions */}
+                      <div
+                        aria-hidden="true"
+                        style={{
+                          background:
+                            'linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0) 55%)',
+                        }}
+                        className="pointer-events-none absolute inset-0 transition-opacity duration-300 group-hover:opacity-95"
+                      />
 
                       {/* Category Badge Top Left */}
                       <div className="absolute top-4 left-4 z-10">
@@ -128,16 +136,21 @@ export function GalleryGrid(props: { items: GalleryItem[] }) {
                         </span>
                       </div>
 
-                      {/* Video Play Indicator */}
-                      {item.videoUrl && (
-                        <div className="absolute inset-0 z-10 flex items-center justify-center">
-                          <div className="flex h-14 w-14 items-center justify-center rounded-full border border-white/40 bg-white/20 backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:border-[#E0AC87] group-hover:bg-[#E0AC87]/30">
+                      {/* Prominent Centered Video Play Indicator */}
+                      {isVideo && (
+                        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
+                          <div className="relative flex h-16 w-16 items-center justify-center rounded-full border-2 border-white/85 bg-[#0D2D40]/72 shadow-[0_12px_32px_rgba(0,0,0,0.48)] backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:border-[#E0AC87] group-hover:bg-[#8B7043]/90">
+                            <span
+                              aria-hidden="true"
+                              className="absolute inset-0 animate-ping rounded-full border border-white/40 opacity-45"
+                            />
                             <svg
-                              width="22"
-                              height="22"
+                              width="24"
+                              height="24"
                               viewBox="0 0 24 24"
                               fill="white"
-                              className="ml-1"
+                              aria-hidden="true"
+                              className="relative z-10 ml-1 drop-shadow-sm"
                             >
                               <polygon points="5 3 19 12 5 21 5 3" />
                             </svg>
@@ -148,17 +161,17 @@ export function GalleryGrid(props: { items: GalleryItem[] }) {
                       {/* Title & Location Bottom Caption */}
                       <div className="absolute right-4 bottom-4 left-4 z-10 transform transition-transform duration-300 group-hover:-translate-y-1">
                         <span
-                          className={`block text-[9px] font-bold tracking-[0.2em] text-[#E0AC87] uppercase md:text-[10px] ${inter.className}`}
+                          className={`block text-[9px] font-bold tracking-[0.2em] text-[#E0AC87] uppercase [text-shadow:0_1px_8px_rgba(0,0,0,0.7)] md:text-[10px] ${inter.className}`}
                         >
                           {item.location}
                         </span>
                         <h3
-                          className={`mt-1 text-lg font-normal text-white uppercase sm:text-xl md:text-2xl ${playfair.className}`}
+                          className={`mt-1 text-lg font-normal text-white uppercase [text-shadow:0_2px_12px_rgba(0,0,0,0.65)] sm:text-xl md:text-2xl ${playfair.className}`}
                         >
                           {item.title}
                         </h3>
                         <p
-                          className={`mt-1 line-clamp-2 text-xs text-white/70 opacity-0 transition-opacity duration-300 group-hover:opacity-100 ${inter.className}`}
+                          className={`mt-1 line-clamp-2 text-xs text-white/85 opacity-0 transition-opacity duration-300 [text-shadow:0_1px_8px_rgba(0,0,0,0.7)] group-hover:opacity-100 ${inter.className}`}
                         >
                           {item.description}
                         </p>

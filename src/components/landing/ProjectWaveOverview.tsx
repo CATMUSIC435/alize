@@ -534,7 +534,7 @@ export function ProjectWaveOverview() {
             {/* TOP-LEFT EDITORIAL BRAND LOCKUP (NO BACKGROUND SCRIM) */}
             <div className="mx-auto flex w-fit max-w-[540px] flex-col items-center text-center md:mx-0 md:ml-4 lg:ml-6 lg:max-w-[640px]">
               <h2
-                className={`text-5xl leading-[1.1] font-normal tracking-[0.2em] uppercase sm:text-7xl md:text-[86px] lg:text-[106px] xl:text-[120px] ${playfair.className}`}
+                className={`text-5xl leading-[1.1] font-normal tracking-[0.14em] uppercase sm:text-7xl md:text-[86px] md:tracking-[0.18em] lg:text-[106px] xl:text-[120px] ${playfair.className}`}
               >
                 <RevealLine delay={0.04} reducedMotion={prefersReducedMotion}>
                   <span className="inline-block bg-gradient-to-b from-[#FFFDF8] via-[#F0EBE1] to-[#D4B692] bg-clip-text text-transparent drop-shadow-[0_4px_20px_rgba(13,45,64,0.72)]">
@@ -546,7 +546,7 @@ export function ProjectWaveOverview() {
               <ChampagneWaveFlourish reducedMotion={prefersReducedMotion} />
 
               <p
-                className={`text-[10px] leading-[1.75] font-medium tracking-[0.12em] text-[#F0EBE1] uppercase [text-shadow:0_2px_18px_rgba(13,45,64,0.92),0_1px_4px_rgba(13,45,64,0.88)] sm:text-[11px] md:text-[12px] lg:text-[13.5px] xl:text-[15px] ${lexendPeta.className}`}
+                className={`text-[10px] leading-[1.75] font-medium tracking-[0.06em] text-[#F0EBE1] uppercase [text-shadow:0_2px_18px_rgba(13,45,64,0.92),0_1px_4px_rgba(13,45,64,0.88)] sm:text-[11px] sm:tracking-[0.08em] md:text-[12px] lg:text-[13.5px] xl:text-[15px] ${lexendPeta.className}`}
               >
                 <RevealLine delay={0.14} reducedMotion={prefersReducedMotion}>
                   {t('project_overview_subtitle_line1')}
@@ -586,7 +586,7 @@ export function ProjectWaveOverview() {
                   />
                 </div>
                 <p
-                  className={`mt-1.5 text-[10.5px] leading-snug font-medium tracking-[0.2em] text-white/95 uppercase [text-shadow:0_2px_14px_rgba(5,12,24,0.92)] sm:text-xs lg:text-[13px] xl:text-[14px] ${inter.className}`}
+                  className={`mt-1.5 text-[10.5px] leading-snug font-medium tracking-[0.1em] text-white/95 uppercase [text-shadow:0_2px_14px_rgba(5,12,24,0.92)] sm:text-xs lg:text-[13px] xl:text-[14px] ${inter.className}`}
                 >
                   <RevealLine delay={0.5} reducedMotion={prefersReducedMotion}>
                     {t('project_overview_footer_tagline')}

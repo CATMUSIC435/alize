@@ -323,7 +323,7 @@ export function MenuOverlay() {
           {/* Inner Content Container - Viewport fitted on desktop, cleanly scrollable on compact devices */}
           <div className="relative z-10 flex h-full w-full flex-col justify-between overflow-x-hidden overflow-y-auto">
             {/* TOP HEADER ROW - COLOR-UNIFIED WITH SAND BACKGROUND */}
-            <div className="max-lg:bg-textured-sand/95 sticky top-0 z-50 flex w-full shrink-0 items-center justify-between border-b border-[#151926]/10 px-6 py-3 max-lg:backdrop-blur-sm sm:px-10 md:px-14 lg:bg-transparent lg:py-4">
+            <div className="max-lg:bg-textured-sand/95 sticky top-0 z-50 flex w-full shrink-0 items-center justify-between px-6 py-3 max-lg:backdrop-blur-sm sm:px-10 md:px-14 lg:bg-transparent lg:py-4">
               {/* Left Brand Identity */}
               <div className="flex items-center">
                 <Link

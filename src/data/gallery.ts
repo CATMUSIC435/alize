@@ -296,7 +296,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     categoryLabel: 'Thước phim',
     aspectRatio: 'wide',
     location: 'Tổ hợp Alizé Residence Đà Nẵng',
-    videoUrl: 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ',
+    videoUrl: '/Continuum-South-Tower.mp4',
     featured: true,
     translations: {
       en: {

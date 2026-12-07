@@ -227,7 +227,7 @@ export function HomeLeadSection() {
                           setFormData({ ...formData, fullName: e.target.value });
                         }}
                         placeholder={tContact('full_name_placeholder')}
-                        className={`border-0 border-b border-[#0D2D40]/22 bg-transparent px-0 py-2.5 text-sm text-[#0D2D40] placeholder-[#0D2D40]/35 transition-colors focus:border-[#356963] focus:outline-none ${inter.className}`}
+                        className={`border-0 border-b border-[#0D2D40]/22 bg-transparent px-0 py-2.5 text-sm text-[#0D2D40] transition-colors placeholder:font-light placeholder:text-[#0D2D40]/38 focus:border-[#356963] focus:outline-none ${inter.className}`}
                       />
                     </div>
 
@@ -250,7 +250,7 @@ export function HomeLeadSection() {
                           setFormData({ ...formData, phone: e.target.value });
                         }}
                         placeholder={tContact('phone_placeholder')}
-                        className={`border-0 border-b border-[#0D2D40]/22 bg-transparent px-0 py-2.5 text-sm text-[#0D2D40] placeholder-[#0D2D40]/35 transition-colors focus:border-[#356963] focus:outline-none ${inter.className}`}
+                        className={`border-0 border-b border-[#0D2D40]/22 bg-transparent px-0 py-2.5 text-sm text-[#0D2D40] transition-colors placeholder:font-light placeholder:text-[#0D2D40]/38 focus:border-[#356963] focus:outline-none ${inter.className}`}
                       />
                     </div>
                   </div>
@@ -272,7 +272,7 @@ export function HomeLeadSection() {
                         setFormData({ ...formData, email: e.target.value });
                       }}
                       placeholder={tContact('email_placeholder')}
-                      className={`border-0 border-b border-[#0D2D40]/22 bg-transparent px-0 py-2.5 text-sm text-[#0D2D40] placeholder-[#0D2D40]/35 transition-colors focus:border-[#356963] focus:outline-none ${inter.className}`}
+                      className={`border-0 border-b border-[#0D2D40]/22 bg-transparent px-0 py-2.5 text-sm text-[#0D2D40] transition-colors placeholder:font-light placeholder:text-[#0D2D40]/38 focus:border-[#356963] focus:outline-none ${inter.className}`}
                     />
                   </div>
 

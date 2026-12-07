@@ -152,7 +152,7 @@ export function FourthSection() {
             className={`max-w-[980px] text-center font-normal text-[#0D2D40] uppercase ${
               isCjk
                 ? 'text-[28px] leading-[1.3] tracking-[0.06em] sm:text-[36px] lg:text-[48px]'
-                : 'text-[24px] leading-[1.26] tracking-[0.02em] sm:text-[32px] md:text-[3.8vw] md:leading-[1.12] lg:text-[52px]'
+                : 'text-[24px] leading-[1.26] tracking-[0.01em] sm:text-[32px] md:text-[3.8vw] md:leading-[1.12] lg:text-[52px]'
             } ${playfair.className}`}
           />
 
@@ -311,7 +311,7 @@ export function FourthSection() {
             <RevealHeading
               as="h2"
               text={t('the_coast_wanted')}
-              className={`text-center leading-tight tracking-[0.02em] text-[#0D2D40] uppercase ${
+              className={`text-center leading-tight tracking-[0.01em] text-[#0D2D40] uppercase ${
                 isCjk
                   ? 'text-[7.5vw] sm:text-[5vw] lg:text-[52px]'
                   : 'text-[7vw] sm:text-[5vw] lg:text-[60px]'

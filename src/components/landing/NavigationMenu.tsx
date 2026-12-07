@@ -43,11 +43,17 @@ export function NavigationMenu(props: { isDark?: boolean; isCompact?: boolean })
           props.isCompact ? 'mt-0' : 'mt-0 md:mt-2'
         }`}
       >
-        <div className="flex items-center gap-3 sm:gap-5 md:gap-7">
+        <div
+          className={`flex items-center transition-all duration-500 ${
+            props.isCompact
+              ? 'flex-row-reverse gap-2.5 sm:gap-4 md:gap-5'
+              : 'gap-3 sm:gap-5 md:gap-7'
+          }`}
+        >
           {/* Menu and Language Switcher */}
           <div
-            className={`flex items-center gap-3 transition-all duration-500 ${
-              props.isCompact ? 'flex-row-reverse' : 'mt-1 flex-col items-end'
+            className={`flex items-center transition-all duration-500 ${
+              props.isCompact ? 'flex-row-reverse gap-2 sm:gap-3' : 'mt-1 flex-col items-end gap-3'
             }`}
           >
             {/* Custom Animated Hamburger Menu */}
@@ -66,20 +72,22 @@ export function NavigationMenu(props: { isDark?: boolean; isCompact?: boolean })
             >
               <div
                 className={`h-[2px] bg-current transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  isMenuOpen ? 'w-7 translate-y-[3.5px] rotate-45' : 'w-8 group-hover:w-6'
+                  isMenuOpen ? 'w-7 translate-y-[3.5px] rotate-45' : 'w-7 group-hover:w-5'
                 }`}
               />
               <div
                 className={`h-[2px] bg-current transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  isMenuOpen ? 'w-7 -translate-y-[3.5px] -rotate-45' : 'w-6 group-hover:w-8'
+                  isMenuOpen ? 'w-7 -translate-y-[3.5px] -rotate-45' : 'w-5 group-hover:w-7'
                 }`}
               />
             </motion.button>
 
             {/* Custom Interactive Language Selector */}
             <motion.div
-              className={`group flex cursor-pointer items-center gap-2 overflow-hidden rounded-full border p-2 backdrop-blur-md transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-95 md:gap-3 md:px-3 md:py-1.5 ${
-                props.isCompact ? 'mt-0' : 'mt-1 md:mt-2'
+              className={`group flex cursor-pointer items-center overflow-hidden rounded-full border backdrop-blur-md transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-95 ${
+                props.isCompact
+                  ? 'mt-0 gap-0 p-2 md:gap-2 md:px-2.5 md:py-1'
+                  : 'mt-1 gap-0 p-2 md:mt-2 md:gap-3 md:px-3 md:py-1.5'
               } ${
                 props.isDark
                   ? 'border-[#0D2D40]/22 bg-[#0D2D40]/6 text-[#0D2D40] hover:border-[#0D2D40]/45 hover:bg-[#0D2D40]/12'
@@ -147,26 +155,30 @@ export function NavigationMenu(props: { isDark?: boolean; isCompact?: boolean })
             </motion.div>
           </div>
 
-          {/* Editable Header CTA Links (Single DOM text node with luxury sliding underline) */}
+          {/* Editable Header CTA Links */}
           <div
-            className={`flex items-end text-right transition-all duration-500 ${
+            className={`flex text-right transition-all duration-500 ${
               props.isCompact
-                ? 'flex-col gap-1 sm:flex-row sm:items-center sm:gap-5 md:gap-6'
-                : 'flex-col gap-2 md:gap-3'
+                ? 'flex-row items-center gap-3 md:gap-4'
+                : 'flex-col items-end gap-2 md:gap-3'
             }`}
           >
             <Link
               href={primaryHref}
               prefetch={false}
-              className={`group relative border-b uppercase transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.97] ${
+              className={`group relative whitespace-nowrap uppercase transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.97] ${
                 props.isCompact
-                  ? 'pb-0.5 text-xs leading-tight sm:text-sm md:text-[17px] md:leading-tight'
-                  : 'pb-1.5 text-xs leading-tight sm:text-base md:text-[26px] md:leading-[1.08]'
-              } ${
-                props.isDark
-                  ? 'border-[#0D2D40]/35 text-[#0D2D40] hover:border-[#0D2D40] hover:opacity-80'
-                  : 'border-white/45 text-white hover:border-[#B2D4CD] hover:text-[#B2D4CD]'
-              } ${playfair.className}`}
+                  ? `rounded-full border px-3 py-1.5 text-[10px] font-semibold tracking-[0.12em] sm:px-4 sm:text-[11px] ${
+                      props.isDark
+                        ? 'border-[#0D2D40] bg-[#0D2D40] text-[#F0EBE1] hover:border-[#356963] hover:bg-[#356963]'
+                        : 'border-white/35 bg-[#F0EBE1]/92 text-[#0D2D40] hover:bg-white'
+                    } ${inter.className}`
+                  : `border-b pb-1.5 text-xs leading-tight sm:text-base md:text-[26px] md:leading-[1.08] ${
+                      props.isDark
+                        ? 'border-[#0D2D40]/35 text-[#0D2D40] hover:border-[#0D2D40] hover:opacity-80'
+                        : 'border-white/45 text-white hover:border-[#B2D4CD] hover:text-[#B2D4CD]'
+                    } ${playfair.className}`
+              }`}
             >
               {props.isCompact ? (
                 <span>{navigation.headerCta.primaryLabel}</span>
@@ -177,11 +189,17 @@ export function NavigationMenu(props: { isDark?: boolean; isCompact?: boolean })
                 </span>
               )}
             </Link>
-            <div className="mt-0.5 flex flex-col items-end gap-1">
+            <div
+              className={
+                props.isCompact
+                  ? 'hidden items-center sm:flex'
+                  : 'mt-0.5 flex flex-col items-end gap-1'
+              }
+            >
               <Link
                 href={secondaryHref}
                 prefetch={false}
-                className={`text-[8px] font-bold tracking-[0.22em] uppercase transition-opacity hover:opacity-75 md:text-[9.5px] ${inter.className}`}
+                className={`inline-flex items-center text-[8px] leading-none font-bold tracking-[0.22em] whitespace-nowrap uppercase transition-opacity hover:opacity-75 md:text-[9.5px] ${inter.className}`}
               >
                 {navigation.headerCta.secondaryLabel}
               </Link>

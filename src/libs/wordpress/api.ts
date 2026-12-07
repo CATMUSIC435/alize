@@ -673,10 +673,17 @@ export async function getWpSalesKitItems(locale: string): Promise<SalesKitItem[]
 function mapWpGalleryItem(item: WpBasePost, locale: string): GalleryItem {
   const meta = getPostMeta(item);
   const tr = getNonDefaultTranslation(meta, locale);
+  const category = pickEnum(meta.category, GALLERY_CATEGORIES, 'architecture');
+  const rawVideoUrl = getString(meta, 'videoUrl');
+  const isPlaceholderVideo = rawVideoUrl?.includes('dQw4w9WgXcQ') ?? false;
+  let videoUrl = isPlaceholderVideo ? '/Continuum-South-Tower.mp4' : rawVideoUrl;
+  if (category === 'video' && !videoUrl) {
+    videoUrl = '/Continuum-South-Tower.mp4';
+  }
 
   return {
     id: getNonEmptyString(meta, 'id') ?? String(item.id),
-    category: pickEnum(meta.category, GALLERY_CATEGORIES, 'architecture'),
+    category,
     image: getNonEmptyString(meta, 'image') ?? getFeaturedImageUrl(item, DEFAULT_COVER_IMAGE),
     title: pickLocalizedString(tr, meta, 'title', stripHtml(item.title?.rendered)),
     description: pickLocalizedString(tr, meta, 'description', stripHtml(item.excerpt?.rendered)),
@@ -684,7 +691,7 @@ function mapWpGalleryItem(item: WpBasePost, locale: string): GalleryItem {
     aspectRatio: pickEnum(meta.aspectRatio, GALLERY_ASPECT_RATIOS, 'wide'),
     location: pickLocalizedString(tr, meta, 'location'),
     photographer: getString(meta, 'photographer'),
-    videoUrl: getString(meta, 'videoUrl'),
+    videoUrl,
     featured: getBoolean(meta, 'featured'),
   };
 }

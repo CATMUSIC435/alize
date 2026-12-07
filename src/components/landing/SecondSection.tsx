@@ -63,7 +63,7 @@ export function SecondSection() {
           {/* Text following the curve in official Arsenal ALL CAPS */}
           <text
             className={`fill-[#0D2D40] uppercase ${playfair.className} text-[54px] sm:text-[60px] md:text-[66px]`}
-            style={{ letterSpacing: '0.16em' }}
+            style={{ letterSpacing: '0.08em' }}
           >
             <textPath href="#curve-text-path" startOffset="50%" textAnchor="middle">
               <tspan dy="122">{t('three_reasons')}</tspan>

@@ -162,13 +162,13 @@ export function SeventhSection() {
                   className="absolute top-0 left-0 w-full"
                 >
                   <p
-                    className={`text-sm leading-[1.35] tracking-tight text-white uppercase sm:text-base md:text-[2.1vw] lg:text-[26px] ${playfair.className}`}
+                    className={`text-left text-sm leading-[1.35] tracking-tight text-white uppercase sm:text-base md:text-[2.1vw] lg:text-[26px] ${playfair.className}`}
                   >
                     <span className="flex w-full flex-wrap justify-start gap-y-[0.12em] md:gap-y-[0.25em]">
                       {splitRevealTokens(quotes[activeIdx] ?? '').map((token, i) => (
                         <span
                           key={i}
-                          className={`-my-[0.14em] inline-block overflow-hidden py-[0.14em] ${i === 0 ? 'ml-6 md:ml-16' : ''}`}
+                          className="-my-[0.14em] inline-block overflow-hidden py-[0.14em]"
                         >
                           <motion.span
                             className="inline-block origin-bottom will-change-transform"

@@ -9,6 +9,49 @@ import { inter, playfair } from '@/utils/Fonts';
 const framePolygon =
   'polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px)';
 
+const NATIVE_VIDEO_PATTERN = /\.(?:mp4|webm|ogg)(?:\?.*)?$/iu;
+
+function renderLightboxMedia(item: GalleryItem) {
+  if (item.videoUrl) {
+    if (NATIVE_VIDEO_PATTERN.test(item.videoUrl)) {
+      return (
+        <video
+          src={item.videoUrl}
+          poster={item.image}
+          aria-label={item.title}
+          controls
+          autoPlay
+          playsInline
+          className="h-full w-full object-contain"
+        >
+          <track kind="captions" />
+        </video>
+      );
+    }
+
+    return (
+      <iframe
+        src={item.videoUrl}
+        title={item.title}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowFullScreen
+        className="h-full w-full border-0"
+      />
+    );
+  }
+
+  return (
+    <Image
+      src={item.image}
+      alt={item.title}
+      fill
+      priority
+      sizes="(max-width: 1200px) 100vw, 85vw"
+      className="object-contain"
+    />
+  );
+}
+
 type GalleryLightboxProps = {
   item: GalleryItem | null;
   onClose: () => void;
@@ -161,24 +204,7 @@ export function GalleryLightbox(props: GalleryLightboxProps) {
           >
             {/* Visual Media Container */}
             <div className="relative aspect-[16/10] w-full overflow-hidden bg-black md:aspect-[16/9]">
-              {props.item.videoUrl ? (
-                <iframe
-                  src={props.item.videoUrl}
-                  title={props.item.title}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  className="h-full w-full border-0"
-                />
-              ) : (
-                <Image
-                  src={props.item.image}
-                  alt={props.item.title}
-                  fill
-                  priority
-                  sizes="(max-width: 1200px) 100vw, 85vw"
-                  className="object-contain"
-                />
-              )}
+              {renderLightboxMedia(props.item)}
             </div>
 
             {/* Architectural Caption Footer */}

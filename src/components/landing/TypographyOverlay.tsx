@@ -70,6 +70,9 @@ export function TypographyOverlay() {
 
   const { scrollY } = useScroll();
   const scrollOpacity = useTransform(scrollY, [0, 220], [1, 0]);
+  const controlsPointerEvents = useTransform(scrollOpacity, (v): 'auto' | 'none' =>
+    v > 0.1 ? 'auto' : 'none',
+  );
 
   return (
     <motion.div
@@ -80,10 +83,10 @@ export function TypographyOverlay() {
       <div className="relative mx-auto flex w-full max-w-7xl translate-y-14 flex-col items-center justify-center px-4 min-[400px]:translate-y-18 sm:translate-y-24 md:translate-y-32 lg:translate-y-40">
         {/* Main Title */}
         <h1 className="flex flex-col items-center text-center text-white">
-          <span className="text-3xl leading-none font-normal tracking-[0.24em] drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)] min-[400px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl">
+          <span className="text-3xl leading-none font-normal tracking-[0.16em] drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)] min-[400px]:text-4xl sm:text-5xl md:text-6xl md:tracking-[0.2em] lg:text-7xl">
             <AnimatedWords text={t('hero_brand')} active={isIntroComplete} delay={0.05} />
           </span>
-          <span className="mt-3 flex max-w-4xl justify-center px-4 text-center text-xs leading-relaxed font-light tracking-[0.16em] text-white/95 uppercase drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)] min-[380px]:text-sm sm:mt-4 sm:text-lg sm:tracking-[0.2em] md:text-2xl md:tracking-[0.24em] lg:text-3xl">
+          <span className="mt-3 flex max-w-4xl justify-center px-4 text-center text-xs leading-relaxed font-light tracking-[0.06em] text-white/95 uppercase drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)] min-[380px]:text-sm sm:mt-4 sm:text-lg sm:tracking-[0.08em] md:text-2xl md:tracking-[0.1em] lg:text-3xl">
             <AnimatedWords text={t('hero_tagline')} active={isIntroComplete} delay={0.18} />
           </span>
         </h1>
@@ -91,7 +94,7 @@ export function TypographyOverlay() {
         {/* Signature developer credit */}
         <div className="z-10 mt-2.5 flex justify-center sm:mt-3.5 md:mt-4">
           <span
-            className={`text-xs font-normal tracking-[0.18em] text-white/90 italic drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] sm:text-sm md:text-base lg:text-lg ${playfairItalic.className}`}
+            className={`text-xs font-normal tracking-[0.08em] text-white/90 italic drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] sm:text-sm md:text-base lg:text-lg ${playfairItalic.className}`}
           >
             <AnimatedWords text={t('hero_developer')} active={isIntroComplete} delay={0.32} />
           </span>
@@ -110,8 +113,9 @@ export function TypographyOverlay() {
         </div>
 
         {/* Day / Night Animated Slider */}
-        <div
-          className={`pointer-events-auto flex items-center justify-center gap-2 rounded-full border border-white/18 bg-[#0D2D40]/34 px-3 py-1.5 backdrop-blur-sm select-none min-[380px]:gap-2.5 sm:gap-3 sm:px-4 md:gap-4 md:px-5 md:py-2 ${inter.className}`}
+        <motion.div
+          style={{ pointerEvents: controlsPointerEvents }}
+          className={`flex items-center justify-center gap-2 rounded-full border border-white/18 bg-[#0D2D40]/34 px-3 py-1.5 backdrop-blur-sm select-none min-[380px]:gap-2.5 sm:gap-3 sm:px-4 md:gap-4 md:px-5 md:py-2 ${inter.className}`}
         >
           {/* Day Button */}
           <button
@@ -166,7 +170,7 @@ export function TypographyOverlay() {
           >
             {t('by_night')}
           </button>
-        </div>
+        </motion.div>
 
         <div className="flex w-1/4 justify-end text-right text-[10px] font-normal tracking-[0.14em] whitespace-nowrap text-white uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] min-[380px]:text-xs sm:w-1/3 sm:text-sm md:text-lg md:tracking-[0.2em] lg:text-xl">
           {t('to_return_to')}
