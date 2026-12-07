@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import dynamic from 'next/dynamic';
 import { GalleryGrid } from '@/components/gallery/GalleryGrid';
 import { GalleryHero } from '@/components/gallery/GalleryHero';
 import { Footer } from '@/components/landing/Footer';
@@ -17,6 +18,11 @@ import {
   getNormalizedPageUrl,
   getOpenGraphLocales,
 } from '@/utils/Seo';
+
+const GalleryDualCarousel = dynamic(async () => {
+  const mod = await import('@/components/gallery/GalleryDualCarousel');
+  return mod.GalleryDualCarousel;
+});
 
 type GalleryPageProps = {
   params: Promise<{ locale: string }>;
@@ -117,6 +123,9 @@ export default async function GalleryPage(props: GalleryPageProps) {
 
         {/* Hero Section with Cinematic Visual Intro */}
         <GalleryHero totalItems={items.length} />
+
+        {/* Dual Counter-Flowing Lazy Continuous Editorial Carousels */}
+        <GalleryDualCarousel items={items} />
 
         {/* Staggered Luxury Gallery Grid & Lightbox */}
         <GalleryGrid items={items} />

@@ -19,10 +19,11 @@ function renderLightboxMedia(item: GalleryItem) {
           src={item.videoUrl}
           poster={item.image}
           aria-label={item.title}
+          data-lightbox-video="true"
           controls
           autoPlay
           playsInline
-          className="h-full w-full object-contain"
+          className="pointer-events-auto h-full w-full object-contain"
         >
           <track kind="captions" />
         </video>

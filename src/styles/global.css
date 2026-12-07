@@ -44,6 +44,16 @@
     animation: alize-intro-arch-strokes 3.55s 0.05s both;
     will-change: transform, opacity;
   }
+
+  .animate-marquee-rtl {
+    animation: alize-marquee-rtl 46s linear infinite;
+    will-change: transform;
+  }
+
+  .animate-marquee-ltr {
+    animation: alize-marquee-ltr 52s linear infinite;
+    will-change: transform;
+  }
 }
 
 @keyframes alize-intro-arch {
@@ -103,10 +113,30 @@
   }
 }
 
+@keyframes alize-marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes alize-marquee-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-bougainvillea-sway,
   .animate-intro-arch,
-  .animate-intro-arch-strokes {
+  .animate-intro-arch-strokes,
+  .animate-marquee-rtl,
+  .animate-marquee-ltr {
     animation: none;
   }
 }
@@ -164,25 +194,25 @@ body {
   overflow-x: clip;
 }
 
-video {
+video:not([data-lightbox-video]) {
   max-width: 100%;
   pointer-events: none;
   -webkit-touch-callout: none;
 }
 
-/* Completely suppress native iOS / WebKit / Android video player overlays & controls */
-video::-webkit-media-controls,
-video::-webkit-media-controls-start-playback-button,
-video::-webkit-media-controls-play-button,
-video::-webkit-media-controls-panel,
-video::-webkit-media-controls-enclosure,
-video::-webkit-media-controls-overlay-play-button,
-video::-webkit-media-controls-current-time-display,
-video::-webkit-media-controls-time-remaining-display,
-video::-webkit-media-controls-timeline,
-video::-webkit-media-controls-volume-slider,
-video::-webkit-media-controls-mute-button,
-video::-webkit-media-controls-fullscreen-button {
+/* Suppress native iOS / WebKit / Android controls on background hero videos only */
+video:not([data-lightbox-video])::-webkit-media-controls,
+video:not([data-lightbox-video])::-webkit-media-controls-start-playback-button,
+video:not([data-lightbox-video])::-webkit-media-controls-play-button,
+video:not([data-lightbox-video])::-webkit-media-controls-panel,
+video:not([data-lightbox-video])::-webkit-media-controls-enclosure,
+video:not([data-lightbox-video])::-webkit-media-controls-overlay-play-button,
+video:not([data-lightbox-video])::-webkit-media-controls-current-time-display,
+video:not([data-lightbox-video])::-webkit-media-controls-time-remaining-display,
+video:not([data-lightbox-video])::-webkit-media-controls-timeline,
+video:not([data-lightbox-video])::-webkit-media-controls-volume-slider,
+video:not([data-lightbox-video])::-webkit-media-controls-mute-button,
+video:not([data-lightbox-video])::-webkit-media-controls-fullscreen-button {
   display: none !important;
   -webkit-appearance: none !important;
   opacity: 0 !important;
