@@ -3,10 +3,11 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
-import { useState, useRef, useEffect, useMemo } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ApartmentData } from '@/data/apartments';
 import { APARTMENTS_DATA } from '@/data/apartments';
-import { inter, playfair } from '@/utils/Fonts';
+import { Link } from '@/libs/I18nNavigation';
+import { inter, lexendPeta, playfair } from '@/utils/Fonts';
 import { ApartmentCard } from './ApartmentCard';
 
 const clipPathPolygon =
@@ -22,6 +23,7 @@ export function ApartmentList(props: { apartments?: ApartmentData[] }) {
   const apartmentsSource =
     props.apartments && props.apartments.length > 0 ? props.apartments : APARTMENTS_DATA;
   const t = useTranslations('Index');
+  const tApt = useTranslations('ApartmentsPage');
   const tAlt = useTranslations('MediaAlt');
 
   const getTypologyLabel = (typ: string) => {
@@ -81,23 +83,37 @@ export function ApartmentList(props: { apartments?: ApartmentData[] }) {
     };
   }, []);
 
-  const filteredAndSortedData = useMemo(() => {
-    let data = [...apartmentsSource];
+  const filteredAndSortedData = apartmentsSource
+    .filter((apt) => filterTypology === 'ALL' || apt.typology === filterTypology)
+    .filter((apt) => filterBedrooms === 'ALL' || apt.bedrooms.toString() === filterBedrooms)
+    .toSorted((a, b) => {
+      if (sortBy === 'AREA_LOW_HIGH') {
+        return a.area - b.area;
+      }
+      if (sortBy === 'AREA_HIGH_LOW') {
+        return b.area - a.area;
+      }
+      return 0;
+    });
 
-    if (filterTypology !== 'ALL') {
-      data = data.filter((apt) => apt.typology === filterTypology);
-    }
-    if (filterBedrooms !== 'ALL') {
-      data = data.filter((apt) => apt.bedrooms.toString() === filterBedrooms);
-    }
-    if (sortBy === 'AREA_LOW_HIGH') {
-      data.sort((a, b) => a.area - b.area);
-    } else if (sortBy === 'AREA_HIGH_LOW') {
-      data.sort((a, b) => b.area - a.area);
-    }
-
-    return data;
-  }, [apartmentsSource, filterTypology, filterBedrooms, sortBy]);
+  const policyPillars = [
+    {
+      label: tApt('policy_price_label'),
+      value: tApt('policy_price_val'),
+    },
+    {
+      label: tApt('policy_payment_label'),
+      value: tApt('policy_payment_val'),
+    },
+    {
+      label: tApt('policy_operation_label'),
+      value: tApt('policy_operation_val'),
+    },
+    {
+      label: tApt('policy_tenure_label'),
+      value: tApt('policy_tenure_val'),
+    },
+  ];
 
   const toggleDropdown = (dropdown: 'typology' | 'bedrooms' | 'sort') => {
     setActiveDropdown((prev) => (prev === dropdown ? null : dropdown));
@@ -114,7 +130,7 @@ export function ApartmentList(props: { apartments?: ApartmentData[] }) {
     <section className="relative w-full px-6 py-12 md:px-12 md:py-24">
       <div className="mx-auto w-full max-w-[1400px]">
         {/* Filter Bar */}
-        <div className="relative z-20 mb-12 w-full">
+        <div className="relative z-20 mb-8 w-full">
           {/* Background Layer with Clip Path */}
           <div
             className="absolute inset-0 z-0 bg-[#D6D3C8] p-[1px]"
@@ -304,6 +320,91 @@ export function ApartmentList(props: { apartments?: ApartmentData[] }) {
           </div>
         </div>
 
+        {/* Collection Scope Clarification Note */}
+        <div className="mb-8 flex flex-col items-start justify-between gap-3 border-b border-[#0D2D40]/12 pb-5 md:flex-row md:items-center">
+          <p className={`text-xs leading-relaxed text-[#0D2D40]/75 md:text-sm ${inter.className}`}>
+            {tApt('collection_note', {
+              showing: filteredAndSortedData.length,
+              total: apartmentsSource.length,
+            })}
+          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              href="/contact"
+              className={`text-[10px] font-bold tracking-[0.16em] text-[#356963] uppercase underline decoration-[#356963]/40 underline-offset-4 transition-colors hover:text-[#0D2D40] ${inter.className}`}
+            >
+              {tApt('policy_cta_pricing')} →
+            </Link>
+            <Link
+              href="/sales-kit"
+              className={`text-[10px] font-bold tracking-[0.16em] text-[#0D2D40]/70 uppercase underline decoration-[#0D2D40]/30 underline-offset-4 transition-colors hover:text-[#0D2D40] ${inter.className}`}
+            >
+              {tApt('policy_cta_sales_kit')}
+            </Link>
+          </div>
+        </div>
+
+        {/* Core Pricing & Condotel Policy Summary Strip */}
+        <div className="mb-12 w-full bg-[#0D2D40]/14 p-[1px]" style={{ clipPath: clipPathPolygon }}>
+          <div
+            className="flex flex-col gap-6 bg-[#F8F5EE] px-6 py-6 md:px-10 md:py-8"
+            style={{ clipPath: clipPathPolygon }}
+          >
+            <div className="flex flex-col items-start justify-between gap-3 border-b border-[#0D2D40]/10 pb-4 sm:flex-row sm:items-center">
+              <div className="flex items-center gap-2.5">
+                <span className="h-2 w-2 rounded-full bg-[#356963]" />
+                <h2
+                  className={`text-[10px] font-semibold tracking-[0.16em] text-[#356963] uppercase md:text-[11px] ${lexendPeta.className}`}
+                >
+                  {tApt('policy_eyebrow')}
+                </h2>
+              </div>
+              <Link
+                href="/contact"
+                className={`rounded-full border border-[#0D2D40]/25 bg-white/80 px-4 py-2 text-[10px] font-bold tracking-[0.15em] text-[#0D2D40] uppercase transition-colors hover:border-[#0D2D40] hover:bg-[#0D2D40] hover:text-white ${inter.className}`}
+              >
+                {tApt('policy_cta_pricing')}
+              </Link>
+            </div>
+
+            <dl className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {policyPillars.map((item) => (
+                <div
+                  key={item.label}
+                  className="flex flex-col border-l border-[#0D2D40]/12 pl-4 first:border-l-0 first:pl-0 sm:odd:border-l-0 sm:odd:pl-0 lg:first:border-l-0 lg:first:pl-0 lg:odd:border-l lg:odd:pl-4"
+                >
+                  <dt
+                    className={`text-[9.5px] font-bold tracking-[0.16em] text-[#0D2D40]/55 uppercase ${inter.className}`}
+                  >
+                    {item.label}
+                  </dt>
+                  <dd
+                    className={`mt-1.5 text-xs leading-relaxed font-medium text-[#0D2D40] md:text-[13px] ${inter.className}`}
+                  >
+                    {item.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+
+        {/* Empty Filter State */}
+        {filteredAndSortedData.length === 0 && (
+          <div className="mb-10 flex flex-col items-center justify-center rounded-sm border border-[#0D2D40]/15 bg-[#F8F5EE] px-6 py-12 text-center">
+            <p className={`mb-4 text-sm text-[#0D2D40]/75 ${inter.className}`}>
+              {tApt('no_results')}
+            </p>
+            <button
+              type="button"
+              onClick={handleReset}
+              className={`rounded-full border border-[#0D2D40] px-6 py-2.5 text-[10px] font-bold tracking-[0.18em] text-[#0D2D40] uppercase transition-colors hover:bg-[#0D2D40] hover:text-white ${inter.className}`}
+            >
+              {t('reset')}
+            </button>
+          </div>
+        )}
+
         {/* Grid */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filteredAndSortedData.map((apt) => (
@@ -314,8 +415,9 @@ export function ApartmentList(props: { apartments?: ApartmentData[] }) {
           ))}
 
           {/* Boutique Concept Promo Card */}
-          <div
-            className="group relative h-[700px] w-full cursor-pointer overflow-hidden lg:h-auto"
+          <Link
+            href="/contact"
+            className="group relative block h-[700px] w-full cursor-pointer overflow-hidden lg:h-auto"
             style={{ clipPath: clipPathPolygon }}
           >
             <Image
@@ -360,7 +462,7 @@ export function ApartmentList(props: { apartments?: ApartmentData[] }) {
                   )}
               </p>
             </div>
-          </div>
+          </Link>
         </div>
       </div>
     </section>

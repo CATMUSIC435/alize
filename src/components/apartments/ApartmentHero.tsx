@@ -10,7 +10,8 @@ import { inter, lexendPeta, playfair } from '@/utils/Fonts';
 export function ApartmentHero(props: { totalCount?: number }) {
   const t = useTranslations('Index');
   const tMenu = useTranslations('Menu');
-  const count = props.totalCount ?? 25;
+  const tApt = useTranslations('ApartmentsPage');
+  const count = props.totalCount ?? 5;
   const countDisplay = count.toString().padStart(2, '0');
 
   const containerVariants = {
@@ -75,11 +76,19 @@ export function ApartmentHero(props: { totalCount?: number }) {
             </h1>
           </motion.div>
 
-          <motion.div variants={itemVariants}>
+          <motion.div
+            variants={itemVariants}
+            className="flex shrink-0 flex-col items-end text-right"
+          >
             <span
-              className={`block shrink-0 text-[8vw] leading-none font-light tracking-tighter text-[#356963]/30 sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
+              className={`block shrink-0 text-[8vw] leading-none font-light tracking-tighter text-[#356963]/35 sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
             >
               {countDisplay}
+            </span>
+            <span
+              className={`mt-1.5 text-[8px] font-semibold tracking-[0.14em] text-[#356963]/80 uppercase sm:text-[9px] md:text-[10px] ${lexendPeta.className}`}
+            >
+              {tApt('featured_count_label')}
             </span>
           </motion.div>
         </div>

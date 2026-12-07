@@ -1,6 +1,6 @@
 import * as z from 'zod';
 import type { ApartmentData } from '@/data/apartments';
-import { APARTMENTS_DATA } from '@/data/apartments';
+import { getLocalizedApartments, sanitizeWpApartments } from '@/data/apartments';
 import type { FaqCategory, FaqItem } from '@/data/faq';
 import { getLocalizedFaqItems } from '@/data/faq';
 import type { FloorLevel, UnitTypology } from '@/data/floorplans';
@@ -495,10 +495,13 @@ export async function getWpApartments(locale = 'vi'): Promise<ApartmentData[]> {
   );
 
   if (items.length === 0) {
-    return APARTMENTS_DATA;
+    return getLocalizedApartments(locale);
   }
 
-  return items.map((item) => mapWpApartment(item, locale));
+  return sanitizeWpApartments(
+    items.map((item) => mapWpApartment(item, locale)),
+    locale,
+  );
 }
 
 export async function getWpApartmentById(id: string, locale = 'vi'): Promise<ApartmentData | null> {

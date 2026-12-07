@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import type { ApartmentData } from '@/data/apartments';
+import { formatApartmentFloor } from '@/data/apartments';
 import { Link } from '@/libs/I18nNavigation';
 import { inter, playfair } from '@/utils/Fonts';
 
@@ -29,6 +30,13 @@ export function ApartmentCard(props: { data: ApartmentData }) {
       }
     }
   };
+
+  const floorLabel = formatApartmentFloor({
+    floor: props.data.floor,
+    formatNumberedFloor: (f) => t('floor_label', { floor: f }),
+    penthouseLabel: t('floor_penthouse'),
+    groundLabel: t('floor_ground'),
+  });
 
   return (
     <Link
@@ -75,8 +83,7 @@ export function ApartmentCard(props: { data: ApartmentData }) {
               className={`mb-6 text-[9px] font-bold tracking-[0.2em] text-[#0D2D40] uppercase md:text-[10px] ${inter.className}`}
             >
               Nº {props.data.number} <span className="mx-2 opacity-50">.</span> {t('block')}{' '}
-              {props.data.block} <span className="mx-2 opacity-50">.</span> {props.data.floor}{' '}
-              {t('floor')}
+              {props.data.block} <span className="mx-2 opacity-50">.</span> {floorLabel}
             </p>
 
             <h2 className={`mb-4 text-4xl text-[#0D2D40] md:text-5xl ${playfair.className}`}>
@@ -94,9 +101,9 @@ export function ApartmentCard(props: { data: ApartmentData }) {
               </p>
             ) : (
               <p
-                className={`text-[10px] font-bold tracking-[0.2em] text-transparent uppercase md:text-[11px] ${inter.className}`}
+                className={`text-[10px] font-medium tracking-[0.16em] text-[#0D2D40]/55 uppercase md:text-[11px] ${inter.className}`}
               >
-                -
+                {t('terrace_on_request')}
               </p>
             )}
           </div>

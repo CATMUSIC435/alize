@@ -1,10 +1,10 @@
 'use client';
 
+import type { MotionValue } from 'framer-motion';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useState } from 'react';
 import { inter, playfair } from '@/utils/Fonts';
 
-function HotspotCardContent(props: {
+export function HotspotCardContent(props: {
   title?: string;
   description?: string;
   onClose: () => void;
@@ -59,12 +59,12 @@ function HotspotCardContent(props: {
           </svg>
         </button>
         <h2
-          className={`text-xl leading-snug tracking-[0.02em] text-[#0D2D40] uppercase sm:text-4xl sm:leading-tight ${playfair.className}`}
+          className={`pr-8 text-lg leading-snug tracking-[0.02em] text-[#0D2D40] uppercase sm:text-3xl sm:leading-tight md:text-4xl ${playfair.className}`}
         >
           {props.title}
         </h2>
         <p
-          className={`mt-4 text-xs leading-[1.7] font-light text-[#0D2D40]/82 sm:mt-6 sm:text-[13.5px] ${inter.className}`}
+          className={`mt-3 text-xs leading-[1.7] font-light text-[#0D2D40]/82 sm:mt-5 sm:text-[13.5px] ${inter.className}`}
         >
           {props.description}
         </p>
@@ -82,12 +82,12 @@ function HotspotBeacon(props: { isCardOpen: boolean }) {
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.6, opacity: 0 }}
         transition={{ duration: 0.25, ease: 'easeOut' }}
-        className="relative flex h-10 w-10 items-center justify-center"
+        className="relative flex h-8 w-8 items-center justify-center md:h-10 md:w-10"
       >
         <div className="bg-sand-card absolute inset-0 rounded-full border-2 border-[#0D2D40]/35 shadow-xl" />
         <svg
-          width="14"
-          height="14"
+          width="13"
+          height="13"
           viewBox="0 0 14 14"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -110,63 +110,77 @@ function HotspotBeacon(props: { isCardOpen: boolean }) {
       animate={{ scale: 1, opacity: 1 }}
       exit={{ scale: 0.5, opacity: 0 }}
       transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-      className="pointer-events-none absolute flex h-10 w-10 items-center justify-center"
+      className="pointer-events-none absolute flex h-7 w-7 items-center justify-center md:h-10 md:w-10"
     >
       {[0, 0.7, 1.4].map((delay, index) => (
         <motion.div
           key={`ring-${index}`}
           className="absolute inset-0 rounded-full border border-[#B2D4CD]/80"
-          animate={{ scale: [1, 2.55], opacity: [0.7, 0] }}
+          animate={{ scale: [1, 2.05], opacity: [0.68, 0] }}
           transition={{ duration: 2.2, repeat: Infinity, ease: 'easeOut', delay }}
         />
       ))}
-      <div className="absolute inset-0 rounded-full border border-[#F0EBE1]/85 bg-[#0D2D40]/20 backdrop-blur-[2px] transition-all duration-300 group-hover/pin:scale-110 group-hover/pin:border-[#B2D4CD]" />
-      <div className="relative z-10 h-2.5 w-2.5 rounded-full bg-[#F0EBE1] shadow-[0_0_12px_3px_rgba(178,212,205,0.9)]" />
+      <div className="absolute inset-0 rounded-full border border-[#F0EBE1]/85 bg-[#0D2D40]/22 backdrop-blur-[2px] transition-all duration-300 group-hover/pin:scale-110 group-hover/pin:border-[#B2D4CD]" />
+      <div className="relative z-10 h-2 w-2 rounded-full bg-[#F0EBE1] shadow-[0_0_10px_2px_rgba(178,212,205,0.9)] md:h-2.5 md:w-2.5 md:shadow-[0_0_12px_3px_rgba(178,212,205,0.9)]" />
     </motion.div>
   );
 }
 
-export function Hotspot(props: { x: string; y: string; title?: string; description?: string }) {
-  const [isHovered, setIsHovered] = useState(false);
-
-  const xPercent = Number.parseFloat(props.x) || 0;
-  const isRightSide = xPercent > 50;
+export function Hotspot(props: {
+  positionClassName: string;
+  isRightSide?: boolean;
+  isOpen: boolean;
+  pointerEvents: MotionValue<'auto' | 'none'>;
+  title?: string;
+  description?: string;
+  onOpen: () => void;
+  onClose: () => void;
+  onToggle: () => void;
+}) {
+  const isRightSide = props.isRightSide ?? true;
+  const fallbackLabel = props.isOpen ? 'Close hotspot' : 'Open hotspot';
+  const ariaLabel = props.title ?? fallbackLabel;
 
   return (
-    <div
-      className="pointer-events-auto absolute z-40"
-      style={{ left: props.x, top: props.y, transform: 'translate(-50%, -50%)' }}
+    <motion.div
+      style={{ pointerEvents: props.pointerEvents }}
+      className={`absolute -translate-x-1/2 -translate-y-1/2 ${
+        props.isOpen ? 'z-50' : 'z-40'
+      } ${props.positionClassName}`}
       onMouseEnter={() => {
-        setIsHovered(true);
+        if (typeof window !== 'undefined' && window.innerWidth >= 768) {
+          props.onOpen();
+        }
       }}
       onMouseLeave={() => {
-        setIsHovered(false);
+        if (typeof window !== 'undefined' && window.innerWidth >= 768) {
+          props.onClose();
+        }
       }}
     >
-      {/* Interaction target (Dot or Active state) */}
+      {/* Interaction target (44px+ touch area on mobile, 56px on desktop) */}
       <motion.button
         type="button"
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
+        whileHover={{ scale: 1.08 }}
+        whileTap={{ scale: 0.92 }}
         transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-        onClick={() => {
-          setIsHovered((prev) => !prev);
-        }}
-        aria-label={isHovered ? 'Close hotspot' : 'Open hotspot'}
-        className="group/pin relative flex h-14 w-14 cursor-pointer items-center justify-center focus:outline-none"
+        onClick={props.onToggle}
+        aria-expanded={props.isOpen}
+        aria-label={ariaLabel}
+        className="group/pin relative flex h-11 w-11 cursor-pointer items-center justify-center focus:outline-none md:h-14 md:w-14"
       >
         <AnimatePresence mode="wait">
-          <HotspotBeacon isCardOpen={isHovered} />
+          <HotspotBeacon isCardOpen={props.isOpen} />
         </AnimatePresence>
       </motion.button>
 
       {/* Desktop Popup Card */}
       <div className="hidden md:block">
         <AnimatePresence>
-          {isHovered && (
+          {props.isOpen && (
             <div
               className={`pointer-events-auto absolute top-1/2 z-50 -translate-y-1/2 ${
-                isRightSide ? 'right-10 left-auto' : 'right-auto left-10'
+                isRightSide ? 'right-12 left-auto' : 'right-auto left-12'
               }`}
             >
               <motion.div
@@ -179,44 +193,18 @@ export function Hotspot(props: { x: string; y: string; title?: string; descripti
                   stiffness: 240,
                   mass: 0.8,
                 }}
-                className="bg-sand-card relative flex min-h-[340px] w-[380px] cursor-default flex-col justify-between rounded-sm border border-[#D9CEBD]/90 p-8 shadow-[0_24px_70px_rgba(21,25,38,0.22)]"
+                className="bg-sand-card relative flex min-h-[300px] w-[380px] cursor-default flex-col justify-between rounded-sm border border-[#D9CEBD]/90 p-8 shadow-[0_24px_70px_rgba(21,25,38,0.22)]"
               >
                 <HotspotCardContent
                   title={props.title}
                   description={props.description}
-                  onClose={() => {
-                    setIsHovered(false);
-                  }}
+                  onClose={props.onClose}
                 />
               </motion.div>
             </div>
           )}
         </AnimatePresence>
       </div>
-
-      {/* Mobile Card */}
-      {isHovered && (
-        <div
-          className="pointer-events-auto absolute top-[calc(100%+14px)] z-40 block md:hidden"
-          style={{
-            left: `calc(50vw - ${xPercent}vw + 28px)`,
-            transform: 'translateX(-50%)',
-            width: 'calc(100vw - 32px)',
-            maxWidth: '380px',
-          }}
-        >
-          <div className="bg-sand-card relative flex w-full cursor-default flex-col justify-between rounded-2xl border border-[#D9CEBD]/90 p-3.5 pb-3.5 shadow-[0_20px_50px_rgba(21,25,38,0.25)]">
-            <HotspotCardContent
-              title={props.title}
-              description={props.description}
-              onClose={() => {
-                setIsHovered(false);
-              }}
-              isMobile={true}
-            />
-          </div>
-        </div>
-      )}
-    </div>
+    </motion.div>
   );
 }

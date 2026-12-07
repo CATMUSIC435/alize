@@ -123,9 +123,9 @@ const DEFAULT_RAW_ITEMS: RawWpNavItem[] = [
     title_vi: 'BỘ SƯU TẬP CĂN HỘ',
     title_en: 'RESIDENCES COLLECTION',
     title_zh: '公馆臻藏',
-    sub_vi: '25 CĂN HỘ & PENTHOUSE THƯỢNG LƯU',
-    sub_en: '25 LUXURY APARTMENTS & PENTHOUSES',
-    sub_zh: '限量 25 套一线滨海奢华公馆与顶层复式',
+    sub_vi: 'CĂN HỘ BIỂN & PENTHOUSE THƯỢNG LƯU',
+    sub_en: 'OCEANFRONT RESIDENCES & PENTHOUSES',
+    sub_zh: '一线滨海奢华公馆与顶层复式',
     image:
       'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=85&w=1400',
   },
@@ -327,10 +327,10 @@ export function getDefaultNavigation(locale: string): NavigationConfig {
     },
     tagline: pickLocalized(
       locale,
-      'BỘ SƯU TẬP GIỚI HẠN 25 CĂN HỘ',
-      'LIMITED COLLECTION OF 25 RESIDENCES',
-      '限量 25 套一线滨海奢华公馆',
-      'BỘ SƯU TẬP GIỚI HẠN 25 CĂN HỘ',
+      'THÁP CONDOTEL 39 TẦNG MẶT BIỂN MỸ KHÊ',
+      '39-STOREY OCEANFRONT TOWER • MY KHE',
+      '美溪海滩 39 层一线海景奢华公馆',
+      'THÁP CONDOTEL 39 TẦNG MẶT BIỂN MỸ KHÊ',
     ),
     contact: {
       phone: LOCAL_BUSINESS_CONFIG.telephone,

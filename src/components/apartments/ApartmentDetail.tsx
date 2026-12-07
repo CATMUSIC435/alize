@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useState } from 'react';
 import type { ApartmentData } from '@/data/apartments';
+import { formatApartmentFloor } from '@/data/apartments';
 import { Link } from '@/libs/I18nNavigation';
 import { inter, playfair } from '@/utils/Fonts';
 
@@ -34,6 +35,13 @@ export function ApartmentDetail(props: { data: ApartmentData }) {
       }
     }
   };
+
+  const floorLabel = formatApartmentFloor({
+    floor: props.data.floor,
+    formatNumberedFloor: (f) => t('floor_label', { floor: f }),
+    penthouseLabel: t('floor_penthouse'),
+    groundLabel: t('floor_ground'),
+  });
 
   return (
     <article className="bg-textured-sand min-h-screen pt-28 text-[#151926] md:pt-36">
@@ -163,9 +171,9 @@ export function ApartmentDetail(props: { data: ApartmentData }) {
                         {tApt('limited_collection')}
                       </span>
                       <span
-                        className={`text-[9px] tracking-[0.2em] text-[#151926]/40 uppercase ${inter.className}`}
+                        className={`text-[9px] tracking-[0.2em] text-[#151926]/55 uppercase ${inter.className}`}
                       >
-                        {t('block')} {props.data.block} • {t('floor')} {props.data.floor}
+                        {t('block')} {props.data.block} • {floorLabel}
                       </span>
                     </div>
 

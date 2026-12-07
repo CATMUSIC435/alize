@@ -29,7 +29,7 @@ export const SALES_KIT_ITEMS: SalesKitItem[] = [
     title: 'E-Brochure Kiến Trúc Độc Bản Alizé Residence 4K',
     category: 'brochure',
     description:
-      'Ấn phẩm nghệ thuật tổng quan dự án, triết lý kiến trúc đón gió Tín Phong từ Aedas, tiện ích 5 sao và 25 tuyệt phẩm căn hộ biển.',
+      'Ấn phẩm nghệ thuật tổng quan dự án, triết lý kiến trúc đón gió Tín Phong từ Aedas, tiện ích 5 sao và bộ sưu tập căn hộ biển & penthouse thượng lưu.',
     fileFormat: 'PDF',
     fileSize: '48.5 MB',
     releaseDate: 'Tháng 09/2026',
@@ -45,7 +45,7 @@ export const SALES_KIT_ITEMS: SalesKitItem[] = [
       en: {
         title: 'Alizé Residence Exclusive 4K Architectural Monograph',
         description:
-          'Comprehensive artistic project monograph, Aedas trade-wind architectural philosophy, 5-star amenities, and 25 beachfront master residences.',
+          'Comprehensive artistic project monograph, Aedas trade-wind architectural philosophy, 5-star amenities, and curated beachfront master residences.',
         badge: 'OFFICIAL MONOGRAPH',
         highlights: [
           'International graphic design publication rendered in ultra-sharp 4K print resolution.',
@@ -56,7 +56,7 @@ export const SALES_KIT_ITEMS: SalesKitItem[] = [
       zh: {
         title: 'Alizé Residence 4K 超高清官方建筑画册',
         description:
-          '全景展示项目概况、Aedas 信风仿生建筑哲学、五星级奢华度假配套及 25 套传世海景豪宅。',
+          '全景展示项目概况、Aedas 信风仿生建筑哲学、五星级奢华度假配套及臻选海景公馆与顶层复式。',
         badge: '官方珍藏版画册',
         highlights: [
           '国际顶尖排版与印刷标准，4K 超高精度全彩视觉呈现。',
@@ -79,7 +79,7 @@ export const SALES_KIT_ITEMS: SalesKitItem[] = [
     previewImage:
       'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=85&w=1200',
     highlights: [
-      'Chính sách thanh toán giãn tiến độ chia làm 10 đợt linh hoạt.',
+      'Chính sách thanh toán giãn tiến độ chia làm 12 đợt linh hoạt.',
       'Chiết khấu trực tiếp lên tới 12% khi thanh toán sớm 95% giá trị căn hộ.',
       'Hỗ trợ lãi suất 0% và ân hạn nợ gốc từ ngân hàng Vietcombank trong 24 tháng.',
     ],
@@ -90,7 +90,7 @@ export const SALES_KIT_ITEMS: SalesKitItem[] = [
           'Detailed price breakdowns across all residential tiers, dynamic payment milestones, and early-settlement discounts up to 12%.',
         badge: 'UPDATED 2026',
         highlights: [
-          'Extended flexible payment schedule structured into 10 manageable disbursements.',
+          'Extended flexible payment schedule structured into 12 manageable disbursements.',
           'Direct discount of up to 12% for upfront 95% early capital settlement.',
           'Vietcombank 0% interest support and 24-month principal moratorium package.',
         ],
@@ -101,7 +101,7 @@ export const SALES_KIT_ITEMS: SalesKitItem[] = [
           '逐套详细列明 39 层各户型认购总价、梯度付款进度节点及最高 12% 的全款提前付款现金折让。',
         badge: '2026 最新版',
         highlights: [
-          '人性化分阶段工程进度付款，共分为 10 期轻量化出资方案。',
+          '人性化分阶段工程进度付款，共分为 12 期轻量化出资方案。',
           '一次性支付 95% 房款尊享直接现金减免最高 12% 购房特惠。',
           '越南外贸银行（Vietcombank）提供长达 24 个月 0% 息按揭及宽限期政策。',
         ],
