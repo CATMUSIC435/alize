@@ -560,7 +560,7 @@ export function ProjectWaveOverview() {
     >
       <section
         aria-label={projectName}
-        className="relative z-10 flex h-full w-full flex-col justify-between bg-gradient-to-b from-[#0D2D40]/28 via-[#0D2D40]/18 to-[#0D2D40]/45 px-4 pt-24 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:px-8 sm:pt-24 sm:pb-7 md:bg-none md:pt-20 md:pr-12 md:pb-9 md:pl-24 lg:pt-20 lg:pb-10 lg:pl-28 xl:pt-24 xl:pb-12 xl:pl-32"
+        className="relative z-10 flex h-full w-full flex-col justify-between px-4 pt-24 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:px-8 sm:pt-24 sm:pb-7 md:pt-20 md:pr-12 md:pb-9 md:pl-24 lg:pt-20 lg:pb-10 lg:pl-28 xl:pt-24 xl:pb-12 xl:pl-32"
       >
         {/* TOP-LEFT EDITORIAL BRAND LOCKUP */}
         <div className="mx-auto flex w-fit max-w-[540px] flex-col items-center text-center md:mx-0 md:ml-4 lg:ml-6 lg:max-w-[640px]">
