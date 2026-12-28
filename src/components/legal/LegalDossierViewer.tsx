@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { LegalCategory, LegalDocument } from '@/data/legal';
 import { Link } from '@/libs/I18nNavigation';
 import { inter, playfair } from '@/utils/Fonts';
@@ -45,43 +46,43 @@ export function LegalDossierViewer(props: LegalDossierViewerProps) {
         style={{ clipPath: clipPathPolygon }}
       >
         <div
-          className="grid grid-cols-2 gap-6 bg-[#F8F5EE] p-6 sm:p-8 lg:grid-cols-4 lg:gap-8"
+          className="grid grid-cols-2 gap-x-5 gap-y-5 bg-[#F8F5EE] p-5 sm:gap-6 sm:p-8 lg:grid-cols-4 lg:gap-8"
           style={{ clipPath: clipPathPolygon }}
         >
-          <div className="border-b border-[#0D2D40]/12 pb-4 sm:border-r sm:border-b-0 sm:pr-4">
+          <div className="border-r border-b border-[#0D2D40]/12 pr-4 pb-4 lg:border-b-0 lg:pb-0">
             <span
-              className={`block text-[11px] font-bold tracking-[0.14em] text-[#356963] uppercase ${inter.className}`}
+              className={`block text-[10.5px] font-bold tracking-[0.12em] text-[#356963] uppercase sm:text-[11px] sm:tracking-[0.14em] ${inter.className}`}
             >
               {t('stat_permit_title')}
             </span>
             <span
-              className={`mt-1 block text-base font-normal text-[#0D2D40] sm:text-lg ${playfair.className}`}
+              className={`mt-1 block text-sm font-normal text-[#0D2D40] sm:text-lg ${playfair.className}`}
             >
               {t('stat_permit_val')}
             </span>
           </div>
 
-          <div className="border-b border-[#0D2D40]/12 pb-4 sm:border-b-0 lg:border-r lg:pr-4">
+          <div className="border-b border-[#0D2D40]/12 pb-4 lg:border-r lg:border-b-0 lg:pr-4 lg:pb-0">
             <span
-              className={`block text-[11px] font-bold tracking-[0.14em] text-[#356963] uppercase ${inter.className}`}
+              className={`block text-[10.5px] font-bold tracking-[0.12em] text-[#356963] uppercase sm:text-[11px] sm:tracking-[0.14em] ${inter.className}`}
             >
               {t('stat_planning_title')}
             </span>
             <span
-              className={`mt-1 block text-base font-normal text-[#0D2D40] sm:text-lg ${playfair.className}`}
+              className={`mt-1 block text-sm font-normal text-[#0D2D40] sm:text-lg ${playfair.className}`}
             >
               {t('stat_planning_val')}
             </span>
           </div>
 
-          <div className="border-b border-[#0D2D40]/12 pb-4 sm:border-r sm:border-b-0 sm:pr-4">
+          <div className="border-r border-[#0D2D40]/12 pr-4">
             <span
-              className={`block text-[11px] font-bold tracking-[0.14em] text-[#356963] uppercase ${inter.className}`}
+              className={`block text-[10.5px] font-bold tracking-[0.12em] text-[#356963] uppercase sm:text-[11px] sm:tracking-[0.14em] ${inter.className}`}
             >
               {t('stat_fire_title')}
             </span>
             <span
-              className={`mt-1 block text-base font-normal text-[#0D2D40] sm:text-lg ${playfair.className}`}
+              className={`mt-1 block text-sm font-normal text-[#0D2D40] sm:text-lg ${playfair.className}`}
             >
               {t('stat_fire_val')}
             </span>
@@ -89,12 +90,12 @@ export function LegalDossierViewer(props: LegalDossierViewerProps) {
 
           <div>
             <span
-              className={`block text-[11px] font-bold tracking-[0.14em] text-[#356963] uppercase ${inter.className}`}
+              className={`block text-[10.5px] font-bold tracking-[0.12em] text-[#356963] uppercase sm:text-[11px] sm:tracking-[0.14em] ${inter.className}`}
             >
               {t('stat_land_title')}
             </span>
             <span
-              className={`mt-1 block text-base font-normal text-[#0D2D40] sm:text-lg ${playfair.className}`}
+              className={`mt-1 block text-sm font-normal text-[#0D2D40] sm:text-lg ${playfair.className}`}
             >
               {t('stat_land_val')}
             </span>
@@ -102,8 +103,11 @@ export function LegalDossierViewer(props: LegalDossierViewerProps) {
         </div>
       </div>
 
-      {/* Filter Category Chips */}
-      <div className="mb-10 flex flex-wrap items-center gap-2 sm:gap-3">
+      {/* Filter Category Chips (Single-row horizontal scroll on mobile, wrapped on desktop) */}
+      <div
+        data-lenis-prevent="true"
+        className="-mx-6 mb-8 flex snap-x [scrollbar-width:none] items-center gap-2 overflow-x-auto px-6 pb-1.5 sm:mx-0 sm:mb-10 sm:flex-wrap sm:gap-3 sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden"
+      >
         {categories.map((cat) => {
           const isActive = activeCategory === cat.id;
           return (
@@ -113,7 +117,7 @@ export function LegalDossierViewer(props: LegalDossierViewerProps) {
               onClick={() => {
                 setActiveCategory(cat.id);
               }}
-              className={`min-h-[44px] cursor-pointer px-4 py-2.5 text-[11px] font-bold tracking-[0.14em] uppercase transition-all duration-300 ${
+              className={`min-h-[44px] shrink-0 cursor-pointer snap-start px-4 py-2.5 text-[11px] font-bold tracking-[0.12em] whitespace-nowrap uppercase transition-all duration-300 sm:tracking-[0.14em] ${
                 isActive
                   ? 'bg-[#0D2D40] text-[#F0EBE1] shadow-md'
                   : 'border border-[#0D2D40]/20 bg-[#F8F5EE]/85 text-[#0D2D40]/85 hover:border-[#356963] hover:text-[#0D2D40]'
@@ -291,137 +295,143 @@ export function LegalDossierViewer(props: LegalDossierViewerProps) {
         </div>
       </div>
 
-      {/* Interactive Modal for Document Details */}
-      <AnimatePresence>
-        {selectedDoc && (
-          <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4">
-            {/* Backdrop */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => {
-                setSelectedDoc(null);
-              }}
-              className="absolute inset-0 bg-[#0D2D40]/75 backdrop-blur-sm"
-            />
+      {/* Interactive Modal for Document Details (portaled above fixed header stacking context) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {selectedDoc && (
+              <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4">
+                {/* Backdrop */}
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  onClick={() => {
+                    setSelectedDoc(null);
+                  }}
+                  className="absolute inset-0 bg-[#0D2D40]/75 backdrop-blur-sm"
+                />
 
-            {/* Modal Dialog */}
-            <motion.dialog
-              open
-              aria-modal="true"
-              aria-label={selectedDoc.title}
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] as const }}
-              className="relative z-10 m-0 max-h-[90vh] w-full max-w-2xl overflow-y-auto border-0 bg-[#0D2D40]/20 p-[1px] text-left shadow-2xl"
-              style={{ clipPath: clipPathPolygon }}
-            >
-              <div
-                className="flex flex-col justify-between bg-[#F8F5EE] p-6 sm:p-10"
-                style={{ clipPath: clipPathPolygon }}
-              >
-                {/* Header Row */}
-                <div className="mb-6 flex items-start justify-between gap-4 border-b border-[#0D2D40]/15 pb-4">
-                  <div>
-                    <span className="text-[11px] font-bold tracking-[0.16em] text-[#356963] uppercase">
-                      {selectedDoc.code}
-                    </span>
-                    <h3
-                      className={`mt-1 text-xl leading-snug font-normal text-[#0D2D40] uppercase sm:text-2xl ${playfair.className}`}
-                    >
-                      {selectedDoc.title}
-                    </h3>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedDoc(null);
-                    }}
-                    aria-label={t('modal_close')}
-                    className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center border border-[#0D2D40]/20 text-[#0D2D40] transition-colors hover:bg-[#0D2D40] hover:text-[#F0EBE1]"
+                {/* Modal Dialog */}
+                <motion.dialog
+                  open
+                  aria-modal="true"
+                  aria-label={selectedDoc.title}
+                  initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] as const }}
+                  className="relative z-10 m-0 max-h-[90vh] w-full max-w-2xl overflow-y-auto border-0 bg-[#0D2D40]/20 p-[1px] text-left shadow-2xl"
+                  style={{ clipPath: clipPathPolygon }}
+                >
+                  <div
+                    className="flex flex-col justify-between bg-[#F8F5EE] p-6 sm:p-10"
+                    style={{ clipPath: clipPathPolygon }}
                   >
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                    >
-                      <path d="M18 6L6 18M6 6l12 12" />
-                    </svg>
-                  </button>
-                </div>
-
-                {/* Metadata Grid */}
-                <div className="mb-6 grid grid-cols-1 gap-3 rounded bg-[#B2D4CD]/22 p-4 text-xs tracking-[0.08em] sm:grid-cols-2">
-                  <p>
-                    <span className="font-bold text-[#356963] uppercase">
-                      {t('modal_authority')}
-                    </span>{' '}
-                    <span className="text-[#0D2D40]">{selectedDoc.authority}</span>
-                  </p>
-                  <p>
-                    <span className="font-bold text-[#356963] uppercase">{t('modal_date')}</span>{' '}
-                    <span className="text-[#0D2D40]">{selectedDoc.issueDate}</span>
-                  </p>
-                </div>
-
-                {/* Summary & Points */}
-                <div className="mb-6 space-y-4">
-                  <p className="text-xs leading-relaxed text-[#0D2D40]/85 sm:text-sm">
-                    {selectedDoc.summary}
-                  </p>
-
-                  <div className="border-t border-[#0D2D40]/12 pt-4">
-                    <span className="mb-2 block text-[11px] font-bold tracking-[0.16em] text-[#356963] uppercase">
-                      {t('key_highlights')}
-                    </span>
-                    <ul className="space-y-2">
-                      {selectedDoc.keyPoints.map((point, idx) => (
-                        <li
-                          key={idx}
-                          className="flex items-start gap-2 text-xs leading-relaxed text-[#0D2D40]/85"
+                    {/* Header Row */}
+                    <div className="mb-6 flex items-start justify-between gap-4 border-b border-[#0D2D40]/15 pb-4">
+                      <div>
+                        <span className="text-[11px] font-bold tracking-[0.16em] text-[#356963] uppercase">
+                          {selectedDoc.code}
+                        </span>
+                        <h3
+                          className={`mt-1 text-xl leading-snug font-normal text-[#0D2D40] uppercase sm:text-2xl ${playfair.className}`}
                         >
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#356963]" />
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
+                          {selectedDoc.title}
+                        </h3>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedDoc(null);
+                        }}
+                        aria-label={t('modal_close')}
+                        className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center border border-[#0D2D40]/20 text-[#0D2D40] transition-colors hover:bg-[#0D2D40] hover:text-[#F0EBE1]"
+                      >
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                        >
+                          <path d="M18 6L6 18M6 6l12 12" />
+                        </svg>
+                      </button>
+                    </div>
+
+                    {/* Metadata Grid */}
+                    <div className="mb-6 grid grid-cols-1 gap-3 rounded bg-[#B2D4CD]/22 p-4 text-xs tracking-[0.08em] sm:grid-cols-2">
+                      <p>
+                        <span className="font-bold text-[#356963] uppercase">
+                          {t('modal_authority')}
+                        </span>{' '}
+                        <span className="text-[#0D2D40]">{selectedDoc.authority}</span>
+                      </p>
+                      <p>
+                        <span className="font-bold text-[#356963] uppercase">
+                          {t('modal_date')}
+                        </span>{' '}
+                        <span className="text-[#0D2D40]">{selectedDoc.issueDate}</span>
+                      </p>
+                    </div>
+
+                    {/* Summary & Points */}
+                    <div className="mb-6 space-y-4">
+                      <p className="text-xs leading-relaxed text-[#0D2D40]/85 sm:text-sm">
+                        {selectedDoc.summary}
+                      </p>
+
+                      <div className="border-t border-[#0D2D40]/12 pt-4">
+                        <span className="mb-2 block text-[11px] font-bold tracking-[0.16em] text-[#356963] uppercase">
+                          {t('key_highlights')}
+                        </span>
+                        <ul className="space-y-2">
+                          {selectedDoc.keyPoints.map((point, idx) => (
+                            <li
+                              key={idx}
+                              className="flex items-start gap-2 text-xs leading-relaxed text-[#0D2D40]/85"
+                            >
+                              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#356963]" />
+                              <span>{point}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+
+                    {/* Official Verification Footnote */}
+                    <div className="mb-6 border-l-2 border-[#356963] bg-[#B2D4CD]/20 p-3.5 text-xs leading-relaxed text-[#0D2D40]/80">
+                      <p>{t('modal_official_notice')}</p>
+                    </div>
+
+                    {/* Modal Footer */}
+                    <div className="flex items-center justify-end gap-3 border-t border-[#0D2D40]/12 pt-4">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedDoc(null);
+                        }}
+                        className="min-h-[44px] cursor-pointer border border-[#0D2D40]/25 px-5 py-2.5 text-[11px] font-bold tracking-[0.16em] text-[#0D2D40] uppercase transition-colors hover:bg-[#0D2D40]/5"
+                      >
+                        {t('modal_close')}
+                      </button>
+                      <Link
+                        href="/contact"
+                        className="inline-flex min-h-[44px] items-center border border-[#0D2D40] bg-[#0D2D40] px-5 py-2.5 text-[11px] font-bold tracking-[0.16em] text-[#F0EBE1] uppercase transition-colors hover:border-[#356963] hover:bg-[#356963]"
+                      >
+                        {t('btn_schedule_consultation')}
+                      </Link>
+                    </div>
                   </div>
-                </div>
-
-                {/* Official Verification Footnote */}
-                <div className="mb-6 border-l-2 border-[#356963] bg-[#B2D4CD]/20 p-3.5 text-xs leading-relaxed text-[#0D2D40]/80">
-                  <p>{t('modal_official_notice')}</p>
-                </div>
-
-                {/* Modal Footer */}
-                <div className="flex items-center justify-end gap-3 border-t border-[#0D2D40]/12 pt-4">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedDoc(null);
-                    }}
-                    className="min-h-[44px] cursor-pointer border border-[#0D2D40]/25 px-5 py-2.5 text-[11px] font-bold tracking-[0.16em] text-[#0D2D40] uppercase transition-colors hover:bg-[#0D2D40]/5"
-                  >
-                    {t('modal_close')}
-                  </button>
-                  <Link
-                    href="/contact"
-                    className="inline-flex min-h-[44px] items-center border border-[#0D2D40] bg-[#0D2D40] px-5 py-2.5 text-[11px] font-bold tracking-[0.16em] text-[#F0EBE1] uppercase transition-colors hover:border-[#356963] hover:bg-[#356963]"
-                  >
-                    {t('btn_schedule_consultation')}
-                  </Link>
-                </div>
+                </motion.dialog>
               </div>
-            </motion.dialog>
-          </div>
+            )}
+          </AnimatePresence>,
+          document.body,
         )}
-      </AnimatePresence>
     </div>
   );
 }

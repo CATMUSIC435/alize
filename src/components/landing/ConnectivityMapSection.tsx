@@ -376,23 +376,23 @@ export function ConnectivityMapSection(props: {
 
           {/* Mobile Compact Active Route Bar (keeps map + scrollable cards visible together on 1 viewport) */}
           {activeItem && (
-            <div className="flex items-center justify-between gap-2 border-t border-[#0D2D40]/12 bg-[#F8F5EE] px-3.5 py-2.5 lg:hidden">
-              <div className="flex min-w-0 items-center gap-2">
+            <div className="flex items-center justify-between gap-1.5 border-t border-[#0D2D40]/12 bg-[#F8F5EE] px-3 py-2 lg:hidden">
+              <div className="flex min-w-0 items-center gap-1.5">
                 <span
-                  className={`inline-flex shrink-0 items-center rounded-full bg-[#0D2D40] px-2.5 py-1 text-[8.5px] font-semibold tracking-[0.12em] text-[#F0EBE1] uppercase ${lexendPeta.className}`}
+                  className={`inline-flex shrink-0 items-center rounded-full bg-[#0D2D40] px-2 py-0.5 text-[8px] font-semibold tracking-[0.08em] text-[#F0EBE1] uppercase ${lexendPeta.className}`}
                 >
                   {activeItem.time}
                 </span>
                 <span
-                  className={`truncate text-[10px] font-medium tracking-[0.06em] text-[#356963] uppercase ${inter.className}`}
+                  className={`truncate text-[9px] font-medium tracking-[0.03em] text-[#356963] uppercase ${inter.className}`}
                 >
                   {props.routeFromLabel}
                 </span>
               </div>
 
-              <div className="flex shrink-0 items-center gap-1.5">
+              <div className="flex shrink-0 items-center gap-1">
                 <span
-                  className={`mr-1 text-[10px] font-semibold tracking-[0.12em] text-[#0D2D40]/70 tabular-nums ${inter.className}`}
+                  className={`mr-0.5 text-[9.5px] font-semibold tracking-[0.08em] text-[#0D2D40]/70 tabular-nums ${inter.className}`}
                 >
                   {String(activeIndex + 1).padStart(2, '0')} /{' '}
                   {String(props.milestones.length).padStart(2, '0')}
@@ -404,9 +404,9 @@ export function ConnectivityMapSection(props: {
                     handleStep(-1);
                   }}
                   aria-label="Previous destination"
-                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#0D2D40]/20 bg-white/80 text-[#0D2D40] transition-colors active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
+                  className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#0D2D40]/20 bg-white/80 text-[#0D2D40] transition-colors active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
                 >
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                     <path
                       d="M7.5 2.5L4 6L7.5 9.5"
                       stroke="currentColor"
@@ -423,9 +423,9 @@ export function ConnectivityMapSection(props: {
                     handleStep(1);
                   }}
                   aria-label="Next destination"
-                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#0D2D40]/20 bg-white/80 text-[#0D2D40] transition-colors active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
+                  className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#0D2D40]/20 bg-white/80 text-[#0D2D40] transition-colors active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
                 >
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                  <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                     <path
                       d="M4.5 2.5L8 6L4.5 9.5"
                       stroke="currentColor"

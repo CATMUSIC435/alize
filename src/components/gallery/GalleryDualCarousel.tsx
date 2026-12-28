@@ -6,7 +6,6 @@ import { useRef, useState } from 'react';
 import type { GalleryItem } from '@/data/gallery';
 import { usePrefersReducedMotion } from '@/hooks';
 import { useInViewport } from '@/hooks/useInViewport';
-import { inter } from '@/utils/Fonts';
 import { GalleryLightbox } from './GalleryLightbox';
 
 type CarouselSlide = {
@@ -106,7 +105,6 @@ export function GalleryDualCarousel(props: { items: GalleryItem[] }) {
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const [userMotionOverride, setUserMotionOverride] = useState<'paused' | 'playing' | null>(null);
 
   const hasEnteredViewport = useInViewport(sectionRef, {
     rootMargin: '280px',
@@ -129,9 +127,7 @@ export function GalleryDualCarousel(props: { items: GalleryItem[] }) {
   const bottomRow = indexedItems.filter((_, idx) => idx % 2 === 1);
   const safeBottomRow = bottomRow.length > 0 ? bottomRow : [...topRow].toReversed();
 
-  const isPausedByPreference =
-    userMotionOverride === 'paused' || (userMotionOverride === null && prefersReducedMotion);
-  const isAnimating = isCurrentlyVisible && selectedIndex === null && !isPausedByPreference;
+  const isAnimating = isCurrentlyVisible && selectedIndex === null && !prefersReducedMotion;
   const selectedItem = selectedIndex === null ? null : (props.items[selectedIndex] ?? null);
 
   const handlePrev = () => {
@@ -152,30 +148,6 @@ export function GalleryDualCarousel(props: { items: GalleryItem[] }) {
       aria-label={t('hero_badge')}
       className="relative w-full overflow-hidden py-6 md:py-10"
     >
-      {/* Subtle Apple HIG User Agency Control: Pause / Resume continuous ribbon motion */}
-      <div className="mx-auto mb-4 flex w-full max-w-[1600px] justify-end px-6 md:mb-5 md:px-12">
-        <button
-          type="button"
-          aria-pressed={isPausedByPreference}
-          onClick={() => {
-            setUserMotionOverride(isPausedByPreference ? 'playing' : 'paused');
-          }}
-          className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-[#0D2D40]/18 bg-[#F8F5EE]/90 px-4 py-2 text-[11px] font-semibold tracking-[0.12em] text-[#0D2D40] shadow-xs backdrop-blur-md transition-colors hover:border-[#356963] hover:text-[#356963] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#356963] ${inter.className}`}
-        >
-          {isPausedByPreference ? (
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <polygon points="6 4 20 12 6 20 6 4" />
-            </svg>
-          ) : (
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <rect x="6" y="4" width="4" height="16" rx="1" />
-              <rect x="14" y="4" width="4" height="16" rx="1" />
-            </svg>
-          )}
-          <span>{isPausedByPreference ? t('carousel_play') : t('carousel_pause')}</span>
-        </button>
-      </div>
-
       {/* Dual Counter-Flowing Continuous Photographic Ribbons */}
       <div className="relative flex flex-col gap-4 md:gap-6">
         {/* Soft Side Edge Fades Blending Into Sand Canvas */}

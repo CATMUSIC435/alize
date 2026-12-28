@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  AnimatePresence,
   motion,
   useMotionValueEvent,
   useReducedMotion,
@@ -12,6 +13,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useHomeContent } from '@/components/providers/HomeProvider';
 import { useUIStore } from '@/store/useUIStore';
 import { inter, lexendPeta, playfair } from '@/utils/Fonts';
+import { HotspotBeacon } from './Hotspot';
 
 type SpecIconId =
   | 'location'
@@ -397,6 +399,9 @@ function MobileSpecGrid(props: {
     >
       {props.specs.map((item, idx) => {
         const isLastItem = idx === props.specs.length - 1;
+        const borderClass = isLastItem
+          ? 'col-span-2 flex-row justify-center gap-2.5 border-l-0 pt-1 text-left sm:col-span-1 sm:flex-col sm:gap-0 sm:border-l sm:pt-0 sm:text-center'
+          : `flex-col ${idx % 2 === 0 ? 'border-l-0' : 'border-l'} ${idx % 4 === 0 ? 'sm:border-l-0' : 'sm:border-l'}`;
         return (
           <motion.div
             key={item.id}
@@ -408,11 +413,7 @@ function MobileSpecGrid(props: {
                 transition: { duration: props.reducedMotion ? 0.18 : 0.55, ease: ALIZE_EASE },
               },
             }}
-            className={`flex items-center border-l border-[#B2D4CD]/35 px-2 text-center first:border-l-0 ${
-              isLastItem
-                ? 'col-span-2 flex-row justify-center gap-2.5 border-l-0 pt-1 text-left sm:col-span-1 sm:flex-col sm:gap-0 sm:border-l sm:pt-0 sm:text-center'
-                : 'flex-col'
-            }`}
+            className={`flex items-center border-[#B2D4CD]/35 px-2 text-center ${borderClass}`}
           >
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#F0EBE1]/35 bg-[#0D2D40]/52 sm:h-10 sm:w-10">
               <SpecIcon id={item.id} className="h-4 w-4 sm:h-5 sm:w-5" />
@@ -458,7 +459,7 @@ export function ProjectWaveOverview() {
 
   const { scrollY } = useScroll();
   const opacity = useTransform(scrollY, [180, 320], [0, 1]);
-  const y = useTransform(scrollY, [180, 1000], ['0%', '-3%']);
+  const y = useTransform(scrollY, [180, 1000], ['0%', '-1.5%']);
   const visibility = useTransform(scrollY, (v) =>
     v < 160 || v > hideThreshold ? 'hidden' : 'visible',
   );
@@ -507,9 +508,9 @@ export function ProjectWaveOverview() {
   }
 
   const mobileHotspots = [
-    { id: 'facade', title: t('crafted') },
-    { id: 'loggia', title: t('hotspot_2_title') },
-    { id: 'sky-pool', title: t('hotspot_3_title') },
+    { id: 'sky-pool', title: t('hotspot_3_title'), positionClassName: 'left-[22%] top-[46%]' },
+    { id: 'loggia', title: t('hotspot_2_title'), positionClassName: 'left-[50%] top-[64%]' },
+    { id: 'facade', title: t('crafted'), positionClassName: 'left-[78%] top-[36%]' },
   ];
 
   const specs: OverviewSpecItem[] = [
@@ -559,7 +560,7 @@ export function ProjectWaveOverview() {
     >
       <section
         aria-label={projectName}
-        className="relative z-10 flex h-full w-full flex-col justify-between bg-gradient-to-b from-[#0D2D40]/28 via-[#0D2D40]/18 to-[#0D2D40]/45 px-4 pt-18 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:px-8 sm:pt-22 sm:pb-7 md:bg-none md:pt-20 md:pr-12 md:pb-9 md:pl-24 lg:pt-20 lg:pb-10 lg:pl-28 xl:pt-24 xl:pb-12 xl:pl-32"
+        className="relative z-10 flex h-full w-full flex-col justify-between bg-gradient-to-b from-[#0D2D40]/28 via-[#0D2D40]/18 to-[#0D2D40]/45 px-4 pt-24 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:px-8 sm:pt-24 sm:pb-7 md:bg-none md:pt-20 md:pr-12 md:pb-9 md:pl-24 lg:pt-20 lg:pb-10 lg:pl-28 xl:pt-24 xl:pb-12 xl:pl-32"
       >
         {/* TOP-LEFT EDITORIAL BRAND LOCKUP */}
         <div className="mx-auto flex w-fit max-w-[540px] flex-col items-center text-center md:mx-0 md:ml-4 lg:ml-6 lg:max-w-[640px]">
@@ -585,40 +586,39 @@ export function ProjectWaveOverview() {
               {t('project_overview_subtitle_line2')}
             </RevealLine>
           </p>
+        </div>
 
-          {/* Mobile-only Non-Overlapping Architectural Highlight Triggers */}
-          <div
-            data-lenis-prevent="true"
-            className={`mt-2.5 flex w-full max-w-[calc(100vw-2rem)] [scrollbar-width:none] items-center justify-start gap-1.5 overflow-x-auto py-0.5 sm:justify-center md:hidden [&::-webkit-scrollbar]:hidden ${
-              isInteractive ? 'pointer-events-auto' : 'pointer-events-none'
-            }`}
-          >
-            {mobileHotspots.map((spot) => {
-              const isSelected = activeHotspotId === spot.id;
-              return (
-                <button
-                  key={spot.id}
+        {/* Mobile-only Open Tower Band for Original Circular Hotspots (guaranteed clear of brand & specs) */}
+        <div className="relative my-1 min-h-[76px] w-full flex-1 md:hidden">
+          {mobileHotspots.map((spot) => {
+            const isSelected = activeHotspotId === spot.id;
+            return (
+              <div
+                key={spot.id}
+                className={`absolute -translate-x-1/2 -translate-y-1/2 ${spot.positionClassName} ${
+                  isInteractive ? 'pointer-events-auto' : 'pointer-events-none'
+                }`}
+              >
+                <motion.button
                   type="button"
                   tabIndex={isInteractive ? 0 : -1}
+                  aria-hidden={!isInteractive}
                   aria-expanded={isSelected}
+                  aria-label={spot.title}
+                  whileTap={{ scale: 0.92 }}
+                  transition={{ type: 'spring', stiffness: 320, damping: 22 }}
                   onClick={() => {
                     setActiveHotspotId(isSelected ? null : spot.id);
                   }}
-                  className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-[9px] font-semibold tracking-[0.08em] whitespace-nowrap uppercase backdrop-blur-sm transition-colors duration-300 ${
-                    isSelected
-                      ? 'border-[#B2D4CD] bg-[#0D2D40]/90 text-[#F0EBE1]'
-                      : 'border-[#F0EBE1]/32 bg-[#0D2D40]/50 text-[#F0EBE1]/92 active:bg-[#0D2D40]/75'
-                  } ${inter.className}`}
+                  className="group/pin relative flex h-11 w-11 cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B2D4CD]"
                 >
-                  <span className="relative flex h-1.5 w-1.5 shrink-0 items-center justify-center">
-                    <span className="absolute h-2.5 w-2.5 animate-ping rounded-full bg-[#B2D4CD]/60" />
-                    <span className="relative h-1.5 w-1.5 rounded-full bg-[#B2D4CD]" />
-                  </span>
-                  <span>{spot.title}</span>
-                </button>
-              );
-            })}
-          </div>
+                  <AnimatePresence mode="wait">
+                    <HotspotBeacon isCardOpen={isSelected} isActive={isInteractive} />
+                  </AnimatePresence>
+                </motion.button>
+              </div>
+            );
+          })}
         </div>
 
         {/* LOWER BAND: 7-COLUMN ICON SPEC STRIP + BOTTOM-LEFT SIGNATURE */}

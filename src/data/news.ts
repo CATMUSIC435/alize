@@ -90,7 +90,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       },
       {
         type: 'image',
-        src: 'https://images.unsplash.com/photo-1541888946425-d0fbb186f5f7?auto=format&fit=crop&q=85&w=1600',
+        src: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=85&w=1600',
         caption: 'Công trường Alizé Residence vận hành liên tục với tiêu chuẩn an toàn nghiêm ngặt',
         alt: 'Tiến độ thi công Alizé Residence',
       },
@@ -151,7 +151,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
           },
           {
             type: 'image',
-            src: 'https://images.unsplash.com/photo-1541888946425-d0fbb186f5f7?auto=format&fit=crop&q=85&w=1600',
+            src: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=85&w=1600',
             caption:
               'Alizé Residence active construction site adhering to rigorous safety standards',
             alt: 'Alizé Residence construction progress',

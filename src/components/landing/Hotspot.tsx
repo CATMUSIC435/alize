@@ -73,7 +73,7 @@ export function HotspotCardContent(props: {
   );
 }
 
-function HotspotBeacon(props: { isCardOpen: boolean; isActive: boolean }) {
+export function HotspotBeacon(props: { isCardOpen: boolean; isActive: boolean }) {
   if (props.isCardOpen) {
     return (
       <motion.div

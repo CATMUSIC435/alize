@@ -3,7 +3,7 @@
 import { motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigation } from '@/components/providers/NavigationProvider';
 import { Link, usePathname } from '@/libs/I18nNavigation';
 import { useUIStore } from '@/store/useUIStore';
@@ -29,31 +29,6 @@ async function playVideoSilently(video: HTMLVideoElement) {
   } catch {
     // Autoplay may be blocked by browser policy
   }
-}
-
-function resolveMobileHeaderHidden(options: {
-  scrollY: number;
-  delta: number;
-  isHidden: boolean;
-  isMobile: boolean;
-}): boolean {
-  if (!options.isMobile || options.scrollY < 80) {
-    return false;
-  }
-  if (options.delta > 8 && options.scrollY > 120) {
-    return true;
-  }
-  if (options.delta < -6) {
-    return false;
-  }
-  return options.isHidden;
-}
-
-function getHeaderPaddingClass(isScrolled: boolean): string {
-  if (isScrolled) {
-    return 'pt-3 pr-[calc(0.75rem+var(--scrollbar-width,0px))] pl-3 sm:pt-3.5 sm:pr-[calc(1.25rem+var(--scrollbar-width,0px))] sm:pl-5 md:pt-4 md:pr-[calc(1.5rem+var(--scrollbar-width,0px))] md:pl-6';
-  }
-  return 'pt-0 pr-[var(--scrollbar-width,0px)] pl-0';
 }
 
 function getCompactBarSurfaceClass(isScrolled: boolean, isDark: boolean) {
@@ -128,40 +103,22 @@ export function Header(props: { alwaysDark?: boolean }) {
   const navigation = useNavigation(locale);
   const headerTheme = useUIStore((state) => state.headerTheme);
   const isIntroComplete = useUIStore((state) => state.isIntroComplete);
-  const isMenuOpen = useUIStore((state) => state.isMenuOpen);
   const isDark = props.alwaysDark ?? headerTheme === 'dark';
   const pathname = usePathname();
   const isHome = pathname === '/' || pathname === '';
   const { scrollY } = useScroll();
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isHiddenOnScroll, setIsHiddenOnScroll] = useState(false);
-  const lastScrollYRef = useRef(0);
 
   useEffect(() => {
     if (typeof window === 'undefined') {
       return;
     }
-    const currentY = window.scrollY;
-    lastScrollYRef.current = currentY;
     const next = resolveHeaderCompactState({
-      scrollY: currentY,
+      scrollY: window.scrollY,
       isCompact: false,
     });
     setIsScrolled(next);
-    setIsHiddenOnScroll(false);
   }, [pathname]);
-
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 768) {
-        setIsHiddenOnScroll(false);
-      }
-    };
-    window.addEventListener('resize', handleResize, { passive: true });
-    return () => {
-      window.removeEventListener('resize', handleResize);
-    };
-  }, []);
 
   useMotionValueEvent(scrollY, 'change', (latest) => {
     const next = resolveHeaderCompactState({
@@ -170,19 +127,6 @@ export function Header(props: { alwaysDark?: boolean }) {
     });
     if (next !== isScrolled) {
       setIsScrolled(next);
-    }
-
-    const delta = latest - lastScrollYRef.current;
-    lastScrollYRef.current = latest;
-    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-    const nextHidden = resolveMobileHeaderHidden({
-      scrollY: latest,
-      delta,
-      isHidden: isHiddenOnScroll,
-      isMobile,
-    });
-    if (nextHidden !== isHiddenOnScroll) {
-      setIsHiddenOnScroll(nextHidden);
     }
   });
 
@@ -196,28 +140,29 @@ export function Header(props: { alwaysDark?: boolean }) {
   const compactBarSurfaceClass = getCompactBarSurfaceClass(isScrolled, isDark);
   const activePageLabel = resolveActivePageLabel(navigation.items, pathname);
   const isHeaderReady = props.alwaysDark === true || isIntroComplete;
-  const isHeaderVisible = isHeaderReady && (!isHiddenOnScroll || isMenuOpen);
-  const hiddenOffsetY = isHeaderReady ? -96 : -20;
-  const headerPaddingClass = getHeaderPaddingClass(isScrolled);
 
   return (
     <motion.header
       initial={{ opacity: 0, y: -20 }}
       animate={{
-        opacity: isHeaderVisible ? 1 : 0,
-        y: isHeaderVisible ? 0 : hiddenOffsetY,
+        opacity: isHeaderReady ? 1 : 0,
+        y: isHeaderReady ? 0 : -20,
       }}
       transition={{
-        duration: isScrolled ? 0.32 : 0.8,
-        delay: !isScrolled && !props.alwaysDark ? 0.08 : 0,
+        duration: 0.8,
+        delay: props.alwaysDark ? 0 : 0.08,
         ease: [0.16, 1, 0.3, 1],
       }}
-      className={`pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center transition-[padding] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${headerPaddingClass}`}
+      className={`pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center transition-[padding] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        isScrolled
+          ? 'pt-3 pr-[calc(0.75rem+var(--scrollbar-width,0px))] pl-3 sm:pt-3.5 sm:pr-[calc(1.25rem+var(--scrollbar-width,0px))] sm:pl-5 md:pt-4 md:pr-[calc(1.5rem+var(--scrollbar-width,0px))] md:pl-6'
+          : 'pt-0 pr-[var(--scrollbar-width,0px)] pl-0'
+      }`}
     >
       <div
-        className={`flex w-full justify-between border transition-[max-width,padding,border-radius,background-color,border-color,box-shadow,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          isHeaderVisible ? 'pointer-events-auto' : 'pointer-events-none'
-        } ${compactBarSurfaceClass} ${isDark ? 'text-[#0D2D40]' : 'text-white'}`}
+        className={`pointer-events-auto flex w-full justify-between border transition-[max-width,padding,border-radius,background-color,border-color,box-shadow,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${compactBarSurfaceClass} ${
+          isDark ? 'text-[#0D2D40]' : 'text-white'
+        }`}
       >
         {/* Left side: Logo + Compact Active Route Indicator */}
         <div

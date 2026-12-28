@@ -24,31 +24,93 @@ export function FloorPlateViewer(props: FloorPlateViewerProps) {
   );
   const [inspectedUnit, setInspectedUnit] = useState<UnitTypology | null>(null);
 
-  const activeLevel = props.levels.find((lvl) => lvl.id === selectedLevelId) ?? props.levels[0];
+  const activeIndex = Math.max(
+    0,
+    props.levels.findIndex((lvl) => lvl.id === selectedLevelId),
+  );
+  const activeLevel = props.levels[activeIndex] ?? props.levels[0];
 
   if (!activeLevel) {
     return null;
   }
 
+  const handleStepLevel = (delta: -1 | 1) => {
+    const nextIndex = Math.max(0, Math.min(props.levels.length - 1, activeIndex + delta));
+    const target = props.levels[nextIndex];
+    if (target) {
+      setSelectedLevelId(target.id);
+    }
+  };
+
   // Units available on this level
   const availableUnits = props.units.filter((unit) => activeLevel.unitIds.includes(unit.id));
 
   return (
-    <section className="relative z-10 mx-auto w-full max-w-[1400px] px-6 py-16 md:px-12 md:py-24">
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-        {/* Left Column: Vertical Floor Level Stepper (4 cols) */}
+    <section className="relative z-10 mx-auto w-full max-w-[1400px] px-6 py-10 md:px-12 md:py-24">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-12">
+        {/* Left Column: Floor Level Stepper (Horizontal rail on mobile, vertical sticky stepper on desktop) */}
         <div className="lg:col-span-4">
-          <div className="sticky top-28 flex flex-col">
+          <div className="flex flex-col lg:sticky lg:top-28">
             <span
-              className={`mb-2 text-[11px] font-bold tracking-[0.2em] text-[#356963] uppercase ${inter.className}`}
+              className={`mb-1.5 text-[11px] font-bold tracking-[0.2em] text-[#356963] uppercase ${inter.className}`}
             >
               {t('section_levels_badge')}
             </span>
-            <h2
-              className={`mb-6 text-2xl font-normal text-[#0D2D40] uppercase md:text-3xl ${playfair.className}`}
-            >
-              {t('section_levels_title')}
-            </h2>
+            <div className="mb-4 flex items-center justify-between gap-3 lg:mb-6">
+              <h2
+                className={`text-2xl font-normal text-[#0D2D40] uppercase md:text-3xl ${playfair.className}`}
+              >
+                {t('section_levels_title')}
+              </h2>
+
+              {/* Mobile Quick Floor Step Controls */}
+              <div className="flex shrink-0 items-center gap-1.5 lg:hidden">
+                <span
+                  className={`mr-1 text-[10px] font-semibold tracking-[0.12em] text-[#0D2D40]/70 tabular-nums ${inter.className}`}
+                >
+                  {String(activeIndex + 1).padStart(2, '0')} /{' '}
+                  {String(props.levels.length).padStart(2, '0')}
+                </span>
+                <button
+                  type="button"
+                  disabled={activeIndex === 0}
+                  onClick={() => {
+                    handleStepLevel(-1);
+                  }}
+                  aria-label="Previous floor"
+                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#0D2D40]/20 bg-[#F8F5EE] text-[#0D2D40] transition-colors active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
+                >
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path
+                      d="M7.5 2.5L4 6L7.5 9.5"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  disabled={activeIndex === props.levels.length - 1}
+                  onClick={() => {
+                    handleStepLevel(1);
+                  }}
+                  aria-label="Next floor"
+                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#0D2D40]/20 bg-[#F8F5EE] text-[#0D2D40] transition-colors active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
+                >
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path
+                      d="M4.5 2.5L8 6L4.5 9.5"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
 
             {/* Stepper list */}
             <FloorLevelSelector

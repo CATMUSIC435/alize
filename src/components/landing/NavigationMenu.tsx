@@ -23,6 +23,41 @@ function splitPrimaryCtaLabel(label: string): { first: string; rest: string } {
   };
 }
 
+function HamburgerButton(props: { isDark?: boolean; isMenuOpen: boolean; onToggle: () => void }) {
+  const barColorClass = props.isDark ? 'bg-[#0D2D40]' : 'bg-white';
+
+  return (
+    <motion.button
+      type="button"
+      whileHover={{ scale: 1.06 }}
+      whileTap={{ scale: 0.92 }}
+      transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+      aria-label={props.isMenuOpen ? 'Close Menu' : 'Open Menu'}
+      aria-expanded={props.isMenuOpen}
+      aria-controls="alize-menu-overlay"
+      onClick={props.onToggle}
+      className={`group flex h-10 w-10 cursor-pointer flex-col items-end justify-center gap-[5px] rounded-lg px-2 transition-colors duration-300 hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#356963] md:h-11 md:w-11 md:pr-1.5 md:pl-0 ${
+        props.isDark ? 'text-[#0D2D40]' : 'text-white'
+      }`}
+    >
+      <div
+        className={`h-[2px] transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${barColorClass} ${
+          props.isMenuOpen
+            ? 'w-6 translate-y-[3.5px] rotate-45 md:w-7'
+            : 'w-6 group-hover:w-4 md:w-7 md:group-hover:w-5'
+        }`}
+      />
+      <div
+        className={`h-[2px] transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${barColorClass} ${
+          props.isMenuOpen
+            ? 'w-6 -translate-y-[3.5px] -rotate-45 md:w-7'
+            : 'w-4 group-hover:w-6 md:w-5 md:group-hover:w-7'
+        }`}
+      />
+    </motion.button>
+  );
+}
+
 export function NavigationMenu(props: { isDark?: boolean; isCompact?: boolean }) {
   const locale = useLocale();
   const pathname = usePathname();
@@ -59,34 +94,13 @@ export function NavigationMenu(props: { isDark?: boolean; isCompact?: boolean })
             }`}
           >
             {/* Custom Animated Hamburger Menu */}
-            <motion.button
-              type="button"
-              whileHover={{ scale: 1.06 }}
-              whileTap={{ scale: 0.92 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-              aria-label={isMenuOpen ? 'Close Menu' : 'Open Menu'}
-              aria-expanded={isMenuOpen}
-              aria-controls="alize-menu-overlay"
-              onClick={() => {
+            <HamburgerButton
+              isDark={props.isDark}
+              isMenuOpen={isMenuOpen}
+              onToggle={() => {
                 setIsMenuOpen(!isMenuOpen);
               }}
-              className="group flex h-10 w-10 cursor-pointer flex-col items-end justify-center gap-[5px] rounded-lg px-2 transition-opacity duration-300 hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#356963] md:h-11 md:w-11 md:pr-1.5 md:pl-0"
-            >
-              <div
-                className={`h-[2px] bg-current transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  isMenuOpen
-                    ? 'w-6 translate-y-[3.5px] rotate-45 md:w-7'
-                    : 'w-6 group-hover:w-4 md:w-7 md:group-hover:w-5'
-                }`}
-              />
-              <div
-                className={`h-[2px] bg-current transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  isMenuOpen
-                    ? 'w-6 -translate-y-[3.5px] -rotate-45 md:w-7'
-                    : 'w-4 group-hover:w-6 md:w-5 md:group-hover:w-7'
-                }`}
-              />
-            </motion.button>
+            />
 
             {/* Custom Interactive Language Selector */}
             <motion.div
@@ -168,12 +182,12 @@ export function NavigationMenu(props: { isDark?: boolean; isCompact?: boolean })
             </motion.div>
           </div>
 
-          {/* Editable Header CTA Links */}
+          {/* Editable Header CTA Links (hidden on mobile when scrolled into compact bar) */}
           <div
-            className={`flex text-right transition-all duration-500 ${
+            className={`text-right transition-all duration-500 ${
               props.isCompact
-                ? 'flex-row items-center gap-3 md:gap-4'
-                : 'flex-col items-end gap-1 md:gap-3'
+                ? 'hidden flex-row items-center gap-3 md:flex md:gap-4'
+                : 'flex flex-col items-end gap-1 md:gap-3'
             }`}
           >
             <Link

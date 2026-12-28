@@ -120,8 +120,11 @@ export function FaqAccordionViewer(props: FaqAccordionViewerProps) {
         </div>
       </div>
 
-      {/* Filter Category Chips */}
-      <div className="mb-10 flex flex-wrap items-center gap-2 sm:gap-3">
+      {/* Filter Category Chips (Single-row horizontal scroll on mobile, wrapped on desktop) */}
+      <div
+        data-lenis-prevent="true"
+        className="-mx-6 mb-8 flex snap-x [scrollbar-width:none] items-center gap-2 overflow-x-auto px-6 pb-1.5 sm:mx-0 sm:mb-10 sm:flex-wrap sm:gap-3 sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden"
+      >
         {categories.map((cat) => {
           const isActive = activeCategory === cat.id;
           return (
@@ -131,7 +134,7 @@ export function FaqAccordionViewer(props: FaqAccordionViewerProps) {
               onClick={() => {
                 setActiveCategory(cat.id);
               }}
-              className={`min-h-[44px] cursor-pointer px-4 py-2.5 text-[11px] font-bold tracking-[0.14em] uppercase transition-all duration-300 ${
+              className={`min-h-[44px] shrink-0 cursor-pointer snap-start px-4 py-2.5 text-[11px] font-bold tracking-[0.12em] whitespace-nowrap uppercase transition-all duration-300 sm:tracking-[0.14em] ${
                 isActive
                   ? 'bg-[#0D2D40] text-[#F0EBE1] shadow-md'
                   : 'border border-[#0D2D40]/20 bg-[#F8F5EE]/85 text-[#0D2D40]/85 hover:border-[#356963] hover:text-[#0D2D40]'
