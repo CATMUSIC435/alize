@@ -11,6 +11,56 @@ import { inter, playfair } from '@/utils/Fonts';
 const clipPathPolygon =
   'polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px)';
 
+const BROKEN_ARTICLE_IMAGE_ID = 'photo-1541888946425-d0fbb186f5f7';
+const FALLBACK_ARTICLE_IMAGE =
+  'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=85&w=1600';
+
+function sanitizeArticleImageSrc(src: string): string {
+  if (src.includes(BROKEN_ARTICLE_IMAGE_ID)) {
+    return FALLBACK_ARTICLE_IMAGE;
+  }
+  return src;
+}
+
+function ArticleFigureImage(props: {
+  src: string;
+  alt: string;
+  fallbackSrc: string;
+  caption?: string;
+}) {
+  const [imgSrc, setImgSrc] = useState(() => sanitizeArticleImageSrc(props.src));
+
+  return (
+    <figure className="my-10 w-full drop-shadow-md filter">
+      <div
+        className="relative aspect-[16/10] w-full overflow-hidden bg-[#0D2D40]/8"
+        style={{ clipPath: clipPathPolygon }}
+      >
+        <Image
+          src={imgSrc}
+          alt={props.alt}
+          fill
+          sizes="(max-width: 1024px) 100vw, 65vw"
+          className="object-cover"
+          unoptimized
+          onError={() => {
+            if (imgSrc !== props.fallbackSrc) {
+              setImgSrc(props.fallbackSrc);
+            }
+          }}
+        />
+      </div>
+      {props.caption && (
+        <figcaption
+          className={`mt-3 text-center text-[11px] font-medium tracking-[0.12em] text-[#0D2D40]/75 uppercase md:text-xs ${inter.className}`}
+        >
+          — {props.caption}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
 export function NewsDetail(props: { article: NewsArticle }) {
   const t = useTranslations('Index');
   const tNews = useTranslations('NewsPage');
@@ -106,28 +156,13 @@ export function NewsDetail(props: { article: NewsArticle }) {
       }
       case 'image': {
         return (
-          <figure key={index} className="my-10 w-full drop-shadow-md filter">
-            <div
-              className="relative aspect-[16/10] w-full overflow-hidden"
-              style={{ clipPath: clipPathPolygon }}
-            >
-              <Image
-                src={block.src}
-                alt={block.alt ?? tAlt('article_illustration')}
-                fill
-                sizes="(max-width: 1024px) 100vw, 65vw"
-                className="object-cover"
-                unoptimized
-              />
-            </div>
-            {block.caption && (
-              <figcaption
-                className={`mt-3 text-center text-[11px] font-medium tracking-[0.12em] text-[#0D2D40]/75 uppercase md:text-xs ${inter.className}`}
-              >
-                — {block.caption}
-              </figcaption>
-            )}
-          </figure>
+          <ArticleFigureImage
+            key={index}
+            src={block.src}
+            alt={block.alt ?? tAlt('article_illustration')}
+            fallbackSrc={props.article.coverImage || FALLBACK_ARTICLE_IMAGE}
+            caption={block.caption}
+          />
         );
       }
       case 'takeaway': {
@@ -240,7 +275,12 @@ export function NewsDetail(props: { article: NewsArticle }) {
             {props.article.content.length === 0 && props.article.htmlContent && (
               <div
                 className={`space-y-6 text-sm leading-[1.9] text-[#0D2D40]/85 sm:text-base [&_blockquote]:my-6 [&_blockquote]:border-l-2 [&_blockquote]:border-[#356963] [&_blockquote]:pl-6 [&_blockquote]:italic [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-medium [&_h2]:text-[#0D2D40] [&_h2]:uppercase [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:font-serif [&_h3]:text-xl [&_h3]:font-medium [&_h3]:text-[#0D2D40] [&_img]:my-6 [&_img]:h-auto [&_img]:w-full [&_img]:rounded-sm [&_li]:ml-5 [&_li]:list-disc [&_p]:leading-[1.9] ${inter.className}`}
-                dangerouslySetInnerHTML={{ __html: props.article.htmlContent }}
+                dangerouslySetInnerHTML={{
+                  __html: props.article.htmlContent.replaceAll(
+                    'https://images.unsplash.com/photo-1541888946425-d0fbb186f5f7?auto=format&fit=crop&q=85&w=1600',
+                    FALLBACK_ARTICLE_IMAGE,
+                  ),
+                }}
               />
             )}
 

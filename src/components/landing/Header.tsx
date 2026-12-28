@@ -110,24 +110,28 @@ export function Header(props: { alwaysDark?: boolean }) {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    if (typeof window === 'undefined') {
-      return;
-    }
-    const next = resolveHeaderCompactState({
-      scrollY: window.scrollY,
-      isCompact: false,
-    });
-    setIsScrolled(next);
+    const syncCompactState = () => {
+      setIsScrolled((prev) =>
+        resolveHeaderCompactState({
+          scrollY: window.scrollY,
+          isCompact: prev,
+        }),
+      );
+    };
+    syncCompactState();
+    window.addEventListener('scroll', syncCompactState, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', syncCompactState);
+    };
   }, [pathname]);
 
   useMotionValueEvent(scrollY, 'change', (latest) => {
-    const next = resolveHeaderCompactState({
-      scrollY: latest,
-      isCompact: isScrolled,
-    });
-    if (next !== isScrolled) {
-      setIsScrolled(next);
-    }
+    setIsScrolled((prev) =>
+      resolveHeaderCompactState({
+        scrollY: latest,
+        isCompact: prev,
+      }),
+    );
   });
 
   const handleLogoClick = (e: React.MouseEvent) => {
@@ -153,14 +157,14 @@ export function Header(props: { alwaysDark?: boolean }) {
         delay: props.alwaysDark ? 0 : 0.08,
         ease: [0.16, 1, 0.3, 1],
       }}
-      className={`pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center transition-[padding] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center transition-[padding] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         isScrolled
           ? 'pt-3 pr-[calc(0.75rem+var(--scrollbar-width,0px))] pl-3 sm:pt-3.5 sm:pr-[calc(1.25rem+var(--scrollbar-width,0px))] sm:pl-5 md:pt-4 md:pr-[calc(1.5rem+var(--scrollbar-width,0px))] md:pl-6'
           : 'pt-0 pr-[var(--scrollbar-width,0px)] pl-0'
       }`}
     >
       <div
-        className={`pointer-events-auto flex w-full justify-between border transition-[max-width,padding,border-radius,background-color,border-color,box-shadow,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${compactBarSurfaceClass} ${
+        className={`pointer-events-auto flex w-full justify-between border transition-[max-width,padding,border-radius,background-color,border-color,box-shadow,color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${compactBarSurfaceClass} ${
           isDark ? 'text-[#0D2D40]' : 'text-white'
         }`}
       >

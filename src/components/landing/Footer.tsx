@@ -124,7 +124,7 @@ export function Footer() {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="transition-opacity duration-300 [@media(hover:hover)]:group-hover/footernav:opacity-35 [@media(hover:hover)]:hover:!opacity-100"
+                    className="transition-opacity duration-300 [@media(hover:hover)]:group-hover/footernav:opacity-55 [@media(hover:hover)]:hover:!opacity-100"
                   >
                     {item.title}
                   </a>
@@ -132,7 +132,7 @@ export function Footer() {
                   <Link
                     href={item.href}
                     prefetch={false}
-                    className="transition-opacity duration-300 [@media(hover:hover)]:group-hover/footernav:opacity-35 [@media(hover:hover)]:hover:!opacity-100"
+                    className="transition-opacity duration-300 [@media(hover:hover)]:group-hover/footernav:opacity-55 [@media(hover:hover)]:hover:!opacity-100"
                   >
                     {item.title}
                   </Link>

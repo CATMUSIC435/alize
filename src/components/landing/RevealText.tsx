@@ -280,7 +280,7 @@ export function RevealLabel(props: {
           },
         },
       }}
-      className={`-my-[0.18em] inline-flex overflow-hidden py-[0.18em] indent-0 ${alignClass} ${props.className ?? ''}`}
+      className={`-my-[0.28em] inline-flex overflow-hidden py-[0.28em] indent-0 ${alignClass} ${props.className ?? ''}`}
     >
       <motion.span variants={LABEL_MASK_VARIANTS} className="inline-block">
         {props.text}
