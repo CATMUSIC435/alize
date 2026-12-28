@@ -2,6 +2,11 @@
 
 @import 'tailwindcss';
 
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-arsenal), ui-serif, Georgia, serif;
+}
+
 @layer utilities {
   /* Official Alizé Ivory (#F0EBE1) matte architectural canvas */
   .bg-textured-sand {

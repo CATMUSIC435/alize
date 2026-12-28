@@ -16,6 +16,16 @@ const arsenal = localFont({
       weight: '700',
       style: 'normal',
     },
+    {
+      path: '../assets/fonts/arsenal-400-italic.woff2',
+      weight: '400',
+      style: 'italic',
+    },
+    {
+      path: '../assets/fonts/arsenal-700-italic.woff2',
+      weight: '700',
+      style: 'italic',
+    },
   ],
   display: 'swap',
   variable: '--font-arsenal',
@@ -106,11 +116,12 @@ const manrope = localFont({
 });
 
 /**
- * Shared decorative Pinyon Script cursive font used in below-the-fold editorial accents.
- * Loaded lazily (`preload: false`) so it never competes with critical above-the-fold fonts.
+ * Shared decorative calligraphic script font (Corinthia, full Latin + Vietnamese glyph coverage)
+ * used in below-the-fold editorial accents. Loaded lazily (`preload: false`) so it never
+ * competes with critical above-the-fold fonts.
  */
 export const pinyonScript = localFont({
-  src: '../assets/fonts/pinyon-script-400.woff2',
+  src: '../assets/fonts/corinthia-400.ttf',
   weight: '400',
   style: 'normal',
   display: 'swap',

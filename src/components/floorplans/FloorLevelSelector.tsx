@@ -35,25 +35,25 @@ export function FloorLevelSelector(props: FloorLevelSelectorProps) {
             }`}
           >
             {/* Left: Floor Range & Name */}
-            <div className="flex flex-col">
-              <div className="flex items-center gap-2.5">
+            <div className="flex min-w-0 flex-1 flex-col">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <span
-                  className={`text-xs font-bold tracking-wider uppercase transition-colors md:text-sm ${
+                  className={`text-xs font-bold tracking-wider whitespace-nowrap uppercase transition-colors md:text-sm ${
                     isSelected ? 'text-[#E0AC87]' : 'text-[#8B7043]'
                   } ${inter.className}`}
                 >
                   {level.range}
                 </span>
                 <span
-                  className={`rounded-full px-2 py-0.5 text-[8px] font-bold tracking-widest uppercase ${
-                    isSelected ? 'bg-white/10 text-white/70' : 'bg-[#151926]/5 text-[#151926]/60'
+                  className={`rounded-full px-2 py-0.5 text-[8px] font-bold tracking-wider uppercase ${
+                    isSelected ? 'bg-white/10 text-white/75' : 'bg-[#151926]/5 text-[#151926]/65'
                   }`}
                 >
                   {level.zoneLabel}
                 </span>
               </div>
               <span
-                className={`mt-1 line-clamp-1 text-sm font-normal uppercase md:text-base ${playfair.className} ${
+                className={`mt-1.5 text-sm leading-snug font-normal uppercase md:text-base ${playfair.className} ${
                   isSelected ? 'text-white' : 'text-[#151926]'
                 }`}
               >

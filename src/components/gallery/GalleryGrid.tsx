@@ -13,7 +13,7 @@ const cardPolygon =
 
 function getAspectRatioClass(isFeatured: boolean, aspectRatio: GalleryItem['aspectRatio']) {
   if (isFeatured) {
-    return 'aspect-[16/9] md:aspect-[21/9]';
+    return 'aspect-[4/3] sm:aspect-[16/9] md:aspect-[21/9]';
   }
   if (aspectRatio === 'tall') {
     return 'aspect-[3/4]';
@@ -69,7 +69,7 @@ export function GalleryGrid(props: { items: GalleryItem[] }) {
       />
 
       {/* Gallery Staggered Grid */}
-      <div className="mx-auto w-full max-w-[1400px] px-6 md:px-12">
+      <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 md:px-12">
         <motion.div
           layout
           className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-3"
@@ -122,7 +122,7 @@ export function GalleryGrid(props: { items: GalleryItem[] }) {
                         aria-hidden="true"
                         style={{
                           background:
-                            'linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0) 55%)',
+                            'linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.28) 42%, rgba(0, 0, 0, 0) 70%)',
                         }}
                         className="pointer-events-none absolute inset-0 transition-opacity duration-300 group-hover:opacity-95"
                       />

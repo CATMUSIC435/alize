@@ -134,7 +134,7 @@ export default async function RootLayout(props: {
         <link rel="dns-prefetch" href="https://atservice.com.vn" />
       </head>
       <body
-        className={`bg-textured-sand relative w-full max-w-[100vw] antialiased ${inter.variable} ${playfair.variable} ${lexendPeta.variable}`}
+        className={`bg-textured-sand relative w-full max-w-[100vw] font-sans antialiased ${inter.variable} ${playfair.variable} ${lexendPeta.variable}`}
         style={{ colorScheme: 'light' }}
       >
         <NextIntlClientProvider>

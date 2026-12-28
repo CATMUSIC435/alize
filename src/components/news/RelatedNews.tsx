@@ -45,8 +45,7 @@ export function RelatedNews(props: { currentSlug: string; articles: NewsArticle[
         </span>
 
         <h2
-          className={`mt-4 flex flex-col items-center text-[7vw] leading-[0.85] font-medium tracking-tighter text-[#151926] uppercase md:text-[5vw] ${playfair.className}`}
-          style={{ transform: 'scaleY(1.3)' }}
+          className={`mt-4 flex flex-col items-center text-[7.5vw] leading-[1.14] font-normal tracking-[0.02em] text-[#151926] uppercase md:text-[5vw] ${playfair.className}`}
         >
           {tNews('related_articles')}
         </h2>

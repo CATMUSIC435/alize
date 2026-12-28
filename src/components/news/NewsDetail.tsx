@@ -64,8 +64,7 @@ export function NewsDetail(props: { article: NewsArticle }) {
         return (
           <h2
             key={index}
-            className={`mt-12 mb-6 text-2xl font-medium tracking-tight text-[#151926] uppercase sm:text-3xl md:text-4xl ${playfair.className}`}
-            style={{ transform: 'scaleY(1.1)', transformOrigin: 'bottom left' }}
+            className={`mt-12 mb-6 text-2xl leading-snug font-normal tracking-[0.02em] text-[#151926] uppercase sm:text-3xl md:text-4xl ${playfair.className}`}
           >
             {block.text}
           </h2>
@@ -86,8 +85,7 @@ export function NewsDetail(props: { article: NewsArticle }) {
               </span>
 
               <blockquote
-                className={`relative z-10 text-xl leading-snug font-medium text-[#151926] sm:text-2xl md:text-3xl ${playfair.className}`}
-                style={{ transform: 'scaleY(1.05)' }}
+                className={`relative z-10 text-xl leading-snug font-normal text-[#151926] sm:text-2xl md:text-3xl ${playfair.className}`}
               >
                 "{block.quote}"
               </blockquote>
@@ -150,8 +148,7 @@ export function NewsDetail(props: { article: NewsArticle }) {
                 </div>
 
                 <h3
-                  className={`mb-6 text-xl font-medium text-[#151926] uppercase md:text-2xl ${playfair.className}`}
-                  style={{ transform: 'scaleY(1.1)', transformOrigin: 'bottom left' }}
+                  className={`mb-6 text-xl leading-snug font-normal text-[#151926] uppercase md:text-2xl ${playfair.className}`}
                 >
                   {block.title}
                 </h3>
@@ -202,8 +199,7 @@ export function NewsDetail(props: { article: NewsArticle }) {
 
           {/* Title with Signature Scaled Typography */}
           <h1
-            className={`mt-6 text-[8vw] leading-[0.92] font-medium tracking-tight text-[#151926] uppercase sm:text-5xl md:text-6xl lg:text-7xl xl:text-[80px] ${playfair.className}`}
-            style={{ transform: 'scaleY(1.15)', transformOrigin: 'bottom left' }}
+            className={`mt-6 text-3xl leading-[1.14] font-normal tracking-[0.01em] text-[#151926] uppercase sm:text-5xl md:text-6xl lg:text-7xl xl:text-[80px] ${playfair.className}`}
           >
             {props.article.title}
           </h1>

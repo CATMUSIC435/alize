@@ -70,7 +70,7 @@ export function NewsHero(props: { totalArticles?: number; featuredArticle?: News
             </div>
 
             <h1
-              className={`text-[8vw] leading-none font-normal tracking-[0.02em] text-[#0D2D40] uppercase sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
+              className={`text-[8.5vw] leading-[1.08] font-normal tracking-[0.02em] text-[#0D2D40] uppercase sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
             >
               {t('news')}
             </h1>
@@ -78,7 +78,7 @@ export function NewsHero(props: { totalArticles?: number; featuredArticle?: News
 
           <motion.div variants={itemVariants}>
             <span
-              className={`block shrink-0 text-[8vw] leading-none font-light tracking-tighter text-[#356963]/30 sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
+              className={`block shrink-0 text-[8.5vw] leading-[1.08] font-light tracking-tighter text-[#356963]/30 sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
             >
               {countDisplay}
             </span>

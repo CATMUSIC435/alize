@@ -29,8 +29,8 @@ export function GalleryFilter(props: GalleryFilterProps) {
   ];
 
   return (
-    <div className="relative z-20 mx-auto w-full max-w-[1400px] px-6 pt-12 pb-8 md:px-12 md:pt-16">
-      <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4">
+    <div className="relative z-20 mx-auto w-full max-w-[1400px] px-4 pt-8 pb-6 sm:px-6 md:px-12 md:pt-16 md:pb-8">
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:flex md:flex-wrap md:items-center md:justify-center md:gap-4">
         {categories.map((cat) => {
           const isActive = props.activeCategory === cat.id;
           const count = props.counts[cat.id] ?? 0;
@@ -44,28 +44,26 @@ export function GalleryFilter(props: GalleryFilterProps) {
                 props.onSelectCategory(cat.id);
               }}
               style={{ clipPath: tabPolygon }}
-              className={`group relative cursor-pointer px-4 py-2.5 transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-95 md:px-6 md:py-3 ${
+              className={`group relative flex w-full cursor-pointer items-center justify-between gap-2 px-3.5 py-2.5 transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-95 md:w-auto md:justify-center md:gap-2.5 md:px-6 md:py-3 ${
                 isActive
                   ? 'border border-[#0D2D40] bg-[#0D2D40] text-[#F0EBE1] shadow-lg shadow-[#0D2D40]/18'
                   : 'border border-[#0D2D40]/15 bg-[#F8F5EE]/85 text-[#0D2D40]/75 hover:-translate-y-0.5 hover:border-[#4D9694]/65 hover:bg-white hover:text-[#0D2D40]'
               }`}
             >
-              <div className="flex items-center gap-2.5">
-                <span
-                  className={`text-[10px] font-bold tracking-[0.18em] uppercase transition-colors md:text-xs ${inter.className} ${
-                    isActive ? 'text-[#F0EBE1]' : 'text-[#0D2D40]'
-                  }`}
-                >
-                  {cat.label}
-                </span>
-                <span
-                  className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold transition-colors ${
-                    isActive ? 'bg-[#B2D4CD]/22 text-[#B2D4CD]' : 'bg-[#0D2D40]/8 text-[#0D2D40]/60'
-                  }`}
-                >
-                  {count}
-                </span>
-              </div>
+              <span
+                className={`text-left text-[10px] leading-tight font-bold tracking-[0.06em] uppercase transition-colors sm:tracking-[0.1em] md:text-xs md:tracking-[0.16em] ${inter.className} ${
+                  isActive ? 'text-[#F0EBE1]' : 'text-[#0D2D40]'
+                }`}
+              >
+                {cat.label}
+              </span>
+              <span
+                className={`shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-semibold transition-colors ${
+                  isActive ? 'bg-[#B2D4CD]/22 text-[#B2D4CD]' : 'bg-[#0D2D40]/8 text-[#0D2D40]/60'
+                }`}
+              >
+                {count}
+              </span>
             </button>
           );
         })}

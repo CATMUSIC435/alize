@@ -76,7 +76,7 @@ export function ContactHero() {
             </div>
 
             <h1
-              className={`text-[8vw] leading-none font-normal tracking-[0.02em] text-[#0D2D40] uppercase sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
+              className={`text-[8.5vw] leading-[1.08] font-normal tracking-[0.02em] text-[#0D2D40] uppercase sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
             >
               {t('hero_title')}
             </h1>

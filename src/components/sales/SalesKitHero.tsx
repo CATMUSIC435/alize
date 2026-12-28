@@ -75,7 +75,7 @@ export function SalesKitHero(props: SalesKitHeroProps) {
             </div>
 
             <h1
-              className={`text-[8vw] leading-none font-normal tracking-tight text-[#151926] uppercase sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
+              className={`text-[8.5vw] leading-[1.08] font-normal tracking-tight text-[#151926] uppercase sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
             >
               {t('hero_heading')}
             </h1>
@@ -83,7 +83,7 @@ export function SalesKitHero(props: SalesKitHeroProps) {
 
           <motion.div variants={itemVariants}>
             <span
-              className={`block shrink-0 text-[8vw] leading-none font-light tracking-tighter text-[#8B7043]/30 sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
+              className={`block shrink-0 text-[8.5vw] leading-[1.08] font-light tracking-tighter text-[#8B7043]/30 sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
             >
               {countDisplay}
             </span>

@@ -323,10 +323,10 @@ export function FourthSection() {
                 whileInView={{ opacity: 1, y: 0, rotate: -2 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.9, delay: 0.18, ease: ALIZE_EASE }}
-                className={`mt-3 block leading-none tracking-normal text-[#0D2D40]/90 will-change-transform md:mt-1 ${
+                className={`mt-2 block leading-[1.15] tracking-normal text-[#0D2D40]/90 will-change-transform md:mt-1 ${
                   isCjk
                     ? 'text-2xl tracking-[0.14em] md:text-3xl'
-                    : `text-[11vw] lowercase md:text-[6.5vw] lg:text-[84px] ${cursive.className}`
+                    : `text-[13vw] lowercase md:text-[7vw] lg:text-[92px] ${cursive.className}`
                 }`}
               >
                 {t('yours')}

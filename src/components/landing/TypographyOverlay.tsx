@@ -103,19 +103,25 @@ export function TypographyOverlay() {
 
       {/* Horizontal Text Row (Bottom Center) */}
       <motion.div
-        className="pointer-events-none absolute bottom-4 mx-auto flex w-full max-w-[1400px] items-center justify-between px-4 sm:bottom-6 sm:px-8 md:bottom-8 md:px-12 lg:bottom-10 lg:px-16"
+        className="pointer-events-none absolute bottom-5 mx-auto flex w-full max-w-[1400px] flex-col items-center gap-2.5 px-4 sm:bottom-6 sm:flex-row sm:justify-between sm:gap-4 sm:px-8 md:bottom-8 md:px-12 lg:bottom-10 lg:px-16"
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: isIntroComplete ? 1 : 0, y: isIntroComplete ? 0 : 18 }}
         transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="w-1/4 text-left text-[10px] font-normal tracking-[0.14em] text-white uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] min-[380px]:text-xs sm:w-1/3 sm:text-sm md:text-lg md:tracking-[0.2em] lg:text-xl">
-          {t('a_place')}
+        <div className="flex w-full items-center justify-between sm:contents">
+          <div className="text-left text-[10px] font-normal tracking-[0.14em] text-white uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] sm:w-1/3 sm:text-sm md:text-lg md:tracking-[0.2em] lg:text-xl">
+            {t('a_place')}
+          </div>
+
+          <div className="text-right text-[10px] font-normal tracking-[0.14em] text-white uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] sm:order-3 sm:flex sm:w-1/3 sm:justify-end sm:text-sm md:text-lg md:tracking-[0.2em] lg:text-xl">
+            {t('to_return_to')}
+          </div>
         </div>
 
         {/* Day / Night Animated Slider */}
         <motion.div
           style={{ pointerEvents: controlsPointerEvents }}
-          className={`flex items-center justify-center gap-2 rounded-full border border-white/18 bg-[#0D2D40]/34 px-3 py-1.5 backdrop-blur-sm select-none min-[380px]:gap-2.5 sm:gap-3 sm:px-4 md:gap-4 md:px-5 md:py-2 ${inter.className}`}
+          className={`flex shrink-0 items-center justify-center gap-2.5 rounded-full border border-white/18 bg-[#0D2D40]/42 px-3.5 py-1.5 backdrop-blur-sm select-none sm:order-2 sm:gap-3 sm:px-4 md:gap-4 md:px-5 md:py-2 ${inter.className}`}
         >
           {/* Day Button */}
           <button
@@ -123,7 +129,7 @@ export function TypographyOverlay() {
             onClick={() => {
               setHeroMode('day');
             }}
-            className={`cursor-pointer text-[8px] tracking-[0.14em] uppercase transition-all duration-500 min-[380px]:text-[10px] sm:text-xs md:text-sm md:tracking-[0.25em] ${
+            className={`cursor-pointer text-[9.5px] tracking-[0.12em] whitespace-nowrap uppercase transition-all duration-500 sm:text-xs md:text-sm md:tracking-[0.25em] ${
               heroMode === 'day'
                 ? 'font-semibold text-white opacity-100 drop-shadow-[0_0_10px_rgba(255,255,255,0.9)]'
                 : 'font-normal text-white/50 opacity-60 hover:text-white/80'
@@ -139,7 +145,7 @@ export function TypographyOverlay() {
               setHeroMode(heroMode === 'day' ? 'night' : 'day');
             }}
             aria-label="Chuyển đổi Ban ngày / Ban đêm"
-            className="group relative flex h-4 w-12 cursor-pointer items-center justify-center min-[380px]:w-16 sm:w-24 md:w-32 lg:w-36"
+            className="group relative flex h-4 w-14 cursor-pointer items-center justify-center sm:w-24 md:w-32 lg:w-36"
             title="Chuyển đổi Ban ngày / Ban đêm"
           >
             {/* Background Track Line */}
@@ -162,7 +168,7 @@ export function TypographyOverlay() {
             onClick={() => {
               setHeroMode('night');
             }}
-            className={`cursor-pointer text-[8px] tracking-[0.14em] uppercase transition-all duration-500 min-[380px]:text-[10px] sm:text-xs md:text-sm md:tracking-[0.25em] ${
+            className={`cursor-pointer text-[9.5px] tracking-[0.12em] whitespace-nowrap uppercase transition-all duration-500 sm:text-xs md:text-sm md:tracking-[0.25em] ${
               heroMode === 'night'
                 ? 'font-semibold text-white opacity-100 drop-shadow-[0_0_10px_rgba(255,255,255,0.9)]'
                 : 'font-normal text-white/50 opacity-60 hover:text-white/80'
@@ -171,10 +177,6 @@ export function TypographyOverlay() {
             {t('by_night')}
           </button>
         </motion.div>
-
-        <div className="flex w-1/4 justify-end text-right text-[10px] font-normal tracking-[0.14em] whitespace-nowrap text-white uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] min-[380px]:text-xs sm:w-1/3 sm:text-sm md:text-lg md:tracking-[0.2em] lg:text-xl">
-          {t('to_return_to')}
-        </div>
       </motion.div>
     </motion.div>
   );

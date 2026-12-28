@@ -73,7 +73,7 @@ export function EighthSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.95, delay: 0.34, ease: ALIZE_EASE }}
-            className={`relative z-10 ml-[2vw] pt-6 text-[16vw] leading-[0.85] text-[#0D2D40] will-change-transform md:ml-[4vw] md:pt-18 md:text-[11vw] md:leading-[0.55] ${pinyon.className}`}
+            className={`relative z-10 ml-[2vw] pt-4 text-[17vw] leading-[1.08] text-[#0D2D40] will-change-transform md:ml-[4vw] md:pt-10 md:text-[11vw] md:leading-[0.95] ${pinyon.className}`}
           >
             {t('live_in')}
           </motion.span>

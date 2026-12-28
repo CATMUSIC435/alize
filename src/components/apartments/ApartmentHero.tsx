@@ -54,23 +54,23 @@ export function ApartmentHero(props: { totalCount?: number }) {
         </motion.nav>
 
         {/* Typographic Headline & Dynamic Count */}
-        <div className="flex w-full flex-row items-end justify-between gap-4 pb-4 md:pb-6">
-          <motion.div variants={itemVariants}>
+        <div className="flex w-full flex-col items-start gap-3 pb-4 sm:flex-row sm:items-end sm:justify-between sm:gap-4 md:pb-6">
+          <motion.div variants={itemVariants} className="min-w-0">
             <div className="mb-4 flex items-center gap-3 sm:mb-6">
-              <span className="flex h-2 w-2 items-center justify-center">
+              <span className="flex h-2 w-2 shrink-0 items-center justify-center">
                 <span className="absolute h-2.5 w-2.5 animate-ping rounded-full bg-[#4D9694] opacity-60" />
                 <span className="relative h-1.5 w-1.5 rounded-full bg-[#356963]" />
               </span>
               <span
-                className={`text-[9.5px] font-semibold tracking-[0.16em] text-[#356963] uppercase md:text-[11px] ${lexendPeta.className}`}
+                className={`text-[9.5px] font-semibold tracking-[0.14em] text-[#356963] uppercase md:text-[11px] md:tracking-[0.16em] ${lexendPeta.className}`}
               >
                 ALIZÉ • {tMenu('apartments_sub')}
               </span>
-              <span className="h-[1px] w-12 bg-gradient-to-r from-[#4D9694] to-transparent md:w-20" />
+              <span className="hidden h-[1px] w-12 bg-gradient-to-r from-[#4D9694] to-transparent sm:block md:w-20" />
             </div>
 
             <h1
-              className={`text-[8vw] leading-none font-normal tracking-[0.02em] text-[#0D2D40] uppercase sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
+              className={`text-[10vw] leading-[1.08] font-normal tracking-[0.02em] text-[#0D2D40] uppercase sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
             >
               {t('apartments')}
             </h1>
@@ -78,15 +78,15 @@ export function ApartmentHero(props: { totalCount?: number }) {
 
           <motion.div
             variants={itemVariants}
-            className="flex shrink-0 flex-col items-end text-right"
+            className="flex flex-row items-baseline gap-2.5 text-left sm:shrink-0 sm:flex-col sm:items-end sm:gap-0 sm:text-right"
           >
             <span
-              className={`block shrink-0 text-[8vw] leading-none font-light tracking-tighter text-[#356963]/35 sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
+              className={`block shrink-0 text-3xl leading-[1.08] font-light tracking-tighter text-[#356963]/45 sm:text-[9vw] sm:text-[#356963]/35 md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
             >
               {countDisplay}
             </span>
             <span
-              className={`mt-1.5 text-[8px] font-semibold tracking-[0.14em] text-[#356963]/80 uppercase sm:text-[9px] md:text-[10px] ${lexendPeta.className}`}
+              className={`text-[9px] leading-snug font-semibold tracking-[0.08em] text-[#356963]/85 uppercase sm:mt-1.5 sm:tracking-[0.14em] md:text-[10px] ${lexendPeta.className}`}
             >
               {tApt('featured_count_label')}
             </span>

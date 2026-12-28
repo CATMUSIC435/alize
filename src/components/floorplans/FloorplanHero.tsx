@@ -71,7 +71,7 @@ export function FloorplanHero() {
             </div>
 
             <h1
-              className={`text-[8vw] leading-none font-normal tracking-[0.02em] whitespace-nowrap text-[#0D2D40] uppercase sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
+              className={`text-[8.5vw] leading-[1.08] font-normal tracking-[0.02em] text-[#0D2D40] uppercase sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
             >
               {t('hero_heading')}
             </h1>
@@ -79,7 +79,7 @@ export function FloorplanHero() {
 
           <motion.div variants={itemVariants}>
             <span
-              className={`block shrink-0 text-[8vw] leading-none font-light tracking-tighter text-[#356963]/30 sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
+              className={`block shrink-0 text-[8.5vw] leading-[1.08] font-light tracking-tighter text-[#356963]/30 sm:text-[9vw] md:text-[85px] lg:text-[100px] xl:text-[115px] ${playfair.className}`}
             >
               39
             </span>
@@ -128,7 +128,7 @@ export function FloorplanHero() {
                     className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-105"
                     unoptimized
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D2D40]/65 via-transparent to-transparent opacity-65" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D2D40]/88 via-[#0D2D40]/35 to-transparent opacity-90" />
 
                   {/* Coastal Mist Breeze Badge */}
                   <div className="absolute top-4 left-4 z-10 flex items-center gap-2 rounded-full border border-[#B2D4CD]/45 bg-[#0D2D40]/90 px-3.5 py-1.5 backdrop-blur-md">

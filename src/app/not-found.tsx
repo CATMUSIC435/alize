@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { inter, playfair } from '@/utils/Fonts';
 import '@/styles/global.css';
 
 const INITIAL_COUNTDOWN_SECONDS = 8;
@@ -44,7 +45,9 @@ export default function GlobalNotFoundPage() {
   }, [countdown, isPaused, router]);
 
   return (
-    <main className="relative flex min-h-screen w-full flex-col items-center justify-between overflow-hidden bg-[#0A1926] px-4 py-6 text-[#151926] select-none sm:px-8 sm:py-10">
+    <main
+      className={`${inter.className} relative flex min-h-screen w-full flex-col items-center justify-between overflow-hidden bg-[#0A1926] px-4 py-6 text-[#151926] select-none sm:px-8 sm:py-10`}
+    >
       {/* Background Decorative Ocean & Sand Atmosphere */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -top-40 left-1/2 h-[600px] w-[600px] -translate-x-1/2 rounded-full bg-[#E0AC87]/15 blur-[130px]" />
@@ -70,14 +73,16 @@ export default function GlobalNotFoundPage() {
           <Image
             src="/logo-alize.png"
             alt="Alizé Residence"
-            width={72}
-            height={144}
+            width={140}
+            height={172}
             priority
             style={{ height: 'auto' }}
-            className="h-auto w-9 max-w-[36px] object-contain sm:w-11 sm:max-w-[44px] md:w-12 md:max-w-[48px]"
+            className="h-auto w-9 object-contain sm:w-11 md:w-12"
           />
           <div className="flex flex-col text-left">
-            <span className="font-serif text-base font-medium tracking-[0.24em] text-[#FAF8F5] sm:text-lg">
+            <span
+              className={`${playfair.className} text-base font-normal tracking-[0.24em] text-[#FAF8F5] sm:text-lg`}
+            >
               ALIZÉ
             </span>
             <span className="text-[9px] tracking-[0.3em] text-[#C5B49C] uppercase">
@@ -125,7 +130,9 @@ export default function GlobalNotFoundPage() {
               <span>KHÔNG GIAN NGHỆ THUẬT CHƯA ĐƯỢC ĐỊNH VỊ</span>
             </div>
 
-            <h1 className="font-serif text-7xl font-semibold tracking-[0.14em] text-[#151926] sm:text-8xl md:text-9xl">
+            <h1
+              className={`${playfair.className} text-7xl font-normal tracking-[0.14em] text-[#151926] sm:text-8xl md:text-9xl`}
+            >
               404
             </h1>
 
@@ -135,7 +142,9 @@ export default function GlobalNotFoundPage() {
               <div className="h-px w-12 bg-[#C8BEAE] sm:w-16" />
             </div>
 
-            <h2 className="mb-3 font-serif text-2xl font-semibold tracking-wide text-[#151926] uppercase sm:text-3xl">
+            <h2
+              className={`${playfair.className} mb-3 text-2xl leading-snug font-normal tracking-[0.04em] text-[#151926] uppercase sm:text-3xl`}
+            >
               TRANG KHÔNG TỒN TẠI
             </h2>
 
@@ -171,7 +180,9 @@ export default function GlobalNotFoundPage() {
                     d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                   />
                 </svg>
-                <span className="absolute font-serif text-[10px] font-bold text-[#7D5C2C]">
+                <span
+                  className={`${playfair.className} absolute text-[10px] font-bold text-[#7D5C2C]`}
+                >
                   {countdown}
                 </span>
               </span>
@@ -208,8 +219,8 @@ export default function GlobalNotFoundPage() {
         </div>
       </div>
 
-      <footer className="relative z-10 flex flex-col items-center gap-1 pb-2 text-center">
-        <p className="text-[10px] tracking-[0.28em] text-[#C5B49C] uppercase sm:text-[11px]">
+      <footer className="relative z-10 flex flex-col items-center gap-1 px-4 pb-8 text-center sm:pb-4">
+        <p className="text-[10px] tracking-[0.18em] text-[#C5B49C] uppercase sm:text-[11px] sm:tracking-[0.28em]">
           Alizé Residence • Mỹ Khê Beach, Da Nang
         </p>
       </footer>
