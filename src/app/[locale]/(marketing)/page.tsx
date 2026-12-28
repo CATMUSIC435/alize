@@ -7,6 +7,7 @@ import { HotspotLayer } from '@/components/landing/HotspotLayer';
 import { ProjectWaveOverview } from '@/components/landing/ProjectWaveOverview';
 import { ScrollIndicator } from '@/components/landing/ScrollIndicator';
 import { ScrollManager } from '@/components/landing/ScrollManager';
+import { SecondSection } from '@/components/landing/SecondSection';
 import { SmoothScroll } from '@/components/landing/SmoothScroll';
 import { TypographyOverlay } from '@/components/landing/TypographyOverlay';
 import { HomeProvider } from '@/components/providers/HomeProvider';
@@ -29,10 +30,6 @@ export const revalidate = 3600;
 const ArchitectureSplit = dynamic(async () => {
   const mod = await import('@/components/landing/ArchitectureSplit');
   return mod.ArchitectureSplit;
-});
-const SecondSection = dynamic(async () => {
-  const mod = await import('@/components/landing/SecondSection');
-  return mod.SecondSection;
 });
 const ThirdSection = dynamic(async () => {
   const mod = await import('@/components/landing/ThirdSection');

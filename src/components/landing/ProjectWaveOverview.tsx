@@ -349,18 +349,9 @@ function DesktopSpecStrip(props: { specs: OverviewSpecItem[]; reducedMotion: boo
               className="pointer-events-none absolute top-2 bottom-2 left-0 w-px origin-center bg-gradient-to-b from-white/10 via-[#B2D4CD]/65 to-white/10"
             />
           )}
-          <motion.div
-            animate={props.reducedMotion ? undefined : { y: [0, -3.5, 0] }}
-            transition={{
-              duration: 4.4,
-              delay: index * 0.35,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#F0EBE1]/30 bg-[#0D2D40]/22 shadow-[0_6px_22px_rgba(13,45,64,0.35)] backdrop-blur-[3px] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/spec:border-[#B2D4CD]/80 group-hover/spec:bg-[#0D2D40]/45 group-hover/spec:shadow-[0_0_24px_rgba(178,212,205,0.45)] xl:h-12 xl:w-12"
-          >
+          <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#F0EBE1]/35 bg-[#0D2D40]/45 shadow-[0_6px_22px_rgba(13,45,64,0.35)] transition-[border-color,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/spec:border-[#B2D4CD]/80 group-hover/spec:bg-[#0D2D40]/62 group-hover/spec:shadow-[0_0_24px_rgba(178,212,205,0.45)] xl:h-12 xl:w-12">
             <SpecIcon id={item.id} />
-          </motion.div>
+          </div>
           <dt
             className={`mt-3 text-[12px] leading-snug font-normal text-white/95 [text-shadow:0_2px_14px_rgba(5,12,24,0.92),0_1px_4px_rgba(5,12,24,0.88)] lg:text-[13px] xl:text-[14px] ${inter.className}`}
           >
@@ -409,7 +400,7 @@ function MobileSpecGrid(props: { specs: OverviewSpecItem[]; reducedMotion: boole
           }}
           className="flex flex-col items-center border-l border-[#B2D4CD]/35 px-2 text-center first:border-l-0 last:col-span-2 last:border-l-0 sm:last:col-span-1 sm:last:border-l"
         >
-          <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F0EBE1]/28 bg-[#0D2D40]/25 backdrop-blur-[2px] sm:h-10 sm:w-10">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F0EBE1]/32 bg-[#0D2D40]/48 sm:h-10 sm:w-10">
             <SpecIcon id={item.id} className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
           </div>
           <dt

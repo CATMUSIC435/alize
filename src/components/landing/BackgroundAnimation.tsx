@@ -300,8 +300,8 @@ export function BackgroundAnimation() {
   }, [scrollY, canPlayVideo, shouldLoadVideo, heroMode]);
 
   // Direct numeric range transforms to avoid layout queries during scroll
-  const y = useTransform(scrollY, [0, 1200], ['0%', '-15%']);
-  const scaleOnScroll = useTransform(scrollY, [0, 1200], [1, 1.35]);
+  const y = useTransform(scrollY, [0, 1200], ['0%', '-8%']);
+  const scaleOnScroll = useTransform(scrollY, [0, 1200], [1, 1.08]);
   // Stay 100% opaque while SecondSection's semi-circle arch glides over the Hero; hide only after solid coverage
   const backgroundVisibility = useTransform(scrollY, (v) =>
     v > heroHideThreshold ? 'hidden' : 'visible',
@@ -578,7 +578,7 @@ export function BackgroundAnimation() {
                     fetchPriority="high"
                     loading="eager"
                     style={{ width: 'auto' }}
-                    className="h-20 max-h-20 w-auto max-w-[130px] object-contain brightness-0 drop-shadow-[0_6px_20px_rgba(255,255,255,0.3)] invert sm:h-24 sm:max-h-24 sm:max-w-[150px] md:h-28 md:max-h-28 md:max-w-[185px] lg:h-32 lg:max-h-32 lg:max-w-[210px]"
+                    className="h-20 w-auto object-contain brightness-0 drop-shadow-[0_6px_20px_rgba(255,255,255,0.3)] invert sm:h-24 md:h-28 lg:h-32"
                   />
                 </div>
 

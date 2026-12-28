@@ -238,7 +238,7 @@ function loadWebGLTextureImage(params: {
   pipeline: WebGLPipeline;
   progressRef: RefObject<number>;
   signal: AbortSignal;
-  onSettled: () => void;
+  onSettled?: () => void;
 }) {
   const img = new window.Image();
   img.crossOrigin = 'anonymous';
@@ -258,13 +258,28 @@ function loadWebGLTextureImage(params: {
         }
         drawPipeline(params.pipeline, params.progressRef.current);
       }
-      params.onSettled();
+      params.onSettled?.();
     },
     { once: true, signal: params.signal },
   );
 
-  img.addEventListener('error', params.onSettled, { once: true, signal: params.signal });
+  if (params.onSettled) {
+    img.addEventListener('error', params.onSettled, { once: true, signal: params.signal });
+  }
   img.src = optimizeWebGLTextureUrl(params.src);
+}
+
+function scheduleIdleInit(task: () => void): () => void {
+  if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+    const idleId = window.requestIdleCallback(task, { timeout: 300 });
+    return () => {
+      window.cancelIdleCallback(idleId);
+    };
+  }
+  const timerId = setTimeout(task, 60);
+  return () => {
+    clearTimeout(timerId);
+  };
 }
 
 type WebGLTransitionOptions = {
@@ -404,38 +419,48 @@ export function useWebGLTransition(options: WebGLTransitionOptions): WebGLTransi
     let cleanup: (() => void) | undefined;
 
     if (canvas && container) {
-      const handleContextLost = (event: Event) => {
-        event.preventDefault();
-        setIsContextLost(true);
-        if (animationFrameRef.current) {
-          cancelAnimationFrame(animationFrameRef.current);
+      let disposed = false;
+      let disposePipeline: (() => void) | undefined;
+
+      const initPipeline = () => {
+        if (disposed) {
+          return;
         }
-      };
 
-      const handleContextRestored = () => {
-        setIsContextLost(false);
-      };
-
-      canvas.addEventListener('webglcontextlost', handleContextLost, false);
-      canvas.addEventListener('webglcontextrestored', handleContextRestored, false);
-
-      const gl = getWebGLContext(canvas);
-      const program = gl ? createShaderProgram(gl) : null;
-      const buffer = gl ? gl.createBuffer() : null;
-
-      if (!gl || !program || !buffer) {
-        if (gl && program) {
-          gl.deleteProgram(program);
-        }
-        if (gl && buffer) {
-          gl.deleteBuffer(buffer);
-        }
-        setIsContextLost(true);
-        cleanup = () => {
-          canvas.removeEventListener('webglcontextlost', handleContextLost);
-          canvas.removeEventListener('webglcontextrestored', handleContextRestored);
+        const handleContextLost = (event: Event) => {
+          event.preventDefault();
+          setIsContextLost(true);
+          if (animationFrameRef.current) {
+            cancelAnimationFrame(animationFrameRef.current);
+          }
         };
-      } else {
+
+        const handleContextRestored = () => {
+          setIsContextLost(false);
+        };
+
+        canvas.addEventListener('webglcontextlost', handleContextLost, false);
+        canvas.addEventListener('webglcontextrestored', handleContextRestored, false);
+
+        const gl = getWebGLContext(canvas);
+        const program = gl ? createShaderProgram(gl) : null;
+        const buffer = gl ? gl.createBuffer() : null;
+
+        if (!gl || !program || !buffer) {
+          if (gl && program) {
+            gl.deleteProgram(program);
+          }
+          if (gl && buffer) {
+            gl.deleteBuffer(buffer);
+          }
+          setIsContextLost(true);
+          disposePipeline = () => {
+            canvas.removeEventListener('webglcontextlost', handleContextLost);
+            canvas.removeEventListener('webglcontextrestored', handleContextRestored);
+          };
+          return;
+        }
+
         gl.useProgram(program);
         gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
         gl.bufferData(gl.ARRAY_BUFFER, FULLSCREEN_QUAD, gl.STATIC_DRAW);
@@ -453,7 +478,7 @@ export function useWebGLTransition(options: WebGLTransitionOptions): WebGLTransi
           }
         }
 
-        const initialIndex = prevIndexRef.current;
+        const initialIndex = Math.min(prevIndexRef.current, Math.max(0, currentImages.length - 1));
         const pipeline: WebGLPipeline = {
           gl,
           program,
@@ -477,29 +502,48 @@ export function useWebGLTransition(options: WebGLTransitionOptions): WebGLTransi
         drawPipeline(pipeline, 0);
 
         const abortController = new AbortController();
-        let loadedCount = 0;
+        const staggeredTimers: ReturnType<typeof setTimeout>[] = [];
         const totalCount = currentImages.length;
 
-        const markLoaded = () => {
-          loadedCount += 1;
-          if (!abortController.signal.aborted && loadedCount === totalCount) {
-            setIsReady(true);
-          }
-        };
-
-        for (const [idx, src] of currentImages.entries()) {
+        const initialSrc = currentImages[initialIndex];
+        if (initialSrc) {
           loadWebGLTextureImage({
-            src,
-            targetTex: textures[idx],
+            src: initialSrc,
+            targetTex: textures[initialIndex],
             pipeline,
             progressRef,
             signal: abortController.signal,
-            onSettled: markLoaded,
+            onSettled: () => {
+              if (!abortController.signal.aborted) {
+                setIsReady(true);
+              }
+            },
           });
+        } else if (totalCount === 0) {
+          setIsReady(true);
         }
 
-        if (totalCount === 0) {
-          setIsReady(true);
+        // Stagger secondary slide texture uploads so GPU decode/texImage2D never stalls scroll
+        let staggerStep = 1;
+        for (const [idx, src] of currentImages.entries()) {
+          if (idx === initialIndex) {
+            continue;
+          }
+          const delayMs = staggerStep * 120;
+          staggerStep += 1;
+          const timer = setTimeout(() => {
+            if (abortController.signal.aborted) {
+              return;
+            }
+            loadWebGLTextureImage({
+              src,
+              targetTex: textures[idx],
+              pipeline,
+              progressRef,
+              signal: abortController.signal,
+            });
+          }, delayMs);
+          staggeredTimers.push(timer);
         }
 
         const resizeObserver = new ResizeObserver((entries) => {
@@ -513,8 +557,11 @@ export function useWebGLTransition(options: WebGLTransitionOptions): WebGLTransi
         });
         resizeObserver.observe(container);
 
-        cleanup = () => {
+        disposePipeline = () => {
           abortController.abort();
+          for (const timer of staggeredTimers) {
+            clearTimeout(timer);
+          }
           canvas.removeEventListener('webglcontextlost', handleContextLost);
           canvas.removeEventListener('webglcontextrestored', handleContextRestored);
           resizeObserver.disconnect();
@@ -532,7 +579,15 @@ export function useWebGLTransition(options: WebGLTransitionOptions): WebGLTransi
           pipelineRef.current = null;
           setIsReady(false);
         };
-      }
+      };
+
+      const cancelScheduledInit = scheduleIdleInit(initPipeline);
+
+      cleanup = () => {
+        disposed = true;
+        cancelScheduledInit();
+        disposePipeline?.();
+      };
     }
 
     return cleanup;

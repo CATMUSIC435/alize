@@ -1,9 +1,9 @@
 'use client';
 
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useInView } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { inter } from '@/utils/Fonts';
 
 /**
@@ -26,6 +26,8 @@ export function SimpleSlider(props: {
   className?: string;
 }) {
   const tAlt = useTranslations('MediaAlt');
+  const sliderRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(sliderRef, { margin: '200px' });
   const isControlled = props.activeIndex !== undefined;
   const [internalIndex, setInternalIndex] = useState(0);
   const currentIndex = isControlled ? (props.activeIndex ?? 0) : internalIndex;
@@ -79,7 +81,7 @@ export function SimpleSlider(props: {
 
   useEffect(() => {
     let interval: ReturnType<typeof setInterval> | undefined;
-    if (props.autoplay && props.images.length > 1) {
+    if (props.autoplay && isInView && props.images.length > 1) {
       interval = setInterval(() => {
         const nextIndex = (currentIndex + 1) % props.images.length;
         if (!isControlled) {
@@ -93,7 +95,7 @@ export function SimpleSlider(props: {
         clearInterval(interval);
       }
     };
-  }, [props.autoplay, props.images.length, currentIndex, isControlled, onIndexChange]);
+  }, [props.autoplay, isInView, props.images.length, currentIndex, isControlled, onIndexChange]);
 
   const formattedIndex = String(currentIndex + 1).padStart(2, '0');
 
@@ -118,7 +120,7 @@ export function SimpleSlider(props: {
   const currentImageSrc = props.images[currentIndex] ?? props.images[0] ?? '';
 
   return (
-    <div className={containerClasses}>
+    <div ref={sliderRef} className={containerClasses}>
       <div
         className={`${viewportClasses} touch-pan-y select-none`}
         onTouchStart={handleTouchStart}

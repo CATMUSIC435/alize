@@ -3,6 +3,8 @@
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 
+const roundCoord = (value: number) => Number(value.toFixed(2));
+
 const createRibbonPaths = (isLeft: boolean) => {
   const paths = [];
   const numLines = 22;
@@ -17,17 +19,13 @@ const createRibbonPaths = (isLeft: boolean) => {
     const inSway = 215 * amp + Math.cos(i * 0.18) * 48;
     const outSway = 32 * amp + Math.sin(i * 0.24) * 34;
 
-    const p0X = startX + outSway;
-    const p1X = startX + inSway;
-    const p2X = startX + outSway * 0.85;
-    const p3X = startX + inSway * 1.05;
-    const p4X = startX + outSway;
+    const p0X = roundCoord(startX + outSway);
+    const p1X = roundCoord(startX + inSway);
+    const p2X = roundCoord(startX + outSway * 0.85);
+    const p3X = roundCoord(startX + inSway * 1.05);
+    const p4X = roundCoord(startX + outSway);
 
-    const d = `M ${p0X},-1000 
-               C ${p0X},-200 ${p1X},400 ${p1X},1400
-               C ${p1X},2200 ${p2X},2200 ${p2X},3000
-               C ${p2X},3800 ${p3X},3800 ${p3X},4600
-               C ${p3X},5400 ${p4X},5400 ${p4X},6200`;
+    const d = `M ${p0X},-1000 C ${p0X},-200 ${p1X},400 ${p1X},1400 C ${p1X},2200 ${p2X},2200 ${p2X},3000 C ${p2X},3800 ${p3X},3800 ${p3X},4600 C ${p3X},5400 ${p4X},5400 ${p4X},6200`;
 
     const centerWeight = 1 - Math.abs(tNorm) * 1.3;
     paths.push({
@@ -71,18 +69,6 @@ export function SandRipples(props: { position?: 'left' | 'right'; tone?: 'deepBl
         style={{
           y: prefersReducedMotion ? 0 : waveShiftY,
           willChange: isInView && !prefersReducedMotion ? 'transform' : 'auto',
-        }}
-        animate={
-          isInView && !prefersReducedMotion
-            ? {
-                x: isLeft ? [0, 18, 0] : [0, -18, 0],
-              }
-            : undefined
-        }
-        transition={{
-          duration: 9,
-          ease: 'easeInOut',
-          repeat: Infinity,
         }}
       >
         {ribbonPaths.map((path, i) => (

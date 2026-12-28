@@ -66,9 +66,9 @@ export function ScrollIndicator() {
   const headerTheme = useUIStore((state) => state.headerTheme);
   const [isAtBottom, setIsAtBottom] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
-  const [currentPercent, setCurrentPercent] = useState(1);
   const trackRef = useRef<HTMLDivElement>(null);
   const isDraggingRef = useRef(false);
+  const lastPercentRef = useRef(1);
 
   const { scrollYProgress } = useScroll();
 
@@ -78,8 +78,9 @@ export function ScrollIndicator() {
       setIsAtBottom(nearEnd);
     }
     const nextPercent = Math.max(1, Math.min(99, Math.round(latest * 99)));
-    if (nextPercent !== currentPercent) {
-      setCurrentPercent(nextPercent);
+    if (nextPercent !== lastPercentRef.current) {
+      lastPercentRef.current = nextPercent;
+      trackRef.current?.setAttribute('aria-valuenow', String(nextPercent));
     }
   });
 
@@ -186,7 +187,7 @@ export function ScrollIndicator() {
         aria-orientation="vertical"
         aria-valuemin={1}
         aria-valuemax={99}
-        aria-valuenow={currentPercent}
+        aria-valuenow={1}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={endDrag}

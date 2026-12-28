@@ -8,7 +8,7 @@ import {
   useTransform,
 } from 'framer-motion';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useHomeContent } from '@/components/providers/HomeProvider';
 import { useUIStore } from '@/store/useUIStore';
 import { Hotspot, HotspotCardContent } from './Hotspot';
@@ -27,6 +27,20 @@ export function HotspotLayer() {
   const t = (key: Parameters<typeof tRaw>[0]) => text(key, tRaw(key));
   const isIntroComplete = useUIStore((state) => state.isIntroComplete);
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [isLayerActive, setIsLayerActive] = useState(false);
+  const heroEndRef = useRef(1800);
+
+  useEffect(() => {
+    const updateHeroEnd = () => {
+      const isMobile = window.innerWidth < 768;
+      heroEndRef.current = isMobile ? window.innerHeight * 1.65 : window.innerHeight * 2;
+    };
+    updateHeroEnd();
+    window.addEventListener('resize', updateHeroEnd, { passive: true });
+    return () => {
+      window.removeEventListener('resize', updateHeroEnd);
+    };
+  }, []);
 
   // Fade in only after the hero typography has faded out (past 200px to 340px)
   const { scrollY } = useScroll();
@@ -38,8 +52,12 @@ export function HotspotLayer() {
   // Subtle parallax aligned with ProjectWaveOverview so mobile hotspots never drift into specs grid
   const y = useTransform(scrollY, [200, 1000], ['0%', '-5%']);
 
-  useMotionValueEvent(opacity, 'change', (latest) => {
-    if (latest <= 0.2 && activeId !== null) {
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    const inHero = latest >= 200 && latest < heroEndRef.current;
+    if (inHero !== isLayerActive) {
+      setIsLayerActive(inHero);
+    }
+    if (!inHero && activeId !== null) {
       setActiveId(null);
     }
   });
@@ -89,6 +107,7 @@ export function HotspotLayer() {
             positionClassName={item.positionClassName}
             isRightSide={item.isRightSide}
             isOpen={activeId === item.id}
+            isActive={isLayerActive}
             pointerEvents={pinPointerEvents}
             title={item.title}
             description={item.description}

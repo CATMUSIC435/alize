@@ -149,15 +149,13 @@ export function Header(props: { alwaysDark?: boolean }) {
             <Image
               src="/logo-alize.png"
               alt={tAlt('logo_alize')}
-              width={80}
-              height={160}
+              width={140}
+              height={172}
               priority
               loading="eager"
               style={{ height: 'auto' }}
-              className={`h-auto object-contain transition-all duration-500 ${
-                isScrolled
-                  ? 'w-9 max-w-[36px] md:w-11 md:max-w-[44px]'
-                  : 'w-12 max-w-[48px] md:w-16 md:max-w-[64px] lg:w-20 lg:max-w-[80px]'
+              className={`h-auto object-contain transition-[width,filter] duration-500 ${
+                isScrolled ? 'w-9 md:w-11' : 'w-12 md:w-16 lg:w-20'
               } ${isDark ? '' : 'brightness-0 drop-shadow-[0_2px_10px_rgba(5,12,24,0.55)] invert'}`}
             />
           </Link>

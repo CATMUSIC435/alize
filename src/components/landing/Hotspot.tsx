@@ -73,7 +73,7 @@ export function HotspotCardContent(props: {
   );
 }
 
-function HotspotBeacon(props: { isCardOpen: boolean }) {
+function HotspotBeacon(props: { isCardOpen: boolean; isActive: boolean }) {
   if (props.isCardOpen) {
     return (
       <motion.div
@@ -112,15 +112,16 @@ function HotspotBeacon(props: { isCardOpen: boolean }) {
       transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
       className="pointer-events-none absolute flex h-7 w-7 items-center justify-center md:h-10 md:w-10"
     >
-      {[0, 0.7, 1.4].map((delay, index) => (
-        <motion.div
-          key={`ring-${index}`}
-          className="absolute inset-0 rounded-full border border-[#B2D4CD]/80"
-          animate={{ scale: [1, 2.05], opacity: [0.68, 0] }}
-          transition={{ duration: 2.2, repeat: Infinity, ease: 'easeOut', delay }}
-        />
-      ))}
-      <div className="absolute inset-0 rounded-full border border-[#F0EBE1]/85 bg-[#0D2D40]/22 backdrop-blur-[2px] transition-all duration-300 group-hover/pin:scale-110 group-hover/pin:border-[#B2D4CD]" />
+      {props.isActive &&
+        [0, 0.7, 1.4].map((delay, index) => (
+          <motion.div
+            key={`ring-${index}`}
+            className="absolute inset-0 rounded-full border border-[#B2D4CD]/80"
+            animate={{ scale: [1, 2.05], opacity: [0.68, 0] }}
+            transition={{ duration: 2.2, repeat: Infinity, ease: 'easeOut', delay }}
+          />
+        ))}
+      <div className="absolute inset-0 rounded-full border border-[#F0EBE1]/85 bg-[#0D2D40]/42 transition-[transform,border-color] duration-300 group-hover/pin:scale-110 group-hover/pin:border-[#B2D4CD]" />
       <div className="relative z-10 h-2 w-2 rounded-full bg-[#F0EBE1] shadow-[0_0_10px_2px_rgba(178,212,205,0.9)] md:h-2.5 md:w-2.5 md:shadow-[0_0_12px_3px_rgba(178,212,205,0.9)]" />
     </motion.div>
   );
@@ -130,6 +131,7 @@ export function Hotspot(props: {
   positionClassName: string;
   isRightSide?: boolean;
   isOpen: boolean;
+  isActive: boolean;
   pointerEvents: MotionValue<'auto' | 'none'>;
   title?: string;
   description?: string;
@@ -170,7 +172,7 @@ export function Hotspot(props: {
         className="group/pin relative flex h-11 w-11 cursor-pointer items-center justify-center focus:outline-none md:h-14 md:w-14"
       >
         <AnimatePresence mode="wait">
-          <HotspotBeacon isCardOpen={props.isOpen} />
+          <HotspotBeacon isCardOpen={props.isOpen} isActive={props.isActive} />
         </AnimatePresence>
       </motion.button>
 

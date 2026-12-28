@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { useState, useRef } from 'react';
 import { useHomeContent } from '@/components/providers/HomeProvider';
@@ -15,14 +15,15 @@ export function SeventhSection() {
   const t = (key: Parameters<typeof tRaw>[0]) => text(key, tRaw(key));
   const [activeIdx, setActiveIdx] = useState(0);
   const sectionRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = Boolean(useReducedMotion());
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end start'],
   });
 
-  // Scale the background up to 1.3x as the next section scrolls over it
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.3]);
+  // Gentle depth scale kept moderate to avoid oversized full-bleed GPU resampling
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
 
   const amenities = [
     t('gated_community'),
@@ -48,7 +49,7 @@ export function SeventhSection() {
     >
       {/* Background Image with 3D Transition */}
       <motion.div
-        style={{ scale: bgScale }}
+        style={{ scale: prefersReducedMotion ? 1 : bgScale }}
         className="absolute inset-0 h-full w-full origin-center"
       >
         <LazyWebGLSlider

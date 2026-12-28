@@ -87,23 +87,34 @@ export function ScrollManager() {
 
       setupObserver();
 
-      // Pick up dynamic() below-the-fold sections as they hydrate
+      // Pick up dynamic() below-the-fold sections as they hydrate, coalesced per animation frame
+      let rafId: number | null = null;
+      const scheduleObserveSections = () => {
+        if (rafId !== null) {
+          return;
+        }
+        rafId = window.requestAnimationFrame(() => {
+          rafId = null;
+          observeAllSections();
+        });
+      };
+
       const mutationObserver = new MutationObserver((mutations) => {
-        let hasAdditions = false;
         for (const mutation of mutations) {
           if (mutation.addedNodes.length > 0) {
-            hasAdditions = true;
+            scheduleObserveSections();
             break;
           }
         }
-        if (hasAdditions) {
-          observeAllSections();
-        }
       });
-      mutationObserver.observe(document.body, { childList: true, subtree: true });
+      const observeTarget = document.querySelector('#alize-scroll-root') ?? document.body;
+      mutationObserver.observe(observeTarget, { childList: true, subtree: true });
 
       window.addEventListener('resize', setupObserver, { passive: true });
       cleanup = () => {
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+        }
         window.removeEventListener('resize', setupObserver);
         mutationObserver.disconnect();
         observer?.disconnect();
