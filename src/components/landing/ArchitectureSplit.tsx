@@ -39,17 +39,18 @@ export function ArchitectureSplit() {
   const flowersOpacity = useTransform(scrollYProgress, [0.32, 0.38], [1, 0]);
   const flowersVisibility = useTransform(scrollYProgress, (v) => (v > 0.38 ? 'hidden' : 'visible'));
 
-  // Step 2: "KIẾN TRÚC" text appears after full image is revealed (0.36 to 0.48), lifts smoothly to safe header position (0.48 to 0.65), exits softly (0.92 to 0.98)
+  // Step 2: "KIẾN TRÚC" text appears after full image is revealed (0.36 to 0.48), lifts gently clear of header (0.48 to 0.65), exits softly (0.92 to 0.98)
+  const scrimOpacity = useTransform(scrollYProgress, [0.32, 0.5], [0.15, 1]);
   const textOpacity = useTransform(scrollYProgress, [0.36, 0.48, 0.92, 0.98], [0, 1, 1, 0]);
-  const textScale = useTransform(scrollYProgress, [0.36, 0.48], [0.9, 1]);
-  const textY = useTransform(scrollYProgress, [0.48, 0.65], ['0vh', '-9vh']);
+  const textScale = useTransform(scrollYProgress, [0.36, 0.48], [0.92, 1]);
+  const textY = useTransform(scrollYProgress, [0.48, 0.65], ['2vh', '-2vh']);
 
   // Step 3: Narrative Description & Redirect Button appear after "KIẾN TRÚC" lifts (0.58 to 0.74), exits softly (0.92 to 0.98)
   const descOpacity = useTransform(scrollYProgress, [0.58, 0.74, 0.92, 0.98], [0, 1, 1, 0]);
   const descY = useTransform(
     scrollYProgress,
     [0.58, 0.74, 0.92, 0.98],
-    ['35px', '0px', '0px', '-25px'],
+    ['28px', '0px', '0px', '-20px'],
   );
 
   return (
@@ -57,9 +58,9 @@ export function ArchitectureSplit() {
       id="concept"
       ref={containerRef}
       data-nav-theme="light"
-      className="bg-textured-sand relative h-[280vh] w-full scroll-mt-24 md:h-[300vh]"
+      className="bg-textured-sand relative h-[280svh] w-full scroll-mt-24 md:h-[300vh]"
     >
-      <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden">
+      <div className="sticky top-0 flex h-[100dvh] w-full items-center justify-center overflow-hidden">
         {/* Split Image Container */}
         <motion.div
           style={{
@@ -72,8 +73,8 @@ export function ArchitectureSplit() {
             style={{ x: leftX }}
             className="relative h-full w-1/2 overflow-hidden will-change-transform"
           >
-            {/* Inner Image (fixed viewport width so resizing never re-rasterizes) */}
-            <div className="absolute top-0 left-0 h-full w-screen">
+            {/* Inner Image (200% of half = exact 100% of parent, avoiding 100vw scrollbar mismatch) */}
+            <div className="absolute top-0 left-0 h-full w-[200%]">
               <Image
                 src={media.architectureSplitImage}
                 alt={tAlt('architecture_wind')}
@@ -89,8 +90,8 @@ export function ArchitectureSplit() {
             style={{ x: rightX }}
             className="relative h-full w-1/2 overflow-hidden bg-transparent will-change-transform"
           >
-            {/* Inner Image (fixed viewport width, anchored right) */}
-            <div className="absolute top-0 right-0 h-full w-screen">
+            {/* Inner Image (200% of half = exact 100% of parent, anchored right) */}
+            <div className="absolute top-0 right-0 h-full w-[200%]">
               <Image
                 src={media.architectureSplitImage}
                 alt={tAlt('architecture_facade')}
@@ -100,16 +101,23 @@ export function ArchitectureSplit() {
               />
             </div>
           </motion.div>
+
+          {/* Adaptive dark coastal scrim ensuring crisp WCAG contrast for display & body typography */}
+          <motion.div
+            aria-hidden="true"
+            style={{ opacity: scrimOpacity }}
+            className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-[#0D2D40]/62 via-[#0D2D40]/38 to-[#0D2D40]/82"
+          />
         </motion.div>
 
         {/* The "ARCHITECTURE" Text */}
         <motion.div
           style={{ opacity: textOpacity, scale: textScale, x: '-50%', y: textY }}
-          className="pointer-events-none absolute top-[26vh] left-1/2 z-20 flex w-full items-center justify-center px-4 will-change-transform md:top-[24vh]"
+          className="pointer-events-none absolute top-[15svh] left-1/2 z-20 flex w-full items-center justify-center px-4 will-change-transform sm:top-[20vh] md:top-[22vh]"
         >
           <h2
-            className={`w-full text-center text-[12vw] leading-none font-medium tracking-tight whitespace-nowrap text-white uppercase sm:text-[12.5vw] md:text-[11vw] ${playfair.className}`}
-            style={{ textShadow: '0 20px 40px rgba(0,0,0,0.55)' }}
+            className={`w-full text-center text-[11vw] leading-none font-medium tracking-tight whitespace-nowrap text-white uppercase sm:text-[12vw] md:text-[11vw] ${playfair.className}`}
+            style={{ textShadow: '0 10px 32px rgba(5,12,24,0.72)' }}
           >
             {t('architecture')}
           </h2>
@@ -155,26 +163,26 @@ export function ArchitectureSplit() {
         {/* Description and Button - Directly embedded inside the sticky viewport */}
         <motion.div
           style={{ opacity: descOpacity, y: descY }}
-          className="pointer-events-none absolute right-0 bottom-8 left-0 z-40 flex w-full flex-col px-6 sm:bottom-12 md:bottom-16 md:px-[8vw] lg:bottom-20"
+          className="pointer-events-none absolute right-0 bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))] left-0 z-40 flex w-full flex-col px-5 sm:bottom-10 sm:px-6 md:bottom-16 md:px-[8vw] lg:bottom-20"
         >
-          <div className="flex w-full flex-col items-start justify-between gap-6 md:flex-row md:items-end md:gap-0">
+          <div className="flex w-full flex-col items-start justify-between gap-4 sm:gap-6 md:flex-row md:items-end md:gap-0">
             {/* Left Text */}
             <div className="flex w-full flex-col justify-start md:w-2/3 lg:w-3/5">
               <h3
-                className={`max-w-[90vw] text-[18px] leading-[1.4] font-medium text-white uppercase sm:text-[22px] md:max-w-[50vw] md:text-[2.3vw] md:leading-[1.32] xl:text-[1.9vw] ${playfair.className}`}
+                className={`max-w-[92vw] text-[15.5px] leading-[1.45] font-medium text-white uppercase sm:text-[20px] md:max-w-[50vw] md:text-[2.3vw] md:leading-[1.32] xl:text-[1.9vw] ${playfair.className}`}
                 style={{
-                  textShadow: '0 10px 25px rgba(0,0,0,0.65)',
+                  textShadow: '0 6px 22px rgba(5,12,24,0.8)',
                 }}
               >
                 {t('architecture_split_title')}
               </h3>
 
               <div
-                className={`mt-6 flex flex-col space-y-2 text-[10px] font-bold tracking-[0.2em] text-white/90 md:mt-8 md:text-[11px] ${inter.className}`}
-                style={{ textShadow: '0 4px 10px rgba(0,0,0,0.8)' }}
+                className={`mt-3.5 flex flex-col space-y-1.5 text-[10px] font-bold tracking-[0.16em] text-white/92 sm:mt-5 sm:tracking-[0.2em] md:mt-8 md:space-y-2 md:text-[11px] ${inter.className}`}
+                style={{ textShadow: '0 3px 12px rgba(5,12,24,0.88)' }}
               >
-                <span className="text-[#E0D7C5]">{t('architecture_split_author')}</span>
-                <span className="text-white/80 uppercase">{t('architecture_split_studio')}</span>
+                <span className="text-[#E8C59B]">{t('architecture_split_author')}</span>
+                <span className="text-white/88 uppercase">{t('architecture_split_studio')}</span>
               </div>
             </div>
 
@@ -184,7 +192,8 @@ export function ArchitectureSplit() {
                 text={t('book_a_call_now')}
                 href="/contact"
                 variant="light"
-                className="h-24 w-24 border-white/60 bg-black/25 backdrop-blur-sm hover:border-white hover:bg-black/40 sm:h-32 sm:w-32 md:h-44 md:w-44 lg:h-52 lg:w-52"
+                size="sm"
+                className="border-white/60 bg-[#0D2D40]/40 backdrop-blur-md hover:border-white hover:bg-[#0D2D40]/60 md:h-44 md:w-44 lg:h-52 lg:w-52"
               />
             </div>
           </div>

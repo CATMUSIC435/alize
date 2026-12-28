@@ -47,7 +47,7 @@ export function TenthSection() {
       data-nav-theme="light"
       className="relative h-[200vh] w-full bg-[#0D2D40]"
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden">
+      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden">
         <motion.div
           style={{ scale: exitScale }}
           className="relative h-full w-full origin-center overflow-hidden"

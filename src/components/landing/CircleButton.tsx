@@ -81,9 +81,9 @@ export function CircleButton(props: {
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 z-0 translate-y-full rounded-t-[100%] transition-all duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-0 group-hover:rounded-none ${SWEEP_CLASSES[variant]}`}
       />
-      <span className="relative z-10 flex w-[82%] flex-col items-center justify-center gap-2 text-center">
+      <span className="relative z-10 flex w-[84%] flex-col items-center justify-center gap-2 text-center">
         <span
-          className={`text-[8.5px] leading-relaxed font-medium tracking-[0.12em] uppercase transition-colors duration-500 md:text-[9.5px] ${lexendPeta.className}`}
+          className={`text-[8.5px] leading-snug font-medium tracking-[0.12em] text-balance uppercase transition-colors duration-500 md:text-[9.5px] ${lexendPeta.className}`}
         >
           {props.text}
         </span>
