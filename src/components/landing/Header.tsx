@@ -122,8 +122,10 @@ export function Header(props: { alwaysDark?: boolean }) {
         delay: props.alwaysDark ? 0 : 0.08,
         ease: [0.16, 1, 0.3, 1],
       }}
-      className={`pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center pr-[var(--scrollbar-width,0px)] transition-[padding] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-        isScrolled ? 'px-3 pt-3 sm:px-5 sm:pt-3.5 md:px-6 md:pt-4' : 'px-0 pt-0'
+      className={`pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center transition-[padding] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        isScrolled
+          ? 'pt-3 pr-[calc(0.75rem+var(--scrollbar-width,0px))] pl-3 sm:pt-3.5 sm:pr-[calc(1.25rem+var(--scrollbar-width,0px))] sm:pl-5 md:pt-4 md:pr-[calc(1.5rem+var(--scrollbar-width,0px))] md:pl-6'
+          : 'pt-0 pr-[var(--scrollbar-width,0px)] pl-0'
       }`}
     >
       <div

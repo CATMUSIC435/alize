@@ -45,9 +45,7 @@ export function NavigationMenu(props: { isDark?: boolean; isCompact?: boolean })
       >
         <div
           className={`flex items-center transition-all duration-500 ${
-            props.isCompact
-              ? 'flex-row-reverse gap-2.5 sm:gap-4 md:gap-5'
-              : 'gap-3 sm:gap-5 md:gap-7'
+            props.isCompact ? 'flex-row-reverse gap-2 sm:gap-4 md:gap-5' : 'gap-3 sm:gap-5 md:gap-7'
           }`}
         >
           {/* Menu and Language Switcher */}
@@ -168,7 +166,7 @@ export function NavigationMenu(props: { isDark?: boolean; isCompact?: boolean })
               prefetch={false}
               className={`group relative whitespace-nowrap uppercase transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.97] ${
                 props.isCompact
-                  ? `rounded-full border px-3 py-1.5 text-[10px] font-semibold tracking-[0.12em] sm:px-4 sm:text-[11px] ${
+                  ? `rounded-full border px-2.5 py-1.5 text-[9.5px] font-semibold tracking-[0.1em] sm:px-4 sm:text-[11px] sm:tracking-[0.12em] ${
                       props.isDark
                         ? 'border-[#0D2D40] bg-[#0D2D40] text-[#F0EBE1] hover:border-[#356963] hover:bg-[#356963]'
                         : 'border-white/35 bg-[#F0EBE1]/92 text-[#0D2D40] hover:bg-white'
