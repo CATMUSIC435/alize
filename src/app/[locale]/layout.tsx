@@ -35,7 +35,7 @@ export async function generateMetadata(props: {
     appleWebApp: {
       capable: true,
       title: 'Alizé Residence',
-      statusBarStyle: 'default',
+      statusBarStyle: 'black-translucent',
     },
     robots: {
       index: true,
@@ -96,6 +96,7 @@ export async function generateMetadata(props: {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
   colorScheme: 'light',
   themeColor: '#f0ebe1',
 };

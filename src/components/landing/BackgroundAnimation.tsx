@@ -302,9 +302,12 @@ export function BackgroundAnimation() {
   // Direct numeric range transforms to avoid layout queries during scroll
   const y = useTransform(scrollY, [0, 1200], ['0%', '-8%']);
   const scaleOnScroll = useTransform(scrollY, [0, 1200], [1, 1.08]);
-  // Stay 100% opaque while SecondSection's semi-circle arch glides over the Hero; hide only after solid coverage
+  // Stay 100% opaque while SecondSection's semi-circle arch glides over the Hero; unmount from Safari edge-tinting after solid coverage
   const backgroundVisibility = useTransform(scrollY, (v) =>
     v > heroHideThreshold ? 'hidden' : 'visible',
+  );
+  const backgroundDisplay = useTransform(scrollY, (v) =>
+    v > heroHideThreshold ? 'none' : 'block',
   );
 
   return (
@@ -315,6 +318,7 @@ export function BackgroundAnimation() {
         style={{
           y,
           visibility: backgroundVisibility,
+          display: backgroundDisplay,
           willChange: 'transform',
         }}
       >

@@ -159,8 +159,8 @@ export function Header(props: { alwaysDark?: boolean }) {
       }}
       className={`pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center transition-[padding] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         isScrolled
-          ? 'pt-3 pr-[calc(0.75rem+var(--scrollbar-width,0px))] pl-3 sm:pt-3.5 sm:pr-[calc(1.25rem+var(--scrollbar-width,0px))] sm:pl-5 md:pt-4 md:pr-[calc(1.5rem+var(--scrollbar-width,0px))] md:pl-6'
-          : 'pt-0 pr-[var(--scrollbar-width,0px)] pl-0'
+          ? 'pt-[calc(0.75rem+env(safe-area-inset-top,0px))] pr-[calc(0.75rem+var(--scrollbar-width,0px))] pl-3 sm:pt-[calc(0.875rem+env(safe-area-inset-top,0px))] sm:pr-[calc(1.25rem+var(--scrollbar-width,0px))] sm:pl-5 md:pt-[calc(1rem+env(safe-area-inset-top,0px))] md:pr-[calc(1.5rem+var(--scrollbar-width,0px))] md:pl-6'
+          : 'pt-[env(safe-area-inset-top,0px)] pr-[var(--scrollbar-width,0px)] pl-0'
       }`}
     >
       <div

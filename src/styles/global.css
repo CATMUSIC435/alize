@@ -172,11 +172,13 @@
 
 html {
   color-scheme: light;
+  background-color: #f0ebe1;
   scrollbar-gutter: stable;
 }
 
 body {
   color-scheme: light;
+  background-color: #f0ebe1;
 }
 
 /* Strictly enforce light theme across all devices and prevent auto-dark inversion */
