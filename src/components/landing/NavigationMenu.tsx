@@ -45,13 +45,17 @@ export function NavigationMenu(props: { isDark?: boolean; isCompact?: boolean })
       >
         <div
           className={`flex items-center transition-all duration-500 ${
-            props.isCompact ? 'flex-row-reverse gap-2 sm:gap-4 md:gap-5' : 'gap-3 sm:gap-5 md:gap-7'
+            props.isCompact
+              ? 'flex-row-reverse gap-2 sm:gap-3.5 md:gap-5'
+              : 'flex-row-reverse gap-2.5 sm:gap-3.5 md:flex-row md:gap-7'
           }`}
         >
           {/* Menu and Language Switcher */}
           <div
             className={`flex items-center transition-all duration-500 ${
-              props.isCompact ? 'flex-row-reverse gap-2 sm:gap-3' : 'mt-1 flex-col items-end gap-3'
+              props.isCompact
+                ? 'flex-row-reverse gap-1.5 sm:gap-3'
+                : 'flex-row-reverse gap-1.5 md:mt-1 md:flex-col md:items-end md:gap-3'
             }`}
           >
             {/* Custom Animated Hamburger Menu */}
@@ -66,16 +70,20 @@ export function NavigationMenu(props: { isDark?: boolean; isCompact?: boolean })
               onClick={() => {
                 setIsMenuOpen(!isMenuOpen);
               }}
-              className="group flex h-11 w-11 cursor-pointer flex-col items-end justify-center gap-[5px] rounded-lg pr-1.5 transition-opacity duration-300 hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#356963]"
+              className="group flex h-10 w-10 cursor-pointer flex-col items-end justify-center gap-[5px] rounded-lg px-2 transition-opacity duration-300 hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#356963] md:h-11 md:w-11 md:pr-1.5 md:pl-0"
             >
               <div
                 className={`h-[2px] bg-current transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  isMenuOpen ? 'w-7 translate-y-[3.5px] rotate-45' : 'w-7 group-hover:w-5'
+                  isMenuOpen
+                    ? 'w-6 translate-y-[3.5px] rotate-45 md:w-7'
+                    : 'w-6 group-hover:w-4 md:w-7 md:group-hover:w-5'
                 }`}
               />
               <div
                 className={`h-[2px] bg-current transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  isMenuOpen ? 'w-7 -translate-y-[3.5px] -rotate-45' : 'w-5 group-hover:w-7'
+                  isMenuOpen
+                    ? 'w-6 -translate-y-[3.5px] -rotate-45 md:w-7'
+                    : 'w-4 group-hover:w-6 md:w-5 md:group-hover:w-7'
                 }`}
               />
             </motion.button>
@@ -84,8 +92,8 @@ export function NavigationMenu(props: { isDark?: boolean; isCompact?: boolean })
             <motion.div
               className={`group flex cursor-pointer items-center justify-center overflow-hidden rounded-full border backdrop-blur-md transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-95 ${
                 props.isCompact
-                  ? 'mt-0 min-h-11 min-w-11 gap-0 px-3 md:min-h-0 md:min-w-0 md:gap-2 md:px-2.5 md:py-1.5'
-                  : 'mt-1 min-h-11 min-w-11 gap-0 px-3 md:mt-2 md:min-h-0 md:min-w-0 md:gap-3 md:px-3 md:py-1.5'
+                  ? 'mt-0 h-9 min-w-9 gap-0 px-2.5 md:h-auto md:min-h-0 md:min-w-0 md:gap-2 md:px-2.5 md:py-1.5'
+                  : 'mt-0 h-9 min-w-9 gap-0 px-2.5 md:mt-2 md:h-auto md:min-h-0 md:min-w-0 md:gap-3 md:px-3 md:py-1.5'
               } ${
                 props.isDark
                   ? 'border-[#0D2D40]/22 bg-[#0D2D40]/6 text-[#0D2D40] hover:border-[#0D2D40]/45 hover:bg-[#0D2D40]/12'
@@ -93,12 +101,15 @@ export function NavigationMenu(props: { isDark?: boolean; isCompact?: boolean })
               }`}
               initial="collapsed"
               animate={isLangOpen ? 'expanded' : 'collapsed'}
-              whileHover="expanded"
               onHoverStart={() => {
-                setIsLangOpen(true);
+                if (typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches) {
+                  setIsLangOpen(true);
+                }
               }}
               onHoverEnd={() => {
-                setIsLangOpen(false);
+                if (typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches) {
+                  setIsLangOpen(false);
+                }
               }}
               onClick={() => {
                 setIsLangOpen(!isLangOpen);
@@ -106,8 +117,8 @@ export function NavigationMenu(props: { isDark?: boolean; isCompact?: boolean })
             >
               {/* Custom Globe SVG Icon */}
               <svg
-                width="12"
-                height="12"
+                width="13"
+                height="13"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -115,7 +126,7 @@ export function NavigationMenu(props: { isDark?: boolean; isCompact?: boolean })
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
-                className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-180"
+                className="shrink-0 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-180 md:h-3 md:w-3"
               >
                 <circle cx="12" cy="12" r="10"></circle>
                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
@@ -131,10 +142,10 @@ export function NavigationMenu(props: { isDark?: boolean; isCompact?: boolean })
               <motion.div
                 variants={{
                   collapsed: { width: 0, opacity: 0, paddingLeft: 0, marginLeft: 0 },
-                  expanded: { width: 'auto', opacity: 1, paddingLeft: 12, marginLeft: 4 },
+                  expanded: { width: 'auto', opacity: 1, paddingLeft: 10, marginLeft: 4 },
                 }}
                 transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
-                className={`flex items-center gap-3 overflow-hidden border-l whitespace-nowrap ${props.isDark ? 'border-[#0D2D40]/20' : 'border-white/25'}`}
+                className={`flex items-center gap-2.5 overflow-hidden border-l whitespace-nowrap md:gap-3 ${props.isDark ? 'border-[#0D2D40]/20' : 'border-white/25'}`}
               >
                 {languages
                   .filter((l) => l !== locale)
@@ -144,7 +155,11 @@ export function NavigationMenu(props: { isDark?: boolean; isCompact?: boolean })
                       href={pathname}
                       locale={l}
                       prefetch={false}
-                      className="text-[9px] font-bold tracking-[0.2em] uppercase opacity-60 transition-opacity duration-300 hover:opacity-100 md:text-[10px]"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setIsLangOpen(false);
+                      }}
+                      className="py-1 text-[9px] font-bold tracking-[0.2em] uppercase opacity-70 transition-opacity duration-300 hover:opacity-100 md:py-0 md:text-[10px]"
                     >
                       {l}
                     </Link>
@@ -158,7 +173,7 @@ export function NavigationMenu(props: { isDark?: boolean; isCompact?: boolean })
             className={`flex text-right transition-all duration-500 ${
               props.isCompact
                 ? 'flex-row items-center gap-3 md:gap-4'
-                : 'flex-col items-end gap-2 md:gap-3'
+                : 'flex-col items-end gap-1 md:gap-3'
             }`}
           >
             <Link
@@ -171,7 +186,7 @@ export function NavigationMenu(props: { isDark?: boolean; isCompact?: boolean })
                         ? 'border-[#0D2D40] bg-[#0D2D40] text-[#F0EBE1] hover:border-[#356963] hover:bg-[#356963]'
                         : 'border-white/35 bg-[#F0EBE1]/92 text-[#0D2D40] hover:bg-white'
                     } ${inter.className}`
-                  : `border-b pb-1.5 text-xs leading-tight sm:text-base md:text-[26px] md:leading-[1.08] ${
+                  : `border-b pb-1 text-[11px] leading-[1.15] sm:text-sm md:pb-1.5 md:text-[26px] md:leading-[1.08] ${
                       props.isDark
                         ? 'border-[#0D2D40]/35 text-[#0D2D40] hover:border-[#0D2D40] hover:opacity-80'
                         : 'border-white/45 text-white hover:border-[#B2D4CD] hover:text-[#B2D4CD]'
@@ -191,7 +206,7 @@ export function NavigationMenu(props: { isDark?: boolean; isCompact?: boolean })
               className={
                 props.isCompact
                   ? 'hidden items-center sm:flex'
-                  : 'mt-0.5 flex flex-col items-end gap-1'
+                  : 'flex flex-col items-end gap-1 md:mt-0.5'
               }
             >
               <Link

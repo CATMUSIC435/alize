@@ -1,7 +1,7 @@
 'use client';
 
 import { AnimatePresence, motion } from 'framer-motion';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { inter, lexendPeta, playfair } from '@/utils/Fonts';
 import { ALIZE_EASE } from './RevealText';
 
@@ -35,16 +35,86 @@ export function ConnectivityMapSection(props: {
   milestones: ConnectivityMilestone[];
 }) {
   const [activeId, setActiveId] = useState<string>(props.milestones[0]?.id ?? '');
-  const activeItem =
-    props.milestones.find((item) => item.id === activeId) ?? props.milestones[0] ?? null;
+  const mobileRailRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const programmaticScrollUntilRef = useRef(0);
+  const scrollRafRef = useRef<number | null>(null);
+
+  const activeIndex = Math.max(
+    0,
+    props.milestones.findIndex((item) => item.id === activeId),
+  );
+  const activeItem = props.milestones[activeIndex] ?? props.milestones[0] ?? null;
+
+  const centerMobileCard = (id: string) => {
+    const rail = mobileRailRef.current;
+    const card = cardRefs.current.get(id);
+    if (!rail || !card || rail.scrollWidth <= rail.clientWidth) {
+      return;
+    }
+    const targetLeft = card.offsetLeft - (rail.clientWidth - card.offsetWidth) / 2;
+    programmaticScrollUntilRef.current = Date.now() + 500;
+    rail.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+  };
+
+  const selectMilestone = (id: string, syncMobileRail: boolean) => {
+    setActiveId(id);
+    if (syncMobileRail) {
+      centerMobileCard(id);
+    }
+  };
+
+  const handleStep = (delta: -1 | 1) => {
+    const nextIndex = Math.max(0, Math.min(props.milestones.length - 1, activeIndex + delta));
+    const target = props.milestones[nextIndex];
+    if (target) {
+      selectMilestone(target.id, true);
+    }
+  };
+
+  const handleMobileRailScroll = () => {
+    if (Date.now() < programmaticScrollUntilRef.current) {
+      return;
+    }
+    if (scrollRafRef.current !== null) {
+      window.cancelAnimationFrame(scrollRafRef.current);
+    }
+    scrollRafRef.current = window.requestAnimationFrame(() => {
+      scrollRafRef.current = null;
+      const rail = mobileRailRef.current;
+      if (!rail) {
+        return;
+      }
+      const railCenter = rail.scrollLeft + rail.clientWidth / 2;
+      let closestId: string | null = null;
+      let minDistance = Number.POSITIVE_INFINITY;
+
+      for (const milestone of props.milestones) {
+        const card = cardRefs.current.get(milestone.id);
+        if (!card) {
+          continue;
+        }
+        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+        const distance = Math.abs(cardCenter - railCenter);
+        if (distance < minDistance) {
+          minDistance = distance;
+          closestId = milestone.id;
+        }
+      }
+
+      if (closestId) {
+        setActiveId((prev) => (prev === closestId ? prev : closestId));
+      }
+    });
+  };
 
   return (
-    <div className="mt-10 grid grid-cols-1 items-start gap-8 lg:mt-16 lg:grid-cols-12 lg:gap-10">
+    <div className="mt-8 grid grid-cols-1 items-start gap-4 lg:mt-16 lg:grid-cols-12 lg:gap-10">
       {/* Left 7 Cols: Interactive Stylized Coastal Map (Da Nang – Son Tra – Hoi An – My Son) */}
       <div className="lg:sticky lg:top-24 lg:col-span-7">
         <div className="relative overflow-hidden border border-[#0D2D40]/15 bg-[#E6EFEA]/70 shadow-[0_24px_60px_rgba(13,45,64,0.08)]">
           {/* Map Top Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#0D2D40]/12 bg-[#F8F5EE]/90 px-4 py-3 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#0D2D40]/12 bg-[#F8F5EE]/90 px-4 py-2.5 sm:px-6 sm:py-3">
             <span
               className={`text-[9px] font-semibold tracking-[0.16em] text-[#0D2D40] uppercase sm:text-[10px] ${lexendPeta.className}`}
             >
@@ -58,7 +128,7 @@ export function ConnectivityMapSection(props: {
           </div>
 
           {/* Interactive SVG Coastal Cartography */}
-          <div className="relative aspect-[640/500] w-full bg-gradient-to-br from-[#D2E6E1] via-[#C3DFD9] to-[#A9CFC8]">
+          <div className="relative aspect-[640/460] w-full bg-gradient-to-br from-[#D2E6E1] via-[#C3DFD9] to-[#A9CFC8] sm:aspect-[640/500]">
             <svg
               viewBox="0 0 640 540"
               className="h-full w-full select-none"
@@ -199,12 +269,12 @@ export function ConnectivityMapSection(props: {
                       setActiveId(m.id);
                     }}
                     onClick={() => {
-                      setActiveId(m.id);
+                      selectMilestone(m.id, true);
                     }}
                     className="cursor-pointer"
                   >
                     {/* Invisible generous tap target */}
-                    <circle cx="0" cy="0" r="20" fill="transparent" />
+                    <circle cx="0" cy="0" r="24" fill="transparent" />
 
                     {/* Sonar Pulse Ring for Active Landmark */}
                     {isActive && (
@@ -304,8 +374,73 @@ export function ConnectivityMapSection(props: {
             </svg>
           </div>
 
-          {/* Active Milestone Summary Footer on Map */}
-          <div className="min-h-[118px] border-t border-[#0D2D40]/12 bg-[#F8F5EE] px-5 py-4 sm:px-6 sm:py-5">
+          {/* Mobile Compact Active Route Bar (keeps map + scrollable cards visible together on 1 viewport) */}
+          {activeItem && (
+            <div className="flex items-center justify-between gap-2 border-t border-[#0D2D40]/12 bg-[#F8F5EE] px-3.5 py-2.5 lg:hidden">
+              <div className="flex min-w-0 items-center gap-2">
+                <span
+                  className={`inline-flex shrink-0 items-center rounded-full bg-[#0D2D40] px-2.5 py-1 text-[8.5px] font-semibold tracking-[0.12em] text-[#F0EBE1] uppercase ${lexendPeta.className}`}
+                >
+                  {activeItem.time}
+                </span>
+                <span
+                  className={`truncate text-[10px] font-medium tracking-[0.06em] text-[#356963] uppercase ${inter.className}`}
+                >
+                  {props.routeFromLabel}
+                </span>
+              </div>
+
+              <div className="flex shrink-0 items-center gap-1.5">
+                <span
+                  className={`mr-1 text-[10px] font-semibold tracking-[0.12em] text-[#0D2D40]/70 tabular-nums ${inter.className}`}
+                >
+                  {String(activeIndex + 1).padStart(2, '0')} /{' '}
+                  {String(props.milestones.length).padStart(2, '0')}
+                </span>
+                <button
+                  type="button"
+                  disabled={activeIndex === 0}
+                  onClick={() => {
+                    handleStep(-1);
+                  }}
+                  aria-label="Previous destination"
+                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#0D2D40]/20 bg-white/80 text-[#0D2D40] transition-colors active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
+                >
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path
+                      d="M7.5 2.5L4 6L7.5 9.5"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  disabled={activeIndex === props.milestones.length - 1}
+                  onClick={() => {
+                    handleStep(1);
+                  }}
+                  aria-label="Next destination"
+                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#0D2D40]/20 bg-white/80 text-[#0D2D40] transition-colors active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
+                >
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path
+                      d="M4.5 2.5L8 6L4.5 9.5"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Desktop Active Milestone Summary Footer on Map */}
+          <div className="hidden min-h-[118px] border-t border-[#0D2D40]/12 bg-[#F8F5EE] px-5 py-4 sm:px-6 sm:py-5 lg:block">
             <AnimatePresence mode="wait">
               {activeItem && (
                 <motion.div
@@ -347,14 +482,122 @@ export function ConnectivityMapSection(props: {
         </div>
 
         <p
-          className={`mt-3 text-center text-[11px] font-light tracking-wide text-[#0D2D40]/60 lg:text-left ${inter.className}`}
+          className={`mt-3 hidden text-left text-[11px] font-light tracking-wide text-[#0D2D40]/60 lg:block ${inter.className}`}
         >
           {props.hint}
         </p>
       </div>
 
-      {/* Right 5 Cols: Interactive Destination Selector List */}
-      <div className="flex flex-col divide-y divide-[#0D2D40]/12 border-y border-[#0D2D40]/15 lg:col-span-5">
+      {/* Mobile Horizontal Snap-Scroll Destination Rail (zero vertical scroll trap, map stays visible above) */}
+      <div className="flex flex-col gap-2.5 lg:hidden">
+        <div
+          ref={mobileRailRef}
+          data-lenis-prevent="true"
+          onScroll={handleMobileRailScroll}
+          className="-mx-5 flex snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto scroll-smooth px-5 pb-1.5 sm:-mx-8 sm:px-8 [&::-webkit-scrollbar]:hidden"
+        >
+          {props.milestones.map((item, idx) => {
+            const isActive = activeItem?.id === item.id;
+            return (
+              <button
+                key={item.id}
+                ref={(node) => {
+                  if (node) {
+                    cardRefs.current.set(item.id, node);
+                  } else {
+                    cardRefs.current.delete(item.id);
+                  }
+                }}
+                type="button"
+                aria-pressed={isActive}
+                aria-label={`${item.label} — ${item.time}`}
+                onClick={() => {
+                  selectMilestone(item.id, true);
+                }}
+                className={`flex w-[78vw] max-w-[310px] shrink-0 cursor-pointer snap-center flex-col justify-between border px-4 py-3.5 text-left transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  isActive
+                    ? 'border-[#0D2D40] bg-[#0D2D40] text-[#F0EBE1] shadow-[0_14px_30px_rgba(13,45,64,0.16)]'
+                    : 'border-[#0D2D40]/15 bg-[#F8F5EE] text-[#0D2D40]'
+                }`}
+              >
+                <div className="flex items-start gap-3">
+                  <span
+                    className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[10px] font-semibold transition-colors duration-300 ${
+                      isActive
+                        ? 'border-[#B2D4CD] bg-[#B2D4CD] text-[#0D2D40]'
+                        : 'border-[#0D2D40]/25 text-[#0D2D40]/70'
+                    } ${inter.className}`}
+                  >
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <h4
+                        className={`text-sm leading-snug font-medium tracking-[0.03em] uppercase ${
+                          isActive ? 'text-[#F0EBE1]' : 'text-[#0D2D40]'
+                        } ${playfair.className}`}
+                      >
+                        {item.label}
+                      </h4>
+                      <span
+                        className={`shrink-0 text-[8.5px] font-semibold tracking-[0.1em] uppercase ${
+                          isActive ? 'text-[#B2D4CD]' : 'text-[#356963]'
+                        } ${lexendPeta.className}`}
+                      >
+                        {item.time}
+                      </span>
+                    </div>
+                    <p
+                      className={`mt-1.5 line-clamp-3 text-xs leading-relaxed font-light ${
+                        isActive ? 'text-[#F0EBE1]/85' : 'text-[#0D2D40]/72'
+                      } ${inter.className}`}
+                    >
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Scroll Progress Dots + Hint */}
+        <div className="flex flex-col items-center gap-2">
+          <div
+            className="flex items-center justify-center gap-1.5"
+            role="tablist"
+            aria-label={props.badge}
+          >
+            {props.milestones.map((item, idx) => {
+              const isActive = activeItem?.id === item.id;
+              return (
+                <button
+                  key={`dot-${item.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-label={`${String(idx + 1).padStart(2, '0')} ${item.label}`}
+                  onClick={() => {
+                    selectMilestone(item.id, true);
+                  }}
+                  className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
+                    isActive ? 'w-6 bg-[#0D2D40]' : 'w-1.5 bg-[#0D2D40]/25 hover:bg-[#0D2D40]/45'
+                  }`}
+                />
+              );
+            })}
+          </div>
+          <p
+            className={`text-center text-[11px] font-light tracking-wide text-[#0D2D40]/60 ${inter.className}`}
+          >
+            {props.hint}
+          </p>
+        </div>
+      </div>
+
+      {/* Desktop Right 5 Cols: Interactive Destination Selector List */}
+      <div className="hidden flex-col divide-y divide-[#0D2D40]/12 border-y border-[#0D2D40]/15 lg:col-span-5 lg:flex">
         {props.milestones.map((item, idx) => {
           const isActive = activeItem?.id === item.id;
           return (

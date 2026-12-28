@@ -215,13 +215,13 @@ export default async function EraResidencePage(props: { params: Promise<{ locale
         <main id="alize-scroll-root" className="relative w-full max-w-full">
           <header
             data-nav-theme="light"
-            className="relative h-[165vh] w-full max-w-full overflow-x-clip md:h-[200vh]"
+            className="relative h-[185svh] w-full max-w-full overflow-x-clip md:h-[200vh]"
           >
             {/* Background is globally fixed to stay behind all sections */}
             <BackgroundAnimation />
 
             {/* Sticky UI Container - Acts like viewport for parallax elements */}
-            <div className="sticky top-0 h-[100dvh] h-[100vh] w-full overflow-hidden">
+            <div className="sticky top-0 h-[100dvh] w-full overflow-hidden">
               <ProjectWaveOverview />
               <HotspotLayer />
             </div>

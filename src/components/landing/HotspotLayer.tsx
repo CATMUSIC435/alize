@@ -26,14 +26,15 @@ export function HotspotLayer() {
   const { text } = useHomeContent();
   const t = (key: Parameters<typeof tRaw>[0]) => text(key, tRaw(key));
   const isIntroComplete = useUIStore((state) => state.isIntroComplete);
-  const [activeId, setActiveId] = useState<string | null>(null);
+  const activeId = useUIStore((state) => state.activeHotspotId);
+  const setActiveId = useUIStore((state) => state.setActiveHotspotId);
   const [isLayerActive, setIsLayerActive] = useState(false);
   const heroEndRef = useRef(1800);
 
   useEffect(() => {
     const updateHeroEnd = () => {
       const isMobile = window.innerWidth < 768;
-      heroEndRef.current = isMobile ? window.innerHeight * 1.65 : window.innerHeight * 2;
+      heroEndRef.current = isMobile ? window.innerHeight * 1.85 : window.innerHeight * 2;
     };
     updateHeroEnd();
     window.addEventListener('resize', updateHeroEnd, { passive: true });
@@ -49,15 +50,13 @@ export function HotspotLayer() {
     v > 0.2 ? 'auto' : 'none',
   );
 
-  // Subtle parallax aligned with ProjectWaveOverview so mobile hotspots never drift into specs grid
-  const y = useTransform(scrollY, [200, 1000], ['0%', '-5%']);
+  // Subtle parallax aligned with ProjectWaveOverview
+  const y = useTransform(scrollY, [200, 1000], ['0%', '-3%']);
 
   useMotionValueEvent(scrollY, 'change', (latest) => {
     const inHero = latest >= 200 && latest < heroEndRef.current;
-    if (inHero !== isLayerActive) {
-      setIsLayerActive(inHero);
-    }
-    if (!inHero && activeId !== null) {
+    setIsLayerActive((prev) => (prev === inHero ? prev : inHero));
+    if (!inHero && useUIStore.getState().activeHotspotId !== null) {
       setActiveId(null);
     }
   });
@@ -69,24 +68,24 @@ export function HotspotLayer() {
   const hotspots: HotspotItem[] = [
     {
       id: 'facade',
-      // Mobile: clear tower band above spec grid; Desktop: right-side tower facade
-      positionClassName: 'left-[78%] top-[34%] md:left-[86%] md:top-[35%]',
+      // Desktop/Tablet: right-side tower facade clear of overview copy & spec strip
+      positionClassName: 'md:left-[86%] md:top-[28%] lg:top-[35%]',
       isRightSide: true,
       title: t('crafted'),
       description: t('stone_desc'),
     },
     {
       id: 'loggia',
-      // Mobile: centered mid-tower above spec grid; Desktop: mid-right balcony wave
-      positionClassName: 'left-[48%] top-[42%] md:left-[90%] md:top-[50%]',
+      // Desktop/Tablet: mid-right balcony wave
+      positionClassName: 'md:left-[90%] md:top-[42%] lg:top-[50%]',
       isRightSide: true,
       title: t('hotspot_2_title'),
       description: t('hotspot_2_desc'),
     },
     {
       id: 'sky-pool',
-      // Mobile: left coastal horizon above spec grid; Desktop: lower-right podium/ocean
-      positionClassName: 'left-[20%] top-[38%] md:left-[86%] md:top-[65%]',
+      // Desktop/Tablet: lower-right podium/ocean clear of 2-row tablet spec grid
+      positionClassName: 'md:left-[86%] md:top-[56%] lg:top-[65%]',
       isRightSide: true,
       title: t('hotspot_3_title'),
       description: t('hotspot_3_desc'),
@@ -97,8 +96,9 @@ export function HotspotLayer() {
 
   return (
     <>
+      {/* Spatial Floating Beacons: Tablet & Desktop only (mobile uses non-overlapping pills in ProjectWaveOverview) */}
       <motion.div
-        className="pointer-events-none absolute inset-0 z-30 h-full w-full"
+        className="pointer-events-none absolute inset-0 z-30 hidden h-full w-full md:block"
         style={{ opacity, y, willChange: 'transform' }}
       >
         {hotspots.map((item) => (
@@ -115,19 +115,21 @@ export function HotspotLayer() {
               setActiveId(item.id);
             }}
             onClose={() => {
-              setActiveId((prev) => (prev === item.id ? null : prev));
+              if (useUIStore.getState().activeHotspotId === item.id) {
+                setActiveId(null);
+              }
             }}
             onToggle={() => {
-              setActiveId((prev) => (prev === item.id ? null : item.id));
+              setActiveId(useUIStore.getState().activeHotspotId === item.id ? null : item.id);
             }}
           />
         ))}
       </motion.div>
 
-      {/* Mobile Floating Bottom Card (never clipped by overflow-hidden or colliding with specs) */}
+      {/* Mobile Floating Bottom Card (triggered from ProjectWaveOverview highlight pills) */}
       <AnimatePresence>
         {activeHotspot && (
-          <div className="pointer-events-auto absolute inset-0 z-50 flex items-end justify-center p-4 pb-6 md:hidden">
+          <div className="pointer-events-auto absolute inset-0 z-50 flex items-end justify-center p-4 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] md:hidden">
             <motion.button
               type="button"
               aria-label="Close hotspot backdrop"

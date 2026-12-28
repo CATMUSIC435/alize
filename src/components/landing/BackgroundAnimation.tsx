@@ -237,7 +237,7 @@ export function BackgroundAnimation() {
     const updateThreshold = () => {
       const isMobile = window.innerWidth < 768;
       // Keep Hero background 100% visible until SecondSection's 2:1 semi-circle arch has fully cleared the viewport
-      const headerHeight = isMobile ? window.innerHeight * 1.65 : window.innerHeight * 2;
+      const headerHeight = isMobile ? window.innerHeight * 1.85 : window.innerHeight * 2;
       const archHeight = window.innerWidth * 0.5;
       const threshold = Math.round(headerHeight + archHeight + 120);
       heroThresholdRef.current = threshold;

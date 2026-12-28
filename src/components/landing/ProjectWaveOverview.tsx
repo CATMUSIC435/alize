@@ -1,7 +1,6 @@
 'use client';
 
 import {
-  AnimatePresence,
   motion,
   useMotionValueEvent,
   useReducedMotion,
@@ -34,6 +33,7 @@ const ALIZE_EASE = [0.16, 1, 0.3, 1] as const;
 
 function RevealLine(props: {
   children: React.ReactNode;
+  active: boolean;
   delay: number;
   reducedMotion: boolean;
   className?: string;
@@ -42,11 +42,12 @@ function RevealLine(props: {
     <motion.span
       className={`block ${props.className ?? ''}`}
       initial={{ opacity: 0, y: props.reducedMotion ? 0 : 18 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: props.reducedMotion ? 0 : -10 }}
+      animate={
+        props.active ? { opacity: 1, y: 0 } : { opacity: 0, y: props.reducedMotion ? 0 : 18 }
+      }
       transition={{
         duration: props.reducedMotion ? 0.18 : 0.78,
-        delay: props.reducedMotion ? 0 : props.delay,
+        delay: props.active && !props.reducedMotion ? props.delay : 0,
         ease: ALIZE_EASE,
       }}
     >
@@ -55,17 +56,19 @@ function RevealLine(props: {
   );
 }
 
-function ChampagneWaveFlourish(props: { reducedMotion: boolean }) {
+function ChampagneWaveFlourish(props: { active: boolean; reducedMotion: boolean }) {
   return (
     <motion.svg
       viewBox="0 0 380 22"
       fill="none"
       aria-hidden="true"
       initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: props.reducedMotion ? 0.18 : 0.5, delay: 0.14 }}
-      className="my-2 h-3.5 w-[200px] sm:my-2.5 sm:h-4 sm:w-[300px] md:h-5 lg:my-3 lg:w-[370px] xl:w-[410px]"
+      animate={{ opacity: props.active ? 1 : 0 }}
+      transition={{
+        duration: props.reducedMotion ? 0.18 : 0.5,
+        delay: props.active ? 0.14 : 0,
+      }}
+      className="my-1.5 h-3 w-[180px] sm:my-2.5 sm:h-4 sm:w-[300px] md:h-5 lg:my-3 lg:w-[370px] xl:w-[410px]"
     >
       <defs>
         <linearGradient id="alize-champagne-swoosh" x1="0%" y1="50%" x2="100%" y2="50%">
@@ -82,12 +85,15 @@ function ChampagneWaveFlourish(props: { reducedMotion: boolean }) {
         d="M 10 10 C 68 2, 130 0, 194 10 C 258 20, 316 18, 370 7 C 318 14, 258 15, 194 7 C 130 -1, 68 4, 10 10 Z"
         fill="url(#alize-champagne-swoosh)"
         initial={{ scaleX: props.reducedMotion ? 1 : 0, opacity: 0 }}
-        animate={{ scaleX: 1, opacity: 1 }}
-        exit={{ scaleX: 0.6, opacity: 0 }}
+        animate={
+          props.active
+            ? { scaleX: 1, opacity: 1 }
+            : { scaleX: props.reducedMotion ? 1 : 0, opacity: 0 }
+        }
         style={{ transformOrigin: '50% 50%' }}
         transition={{
           duration: props.reducedMotion ? 0.18 : 0.85,
-          delay: props.reducedMotion ? 0 : 0.16,
+          delay: props.active && !props.reducedMotion ? 0.16 : 0,
           ease: ALIZE_EASE,
         }}
       />
@@ -101,17 +107,20 @@ function ChampagneWaveFlourish(props: { reducedMotion: boolean }) {
         strokeLinecap="round"
         strokeOpacity="0.65"
         initial={{ pathLength: props.reducedMotion ? 1 : 0, opacity: 0 }}
-        animate={{ pathLength: 1, opacity: 0.72 }}
-        exit={{ opacity: 0 }}
+        animate={
+          props.active
+            ? { pathLength: 1, opacity: 0.72 }
+            : { pathLength: props.reducedMotion ? 1 : 0, opacity: 0 }
+        }
         transition={{
           duration: props.reducedMotion ? 0.18 : 0.95,
-          delay: props.reducedMotion ? 0 : 0.28,
+          delay: props.active && !props.reducedMotion ? 0.28 : 0,
           ease: ALIZE_EASE,
         }}
       />
 
       {/* Luminous breeze shimmer gliding continuously along the crest */}
-      {!props.reducedMotion && (
+      {!props.reducedMotion && props.active && (
         <motion.path
           d="M 16 11 C 74 3, 134 2, 194 10 C 254 18, 312 17, 366 9"
           fill="none"
@@ -297,22 +306,22 @@ function SpecIcon(props: { id: SpecIconId; className?: string }) {
   }
 }
 
-function DesktopSpecStrip(props: { specs: OverviewSpecItem[]; reducedMotion: boolean }) {
+function DesktopSpecStrip(props: {
+  specs: OverviewSpecItem[];
+  active: boolean;
+  reducedMotion: boolean;
+}) {
   return (
     <motion.dl
       initial="hidden"
-      animate="visible"
-      exit="exit"
+      animate={props.active ? 'visible' : 'hidden'}
       variants={{
         hidden: {},
         visible: {
           transition: {
             staggerChildren: props.reducedMotion ? 0 : 0.055,
-            delayChildren: props.reducedMotion ? 0 : 0.24,
+            delayChildren: props.reducedMotion ? 0 : 0.2,
           },
-        },
-        exit: {
-          transition: { staggerChildren: 0.02, staggerDirection: -1 },
         },
       }}
       className="hidden w-full max-w-[1120px] items-stretch lg:flex xl:max-w-[1220px]"
@@ -327,11 +336,6 @@ function DesktopSpecStrip(props: { specs: OverviewSpecItem[]; reducedMotion: boo
               y: 0,
               transition: { duration: props.reducedMotion ? 0.18 : 0.72, ease: ALIZE_EASE },
             },
-            exit: {
-              opacity: 0,
-              y: props.reducedMotion ? 0 : 8,
-              transition: { duration: 0.22, ease: 'easeOut' },
-            },
           }}
           className="group/spec pointer-events-auto relative flex flex-1 flex-col items-center justify-start px-3 text-center xl:px-4"
         >
@@ -339,11 +343,14 @@ function DesktopSpecStrip(props: { specs: OverviewSpecItem[]; reducedMotion: boo
             <motion.span
               aria-hidden="true"
               initial={{ scaleY: props.reducedMotion ? 1 : 0, opacity: 0 }}
-              animate={{ scaleY: 1, opacity: 1 }}
-              exit={{ scaleY: 0, opacity: 0 }}
+              animate={
+                props.active
+                  ? { scaleY: 1, opacity: 1 }
+                  : { scaleY: props.reducedMotion ? 1 : 0, opacity: 0 }
+              }
               transition={{
                 duration: props.reducedMotion ? 0.15 : 0.65,
-                delay: props.reducedMotion ? 0 : 0.28 + index * 0.04,
+                delay: props.active && !props.reducedMotion ? 0.24 + index * 0.04 : 0,
                 ease: ALIZE_EASE,
               }}
               className="pointer-events-none absolute top-2 bottom-2 left-0 w-px origin-center bg-gradient-to-b from-white/10 via-[#B2D4CD]/65 to-white/10"
@@ -368,53 +375,69 @@ function DesktopSpecStrip(props: { specs: OverviewSpecItem[]; reducedMotion: boo
   );
 }
 
-function MobileSpecGrid(props: { specs: OverviewSpecItem[]; reducedMotion: boolean }) {
+function MobileSpecGrid(props: {
+  specs: OverviewSpecItem[];
+  active: boolean;
+  reducedMotion: boolean;
+}) {
   return (
     <motion.dl
       initial="hidden"
-      animate="visible"
-      exit="exit"
+      animate={props.active ? 'visible' : 'hidden'}
       variants={{
         hidden: {},
         visible: {
           transition: {
-            staggerChildren: props.reducedMotion ? 0 : 0.045,
-            delayChildren: props.reducedMotion ? 0 : 0.18,
+            staggerChildren: props.reducedMotion ? 0 : 0.04,
+            delayChildren: props.reducedMotion ? 0 : 0.14,
           },
         },
-        exit: {},
       }}
-      className="grid w-full max-w-[740px] grid-cols-2 gap-x-3 gap-y-2.5 sm:grid-cols-4 sm:gap-x-4 sm:gap-y-3.5 lg:hidden"
+      className="grid w-full max-w-[740px] grid-cols-2 gap-x-3 gap-y-2 sm:grid-cols-4 sm:gap-x-4 sm:gap-y-3.5 lg:hidden"
     >
-      {props.specs.map((item) => (
-        <motion.div
-          key={item.id}
-          variants={{
-            hidden: { opacity: 0, y: props.reducedMotion ? 0 : 12 },
-            visible: {
-              opacity: 1,
-              y: 0,
-              transition: { duration: props.reducedMotion ? 0.18 : 0.6, ease: ALIZE_EASE },
-            },
-            exit: { opacity: 0 },
-          }}
-          className="flex flex-col items-center border-l border-[#B2D4CD]/35 px-2 text-center first:border-l-0 last:col-span-2 last:border-l-0 sm:last:col-span-1 sm:last:border-l"
-        >
-          <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F0EBE1]/32 bg-[#0D2D40]/48 sm:h-10 sm:w-10">
-            <SpecIcon id={item.id} className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
-          </div>
-          <dt
-            className={`mt-1.5 text-[11px] leading-tight font-normal text-white/95 [text-shadow:0_2px_12px_rgba(5,12,24,0.92)] sm:text-xs ${inter.className}`}
+      {props.specs.map((item, idx) => {
+        const isLastItem = idx === props.specs.length - 1;
+        return (
+          <motion.div
+            key={item.id}
+            variants={{
+              hidden: { opacity: 0, y: props.reducedMotion ? 0 : 12 },
+              visible: {
+                opacity: 1,
+                y: 0,
+                transition: { duration: props.reducedMotion ? 0.18 : 0.55, ease: ALIZE_EASE },
+              },
+            }}
+            className={`flex items-center border-l border-[#B2D4CD]/35 px-2 text-center first:border-l-0 ${
+              isLastItem
+                ? 'col-span-2 flex-row justify-center gap-2.5 border-l-0 pt-1 text-left sm:col-span-1 sm:flex-col sm:gap-0 sm:border-l sm:pt-0 sm:text-center'
+                : 'flex-col'
+            }`}
           >
-            {item.label}
-          </dt>
-          <dd
-            className={`mt-0.5 text-xs leading-snug font-semibold text-white [text-shadow:0_2px_14px_rgba(5,12,24,0.95)] sm:text-[13px] ${inter.className}`}
-          >
-            {item.value}
-          </dd>
-        </motion.div>
-      ))}
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#F0EBE1]/35 bg-[#0D2D40]/52 sm:h-10 sm:w-10">
+              <SpecIcon id={item.id} className="h-4 w-4 sm:h-5 sm:w-5" />
+            </div>
+            <div
+              className={
+                isLastItem ? 'flex flex-col sm:items-center' : 'flex flex-col items-center'
+              }
+            >
+              <dt
+                className={`text-[10.5px] leading-tight font-normal text-white/95 [text-shadow:0_2px_12px_rgba(5,12,24,0.92)] sm:mt-1.5 sm:text-xs ${
+                  isLastItem ? 'mt-0' : 'mt-1'
+                } ${inter.className}`}
+              >
+                {item.label}
+              </dt>
+              <dd
+                className={`mt-0.5 text-[11.5px] leading-snug font-semibold text-white [text-shadow:0_2px_14px_rgba(5,12,24,0.95)] sm:text-[13px] ${inter.className}`}
+              >
+                {item.value}
+              </dd>
+            </div>
+          </motion.div>
+        );
+      })}
     </motion.dl>
   );
 }
@@ -424,23 +447,36 @@ export function ProjectWaveOverview() {
   const { text } = useHomeContent();
   const t = (key: Parameters<typeof tRaw>[0]) => text(key, tRaw(key));
   const isIntroComplete = useUIStore((state) => state.isIntroComplete);
+  const activeHotspotId = useUIStore((state) => state.activeHotspotId);
+  const setActiveHotspotId = useUIStore((state) => state.setActiveHotspotId);
   const prefersReducedMotion = Boolean(useReducedMotion());
-  const [isVisible, setIsVisible] = useState(false);
+  const [hasRevealed, setHasRevealed] = useState(false);
+  const [isInteractive, setIsInteractive] = useState(false);
+  const [hideThreshold, setHideThreshold] = useState(2700);
+  const heroEndRef = useRef(1800);
+  const hideThresholdRef = useRef(2700);
 
   const { scrollY } = useScroll();
-  const opacity = useTransform(scrollY, [200, 340], [0, 1]);
-  const y = useTransform(scrollY, [200, 1000], ['0%', '-4%']);
-  const heroEndRef = useRef(1350);
+  const opacity = useTransform(scrollY, [180, 320], [0, 1]);
+  const y = useTransform(scrollY, [180, 1000], ['0%', '-3%']);
+  const visibility = useTransform(scrollY, (v) =>
+    v < 160 || v > hideThreshold ? 'hidden' : 'visible',
+  );
 
   useEffect(() => {
-    const updateHeroEnd = () => {
+    const updateThresholds = () => {
       const isMobile = window.innerWidth < 768;
-      heroEndRef.current = isMobile ? window.innerHeight * 1.25 : window.innerHeight * 1.5;
+      const headerHeight = isMobile ? window.innerHeight * 1.85 : window.innerHeight * 2;
+      const archHeight = window.innerWidth * 0.5;
+      const nextHideThreshold = Math.round(headerHeight + archHeight + 120);
+      heroEndRef.current = headerHeight;
+      hideThresholdRef.current = nextHideThreshold;
+      setHideThreshold(nextHideThreshold);
     };
-    updateHeroEnd();
-    window.addEventListener('resize', updateHeroEnd, { passive: true });
+    updateThresholds();
+    window.addEventListener('resize', updateThresholds, { passive: true });
     return () => {
-      window.removeEventListener('resize', updateHeroEnd);
+      window.removeEventListener('resize', updateThresholds);
     };
   }, []);
 
@@ -449,22 +485,32 @@ export function ProjectWaveOverview() {
       return;
     }
     const currentScroll = window.scrollY;
-    setIsVisible(currentScroll >= 240 && currentScroll < heroEndRef.current);
+    if (currentScroll >= 180 && currentScroll <= hideThresholdRef.current) {
+      setHasRevealed(true);
+    }
+    setIsInteractive(currentScroll >= 200 && currentScroll < heroEndRef.current);
   }, [isIntroComplete]);
 
   useMotionValueEvent(scrollY, 'change', (latest) => {
     if (!useUIStore.getState().isIntroComplete) {
       return;
     }
-    const shouldShow = latest >= 240 && latest < heroEndRef.current;
-    if (shouldShow !== isVisible) {
-      setIsVisible(shouldShow);
+    if (latest >= 180 && latest <= hideThresholdRef.current) {
+      setHasRevealed(true);
     }
+    const nextInteractive = latest >= 200 && latest < heroEndRef.current;
+    setIsInteractive((prev) => (prev === nextInteractive ? prev : nextInteractive));
   });
 
   if (!isIntroComplete) {
     return null;
   }
+
+  const mobileHotspots = [
+    { id: 'facade', title: t('crafted') },
+    { id: 'loggia', title: t('hotspot_2_title') },
+    { id: 'sky-pool', title: t('hotspot_3_title') },
+  ];
 
   const specs: OverviewSpecItem[] = [
     {
@@ -509,85 +555,117 @@ export function ProjectWaveOverview() {
   return (
     <motion.div
       className="pointer-events-none absolute inset-0 z-20 h-full w-full"
-      style={{ opacity, y, willChange: 'transform' }}
+      style={{ opacity, y, visibility, willChange: 'transform' }}
     >
-      <AnimatePresence>
-        {isVisible && (
-          <motion.section
-            key="alize-editorial-overview"
-            aria-label={projectName}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.35, ease: 'easeOut' }}
-            className="relative z-10 flex h-full w-full flex-col justify-between px-5 pt-28 pb-5 sm:px-8 sm:pt-24 sm:pb-7 md:pt-20 md:pr-12 md:pb-9 md:pl-24 lg:pt-20 lg:pb-10 lg:pl-28 xl:pt-24 xl:pb-12 xl:pl-32"
+      <section
+        aria-label={projectName}
+        className="relative z-10 flex h-full w-full flex-col justify-between bg-gradient-to-b from-[#0D2D40]/28 via-[#0D2D40]/18 to-[#0D2D40]/45 px-4 pt-18 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:px-8 sm:pt-22 sm:pb-7 md:bg-none md:pt-20 md:pr-12 md:pb-9 md:pl-24 lg:pt-20 lg:pb-10 lg:pl-28 xl:pt-24 xl:pb-12 xl:pl-32"
+      >
+        {/* TOP-LEFT EDITORIAL BRAND LOCKUP */}
+        <div className="mx-auto flex w-fit max-w-[540px] flex-col items-center text-center md:mx-0 md:ml-4 lg:ml-6 lg:max-w-[640px]">
+          <h2
+            className={`text-4xl leading-[1.08] font-normal tracking-[0.14em] uppercase sm:text-7xl md:text-[86px] md:tracking-[0.18em] lg:text-[106px] xl:text-[120px] ${playfair.className}`}
           >
-            {/* TOP-LEFT EDITORIAL BRAND LOCKUP (NO BACKGROUND SCRIM) */}
-            <div className="mx-auto flex w-fit max-w-[540px] flex-col items-center text-center md:mx-0 md:ml-4 lg:ml-6 lg:max-w-[640px]">
-              <h2
-                className={`text-5xl leading-[1.1] font-normal tracking-[0.14em] uppercase sm:text-7xl md:text-[86px] md:tracking-[0.18em] lg:text-[106px] xl:text-[120px] ${playfair.className}`}
-              >
-                <RevealLine delay={0.04} reducedMotion={prefersReducedMotion}>
-                  <span className="inline-block bg-gradient-to-b from-[#FFFDF8] via-[#F0EBE1] to-[#D4B692] bg-clip-text text-transparent drop-shadow-[0_4px_20px_rgba(13,45,64,0.72)]">
-                    {projectName}
-                  </span>
-                </RevealLine>
-              </h2>
+            <RevealLine active={hasRevealed} delay={0.04} reducedMotion={prefersReducedMotion}>
+              <span className="inline-block bg-gradient-to-b from-[#FFFDF8] via-[#F0EBE1] to-[#D4B692] bg-clip-text text-transparent drop-shadow-[0_4px_20px_rgba(13,45,64,0.72)]">
+                {projectName}
+              </span>
+            </RevealLine>
+          </h2>
 
-              <ChampagneWaveFlourish reducedMotion={prefersReducedMotion} />
+          <ChampagneWaveFlourish active={hasRevealed} reducedMotion={prefersReducedMotion} />
 
-              <p
-                className={`text-[10px] leading-[1.75] font-medium tracking-[0.06em] text-[#F0EBE1] uppercase [text-shadow:0_2px_18px_rgba(13,45,64,0.92),0_1px_4px_rgba(13,45,64,0.88)] sm:text-[11px] sm:tracking-[0.08em] md:text-[12px] lg:text-[13.5px] xl:text-[15px] ${lexendPeta.className}`}
-              >
-                <RevealLine delay={0.14} reducedMotion={prefersReducedMotion}>
-                  {t('project_overview_subtitle_line1')}
-                </RevealLine>
-                <RevealLine delay={0.22} reducedMotion={prefersReducedMotion}>
-                  {t('project_overview_subtitle_line2')}
-                </RevealLine>
-              </p>
-            </div>
+          <p
+            className={`text-[9.5px] leading-[1.6] font-medium tracking-[0.06em] text-[#F0EBE1] uppercase [text-shadow:0_2px_18px_rgba(13,45,64,0.92),0_1px_4px_rgba(13,45,64,0.88)] sm:text-[11px] sm:leading-[1.75] sm:tracking-[0.08em] md:text-[12px] lg:text-[13.5px] xl:text-[15px] ${lexendPeta.className}`}
+          >
+            <RevealLine active={hasRevealed} delay={0.14} reducedMotion={prefersReducedMotion}>
+              {t('project_overview_subtitle_line1')}
+            </RevealLine>
+            <RevealLine active={hasRevealed} delay={0.22} reducedMotion={prefersReducedMotion}>
+              {t('project_overview_subtitle_line2')}
+            </RevealLine>
+          </p>
 
-            {/* LOWER BAND: 7-COLUMN ICON SPEC STRIP + BOTTOM-LEFT SIGNATURE */}
-            <div className="flex w-full flex-col gap-5 sm:gap-6 lg:gap-7">
-              <DesktopSpecStrip specs={specs} reducedMotion={prefersReducedMotion} />
-              <MobileSpecGrid specs={specs} reducedMotion={prefersReducedMotion} />
-
-              {/* BOTTOM-LEFT SIGNATURE LINE */}
-              <div className="w-fit max-w-full">
-                <div className="flex items-center gap-5">
-                  <RevealLine delay={0.42} reducedMotion={prefersReducedMotion}>
-                    <span
-                      className={`text-xl leading-none font-normal tracking-[0.26em] text-white uppercase [text-shadow:0_2px_16px_rgba(5,12,24,0.9)] sm:text-3xl lg:text-[32px] xl:text-[36px] ${playfair.className}`}
-                    >
-                      {projectName}
-                    </span>
-                  </RevealLine>
-                  <motion.span
-                    aria-hidden="true"
-                    initial={{ scaleX: prefersReducedMotion ? 1 : 0, opacity: 0 }}
-                    animate={{ scaleX: 1, opacity: 1 }}
-                    exit={{ scaleX: 0, opacity: 0 }}
-                    transition={{
-                      duration: prefersReducedMotion ? 0.18 : 0.85,
-                      delay: prefersReducedMotion ? 0 : 0.48,
-                      ease: ALIZE_EASE,
-                    }}
-                    className="h-px flex-1 origin-left bg-gradient-to-r from-[#F2CFA9]/85 via-white/60 to-white/15"
-                  />
-                </div>
-                <p
-                  className={`mt-1.5 text-[10.5px] leading-snug font-medium tracking-[0.1em] text-white/95 uppercase [text-shadow:0_2px_14px_rgba(5,12,24,0.92)] sm:text-xs lg:text-[13px] xl:text-[14px] ${inter.className}`}
+          {/* Mobile-only Non-Overlapping Architectural Highlight Triggers */}
+          <div
+            data-lenis-prevent="true"
+            className={`mt-2.5 flex w-full max-w-[calc(100vw-2rem)] [scrollbar-width:none] items-center justify-start gap-1.5 overflow-x-auto py-0.5 sm:justify-center md:hidden [&::-webkit-scrollbar]:hidden ${
+              isInteractive ? 'pointer-events-auto' : 'pointer-events-none'
+            }`}
+          >
+            {mobileHotspots.map((spot) => {
+              const isSelected = activeHotspotId === spot.id;
+              return (
+                <button
+                  key={spot.id}
+                  type="button"
+                  tabIndex={isInteractive ? 0 : -1}
+                  aria-expanded={isSelected}
+                  onClick={() => {
+                    setActiveHotspotId(isSelected ? null : spot.id);
+                  }}
+                  className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-[9px] font-semibold tracking-[0.08em] whitespace-nowrap uppercase backdrop-blur-sm transition-colors duration-300 ${
+                    isSelected
+                      ? 'border-[#B2D4CD] bg-[#0D2D40]/90 text-[#F0EBE1]'
+                      : 'border-[#F0EBE1]/32 bg-[#0D2D40]/50 text-[#F0EBE1]/92 active:bg-[#0D2D40]/75'
+                  } ${inter.className}`}
                 >
-                  <RevealLine delay={0.5} reducedMotion={prefersReducedMotion}>
-                    {t('project_overview_footer_tagline')}
-                  </RevealLine>
-                </p>
-              </div>
+                  <span className="relative flex h-1.5 w-1.5 shrink-0 items-center justify-center">
+                    <span className="absolute h-2.5 w-2.5 animate-ping rounded-full bg-[#B2D4CD]/60" />
+                    <span className="relative h-1.5 w-1.5 rounded-full bg-[#B2D4CD]" />
+                  </span>
+                  <span>{spot.title}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* LOWER BAND: 7-COLUMN ICON SPEC STRIP + BOTTOM-LEFT SIGNATURE */}
+        <div className="flex w-full flex-col gap-3 sm:gap-6 lg:gap-7">
+          <DesktopSpecStrip
+            specs={specs}
+            active={hasRevealed}
+            reducedMotion={prefersReducedMotion}
+          />
+          <MobileSpecGrid specs={specs} active={hasRevealed} reducedMotion={prefersReducedMotion} />
+
+          {/* BOTTOM-LEFT SIGNATURE LINE */}
+          <div className="w-fit max-w-full">
+            <div className="flex items-center gap-4 sm:gap-5">
+              <RevealLine active={hasRevealed} delay={0.36} reducedMotion={prefersReducedMotion}>
+                <span
+                  className={`text-lg leading-none font-normal tracking-[0.26em] text-white uppercase [text-shadow:0_2px_16px_rgba(5,12,24,0.9)] sm:text-3xl lg:text-[32px] xl:text-[36px] ${playfair.className}`}
+                >
+                  {projectName}
+                </span>
+              </RevealLine>
+              <motion.span
+                aria-hidden="true"
+                initial={{ scaleX: prefersReducedMotion ? 1 : 0, opacity: 0 }}
+                animate={
+                  hasRevealed
+                    ? { scaleX: 1, opacity: 1 }
+                    : { scaleX: prefersReducedMotion ? 1 : 0, opacity: 0 }
+                }
+                transition={{
+                  duration: prefersReducedMotion ? 0.18 : 0.85,
+                  delay: hasRevealed && !prefersReducedMotion ? 0.42 : 0,
+                  ease: ALIZE_EASE,
+                }}
+                className="h-px flex-1 origin-left bg-gradient-to-r from-[#F2CFA9]/85 via-white/60 to-white/15"
+              />
             </div>
-          </motion.section>
-        )}
-      </AnimatePresence>
+            <p
+              className={`mt-1 text-[9.5px] leading-snug font-medium tracking-[0.09em] text-white/95 uppercase [text-shadow:0_2px_14px_rgba(5,12,24,0.92)] sm:mt-1.5 sm:text-xs sm:tracking-[0.1em] lg:text-[13px] xl:text-[14px] ${inter.className}`}
+            >
+              <RevealLine active={hasRevealed} delay={0.44} reducedMotion={prefersReducedMotion}>
+                {t('project_overview_footer_tagline')}
+              </RevealLine>
+            </p>
+          </div>
+        </div>
+      </section>
     </motion.div>
   );
 }

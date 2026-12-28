@@ -7,12 +7,14 @@ type UIState = {
   isMenuOpen: boolean;
   isIntroComplete: boolean;
   heroMode: 'day' | 'night';
+  activeHotspotId: string | null;
   setHeaderTheme: (theme: 'light' | 'dark') => void;
   setScrollIndicatorTheme: (theme: 'light' | 'dark') => void;
   setActiveSection: (section: string) => void;
   setIsMenuOpen: (isOpen: boolean) => void;
   setIsIntroComplete: (isComplete: boolean) => void;
   setHeroMode: (mode: 'day' | 'night') => void;
+  setActiveHotspotId: (id: string | null) => void;
 };
 
 export const useUIStore = create<UIState>((set) => ({
@@ -22,6 +24,7 @@ export const useUIStore = create<UIState>((set) => ({
   isMenuOpen: false,
   isIntroComplete: false,
   heroMode: 'day',
+  activeHotspotId: null,
   setHeaderTheme: (theme) => {
     set({ headerTheme: theme });
   },
@@ -39,5 +42,8 @@ export const useUIStore = create<UIState>((set) => ({
   },
   setHeroMode: (mode) => {
     set({ heroMode: mode });
+  },
+  setActiveHotspotId: (id) => {
+    set({ activeHotspotId: id });
   },
 }));
