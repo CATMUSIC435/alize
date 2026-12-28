@@ -154,7 +154,7 @@ export function SimpleSlider(props: {
           <button
             type="button"
             onClick={goToPrev}
-            className="group relative flex h-12 w-12 cursor-pointer items-center justify-center text-[#151926]/50 transition-colors duration-300 hover:text-[#151926]"
+            className="group relative flex h-12 w-12 cursor-pointer items-center justify-center text-[#0D2D40]/75 transition-colors duration-300 hover:text-[#0D2D40]"
             aria-label="Previous image"
           >
             <svg
@@ -183,13 +183,13 @@ export function SimpleSlider(props: {
 
           <div className="flex items-center gap-6">
             <span
-              className={`text-[11px] text-[#151926] md:text-xs ${inter.className} font-light tracking-widest`}
+              className={`text-[11px] font-medium text-[#0D2D40] md:text-xs ${inter.className} tracking-widest`}
             >
               {formattedIndex}
             </span>
-            <div className="relative h-[1px] w-16 overflow-hidden bg-[#151926]/20 md:w-24">
+            <div className="relative h-[1px] w-16 overflow-hidden bg-[#0D2D40]/20 md:w-24">
               <motion.div
-                className="absolute top-0 bottom-0 left-0 w-full origin-left bg-[#151926]"
+                className="absolute top-0 bottom-0 left-0 w-full origin-left bg-[#0D2D40]"
                 style={{ willChange: 'transform' }}
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: (currentIndex + 1) / Math.max(props.images.length, 1) }}
@@ -197,7 +197,7 @@ export function SimpleSlider(props: {
               />
             </div>
             <span
-              className={`text-[11px] text-[#151926]/50 md:text-xs ${inter.className} font-light tracking-widest`}
+              className={`text-[11px] font-medium text-[#0D2D40]/70 md:text-xs ${inter.className} tracking-widest`}
             >
               {String(props.images.length).padStart(2, '0')}
             </span>
@@ -206,7 +206,7 @@ export function SimpleSlider(props: {
           <button
             type="button"
             onClick={goToNext}
-            className="group relative flex h-12 w-12 cursor-pointer items-center justify-center text-[#151926]/50 transition-colors duration-300 hover:text-[#151926]"
+            className="group relative flex h-12 w-12 cursor-pointer items-center justify-center text-[#0D2D40]/75 transition-colors duration-300 hover:text-[#0D2D40]"
             aria-label="Next image"
           >
             <svg

@@ -41,7 +41,7 @@ export function HotspotCardContent(props: {
             props.onClose();
           }}
           aria-label="Close"
-          className="group/close absolute -top-1 -right-1 z-20 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#0D2D40]/60 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#0D2D40]/8 hover:text-[#0D2D40] active:scale-90"
+          className="group/close absolute -top-2 -right-2 z-20 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-[#0D2D40]/70 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#0D2D40]/8 hover:text-[#0D2D40] active:scale-90"
         >
           <svg
             width="15"
@@ -64,7 +64,7 @@ export function HotspotCardContent(props: {
           {props.title}
         </h2>
         <p
-          className={`mt-3 text-xs leading-[1.7] font-light text-[#0D2D40]/82 sm:mt-5 sm:text-[13.5px] ${inter.className}`}
+          className={`mt-3 text-xs leading-[1.7] font-normal text-[#0D2D40]/85 sm:mt-5 sm:text-[13.5px] ${inter.className}`}
         >
           {props.description}
         </p>
@@ -163,13 +163,15 @@ export function Hotspot(props: {
       {/* Interaction target (44px+ touch area on mobile, 56px on desktop) */}
       <motion.button
         type="button"
+        tabIndex={props.isActive ? 0 : -1}
+        aria-hidden={!props.isActive}
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.92 }}
         transition={{ type: 'spring', stiffness: 320, damping: 22 }}
         onClick={props.onToggle}
         aria-expanded={props.isOpen}
         aria-label={ariaLabel}
-        className="group/pin relative flex h-11 w-11 cursor-pointer items-center justify-center focus:outline-none md:h-14 md:w-14"
+        className="group/pin relative flex h-11 w-11 cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B2D4CD] md:h-14 md:w-14"
       >
         <AnimatePresence mode="wait">
           <HotspotBeacon isCardOpen={props.isOpen} isActive={props.isActive} />

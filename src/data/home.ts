@@ -174,11 +174,17 @@ function sanitizeRemoteCopyValue(key: string, raw: string): string | null {
     return null;
   }
 
-  return trimmed
+  const normalized = trimmed
     .replaceAll(/\bAEDAS\b/gu, 'Aedas')
     .replaceAll(/\bALIZE RESIDENCE\b/gu, 'ALIZÉ RESIDENCE')
     .replaceAll(/\bAlize Residence\b/gu, 'Alizé Residence')
     .replaceAll(/\bTỪ ALIZE\b/gu, 'TỪ ALIZÉ');
+
+  if (key === 'the_coast_wanted') {
+    return normalized.replace(/\s+(?:CỦA BẠN|YOURS)$/iu, '');
+  }
+
+  return normalized;
 }
 
 function mapSixthSlides(rawMedia: RawWpHomeResponse['media']): HomeSlideSpec[] {

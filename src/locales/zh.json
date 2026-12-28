@@ -522,7 +522,9 @@
     "book_page_interior_title": "奢华顶层豪宅与全景主卧套房",
     "book_page_lifestyle_title": "天际酒廊、迎风阳台与山茶半岛落日",
     "book_page_back_cover_title": "区位地图与 A&T Group 品牌印记",
-    "book_cover_subtitle": "美溪海滩一线天际度假公馆杰作"
+    "book_cover_subtitle": "美溪海滩一线天际度假公馆杰作",
+    "carousel_pause": "暂停滚动",
+    "carousel_play": "继续滚动"
   },
   "FloorplansPage": {
     "meta_title": "总平图与户型建筑透视 | Alizé Residence 岘港",

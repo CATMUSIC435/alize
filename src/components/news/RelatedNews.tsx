@@ -35,25 +35,25 @@ export function RelatedNews(props: { currentSlug: string; articles: NewsArticle[
   }
 
   return (
-    <section className="bg-textured-sand relative z-20 w-full [border-top-left-radius:50vw] [border-top-right-radius:50vw] border-t border-[#151926]/10 pt-[15vh] pb-32 text-[#151926] md:pt-[15vw] md:pb-44">
+    <section className="bg-textured-sand relative z-20 w-full [border-top-left-radius:50vw] [border-top-right-radius:50vw] border-t border-[#0D2D40]/12 pt-[15vh] pb-32 text-[#0D2D40] md:pt-[15vw] md:pb-44">
       {/* Title & Hairline Divider matching SimilarApartments */}
       <div className="mb-20 flex w-full flex-col items-center px-6 text-center md:mb-28">
         <span
-          className={`text-[10px] font-bold tracking-[0.25em] text-[#8B7043] uppercase md:text-xs ${inter.className}`}
+          className={`text-[11px] font-bold tracking-[0.2em] text-[#356963] uppercase md:text-xs ${inter.className}`}
         >
           {tNews('continue_reading')}
         </span>
 
         <h2
-          className={`mt-4 flex flex-col items-center text-[7.5vw] leading-[1.14] font-normal tracking-[0.02em] text-[#151926] uppercase md:text-[5vw] ${playfair.className}`}
+          className={`mt-4 flex flex-col items-center text-[7.5vw] leading-[1.14] font-normal tracking-[0.02em] text-[#0D2D40] uppercase md:text-[5vw] ${playfair.className}`}
         >
           {tNews('related_articles')}
         </h2>
 
-        <div className="mt-12 h-20 w-[1px] bg-[#151926]/30 md:mt-16 md:h-28" />
+        <div className="mt-12 h-20 w-[1px] bg-[#0D2D40]/25 md:mt-16 md:h-28" />
 
         <p
-          className={`mt-10 max-w-sm text-[10px] font-bold tracking-widest text-[#151926]/70 uppercase md:text-xs ${inter.className}`}
+          className={`mt-10 max-w-sm text-[11px] font-bold tracking-widest text-[#0D2D40]/75 uppercase md:text-xs ${inter.className}`}
         >
           {tNews('related_subtitle')}
         </p>

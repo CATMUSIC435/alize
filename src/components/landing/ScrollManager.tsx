@@ -20,13 +20,18 @@ function resolveThemeFromSections(probeY: number): 'light' | 'dark' | null {
   return matchedTheme;
 }
 
-function applyHeaderTheme(theme: 'light' | 'dark' | null) {
-  if (!theme) {
-    return;
-  }
+function applyViewportThemes() {
+  const headerProbeY = Math.round(Math.min(72, window.innerHeight * 0.12));
+  const indicatorProbeY = Math.round(window.innerHeight * 0.72);
+  const nextHeaderTheme = resolveThemeFromSections(headerProbeY);
+  const nextIndicatorTheme = resolveThemeFromSections(indicatorProbeY);
+
   const store = useUIStore.getState();
-  if (theme !== store.headerTheme) {
-    store.setHeaderTheme(theme);
+  if (nextHeaderTheme && nextHeaderTheme !== store.headerTheme) {
+    store.setHeaderTheme(nextHeaderTheme);
+  }
+  if (nextIndicatorTheme && nextIndicatorTheme !== store.scrollIndicatorTheme) {
+    store.setScrollIndicatorTheme(nextIndicatorTheme);
   }
 }
 
@@ -35,89 +40,39 @@ export function ScrollManager() {
     let cleanup: (() => void) | undefined;
 
     if (typeof window !== 'undefined') {
-      const observed = new WeakSet<HTMLElement>();
-      let observer: IntersectionObserver | null = null;
-
-      const observeAllSections = () => {
-        if (!observer) {
-          return;
-        }
-        const nodes = document.querySelectorAll<HTMLElement>('[data-nav-theme]');
-        for (const node of nodes) {
-          if (!observed.has(node)) {
-            observed.add(node);
-            observer.observe(node);
-          }
-        }
-      };
-
-      const setupObserver = () => {
-        observer?.disconnect();
-        const probeY = Math.round(Math.min(72, window.innerHeight * 0.12));
-        const bottomMargin = Math.max(0, window.innerHeight - probeY - 1);
-
-        applyHeaderTheme(resolveThemeFromSections(probeY));
-
-        observer = new IntersectionObserver(
-          (entries) => {
-            let nextTheme: 'light' | 'dark' | null = null;
-            for (const entry of entries) {
-              if (entry.isIntersecting && entry.target instanceof HTMLElement) {
-                const attr = entry.target.dataset.navTheme;
-                if (attr === 'light' || attr === 'dark') {
-                  nextTheme = attr;
-                }
-              }
-            }
-            applyHeaderTheme(nextTheme);
-          },
-          {
-            rootMargin: `-${probeY}px 0px -${bottomMargin}px 0px`,
-            threshold: 0,
-          },
-        );
-
-        // Re-observe all themed sections after observer rebuild
-        const nodes = document.querySelectorAll<HTMLElement>('[data-nav-theme]');
-        for (const node of nodes) {
-          observed.add(node);
-          observer.observe(node);
-        }
-      };
-
-      setupObserver();
-
-      // Pick up dynamic() below-the-fold sections as they hydrate, coalesced per animation frame
       let rafId: number | null = null;
-      const scheduleObserveSections = () => {
+
+      const scheduleThemeSync = () => {
         if (rafId !== null) {
           return;
         }
         rafId = window.requestAnimationFrame(() => {
           rafId = null;
-          observeAllSections();
+          applyViewportThemes();
         });
       };
+
+      applyViewportThemes();
 
       const mutationObserver = new MutationObserver((mutations) => {
         for (const mutation of mutations) {
           if (mutation.addedNodes.length > 0) {
-            scheduleObserveSections();
+            scheduleThemeSync();
             break;
           }
         }
       });
-      const observeTarget = document.querySelector('#alize-scroll-root') ?? document.body;
-      mutationObserver.observe(observeTarget, { childList: true, subtree: true });
+      mutationObserver.observe(document.body, { childList: true, subtree: true });
 
-      window.addEventListener('resize', setupObserver, { passive: true });
+      window.addEventListener('scroll', scheduleThemeSync, { passive: true });
+      window.addEventListener('resize', scheduleThemeSync, { passive: true });
       cleanup = () => {
         if (rafId !== null) {
           window.cancelAnimationFrame(rafId);
         }
-        window.removeEventListener('resize', setupObserver);
+        window.removeEventListener('scroll', scheduleThemeSync);
+        window.removeEventListener('resize', scheduleThemeSync);
         mutationObserver.disconnect();
-        observer?.disconnect();
       };
     }
 

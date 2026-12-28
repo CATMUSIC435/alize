@@ -50,9 +50,9 @@ export function NewsDetail(props: { article: NewsArticle }) {
         return (
           <p
             key={index}
-            className={`text-base leading-relaxed text-[#151926]/85 md:text-lg ${inter.className} ${
+            className={`text-base leading-relaxed text-[#0D2D40]/85 md:text-lg ${inter.className} ${
               index === 0
-                ? 'first-letter:float-left first-letter:mr-3 first-letter:text-5xl first-letter:font-bold first-letter:text-[#8B7043] md:first-letter:text-6xl'
+                ? 'first-letter:float-left first-letter:mr-3 first-letter:text-5xl first-letter:font-bold first-letter:text-[#356963] md:first-letter:text-6xl'
                 : ''
             }`}
           >
@@ -64,7 +64,7 @@ export function NewsDetail(props: { article: NewsArticle }) {
         return (
           <h2
             key={index}
-            className={`mt-12 mb-6 text-2xl leading-snug font-normal tracking-[0.02em] text-[#151926] uppercase sm:text-3xl md:text-4xl ${playfair.className}`}
+            className={`mt-12 mb-6 text-2xl leading-snug font-normal tracking-[0.02em] text-[#0D2D40] uppercase sm:text-3xl md:text-4xl ${playfair.className}`}
           >
             {block.text}
           </h2>
@@ -74,27 +74,27 @@ export function NewsDetail(props: { article: NewsArticle }) {
         return (
           <div key={index} className="my-10 w-full drop-shadow-md filter">
             <div
-              className="bg-sand-card relative flex flex-col justify-between overflow-hidden border border-[#D9CEBD]/80 p-8 text-[#151926] sm:p-12 md:p-16"
+              className="bg-sand-card relative flex flex-col justify-between overflow-hidden border border-[#D9CEBD]/80 p-8 text-[#0D2D40] sm:p-12 md:p-16"
               style={{ clipPath: clipPathPolygon }}
             >
               {/* Decorative quotation mark */}
               <span
-                className={`pointer-events-none absolute -top-4 -left-2 font-serif text-8xl text-[#8B7043]/20 md:text-9xl ${playfair.className}`}
+                className={`pointer-events-none absolute -top-4 -left-2 font-serif text-8xl text-[#356963]/20 md:text-9xl ${playfair.className}`}
               >
                 “
               </span>
 
               <blockquote
-                className={`relative z-10 text-xl leading-snug font-normal text-[#151926] sm:text-2xl md:text-3xl ${playfair.className}`}
+                className={`relative z-10 text-xl leading-snug font-normal text-[#0D2D40] sm:text-2xl md:text-3xl ${playfair.className}`}
               >
                 "{block.quote}"
               </blockquote>
 
               {block.author && (
-                <div className="relative z-10 mt-6 flex items-center gap-3 border-t border-[#151926]/15 pt-4">
-                  <span className="h-[1px] w-6 bg-[#8B7043]" />
+                <div className="relative z-10 mt-6 flex items-center gap-3 border-t border-[#0D2D40]/15 pt-4">
+                  <span className="h-[1px] w-6 bg-[#356963]" />
                   <span
-                    className={`text-[10px] font-bold tracking-[0.2em] text-[#8B7043] uppercase md:text-xs ${inter.className}`}
+                    className={`text-[11px] font-bold tracking-[0.18em] text-[#356963] uppercase md:text-xs ${inter.className}`}
                   >
                     {block.author}
                   </span>
@@ -122,7 +122,7 @@ export function NewsDetail(props: { article: NewsArticle }) {
             </div>
             {block.caption && (
               <figcaption
-                className={`mt-3 text-center text-[10px] font-medium tracking-[0.15em] text-[#151926]/60 uppercase md:text-xs ${inter.className}`}
+                className={`mt-3 text-center text-[11px] font-medium tracking-[0.12em] text-[#0D2D40]/75 uppercase md:text-xs ${inter.className}`}
               >
                 — {block.caption}
               </figcaption>
@@ -133,22 +133,22 @@ export function NewsDetail(props: { article: NewsArticle }) {
       case 'takeaway': {
         return (
           <div key={index} className="my-10 w-full drop-shadow-md filter">
-            <div className="relative bg-[#D6D3C8] p-[1px]" style={{ clipPath: clipPathPolygon }}>
+            <div className="relative bg-[#D9CEBD] p-[1px]" style={{ clipPath: clipPathPolygon }}>
               <div
-                className="flex flex-col bg-[#F4F3ED] p-8 sm:p-10 md:p-12"
+                className="flex flex-col bg-[#F8F5EE] p-8 sm:p-10 md:p-12"
                 style={{ clipPath: clipPathPolygon }}
               >
-                <div className="mb-6 flex items-center justify-between border-b border-[#151926]/10 pb-4">
+                <div className="mb-6 flex items-center justify-between border-b border-[#0D2D40]/12 pb-4">
                   <span
-                    className={`text-[10px] font-bold tracking-[0.25em] text-[#8B7043] uppercase md:text-xs ${inter.className}`}
+                    className={`text-[11px] font-bold tracking-[0.2em] text-[#356963] uppercase md:text-xs ${inter.className}`}
                   >
                     {tNews('core_highlights')}
                   </span>
-                  <span className="h-[1px] w-12 bg-[#8B7043]/40" />
+                  <span className="h-[1px] w-12 bg-[#356963]/40" />
                 </div>
 
                 <h3
-                  className={`mb-6 text-xl leading-snug font-normal text-[#151926] uppercase md:text-2xl ${playfair.className}`}
+                  className={`mb-6 text-xl leading-snug font-normal text-[#0D2D40] uppercase md:text-2xl ${playfair.className}`}
                 >
                   {block.title}
                 </h3>
@@ -156,9 +156,9 @@ export function NewsDetail(props: { article: NewsArticle }) {
                 <ul className="flex flex-col space-y-3">
                   {block.items.map((item, i) => (
                     <li key={i} className="flex items-start gap-3">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#8B7043]" />
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#356963]" />
                       <span
-                        className={`text-xs leading-relaxed text-[#151926]/80 md:text-sm ${inter.className}`}
+                        className={`text-xs leading-relaxed text-[#0D2D40]/85 md:text-sm ${inter.className}`}
                       >
                         {item}
                       </span>
@@ -184,29 +184,29 @@ export function NewsDetail(props: { article: NewsArticle }) {
           {/* Breadcrumb Navigation */}
           <nav
             aria-label="Breadcrumb"
-            className={`flex items-center gap-2 text-[10px] font-bold tracking-[0.2em] text-[#151926]/50 uppercase md:text-xs ${inter.className}`}
+            className={`flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-[#0D2D40]/70 uppercase md:text-xs ${inter.className}`}
           >
-            <Link href="/" className="transition-colors hover:text-[#151926]">
+            <Link href="/" className="transition-colors hover:text-[#0D2D40]">
               {tNews('breadcrumb_home')}
             </Link>
-            <span className="opacity-40">/</span>
-            <Link href="/news" className="transition-colors hover:text-[#151926]">
+            <span className="opacity-50">/</span>
+            <Link href="/news" className="transition-colors hover:text-[#0D2D40]">
               {t('news')}
             </Link>
-            <span className="opacity-40">/</span>
-            <span className="text-[#8B7043]">{props.article.categoryLabel}</span>
+            <span className="opacity-50">/</span>
+            <span className="text-[#356963]">{props.article.categoryLabel}</span>
           </nav>
 
           {/* Title with Signature Scaled Typography */}
           <h1
-            className={`mt-6 text-3xl leading-[1.14] font-normal tracking-[0.01em] text-[#151926] uppercase sm:text-5xl md:text-6xl lg:text-7xl xl:text-[80px] ${playfair.className}`}
+            className={`mt-6 text-3xl leading-[1.14] font-normal tracking-[0.01em] text-[#0D2D40] uppercase sm:text-5xl md:text-6xl lg:text-7xl xl:text-[80px] ${playfair.className}`}
           >
             {props.article.title}
           </h1>
 
           {/* Subtitle / Excerpt Lead */}
           <p
-            className={`mt-8 max-w-4xl border-l-2 border-[#8B7043] pl-6 text-sm leading-relaxed text-[#151926]/75 uppercase sm:text-base md:text-lg ${inter.className}`}
+            className={`mt-8 max-w-4xl border-l-2 border-[#356963] pl-6 text-sm leading-relaxed text-[#0D2D40]/80 sm:text-base md:text-lg ${inter.className}`}
           >
             {props.article.excerpt}
           </p>
@@ -239,15 +239,15 @@ export function NewsDetail(props: { article: NewsArticle }) {
             )}
             {props.article.content.length === 0 && props.article.htmlContent && (
               <div
-                className={`space-y-6 text-sm leading-[1.9] text-[#151926]/85 sm:text-base [&_blockquote]:my-6 [&_blockquote]:border-l-2 [&_blockquote]:border-[#8B7043] [&_blockquote]:pl-6 [&_blockquote]:italic [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-medium [&_h2]:text-[#151926] [&_h2]:uppercase [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:font-serif [&_h3]:text-xl [&_h3]:font-medium [&_h3]:text-[#151926] [&_img]:my-6 [&_img]:h-auto [&_img]:w-full [&_img]:rounded-sm [&_li]:ml-5 [&_li]:list-disc [&_p]:leading-[1.9] ${inter.className}`}
+                className={`space-y-6 text-sm leading-[1.9] text-[#0D2D40]/85 sm:text-base [&_blockquote]:my-6 [&_blockquote]:border-l-2 [&_blockquote]:border-[#356963] [&_blockquote]:pl-6 [&_blockquote]:italic [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-medium [&_h2]:text-[#0D2D40] [&_h2]:uppercase [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:font-serif [&_h3]:text-xl [&_h3]:font-medium [&_h3]:text-[#0D2D40] [&_img]:my-6 [&_img]:h-auto [&_img]:w-full [&_img]:rounded-sm [&_li]:ml-5 [&_li]:list-disc [&_p]:leading-[1.9] ${inter.className}`}
                 dangerouslySetInnerHTML={{ __html: props.article.htmlContent }}
               />
             )}
 
             {/* Tags & Footer Navigation */}
-            <div className="mt-16 border-t border-[#151926]/15 pt-8">
+            <div className="mt-16 border-t border-[#0D2D40]/15 pt-8">
               <span
-                className={`mb-3 block text-[9px] font-bold tracking-[0.2em] text-[#151926]/50 uppercase ${inter.className}`}
+                className={`mb-3 block text-[11px] font-semibold tracking-[0.18em] text-[#0D2D40]/70 uppercase ${inter.className}`}
               >
                 {tNews('related_articles')}
               </span>
@@ -255,7 +255,7 @@ export function NewsDetail(props: { article: NewsArticle }) {
                 {props.article.tags.map((tag, i) => (
                   <span
                     key={i}
-                    className={`rounded-full border border-[#151926]/15 bg-white/50 px-4 py-1.5 text-[10px] font-bold tracking-[0.15em] text-[#151926] uppercase transition-colors hover:border-[#8B7043] hover:text-[#8B7043] ${inter.className}`}
+                    className={`rounded-full border border-[#0D2D40]/15 bg-[#F8F5EE] px-4 py-1.5 text-[11px] font-semibold tracking-[0.12em] text-[#0D2D40] uppercase transition-colors hover:border-[#356963] hover:text-[#356963] ${inter.className}`}
                   >
                     #{tag}
                   </span>
@@ -272,59 +272,59 @@ export function NewsDetail(props: { article: NewsArticle }) {
             <div className="flex flex-col space-y-8 lg:sticky lg:top-32">
               {/* SPECIFICATION CARD WITH CHAMFERED CORNERS */}
               <div className="w-full drop-shadow-md filter">
-                <div className="bg-[#D6D3C8] p-[1px]" style={{ clipPath: clipPathPolygon }}>
+                <div className="bg-[#D9CEBD] p-[1px]" style={{ clipPath: clipPathPolygon }}>
                   <div
-                    className="flex flex-col bg-[#F4F3ED] p-8"
+                    className="flex flex-col bg-[#F8F5EE] p-8"
                     style={{ clipPath: clipPathPolygon }}
                   >
-                    <div className="mb-6 flex items-center justify-between border-b border-[#151926]/10 pb-4">
+                    <div className="mb-6 flex items-center justify-between border-b border-[#0D2D40]/12 pb-4">
                       <span
-                        className={`text-[9px] font-bold tracking-[0.25em] text-[#8B7043] uppercase md:text-[10px] ${inter.className}`}
+                        className={`text-[11px] font-bold tracking-[0.2em] text-[#356963] uppercase ${inter.className}`}
                       >
                         {tNews('article_info')}
                       </span>
                       <span
-                        className={`text-[9px] tracking-[0.2em] text-[#151926]/40 uppercase ${inter.className}`}
+                        className={`text-[11px] font-medium tracking-[0.16em] text-[#0D2D40]/70 uppercase ${inter.className}`}
                       >
                         VOL. 2026
                       </span>
                     </div>
 
                     <div className="flex flex-col space-y-4">
-                      <div className="flex items-center justify-between border-b border-[#151926]/5 pb-3 text-xs">
+                      <div className="flex items-center justify-between border-b border-[#0D2D40]/8 pb-3 text-xs">
                         <span
-                          className={`text-[10px] tracking-[0.15em] text-[#151926]/60 uppercase ${inter.className}`}
+                          className={`text-[11px] tracking-[0.12em] text-[#0D2D40]/75 uppercase ${inter.className}`}
                         >
                           {tNews('category_label')}
                         </span>
                         <span
-                          className={`text-[10px] font-bold tracking-[0.15em] text-[#8B7043] uppercase ${inter.className}`}
+                          className={`text-[11px] font-bold tracking-[0.12em] text-[#356963] uppercase ${inter.className}`}
                         >
                           {props.article.categoryLabel}
                         </span>
                       </div>
 
-                      <div className="flex items-center justify-between border-b border-[#151926]/5 pb-3 text-xs">
+                      <div className="flex items-center justify-between border-b border-[#0D2D40]/8 pb-3 text-xs">
                         <span
-                          className={`text-[10px] tracking-[0.15em] text-[#151926]/60 uppercase ${inter.className}`}
+                          className={`text-[11px] tracking-[0.12em] text-[#0D2D40]/75 uppercase ${inter.className}`}
                         >
                           {tNews('published_date')}
                         </span>
                         <span
-                          className={`text-[10px] font-bold tracking-[0.15em] text-[#151926] uppercase ${inter.className}`}
+                          className={`text-[11px] font-bold tracking-[0.12em] text-[#0D2D40] uppercase ${inter.className}`}
                         >
                           {props.article.date}
                         </span>
                       </div>
 
-                      <div className="flex items-center justify-between border-b border-[#151926]/5 pb-3 text-xs">
+                      <div className="flex items-center justify-between border-b border-[#0D2D40]/8 pb-3 text-xs">
                         <span
-                          className={`text-[10px] tracking-[0.15em] text-[#151926]/60 uppercase ${inter.className}`}
+                          className={`text-[11px] tracking-[0.12em] text-[#0D2D40]/75 uppercase ${inter.className}`}
                         >
                           {tNews('reading_time')}
                         </span>
                         <span
-                          className={`text-[10px] font-bold tracking-[0.15em] text-[#151926] uppercase ${inter.className}`}
+                          className={`text-[11px] font-bold tracking-[0.12em] text-[#0D2D40] uppercase ${inter.className}`}
                         >
                           {props.article.readTime}
                         </span>
@@ -332,12 +332,12 @@ export function NewsDetail(props: { article: NewsArticle }) {
 
                       <div className="flex items-center justify-between pt-1 text-xs">
                         <span
-                          className={`text-[10px] tracking-[0.15em] text-[#151926]/60 uppercase ${inter.className}`}
+                          className={`text-[11px] tracking-[0.12em] text-[#0D2D40]/75 uppercase ${inter.className}`}
                         >
                           {tNews('location_label')}
                         </span>
                         <span
-                          className={`text-[10px] font-bold tracking-[0.15em] text-[#151926] uppercase ${inter.className}`}
+                          className={`text-[11px] font-bold tracking-[0.12em] text-[#0D2D40] uppercase ${inter.className}`}
                         >
                           {tNews('location_val')}
                         </span>
@@ -349,12 +349,12 @@ export function NewsDetail(props: { article: NewsArticle }) {
 
               {/* AUTHOR BIO CARD */}
               <div className="w-full drop-shadow-md filter">
-                <div className="bg-[#D6D3C8] p-[1px]" style={{ clipPath: clipPathPolygon }}>
+                <div className="bg-[#D9CEBD] p-[1px]" style={{ clipPath: clipPathPolygon }}>
                   <div
-                    className="flex items-center gap-4 bg-[#F4F3ED] p-6"
+                    className="flex items-center gap-4 bg-[#F8F5EE] p-6"
                     style={{ clipPath: clipPathPolygon }}
                   >
-                    <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border-2 border-[#8B7043]/50">
+                    <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border-2 border-[#356963]/50">
                       <Image
                         src={props.article.author.avatar}
                         alt={props.article.author.name}
@@ -366,16 +366,16 @@ export function NewsDetail(props: { article: NewsArticle }) {
                     </div>
                     <div className="flex flex-col">
                       <span
-                        className={`text-[9px] font-bold tracking-[0.2em] text-[#8B7043] uppercase ${inter.className}`}
+                        className={`text-[11px] font-bold tracking-[0.16em] text-[#356963] uppercase ${inter.className}`}
                       >
                         {tNews('editorial_label')}
                       </span>
                       <h4
-                        className={`text-base font-semibold text-[#151926] uppercase ${playfair.className}`}
+                        className={`text-base font-semibold text-[#0D2D40] uppercase ${playfair.className}`}
                       >
                         {props.article.author.name}
                       </h4>
-                      <p className={`text-[10px] text-[#151926]/60 ${inter.className}`}>
+                      <p className={`text-xs text-[#0D2D40]/75 ${inter.className}`}>
                         {props.article.author.role}
                       </p>
                     </div>
@@ -392,7 +392,7 @@ export function NewsDetail(props: { article: NewsArticle }) {
                   className="h-36 w-36 sm:h-44 sm:w-44 lg:h-48 lg:w-48"
                 />
                 <span
-                  className={`mt-3 text-[9px] tracking-[0.2em] text-[#151926]/40 uppercase ${inter.className}`}
+                  className={`mt-3 text-[11px] tracking-[0.16em] text-[#0D2D40]/70 uppercase ${inter.className}`}
                 >
                   {copied ? tNews('copied_to_clipboard') : tNews('click_to_copy')}
                 </span>
@@ -401,11 +401,11 @@ export function NewsDetail(props: { article: NewsArticle }) {
               {/* APARTMENTS PROMO CTA */}
               <div className="w-full drop-shadow-md filter">
                 <div
-                  className="bg-[#151926] p-8 text-center text-white"
+                  className="bg-[#0D2D40] p-8 text-center text-white"
                   style={{ clipPath: clipPathPolygon }}
                 >
                   <span
-                    className={`block text-[9px] font-bold tracking-[0.25em] text-[#E0AC87] uppercase md:text-[10px] ${inter.className}`}
+                    className={`block text-[11px] font-bold tracking-[0.2em] text-[#B2D4CD] uppercase ${inter.className}`}
                   >
                     ALIZÉ RESIDENCE
                   </span>
@@ -414,12 +414,12 @@ export function NewsDetail(props: { article: NewsArticle }) {
                   >
                     {tNews('promo_title')}
                   </h4>
-                  <p className={`mb-6 text-xs text-white/70 ${inter.className}`}>
+                  <p className={`mb-6 text-xs text-white/80 ${inter.className}`}>
                     {tNews('promo_desc')}
                   </p>
                   <Link
                     href="/apartments"
-                    className={`inline-block border border-white/30 bg-white/10 px-6 py-3 text-[9px] font-bold tracking-[0.2em] text-white uppercase transition-colors hover:bg-white hover:text-[#151926] ${inter.className}`}
+                    className={`inline-flex min-h-[44px] items-center justify-center border border-white/30 bg-white/10 px-6 py-3 text-[11px] font-bold tracking-[0.16em] text-white uppercase transition-colors hover:bg-white hover:text-[#0D2D40] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${inter.className}`}
                   >
                     {tNews('promo_explore')}
                   </Link>

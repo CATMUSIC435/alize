@@ -209,7 +209,7 @@ export function MenuOverlay() {
             transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
           }}
           style={{ willChange: 'transform' }}
-          className="bg-textured-sand pointer-events-auto fixed inset-0 z-[9999] m-0 h-full max-h-none w-full max-w-none border-0 p-0 text-[#151926] select-none"
+          className="bg-textured-sand pointer-events-auto fixed inset-0 z-[9999] m-0 h-full max-h-none w-full max-w-none border-0 p-0 text-[#0D2D40] select-none"
         >
           {/* Leading SVG Wave Lines Curtain - 100% GPU-accelerated horizontal flow with 0% CPU overhead */}
           <div className="pointer-events-none absolute bottom-0 left-0 z-30 w-full translate-y-[96%] overflow-visible leading-none">
@@ -232,28 +232,28 @@ export function MenuOverlay() {
                   />
                   <path
                     d="M 0,45 C 240,95 480,10 720,55 C 960,95 1200,10 1440,45 C 1680,95 1920,10 2160,55 C 2400,95 2640,10 2880,45"
-                    stroke="#8B7043"
+                    stroke="#356963"
                     strokeWidth="2.5"
                     strokeLinecap="round"
                   />
                   <path
                     d="M 0,65 C 260,110 520,30 780,72 C 1040,115 1260,35 1440,65 C 1700,110 1960,30 2220,72 C 2480,115 2700,35 2880,65"
-                    stroke="#E0AC87"
+                    stroke="#B2D4CD"
                     strokeWidth="1.8"
                     strokeDasharray="8 8"
                     strokeLinecap="round"
                   />
                   <path
                     d="M 0,85 C 220,50 460,120 700,80 C 940,45 1180,115 1440,85 C 1660,50 1900,120 2140,80 C 2380,45 2620,115 2880,85"
-                    stroke="#8B7043"
+                    stroke="#356963"
                     strokeWidth="1.2"
                     strokeOpacity="0.5"
                   />
                   <path
                     d="M 0,105 C 280,135 560,75 840,110 C 1120,70 1300,130 1440,105 C 1720,135 2000,75 2280,110 C 2560,70 2740,130 2880,105"
-                    stroke="#E0AC87"
+                    stroke="#B2D4CD"
                     strokeWidth="1"
-                    strokeOpacity="0.4"
+                    strokeOpacity="0.45"
                     strokeDasharray="4 6"
                   />
                 </svg>
@@ -302,18 +302,18 @@ export function MenuOverlay() {
             >
               <path
                 d="M 0,220 C 360,160 720,300 1080,220 C 1260,180 1380,240 1440,210"
-                stroke="#8B7043"
+                stroke="#356963"
                 strokeWidth="1.5"
                 strokeDasharray="4 8"
               />
               <path
                 d="M 0,520 C 320,590 680,450 1020,530 C 1240,580 1360,500 1440,540"
-                stroke="#E0AC87"
+                stroke="#B2D4CD"
                 strokeWidth="1.2"
               />
               <path
                 d="M 0,780 C 400,720 800,840 1150,760 C 1300,730 1400,790 1440,770"
-                stroke="#8B7043"
+                stroke="#356963"
                 strokeWidth="1"
                 strokeOpacity="0.4"
               />
@@ -354,14 +354,14 @@ export function MenuOverlay() {
                   onClick={() => {
                     setIsMenuOpen(false);
                   }}
-                  className="group flex cursor-pointer items-center gap-3 text-[#151926]/75 transition-colors hover:text-[#151926] focus:outline-none"
+                  className="group flex min-h-[44px] cursor-pointer items-center gap-3 rounded-md px-1 text-[#0D2D40]/80 transition-colors hover:text-[#0D2D40] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#356963]"
                 >
                   <span
-                    className={`text-[10px] font-bold tracking-[0.25em] uppercase transition-colors group-hover:text-[#8B7043] md:text-xs ${inter.className}`}
+                    className={`text-[11px] font-bold tracking-[0.2em] uppercase transition-colors group-hover:text-[#356963] md:text-xs ${inter.className}`}
                   >
                     {tMenu('close')}
                   </span>
-                  <div className="relative flex h-8 w-8 items-center justify-center rounded-full border border-[#151926]/25 transition-all duration-300 group-hover:rotate-90 group-hover:border-[#8B7043] group-hover:bg-white/60 md:h-10 md:w-10">
+                  <div className="relative flex h-11 w-11 items-center justify-center rounded-full border border-[#0D2D40]/25 transition-all duration-300 group-hover:rotate-90 group-hover:border-[#356963] group-hover:bg-white/60">
                     <svg
                       width="15"
                       height="15"
@@ -371,7 +371,7 @@ export function MenuOverlay() {
                       strokeWidth="1.8"
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      className="text-[#151926] transition-colors group-hover:text-[#8B7043]"
+                      className="text-[#0D2D40] transition-colors group-hover:text-[#356963]"
                     >
                       <line x1="18" y1="6" x2="6" y2="18" />
                       <line x1="6" y1="6" x2="18" y2="18" />
@@ -420,7 +420,7 @@ export function MenuOverlay() {
                           {/* Number badge */}
                           <span
                             className={`text-[11px] font-bold tracking-[0.2em] transition-colors duration-300 md:text-xs ${
-                              isHovered || isCurrentRoute ? 'text-[#8B7043]' : 'text-[#151926]/35'
+                              isHovered || isCurrentRoute ? 'text-[#356963]' : 'text-[#0D2D40]/60'
                             } ${inter.className}`}
                           >
                             {item.number}
@@ -435,7 +435,7 @@ export function MenuOverlay() {
                             <svg
                               viewBox="0 0 36 10"
                               fill="none"
-                              className="h-2.5 w-6 shrink-0 text-[#8B7043] md:w-8"
+                              className="h-2.5 w-6 shrink-0 text-[#356963] md:w-8"
                             >
                               <path
                                 d="M 0,5 C 4.5,1 9,9 13.5,5 C 18,1 22.5,9 27,5 C 31.5,1 36,9 40,5"
@@ -449,7 +449,7 @@ export function MenuOverlay() {
                           {/* Title */}
                           <h2
                             className={`text-lg leading-[1.15] font-medium tracking-tight uppercase transition-colors duration-300 sm:text-xl md:text-2xl lg:text-[26px] xl:text-[31px] 2xl:text-[36px] ${
-                              isHovered || isCurrentRoute ? 'text-[#8B7043]' : 'text-[#151926]'
+                              isHovered || isCurrentRoute ? 'text-[#356963]' : 'text-[#0D2D40]'
                             } ${playfair.className}`}
                           >
                             <RollingNavText text={item.title} isHovered={isHovered} />
@@ -458,9 +458,9 @@ export function MenuOverlay() {
                           {/* Subtle Active Route Pill */}
                           {isCurrentRoute && (
                             <span
-                              className={`hidden items-center gap-1.5 rounded-full border border-[#8B7043]/35 bg-[#8B7043]/10 px-2.5 py-0.5 text-[8px] font-bold tracking-[0.2em] text-[#8B7043] uppercase sm:inline-flex ${inter.className}`}
+                              className={`hidden items-center gap-1.5 rounded-full border border-[#356963]/35 bg-[#B2D4CD]/30 px-2.5 py-0.5 text-[10px] font-bold tracking-[0.16em] text-[#356963] uppercase sm:inline-flex ${inter.className}`}
                             >
-                              <span className="h-1.5 w-1.5 rounded-full bg-[#8B7043]" />
+                              <span className="h-1.5 w-1.5 rounded-full bg-[#356963]" />
                               {tMenu('current_page')}
                             </span>
                           )}
@@ -472,7 +472,7 @@ export function MenuOverlay() {
                             className={`mt-0.5 pl-6 transition-all duration-300 md:pl-9 ${subtitleMotionClass}`}
                           >
                             <span
-                              className={`block text-[8px] font-bold tracking-[0.2em] text-[#8B7043] uppercase md:text-[9px] ${inter.className}`}
+                              className={`block text-[10px] font-semibold tracking-[0.16em] text-[#356963] uppercase md:text-[11px] ${inter.className}`}
                             >
                               {item.sub}
                             </span>
@@ -508,7 +508,7 @@ export function MenuOverlay() {
                             onClick={() => {
                               setIsMenuOpen(false);
                             }}
-                            className="flex w-full flex-col items-start focus:outline-none"
+                            className="flex w-full flex-col items-start rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#356963]"
                           >
                             {itemContent}
                           </a>
@@ -520,7 +520,7 @@ export function MenuOverlay() {
                             onClick={() => {
                               handleItemClick(item.href);
                             }}
-                            className="flex w-full flex-col items-start focus:outline-none"
+                            className="flex w-full flex-col items-start rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#356963]"
                           >
                             {itemContent}
                           </Link>
@@ -532,20 +532,20 @@ export function MenuOverlay() {
 
                 {/* COMPACT MOBILE / TABLET CONCIERGE & LANGUAGE CARD */}
                 <div className="mt-6 lg:hidden">
-                  <div className="bg-[#D6D3C8] p-[1px]" style={{ clipPath: clipPathPolygon }}>
+                  <div className="bg-[#0D2D40]/14 p-[1px]" style={{ clipPath: clipPathPolygon }}>
                     <div
-                      className="flex flex-col space-y-2.5 bg-[#F4F3ED] p-4 sm:p-5"
+                      className="flex flex-col space-y-2.5 bg-[#F8F5EE] p-4 sm:p-5"
                       style={{ clipPath: clipPathPolygon }}
                     >
                       <div className="flex items-center justify-between text-xs">
                         <span
-                          className={`text-[9px] tracking-[0.2em] text-[#151926]/50 uppercase ${inter.className}`}
+                          className={`text-[11px] font-semibold tracking-[0.16em] text-[#0D2D40]/75 uppercase ${inter.className}`}
                         >
                           {tMenu('inquiry')}
                         </span>
                         <a
                           href={`tel:${navigation.contact.phone}`}
-                          className={`text-[10px] font-bold tracking-[0.15em] text-[#8B7043] ${inter.className}`}
+                          className={`inline-flex min-h-[36px] items-center text-xs font-bold tracking-[0.12em] text-[#356963] ${inter.className}`}
                         >
                           {navigation.contact.displayPhone}
                         </a>
@@ -553,21 +553,21 @@ export function MenuOverlay() {
 
                       <div className="flex items-center justify-between text-xs">
                         <span
-                          className={`text-[9px] tracking-[0.2em] text-[#151926]/50 uppercase ${inter.className}`}
+                          className={`text-[11px] font-semibold tracking-[0.16em] text-[#0D2D40]/75 uppercase ${inter.className}`}
                         >
                           {tMenu('email')}
                         </span>
                         <a
                           href={`mailto:${navigation.contact.email}`}
-                          className={`text-[10px] font-bold tracking-[0.12em] text-[#151926]/80 ${inter.className}`}
+                          className={`inline-flex min-h-[36px] items-center text-xs font-bold tracking-[0.08em] text-[#0D2D40] ${inter.className}`}
                         >
                           {navigation.contact.email}
                         </a>
                       </div>
 
-                      <div className="flex items-center justify-between border-t border-[#151926]/10 pt-2.5">
+                      <div className="flex items-center justify-between border-t border-[#0D2D40]/12 pt-2.5">
                         <span
-                          className={`text-[9px] font-bold tracking-[0.2em] text-[#151926]/50 uppercase ${inter.className}`}
+                          className={`text-[11px] font-semibold tracking-[0.16em] text-[#0D2D40]/75 uppercase ${inter.className}`}
                         >
                           {tMenu('language')}
                         </span>
@@ -583,10 +583,10 @@ export function MenuOverlay() {
                                 onClick={() => {
                                   setIsMenuOpen(false);
                                 }}
-                                className={`cursor-pointer px-2.5 py-1 text-[9px] font-bold tracking-[0.15em] uppercase transition-all ${
+                                className={`inline-flex min-h-[40px] min-w-[40px] cursor-pointer items-center justify-center px-3 py-1.5 text-[11px] font-bold tracking-[0.14em] uppercase transition-all ${
                                   isActive
-                                    ? 'border border-[#8B7043] bg-[#8B7043] text-white shadow-sm'
-                                    : 'border border-[#151926]/15 bg-white/50 text-[#151926]/70 hover:border-[#151926] hover:text-[#151926]'
+                                    ? 'border border-[#0D2D40] bg-[#0D2D40] text-[#F0EBE1] shadow-sm'
+                                    : 'border border-[#0D2D40]/18 bg-white/70 text-[#0D2D40]/80 hover:border-[#356963] hover:text-[#356963]'
                                 } ${inter.className}`}
                                 style={{ clipPath: dropdownClip }}
                               >
@@ -603,15 +603,15 @@ export function MenuOverlay() {
 
               {/* RIGHT COLUMN: EDITORIAL SPOTLIGHT & CONCIERGE OVER BLURRED BACKDROP (40%) */}
               <div className="mt-6 hidden w-full flex-col lg:mt-0 lg:flex lg:w-[40%] xl:w-[38%]">
-                <div className="relative flex flex-col border-l border-[#8B7043]/40 py-4 pl-10 [text-shadow:0_1px_14px_rgba(246,240,230,0.95),0_0_24px_rgba(246,240,230,0.85)] xl:pl-14">
+                <div className="relative flex flex-col border-l border-[#356963]/40 py-4 pl-10 [text-shadow:0_1px_14px_rgba(246,240,230,0.95),0_0_24px_rgba(246,240,230,0.85)] xl:pl-14">
                   {/* Top Tagline & Oversized Editorial Index */}
                   <div className="flex items-center gap-2.5">
                     <span className="flex h-2 w-2 items-center justify-center">
-                      <span className="absolute h-2.5 w-2.5 animate-ping rounded-full bg-[#8B7043] opacity-60" />
-                      <span className="relative h-1.5 w-1.5 rounded-full bg-[#8B7043]" />
+                      <span className="absolute h-2.5 w-2.5 animate-ping rounded-full bg-[#356963] opacity-60" />
+                      <span className="relative h-1.5 w-1.5 rounded-full bg-[#356963]" />
                     </span>
                     <span
-                      className={`text-[9.5px] font-bold tracking-[0.26em] text-[#735932] uppercase xl:text-[10px] ${inter.className}`}
+                      className={`text-[11px] font-bold tracking-[0.2em] text-[#356963] uppercase ${inter.className}`}
                     >
                       {navigation.tagline}
                     </span>
@@ -629,26 +629,26 @@ export function MenuOverlay() {
                       >
                         <div className="flex items-baseline gap-2.5">
                           <span
-                            className={`text-5xl leading-none font-light tracking-tight text-[#8B7043]/55 xl:text-6xl ${playfair.className}`}
+                            className={`text-5xl leading-none font-light tracking-tight text-[#356963]/65 xl:text-6xl ${playfair.className}`}
                           >
                             {activeItem.number}
                           </span>
                           <span
-                            className={`text-[11px] font-bold tracking-[0.25em] text-[#151926]/45 uppercase ${inter.className}`}
+                            className={`text-[11px] font-bold tracking-[0.22em] text-[#0D2D40]/70 uppercase ${inter.className}`}
                           >
                             / {menuItems.length.toString().padStart(2, '0')}
                           </span>
                         </div>
 
                         <h3
-                          className={`mt-3 text-2xl leading-tight font-medium tracking-wide text-[#151926] uppercase xl:text-[28px] ${playfair.className}`}
+                          className={`mt-3 text-2xl leading-tight font-medium tracking-wide text-[#0D2D40] uppercase xl:text-[28px] ${playfair.className}`}
                         >
                           {activeItem.title}
                         </h3>
 
                         {activeItem.sub && (
                           <p
-                            className={`mt-1.5 text-[10px] leading-relaxed font-semibold tracking-[0.2em] text-[#735932] uppercase xl:text-[11px] ${inter.className}`}
+                            className={`mt-1.5 text-[11px] leading-relaxed font-semibold tracking-[0.16em] text-[#356963] uppercase ${inter.className}`}
                           >
                             {activeItem.sub}
                           </p>
@@ -664,7 +664,7 @@ export function MenuOverlay() {
                     viewBox="0 0 140 12"
                     fill="none"
                     aria-hidden="true"
-                    className="my-6 text-[#8B7043]/65"
+                    className="my-6 text-[#356963]/65"
                   >
                     <path
                       d="M 1 6 C 24 1, 46 11, 70 6 C 94 1, 116 11, 139 6"
@@ -678,28 +678,28 @@ export function MenuOverlay() {
                   <div className="flex flex-col space-y-5">
                     <div>
                       <span
-                        className={`block text-[9.5px] font-bold tracking-[0.26em] text-[#151926]/55 uppercase ${inter.className}`}
+                        className={`block text-[11px] font-bold tracking-[0.2em] text-[#0D2D40]/75 uppercase ${inter.className}`}
                       >
                         {tMenu('inquiry')}
                       </span>
                       <a
                         href={`tel:${navigation.contact.phone}`}
-                        className={`mt-1 inline-block text-2xl font-medium tracking-wider text-[#151926] transition-colors hover:text-[#8B7043] xl:text-[30px] ${playfair.className}`}
+                        className={`mt-1 inline-block text-2xl font-medium tracking-wider text-[#0D2D40] transition-colors hover:text-[#356963] xl:text-[30px] ${playfair.className}`}
                       >
                         {navigation.contact.displayPhone}
                       </a>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-4 border-t border-[#151926]/12 pt-4">
+                    <div className="grid grid-cols-1 gap-4 border-t border-[#0D2D40]/12 pt-4">
                       <div>
                         <span
-                          className={`block text-[9px] font-bold tracking-[0.25em] text-[#151926]/55 uppercase ${inter.className}`}
+                          className={`block text-[11px] font-bold tracking-[0.2em] text-[#0D2D40]/75 uppercase ${inter.className}`}
                         >
                           {tMenu('email')}
                         </span>
                         <a
                           href={`mailto:${navigation.contact.email}`}
-                          className={`mt-1 inline-block text-xs font-semibold tracking-[0.14em] text-[#151926] transition-colors hover:text-[#8B7043] xl:text-[13px] ${inter.className}`}
+                          className={`mt-1 inline-block text-xs font-semibold tracking-[0.12em] text-[#0D2D40] transition-colors hover:text-[#356963] xl:text-[13px] ${inter.className}`}
                         >
                           {navigation.contact.email}
                         </a>
@@ -707,7 +707,7 @@ export function MenuOverlay() {
 
                       <div>
                         <span
-                          className={`block text-[9px] font-bold tracking-[0.25em] text-[#151926]/55 uppercase ${inter.className}`}
+                          className={`block text-[11px] font-bold tracking-[0.2em] text-[#0D2D40]/75 uppercase ${inter.className}`}
                         >
                           {tMenu('location_label')}
                         </span>
@@ -715,18 +715,18 @@ export function MenuOverlay() {
                           href={navigation.contact.mapUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={`mt-1 inline-flex items-center gap-1.5 text-xs leading-relaxed font-medium tracking-[0.06em] text-[#151926]/85 transition-colors hover:text-[#8B7043] xl:text-[13px] ${inter.className}`}
+                          className={`mt-1 inline-flex items-center gap-1.5 text-xs leading-relaxed font-medium tracking-[0.04em] text-[#0D2D40]/85 transition-colors hover:text-[#356963] xl:text-[13px] ${inter.className}`}
                         >
                           <span>{navigation.contact.address}</span>
-                          <span className="text-[10px] text-[#8B7043]">↗</span>
+                          <span className="text-[11px] text-[#356963]">↗</span>
                         </a>
                       </div>
                     </div>
 
                     {/* Refined Language Selector */}
-                    <div className="flex items-center justify-between border-t border-[#151926]/12 pt-5">
+                    <div className="flex items-center justify-between border-t border-[#0D2D40]/12 pt-5">
                       <span
-                        className={`text-[9.5px] font-bold tracking-[0.25em] text-[#151926]/55 uppercase ${inter.className}`}
+                        className={`text-[11px] font-bold tracking-[0.2em] text-[#0D2D40]/75 uppercase ${inter.className}`}
                       >
                         {tMenu('language')}
                       </span>
@@ -742,10 +742,10 @@ export function MenuOverlay() {
                               onClick={() => {
                                 setIsMenuOpen(false);
                               }}
-                              className={`cursor-pointer px-3 py-1.5 text-[10px] font-bold tracking-[0.18em] uppercase transition-all ${
+                              className={`inline-flex min-h-[36px] min-w-[42px] cursor-pointer items-center justify-center px-3 py-1.5 text-[11px] font-bold tracking-[0.16em] uppercase transition-all ${
                                 isActive
-                                  ? 'border border-[#151926] bg-[#151926] text-[#E0AC87] shadow-sm'
-                                  : 'border border-[#151926]/20 bg-[#FAF7F0]/60 text-[#151926]/80 backdrop-blur-sm hover:border-[#8B7043] hover:bg-[#FAF7F0] hover:text-[#151926]'
+                                  ? 'border border-[#0D2D40] bg-[#0D2D40] text-[#B2D4CD] shadow-sm'
+                                  : 'border border-[#0D2D40]/20 bg-[#F8F5EE]/75 text-[#0D2D40]/85 backdrop-blur-sm hover:border-[#356963] hover:bg-[#F8F5EE] hover:text-[#356963]'
                               } ${inter.className}`}
                               style={{ clipPath: dropdownClip }}
                             >

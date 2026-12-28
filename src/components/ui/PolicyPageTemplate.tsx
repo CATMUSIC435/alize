@@ -90,7 +90,7 @@ export function PolicyPageTemplate(props: {
             {/* Hairline Divider & Subtitle Row */}
             <div className="mt-4 flex flex-col items-start gap-4 border-t border-[#0D2D40]/15 pt-6 md:flex-row md:items-center md:justify-between">
               <p
-                className={`max-w-2xl text-[10px] leading-relaxed font-medium tracking-[0.14em] text-[#0D2D40]/75 uppercase sm:text-[11px] md:text-xs ${inter.className}`}
+                className={`max-w-2xl text-xs leading-relaxed text-[#0D2D40]/80 sm:text-sm ${inter.className}`}
               >
                 {props.heroSubtitle}
               </p>

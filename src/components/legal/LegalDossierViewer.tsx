@@ -41,47 +41,47 @@ export function LegalDossierViewer(props: LegalDossierViewerProps) {
     <div className="relative z-10 mx-auto w-full max-w-[1400px] px-6 pb-24 md:px-12 md:pb-36">
       {/* Statutory Milestone Highlights Ribbon */}
       <div
-        className="mb-14 bg-[#D6D3C8] p-[1px] shadow-sm drop-shadow-md"
+        className="mb-14 bg-[#0D2D40]/16 p-[1px] shadow-sm drop-shadow-md"
         style={{ clipPath: clipPathPolygon }}
       >
         <div
-          className="grid grid-cols-2 gap-6 bg-[#FBF9F5] p-6 sm:p-8 lg:grid-cols-4 lg:gap-8"
+          className="grid grid-cols-2 gap-6 bg-[#F8F5EE] p-6 sm:p-8 lg:grid-cols-4 lg:gap-8"
           style={{ clipPath: clipPathPolygon }}
         >
-          <div className="border-b border-[#151926]/10 pb-4 sm:border-r sm:border-b-0 sm:pr-4">
+          <div className="border-b border-[#0D2D40]/12 pb-4 sm:border-r sm:border-b-0 sm:pr-4">
             <span
-              className={`block text-[9px] font-bold tracking-[0.2em] text-[#8B7043] uppercase ${inter.className}`}
+              className={`block text-[11px] font-bold tracking-[0.14em] text-[#356963] uppercase ${inter.className}`}
             >
               {t('stat_permit_title')}
             </span>
             <span
-              className={`mt-1 block text-base font-normal text-[#151926] sm:text-lg ${playfair.className}`}
+              className={`mt-1 block text-base font-normal text-[#0D2D40] sm:text-lg ${playfair.className}`}
             >
               {t('stat_permit_val')}
             </span>
           </div>
 
-          <div className="border-b border-[#151926]/10 pb-4 sm:border-b-0 lg:border-r lg:pr-4">
+          <div className="border-b border-[#0D2D40]/12 pb-4 sm:border-b-0 lg:border-r lg:pr-4">
             <span
-              className={`block text-[9px] font-bold tracking-[0.2em] text-[#8B7043] uppercase ${inter.className}`}
+              className={`block text-[11px] font-bold tracking-[0.14em] text-[#356963] uppercase ${inter.className}`}
             >
               {t('stat_planning_title')}
             </span>
             <span
-              className={`mt-1 block text-base font-normal text-[#151926] sm:text-lg ${playfair.className}`}
+              className={`mt-1 block text-base font-normal text-[#0D2D40] sm:text-lg ${playfair.className}`}
             >
               {t('stat_planning_val')}
             </span>
           </div>
 
-          <div className="border-b border-[#151926]/10 pb-4 sm:border-r sm:border-b-0 sm:pr-4">
+          <div className="border-b border-[#0D2D40]/12 pb-4 sm:border-r sm:border-b-0 sm:pr-4">
             <span
-              className={`block text-[9px] font-bold tracking-[0.2em] text-[#8B7043] uppercase ${inter.className}`}
+              className={`block text-[11px] font-bold tracking-[0.14em] text-[#356963] uppercase ${inter.className}`}
             >
               {t('stat_fire_title')}
             </span>
             <span
-              className={`mt-1 block text-base font-normal text-[#151926] sm:text-lg ${playfair.className}`}
+              className={`mt-1 block text-base font-normal text-[#0D2D40] sm:text-lg ${playfair.className}`}
             >
               {t('stat_fire_val')}
             </span>
@@ -89,12 +89,12 @@ export function LegalDossierViewer(props: LegalDossierViewerProps) {
 
           <div>
             <span
-              className={`block text-[9px] font-bold tracking-[0.2em] text-[#8B7043] uppercase ${inter.className}`}
+              className={`block text-[11px] font-bold tracking-[0.14em] text-[#356963] uppercase ${inter.className}`}
             >
               {t('stat_land_title')}
             </span>
             <span
-              className={`mt-1 block text-base font-normal text-[#151926] sm:text-lg ${playfair.className}`}
+              className={`mt-1 block text-base font-normal text-[#0D2D40] sm:text-lg ${playfair.className}`}
             >
               {t('stat_land_val')}
             </span>
@@ -113,10 +113,10 @@ export function LegalDossierViewer(props: LegalDossierViewerProps) {
               onClick={() => {
                 setActiveCategory(cat.id);
               }}
-              className={`px-4 py-2 text-[9px] font-bold tracking-[0.2em] uppercase transition-all duration-300 sm:text-[10px] ${
+              className={`min-h-[44px] cursor-pointer px-4 py-2.5 text-[11px] font-bold tracking-[0.14em] uppercase transition-all duration-300 ${
                 isActive
-                  ? 'bg-[#151926] text-[#FBF9F5] shadow-md'
-                  : 'border border-[#151926]/20 bg-[#FBF9F5]/70 text-[#151926]/80 hover:border-[#8B7043] hover:text-[#151926]'
+                  ? 'bg-[#0D2D40] text-[#F0EBE1] shadow-md'
+                  : 'border border-[#0D2D40]/20 bg-[#F8F5EE]/85 text-[#0D2D40]/85 hover:border-[#356963] hover:text-[#0D2D40]'
               }`}
               style={{
                 clipPath:
@@ -147,57 +147,57 @@ export function LegalDossierViewer(props: LegalDossierViewerProps) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.4 }}
-              className="bg-[#D6D3C8] p-[1px] drop-shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:drop-shadow-md"
+              className="bg-[#0D2D40]/16 p-[1px] drop-shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:drop-shadow-md"
               style={{ clipPath: clipPathPolygon }}
             >
               <div
-                className="flex h-full flex-col justify-between bg-[#FBF9F5] p-6 sm:p-8"
+                className="flex h-full flex-col justify-between bg-[#F8F5EE] p-6 sm:p-8"
                 style={{ clipPath: clipPathPolygon }}
               >
                 <div>
                   {/* Top Meta: Code & Status */}
-                  <div className="mb-4 flex items-center justify-between gap-3 border-b border-[#151926]/10 pb-3">
+                  <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#0D2D40]/12 pb-3">
                     <span
-                      className={`text-[9px] font-bold tracking-[0.2em] text-[#8B7043] uppercase ${inter.className}`}
+                      className={`text-[11px] font-bold tracking-[0.14em] text-[#356963] uppercase ${inter.className}`}
                     >
                       {doc.code}
                     </span>
-                    <span className="flex items-center gap-1.5 rounded-full border border-[#8B7043]/30 bg-[#8B7043]/10 px-2.5 py-0.5 text-[8px] font-bold tracking-[0.18em] text-[#8B7043] uppercase">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#8B7043]" />
+                    <span className="flex items-center gap-1.5 rounded-full border border-[#356963]/30 bg-[#B2D4CD]/25 px-3 py-0.5 text-[10px] font-bold tracking-[0.14em] text-[#356963] uppercase">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#356963]" />
                       {statusText}
                     </span>
                   </div>
 
                   {/* Document Title */}
                   <h2
-                    className={`mb-3 text-lg leading-snug font-medium text-[#151926] uppercase sm:text-xl ${playfair.className}`}
+                    className={`mb-3 text-lg leading-snug font-normal text-[#0D2D40] uppercase sm:text-xl ${playfair.className}`}
                   >
                     {doc.title}
                   </h2>
 
                   {/* Authority & Issue Date */}
-                  <div className="mb-4 space-y-1 text-[9px] tracking-[0.15em] text-[#151926]/70 uppercase sm:text-[10px]">
+                  <div className="mb-4 space-y-1 text-[11px] tracking-[0.1em] text-[#0D2D40]/75 uppercase">
                     <p>
-                      <span className="font-bold text-[#151926]">{t('issuing_authority')}:</span>{' '}
+                      <span className="font-bold text-[#0D2D40]">{t('issuing_authority')}:</span>{' '}
                       {doc.authority}
                     </p>
                     <p>
-                      <span className="font-bold text-[#151926]">{t('issue_date')}:</span>{' '}
+                      <span className="font-bold text-[#0D2D40]">{t('issue_date')}:</span>{' '}
                       {doc.issueDate}
                     </p>
                   </div>
 
                   {/* Summary Text */}
                   <p
-                    className={`mb-5 text-xs leading-relaxed text-[#151926]/80 sm:text-[13px] ${inter.className}`}
+                    className={`mb-5 text-xs leading-relaxed text-[#0D2D40]/85 sm:text-sm ${inter.className}`}
                   >
                     {doc.summary}
                   </p>
 
                   {/* Key Highlights */}
-                  <div className="mb-6 border-t border-[#151926]/10 pt-4">
+                  <div className="mb-6 border-t border-[#0D2D40]/12 pt-4">
                     <span
-                      className={`mb-2.5 block text-[8.5px] font-bold tracking-[0.2em] text-[#8B7043] uppercase sm:text-[9px] ${inter.className}`}
+                      className={`mb-2.5 block text-[11px] font-bold tracking-[0.14em] text-[#356963] uppercase ${inter.className}`}
                     >
                       {t('key_highlights')}
                     </span>
@@ -205,9 +205,9 @@ export function LegalDossierViewer(props: LegalDossierViewerProps) {
                       {doc.keyPoints.map((point, idx) => (
                         <li
                           key={idx}
-                          className="flex items-start gap-2 text-[11px] leading-relaxed text-[#151926]/75 sm:text-xs"
+                          className="flex items-start gap-2 text-xs leading-relaxed text-[#0D2D40]/85"
                         >
-                          <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#8B7043]" />
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#356963]" />
                           <span>{point}</span>
                         </li>
                       ))}
@@ -222,7 +222,7 @@ export function LegalDossierViewer(props: LegalDossierViewerProps) {
                     onClick={() => {
                       setSelectedDoc(doc);
                     }}
-                    className="cursor-pointer border border-[#151926]/30 bg-[#151926] px-4 py-2.5 text-[9px] font-bold tracking-[0.2em] text-white uppercase transition-colors hover:bg-[#8B7043] sm:text-[10px]"
+                    className="min-h-[44px] cursor-pointer border border-[#0D2D40] bg-[#0D2D40] px-5 py-2.5 text-[11px] font-bold tracking-[0.16em] text-[#F0EBE1] uppercase transition-colors hover:border-[#356963] hover:bg-[#356963]"
                     style={{
                       clipPath:
                         'polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px)',
@@ -233,7 +233,7 @@ export function LegalDossierViewer(props: LegalDossierViewerProps) {
 
                   <a
                     href="#contact"
-                    className="inline-flex cursor-pointer items-center gap-1.5 border border-[#8B7043]/40 bg-transparent px-3.5 py-2.5 text-[9px] font-bold tracking-[0.2em] text-[#8B7043] uppercase transition-colors hover:bg-[#8B7043]/10 sm:text-[10px]"
+                    className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 border border-[#356963]/45 bg-transparent px-4 py-2.5 text-[11px] font-bold tracking-[0.16em] text-[#356963] uppercase transition-colors hover:bg-[#356963]/10"
                     style={{
                       clipPath:
                         'polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px)',
@@ -241,7 +241,7 @@ export function LegalDossierViewer(props: LegalDossierViewerProps) {
                   >
                     <span>{t('btn_download_doc')}</span>
                     {doc.fileSize && (
-                      <span className="text-[8px] opacity-70">({doc.fileSize})</span>
+                      <span className="text-[10px] opacity-80">({doc.fileSize})</span>
                     )}
                   </a>
                 </div>
@@ -253,26 +253,26 @@ export function LegalDossierViewer(props: LegalDossierViewerProps) {
 
       {/* Official Legal Commitment Box */}
       <div
-        className="mt-16 bg-[#D6D3C8] p-[1px] shadow-sm drop-shadow-md md:mt-20"
+        className="mt-16 bg-[#0D2D40]/16 p-[1px] shadow-sm drop-shadow-md md:mt-20"
         style={{ clipPath: clipPathPolygon }}
       >
         <div
-          className="flex flex-col items-center justify-between gap-8 bg-[#151926] p-8 text-center text-[#FBF9F5] sm:p-10 md:flex-row md:text-left lg:p-12"
+          className="flex flex-col items-center justify-between gap-8 bg-[#0D2D40] p-8 text-center text-[#F0EBE1] sm:p-10 md:flex-row md:text-left lg:p-12"
           style={{ clipPath: clipPathPolygon }}
         >
           <div className="max-w-3xl">
             <span
-              className={`mb-2 block text-[9.5px] font-bold tracking-[0.25em] text-[#E0AC87] uppercase ${inter.className}`}
+              className={`mb-2 block text-[11px] font-bold tracking-[0.2em] text-[#B2D4CD] uppercase ${inter.className}`}
             >
               ALIZÉ RESIDENCE • TRUTH & INTEGRITY
             </span>
             <h3
-              className={`mb-3 text-xl font-medium text-white uppercase sm:text-2xl ${playfair.className}`}
+              className={`mb-3 text-xl font-normal text-white uppercase sm:text-2xl ${playfair.className}`}
             >
               {t('legal_disclaimer_title')}
             </h3>
             <p
-              className={`text-xs leading-relaxed text-[#FBF9F5]/80 sm:text-sm ${inter.className}`}
+              className={`text-xs leading-relaxed text-[#F0EBE1]/85 sm:text-sm ${inter.className}`}
             >
               {t('legal_disclaimer_desc')}
             </p>
@@ -280,7 +280,7 @@ export function LegalDossierViewer(props: LegalDossierViewerProps) {
 
           <Link
             href="/contact"
-            className="shrink-0 border border-[#8B7043] bg-[#8B7043] px-6 py-3.5 text-[9.5px] font-bold tracking-[0.22em] text-white uppercase transition-all duration-300 hover:bg-[#9E824F] sm:text-[10px]"
+            className="inline-flex min-h-[48px] shrink-0 items-center justify-center border border-[#B2D4CD] bg-[#B2D4CD] px-6 py-3.5 text-[11px] font-bold tracking-[0.18em] text-[#0D2D40] uppercase transition-all duration-300 hover:bg-white"
             style={{
               clipPath:
                 'polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px)',
@@ -303,30 +303,33 @@ export function LegalDossierViewer(props: LegalDossierViewerProps) {
               onClick={() => {
                 setSelectedDoc(null);
               }}
-              className="absolute inset-0 bg-black/75 backdrop-blur-sm"
+              className="absolute inset-0 bg-[#0D2D40]/75 backdrop-blur-sm"
             />
 
             {/* Modal Dialog */}
-            <motion.div
+            <motion.dialog
+              open
+              aria-modal="true"
+              aria-label={selectedDoc.title}
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] as const }}
-              className="relative z-10 max-h-[90vh] w-full max-w-2xl overflow-y-auto bg-[#D6D3C8] p-[1px] shadow-2xl"
+              className="relative z-10 m-0 max-h-[90vh] w-full max-w-2xl overflow-y-auto border-0 bg-[#0D2D40]/20 p-[1px] text-left shadow-2xl"
               style={{ clipPath: clipPathPolygon }}
             >
               <div
-                className="flex flex-col justify-between bg-[#FBF9F5] p-6 sm:p-10"
+                className="flex flex-col justify-between bg-[#F8F5EE] p-6 sm:p-10"
                 style={{ clipPath: clipPathPolygon }}
               >
                 {/* Header Row */}
-                <div className="mb-6 flex items-start justify-between gap-4 border-b border-[#151926]/15 pb-4">
+                <div className="mb-6 flex items-start justify-between gap-4 border-b border-[#0D2D40]/15 pb-4">
                   <div>
-                    <span className="text-[9px] font-bold tracking-[0.2em] text-[#8B7043] uppercase">
+                    <span className="text-[11px] font-bold tracking-[0.16em] text-[#356963] uppercase">
                       {selectedDoc.code}
                     </span>
                     <h3
-                      className={`mt-1 text-xl leading-snug font-medium text-[#151926] uppercase sm:text-2xl ${playfair.className}`}
+                      className={`mt-1 text-xl leading-snug font-normal text-[#0D2D40] uppercase sm:text-2xl ${playfair.className}`}
                     >
                       {selectedDoc.title}
                     </h3>
@@ -338,7 +341,7 @@ export function LegalDossierViewer(props: LegalDossierViewerProps) {
                       setSelectedDoc(null);
                     }}
                     aria-label={t('modal_close')}
-                    className="cursor-pointer border border-[#151926]/20 p-2 text-[#151926] transition-colors hover:bg-[#151926] hover:text-white"
+                    className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center border border-[#0D2D40]/20 text-[#0D2D40] transition-colors hover:bg-[#0D2D40] hover:text-[#F0EBE1]"
                   >
                     <svg
                       width="16"
@@ -354,36 +357,36 @@ export function LegalDossierViewer(props: LegalDossierViewerProps) {
                 </div>
 
                 {/* Metadata Grid */}
-                <div className="mb-6 grid grid-cols-1 gap-3 rounded bg-[#EBD0B3]/20 p-4 text-[10px] tracking-[0.15em] sm:grid-cols-2">
+                <div className="mb-6 grid grid-cols-1 gap-3 rounded bg-[#B2D4CD]/22 p-4 text-xs tracking-[0.08em] sm:grid-cols-2">
                   <p>
-                    <span className="font-bold text-[#8B7043] uppercase">
+                    <span className="font-bold text-[#356963] uppercase">
                       {t('modal_authority')}
                     </span>{' '}
-                    <span className="text-[#151926]">{selectedDoc.authority}</span>
+                    <span className="text-[#0D2D40]">{selectedDoc.authority}</span>
                   </p>
                   <p>
-                    <span className="font-bold text-[#8B7043] uppercase">{t('modal_date')}</span>{' '}
-                    <span className="text-[#151926]">{selectedDoc.issueDate}</span>
+                    <span className="font-bold text-[#356963] uppercase">{t('modal_date')}</span>{' '}
+                    <span className="text-[#0D2D40]">{selectedDoc.issueDate}</span>
                   </p>
                 </div>
 
                 {/* Summary & Points */}
                 <div className="mb-6 space-y-4">
-                  <p className="text-xs leading-relaxed text-[#151926]/85 sm:text-sm">
+                  <p className="text-xs leading-relaxed text-[#0D2D40]/85 sm:text-sm">
                     {selectedDoc.summary}
                   </p>
 
-                  <div className="border-t border-[#151926]/10 pt-4">
-                    <span className="mb-2 block text-[9px] font-bold tracking-[0.2em] text-[#8B7043] uppercase">
+                  <div className="border-t border-[#0D2D40]/12 pt-4">
+                    <span className="mb-2 block text-[11px] font-bold tracking-[0.16em] text-[#356963] uppercase">
                       {t('key_highlights')}
                     </span>
                     <ul className="space-y-2">
                       {selectedDoc.keyPoints.map((point, idx) => (
                         <li
                           key={idx}
-                          className="flex items-start gap-2 text-xs leading-relaxed text-[#151926]/75"
+                          className="flex items-start gap-2 text-xs leading-relaxed text-[#0D2D40]/85"
                         >
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8B7043]" />
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#356963]" />
                           <span>{point}</span>
                         </li>
                       ))}
@@ -392,30 +395,30 @@ export function LegalDossierViewer(props: LegalDossierViewerProps) {
                 </div>
 
                 {/* Official Verification Footnote */}
-                <div className="mb-6 border-l-2 border-[#8B7043] bg-[#8B7043]/5 p-3 text-[10px] leading-relaxed text-[#151926]/70">
+                <div className="mb-6 border-l-2 border-[#356963] bg-[#B2D4CD]/20 p-3.5 text-xs leading-relaxed text-[#0D2D40]/80">
                   <p>{t('modal_official_notice')}</p>
                 </div>
 
                 {/* Modal Footer */}
-                <div className="flex items-center justify-end gap-3 border-t border-[#151926]/10 pt-4">
+                <div className="flex items-center justify-end gap-3 border-t border-[#0D2D40]/12 pt-4">
                   <button
                     type="button"
                     onClick={() => {
                       setSelectedDoc(null);
                     }}
-                    className="cursor-pointer border border-[#151926]/20 px-5 py-2.5 text-[9.5px] font-bold tracking-[0.2em] text-[#151926] uppercase transition-colors hover:bg-[#151926]/5"
+                    className="min-h-[44px] cursor-pointer border border-[#0D2D40]/25 px-5 py-2.5 text-[11px] font-bold tracking-[0.16em] text-[#0D2D40] uppercase transition-colors hover:bg-[#0D2D40]/5"
                   >
                     {t('modal_close')}
                   </button>
                   <Link
                     href="/contact"
-                    className="border border-[#8B7043] bg-[#8B7043] px-5 py-2.5 text-[9.5px] font-bold tracking-[0.2em] text-white uppercase transition-colors hover:bg-[#9E824F]"
+                    className="inline-flex min-h-[44px] items-center border border-[#0D2D40] bg-[#0D2D40] px-5 py-2.5 text-[11px] font-bold tracking-[0.16em] text-[#F0EBE1] uppercase transition-colors hover:border-[#356963] hover:bg-[#356963]"
                   >
                     {t('btn_schedule_consultation')}
                   </Link>
                 </div>
               </div>
-            </motion.div>
+            </motion.dialog>
           </div>
         )}
       </AnimatePresence>

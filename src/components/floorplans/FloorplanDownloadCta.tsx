@@ -12,17 +12,17 @@ export function FloorplanDownloadCta() {
 
   return (
     <section className="relative z-10 mx-auto w-full max-w-[1400px] px-6 pb-24 md:px-12 md:pb-32">
-      <div className="bg-[#D6D3C8] p-[1px] shadow-2xl" style={{ clipPath: ctaPolygon }}>
+      <div className="bg-[#0D2D40]/16 p-[1px] shadow-2xl" style={{ clipPath: ctaPolygon }}>
         <div
-          className="relative overflow-hidden bg-[#151926] p-8 text-white sm:p-12 md:p-16"
+          className="relative overflow-hidden bg-[#0D2D40] p-8 text-[#F0EBE1] sm:p-12 md:p-16"
           style={{ clipPath: ctaPolygon }}
         >
-          {/* Subtle Ambient Gold Glow */}
-          <div className="absolute top-0 right-0 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(224,172,135,0.15)_0%,transparent_70%)]" />
+          {/* Subtle Ambient Mist Glow */}
+          <div className="absolute top-0 right-0 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(178,212,205,0.16)_0%,transparent_70%)]" />
 
           <div className="relative z-10 max-w-3xl">
             <span
-              className={`text-[10px] font-bold tracking-[0.3em] text-[#E0AC87] uppercase md:text-xs ${inter.className}`}
+              className={`text-[11px] font-bold tracking-[0.22em] text-[#B2D4CD] uppercase md:text-xs ${inter.className}`}
             >
               {t('cta_badge')}
             </span>
@@ -32,7 +32,7 @@ export function FloorplanDownloadCta() {
               {t('cta_title')}
             </h3>
             <p
-              className={`mt-4 text-sm leading-relaxed text-white/75 sm:text-base ${inter.className}`}
+              className={`mt-4 text-sm leading-relaxed text-[#F0EBE1]/85 sm:text-base ${inter.className}`}
             >
               {t('cta_description')}
             </p>
@@ -40,16 +40,16 @@ export function FloorplanDownloadCta() {
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
               <Link
                 href="/contact"
-                className="flex items-center justify-center rounded-lg border border-[#8B7043] bg-gradient-to-r from-[#8B7043] to-[#A38550] px-8 py-4 text-xs font-bold tracking-[0.2em] text-white uppercase shadow-lg transition-all hover:brightness-110"
+                className="flex min-h-[48px] items-center justify-center rounded-lg border border-[#B2D4CD] bg-[#B2D4CD] px-8 py-4 text-xs font-bold tracking-[0.18em] text-[#0D2D40] uppercase shadow-lg transition-all hover:bg-white"
               >
                 {t('cta_button')}
               </Link>
               <a
                 href="tel:+84965355355"
-                className="flex items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/5 px-6 py-4 text-xs font-bold tracking-[0.2em] text-white uppercase backdrop-blur-md transition-colors hover:border-[#E0AC87] hover:text-[#E0AC87]"
+                className="flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/8 px-6 py-4 text-xs font-bold tracking-[0.18em] text-[#F0EBE1] uppercase backdrop-blur-md transition-colors hover:border-[#B2D4CD] hover:text-[#B2D4CD]"
               >
                 <span>HOTLINE VIP:</span>
-                <span className="text-[#E0AC87]">+84 (965) 355-355</span>
+                <span className="text-[#B2D4CD]">+84 (965) 355-355</span>
               </a>
             </div>
           </div>

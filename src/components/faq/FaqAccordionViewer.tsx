@@ -74,11 +74,11 @@ export function FaqAccordionViewer(props: FaqAccordionViewerProps) {
     <div className="relative z-10 mx-auto w-full max-w-[1400px] px-6 pb-24 md:px-12 md:pb-36">
       {/* Search Input Bar */}
       <div
-        className="mb-10 bg-[#D6D3C8] p-[1px] shadow-sm drop-shadow-md"
+        className="mb-10 bg-[#0D2D40]/16 p-[1px] shadow-sm drop-shadow-md"
         style={{ clipPath: clipPathPolygon }}
       >
         <div
-          className="flex items-center gap-4 bg-[#FBF9F5] p-4 sm:p-5"
+          className="flex items-center gap-4 bg-[#F8F5EE] p-4 sm:p-5"
           style={{ clipPath: clipPathPolygon }}
         >
           <svg
@@ -88,7 +88,8 @@ export function FaqAccordionViewer(props: FaqAccordionViewerProps) {
             fill="none"
             stroke="currentColor"
             strokeWidth="2"
-            className="shrink-0 text-[#8B7043]"
+            aria-hidden="true"
+            className="shrink-0 text-[#356963]"
           >
             <circle cx="11" cy="11" r="8" />
             <path d="m21 21-4.3-4.3" />
@@ -102,7 +103,7 @@ export function FaqAccordionViewer(props: FaqAccordionViewerProps) {
               setSearchQuery(e.target.value);
             }}
             placeholder={t('search_placeholder')}
-            className={`w-full bg-transparent text-xs text-[#151926] placeholder-[#151926]/40 focus:outline-none sm:text-sm ${inter.className}`}
+            className={`min-h-[36px] w-full bg-transparent text-xs text-[#0D2D40] placeholder-[#0D2D40]/55 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#356963] sm:text-sm ${inter.className}`}
           />
 
           {searchQuery && (
@@ -111,7 +112,7 @@ export function FaqAccordionViewer(props: FaqAccordionViewerProps) {
               onClick={() => {
                 setSearchQuery('');
               }}
-              className="cursor-pointer text-xs font-bold tracking-wider text-[#8B7043] uppercase hover:opacity-80"
+              className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center px-2 text-xs font-bold tracking-wider text-[#356963] uppercase hover:text-[#0D2D40]"
             >
               {t('btn_clear_search')}
             </button>
@@ -130,10 +131,10 @@ export function FaqAccordionViewer(props: FaqAccordionViewerProps) {
               onClick={() => {
                 setActiveCategory(cat.id);
               }}
-              className={`px-4 py-2 text-[9px] font-bold tracking-[0.2em] uppercase transition-all duration-300 sm:text-[10px] ${
+              className={`min-h-[44px] cursor-pointer px-4 py-2.5 text-[11px] font-bold tracking-[0.14em] uppercase transition-all duration-300 ${
                 isActive
-                  ? 'bg-[#151926] text-[#FBF9F5] shadow-md'
-                  : 'border border-[#151926]/20 bg-[#FBF9F5]/70 text-[#151926]/80 hover:border-[#8B7043] hover:text-[#151926]'
+                  ? 'bg-[#0D2D40] text-[#F0EBE1] shadow-md'
+                  : 'border border-[#0D2D40]/20 bg-[#F8F5EE]/85 text-[#0D2D40]/85 hover:border-[#356963] hover:text-[#0D2D40]'
               }`}
               style={{
                 clipPath:
@@ -148,12 +149,12 @@ export function FaqAccordionViewer(props: FaqAccordionViewerProps) {
 
       {/* FAQ Accordion List */}
       {filteredItems.length === 0 ? (
-        <div className="bg-[#D6D3C8] p-[1px] text-center" style={{ clipPath: clipPathPolygon }}>
-          <div className="bg-[#FBF9F5] p-12 sm:p-16" style={{ clipPath: clipPathPolygon }}>
-            <h3 className={`text-lg font-medium text-[#151926] uppercase ${playfair.className}`}>
+        <div className="bg-[#0D2D40]/16 p-[1px] text-center" style={{ clipPath: clipPathPolygon }}>
+          <div className="bg-[#F8F5EE] p-12 sm:p-16" style={{ clipPath: clipPathPolygon }}>
+            <h3 className={`text-lg font-normal text-[#0D2D40] uppercase ${playfair.className}`}>
               {t('no_results_title')}
             </h3>
-            <p className={`mt-2 text-xs text-[#151926]/70 ${inter.className}`}>
+            <p className={`mt-2 text-xs text-[#0D2D40]/80 ${inter.className}`}>
               {t('no_results_desc')}
             </p>
             <button
@@ -162,7 +163,7 @@ export function FaqAccordionViewer(props: FaqAccordionViewerProps) {
                 setSearchQuery('');
                 setActiveCategory('all');
               }}
-              className="mt-6 cursor-pointer border border-[#8B7043] bg-[#8B7043] px-5 py-2.5 text-[9.5px] font-bold tracking-[0.2em] text-white uppercase hover:bg-[#9E824F]"
+              className="mt-6 min-h-[44px] cursor-pointer border border-[#0D2D40] bg-[#0D2D40] px-6 py-2.5 text-[11px] font-bold tracking-[0.16em] text-[#F0EBE1] uppercase transition-colors hover:border-[#356963] hover:bg-[#356963]"
             >
               {t('btn_clear_search')}
             </button>
@@ -182,11 +183,11 @@ export function FaqAccordionViewer(props: FaqAccordionViewerProps) {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.35 }}
-                className="bg-[#D6D3C8] p-[1px] drop-shadow-sm transition-all duration-300"
+                className="bg-[#0D2D40]/16 p-[1px] drop-shadow-sm transition-all duration-300"
                 style={{ clipPath: clipPathPolygon }}
               >
                 <div
-                  className="bg-[#FBF9F5] transition-colors duration-300"
+                  className="bg-[#F8F5EE] transition-colors duration-300"
                   style={{ clipPath: clipPathPolygon }}
                 >
                   {/* Accordion Header Toggle */}
@@ -197,24 +198,24 @@ export function FaqAccordionViewer(props: FaqAccordionViewerProps) {
                       toggleAccordion(item.id);
                     }}
                     aria-expanded={isOpen}
-                    className="flex w-full cursor-pointer items-center justify-between gap-4 p-5 text-left sm:p-6 md:p-7"
+                    className="flex min-h-[60px] w-full cursor-pointer items-center justify-between gap-4 p-5 text-left sm:p-6 md:p-7"
                   >
                     <div className="flex items-start gap-4 sm:gap-6">
                       <span
-                        className={`text-sm font-light text-[#8B7043] sm:text-base md:text-lg ${playfair.className}`}
+                        className={`text-sm font-normal text-[#356963] sm:text-base md:text-lg ${playfair.className}`}
                       >
                         {itemNumber}
                       </span>
                       <h2
-                        className={`text-sm leading-snug font-medium text-[#151926] uppercase sm:text-base md:text-lg ${playfair.className}`}
+                        className={`text-sm leading-snug font-normal text-[#0D2D40] uppercase sm:text-base md:text-lg ${playfair.className}`}
                       >
                         {item.question}
                       </h2>
                     </div>
 
                     <div
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#151926]/15 transition-transform duration-300 sm:h-9 sm:w-9 ${
-                        isOpen ? 'rotate-180 bg-[#151926] text-white' : 'text-[#151926]'
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#0D2D40]/18 transition-transform duration-300 ${
+                        isOpen ? 'rotate-180 bg-[#0D2D40] text-[#F0EBE1]' : 'text-[#0D2D40]'
                       }`}
                     >
                       <svg
@@ -240,19 +241,19 @@ export function FaqAccordionViewer(props: FaqAccordionViewerProps) {
                         transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                         className="overflow-hidden"
                       >
-                        <div className="border-t border-[#151926]/10 px-5 pt-4 pb-6 sm:px-7 sm:pb-7">
+                        <div className="border-t border-[#0D2D40]/12 px-5 pt-4 pb-6 sm:px-7 sm:pb-7">
                           {/* Answer Body */}
                           <p
-                            className={`text-xs leading-relaxed text-[#151926]/85 sm:text-[13px] md:text-sm ${inter.className}`}
+                            className={`text-xs leading-relaxed text-[#0D2D40]/85 sm:text-sm ${inter.className}`}
                           >
                             {item.answer}
                           </p>
 
                           {/* Key Points Takeaway */}
                           {item.keyPoints && item.keyPoints.length > 0 && (
-                            <div className="mt-4 border-l-2 border-[#8B7043] bg-[#8B7043]/5 p-4">
+                            <div className="mt-4 border-l-2 border-[#356963] bg-[#B2D4CD]/20 p-4">
                               <span
-                                className={`mb-2 block text-[9px] font-bold tracking-[0.2em] text-[#8B7043] uppercase ${inter.className}`}
+                                className={`mb-2 block text-[11px] font-bold tracking-[0.16em] text-[#356963] uppercase ${inter.className}`}
                               >
                                 {t('key_takeaways')}
                               </span>
@@ -260,9 +261,9 @@ export function FaqAccordionViewer(props: FaqAccordionViewerProps) {
                                 {item.keyPoints.map((point, pIdx) => (
                                   <li
                                     key={pIdx}
-                                    className="flex items-start gap-2 text-[11px] leading-relaxed text-[#151926]/80 sm:text-xs"
+                                    className="flex items-start gap-2 text-xs leading-relaxed text-[#0D2D40]/85"
                                   >
-                                    <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#8B7043]" />
+                                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#356963]" />
                                     <span>{point}</span>
                                   </li>
                                 ))}
@@ -271,10 +272,10 @@ export function FaqAccordionViewer(props: FaqAccordionViewerProps) {
                           )}
 
                           {/* Helpful Feedback Section */}
-                          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#151926]/10 pt-3 text-[10px] tracking-wider text-[#151926]/70 uppercase">
+                          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#0D2D40]/12 pt-3 text-[11px] tracking-wider text-[#0D2D40]/75 uppercase">
                             <span>{t('helpful_prompt')}</span>
                             {isHelpfulSubmitted ? (
-                              <span className="font-bold text-[#8B7043]">
+                              <span className="inline-flex min-h-[44px] items-center font-bold text-[#356963]">
                                 ✓ {t('helpful_feedback_thanks')}
                               </span>
                             ) : (
@@ -283,7 +284,7 @@ export function FaqAccordionViewer(props: FaqAccordionViewerProps) {
                                 onClick={() => {
                                   handleHelpful(item.id);
                                 }}
-                                className="cursor-pointer border border-[#8B7043]/30 px-3 py-1 font-bold text-[#8B7043] transition-colors hover:bg-[#8B7043] hover:text-white"
+                                className="inline-flex min-h-[44px] cursor-pointer items-center border border-[#356963]/45 px-4 py-2 font-bold text-[#356963] transition-colors hover:bg-[#356963] hover:text-[#F0EBE1]"
                               >
                                 {t('helpful_yes')}
                               </button>
@@ -302,26 +303,26 @@ export function FaqAccordionViewer(props: FaqAccordionViewerProps) {
 
       {/* Support Box */}
       <div
-        className="mt-16 bg-[#D6D3C8] p-[1px] shadow-sm drop-shadow-md md:mt-20"
+        className="mt-16 bg-[#0D2D40]/16 p-[1px] shadow-sm drop-shadow-md md:mt-20"
         style={{ clipPath: clipPathPolygon }}
       >
         <div
-          className="flex flex-col items-center justify-between gap-8 bg-[#151926] p-8 text-center text-[#FBF9F5] sm:p-10 md:flex-row md:text-left lg:p-12"
+          className="flex flex-col items-center justify-between gap-8 bg-[#0D2D40] p-8 text-center text-[#F0EBE1] sm:p-10 md:flex-row md:text-left lg:p-12"
           style={{ clipPath: clipPathPolygon }}
         >
           <div className="max-w-3xl">
             <span
-              className={`mb-2 block text-[9.5px] font-bold tracking-[0.25em] text-[#E0AC87] uppercase ${inter.className}`}
+              className={`mb-2 block text-[11px] font-bold tracking-[0.2em] text-[#B2D4CD] uppercase ${inter.className}`}
             >
               ALIZÉ CONCIERGE HELP DESK
             </span>
             <h3
-              className={`mb-3 text-xl font-medium text-white uppercase sm:text-2xl ${playfair.className}`}
+              className={`mb-3 text-xl font-normal text-white uppercase sm:text-2xl ${playfair.className}`}
             >
               {t('support_box_title')}
             </h3>
             <p
-              className={`text-xs leading-relaxed text-[#FBF9F5]/80 sm:text-sm ${inter.className}`}
+              className={`text-xs leading-relaxed text-[#F0EBE1]/85 sm:text-sm ${inter.className}`}
             >
               {t('support_box_desc')}
             </p>
@@ -330,7 +331,7 @@ export function FaqAccordionViewer(props: FaqAccordionViewerProps) {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               href="tel:+84965355355"
-              className="inline-flex shrink-0 items-center justify-center border border-[#8B7043] bg-[#8B7043] px-5 py-3.5 text-[9.5px] font-bold tracking-[0.22em] text-white uppercase transition-all duration-300 hover:bg-[#9E824F] sm:text-[10px]"
+              className="inline-flex min-h-[48px] shrink-0 items-center justify-center border border-[#B2D4CD] bg-[#B2D4CD] px-6 py-3.5 text-[11px] font-bold tracking-[0.18em] text-[#0D2D40] uppercase transition-all duration-300 hover:bg-white"
               style={{
                 clipPath:
                   'polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px)',
@@ -341,7 +342,7 @@ export function FaqAccordionViewer(props: FaqAccordionViewerProps) {
 
             <Link
               href="/contact"
-              className="inline-flex shrink-0 items-center justify-center border border-white/30 bg-transparent px-5 py-3.5 text-[9.5px] font-bold tracking-[0.22em] text-white uppercase transition-all duration-300 hover:bg-white/10 sm:text-[10px]"
+              className="inline-flex min-h-[48px] shrink-0 items-center justify-center border border-white/30 bg-transparent px-6 py-3.5 text-[11px] font-bold tracking-[0.18em] text-[#F0EBE1] uppercase transition-all duration-300 hover:border-[#B2D4CD] hover:bg-white/10"
               style={{
                 clipPath:
                   'polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px)',

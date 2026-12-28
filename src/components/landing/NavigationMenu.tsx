@@ -66,7 +66,7 @@ export function NavigationMenu(props: { isDark?: boolean; isCompact?: boolean })
               onClick={() => {
                 setIsMenuOpen(!isMenuOpen);
               }}
-              className="group flex h-8 w-8 cursor-pointer flex-col items-end justify-center gap-[5px] transition-opacity duration-300 hover:opacity-75 focus:outline-none"
+              className="group flex h-11 w-11 cursor-pointer flex-col items-end justify-center gap-[5px] rounded-lg pr-1.5 transition-opacity duration-300 hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#356963]"
             >
               <div
                 className={`h-[2px] bg-current transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
@@ -82,10 +82,10 @@ export function NavigationMenu(props: { isDark?: boolean; isCompact?: boolean })
 
             {/* Custom Interactive Language Selector */}
             <motion.div
-              className={`group flex cursor-pointer items-center overflow-hidden rounded-full border backdrop-blur-md transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-95 ${
+              className={`group flex cursor-pointer items-center justify-center overflow-hidden rounded-full border backdrop-blur-md transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-95 ${
                 props.isCompact
-                  ? 'mt-0 gap-0 p-2 md:gap-2 md:px-2.5 md:py-1'
-                  : 'mt-1 gap-0 p-2 md:mt-2 md:gap-3 md:px-3 md:py-1.5'
+                  ? 'mt-0 min-h-11 min-w-11 gap-0 px-3 md:min-h-0 md:min-w-0 md:gap-2 md:px-2.5 md:py-1.5'
+                  : 'mt-1 min-h-11 min-w-11 gap-0 px-3 md:mt-2 md:min-h-0 md:min-w-0 md:gap-3 md:px-3 md:py-1.5'
               } ${
                 props.isDark
                   ? 'border-[#0D2D40]/22 bg-[#0D2D40]/6 text-[#0D2D40] hover:border-[#0D2D40]/45 hover:bg-[#0D2D40]/12'

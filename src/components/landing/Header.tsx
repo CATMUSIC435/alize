@@ -36,9 +36,9 @@ function getCompactBarSurfaceClass(isScrolled: boolean, isDark: boolean) {
     return 'max-w-[1680px] items-start rounded-none border-transparent bg-transparent px-4 py-4 shadow-none md:px-8 md:py-7';
   }
   if (isDark) {
-    return 'max-w-[900px] items-center rounded-xl border-[#0D2D40]/12 bg-[#F0EBE1]/88 px-3.5 py-2 shadow-[0_12px_36px_rgba(13,45,64,0.1)] backdrop-blur-md sm:px-5 md:rounded-2xl md:px-6 md:py-2.5';
+    return 'max-w-[900px] items-center rounded-xl border-[#0D2D40]/16 bg-[#F0EBE1]/95 px-3.5 py-2 shadow-[0_12px_36px_rgba(13,45,64,0.12)] backdrop-blur-xl sm:px-5 md:rounded-2xl md:px-6 md:py-2.5';
   }
-  return 'max-w-[900px] items-center rounded-xl border-white/22 bg-[#0D2D40]/56 px-3.5 py-2 shadow-[0_12px_36px_rgba(5,12,24,0.28)] backdrop-blur-md sm:px-5 md:rounded-2xl md:px-6 md:py-2.5';
+  return 'max-w-[900px] items-center rounded-xl border-white/24 bg-[#0D2D40]/76 px-3.5 py-2 shadow-[0_12px_36px_rgba(5,12,24,0.34)] backdrop-blur-xl sm:px-5 md:rounded-2xl md:px-6 md:py-2.5';
 }
 
 function resolveActivePageLabel(

@@ -515,7 +515,7 @@ export function SixthSection() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.3 }}
-                  className={`text-xs leading-relaxed font-light text-[#0D2D40]/90 ${inter.className}`}
+                  className={`text-xs leading-relaxed font-normal text-[#0D2D40]/90 ${inter.className}`}
                 >
                   {activeSlide.description}
                 </motion.p>
@@ -727,10 +727,10 @@ export function SixthSection() {
                   />
                 </svg>
                 <span
-                  className={`inline-flex shrink-0 items-baseline gap-1.5 text-[12px] font-medium tracking-widest whitespace-nowrap text-[#151926] ${inter.className}`}
+                  className={`inline-flex shrink-0 items-baseline gap-1.5 text-[12px] font-medium tracking-widest whitespace-nowrap text-[#0D2D40] ${inter.className}`}
                 >
                   <span>{String(selectedIndex + 1).padStart(2, '0')}</span>
-                  <span className="text-[11px] font-light text-[#151926]/55">
+                  <span className="text-[11px] font-medium text-[#0D2D40]/70">
                     / {String(slides.length).padStart(2, '0')}
                   </span>
                 </span>
@@ -738,12 +738,12 @@ export function SixthSection() {
 
               {/* Progress Bar (6-second linear auto-play timer) */}
               <div
-                className="relative h-[2px] w-24 shrink-0 overflow-hidden rounded-full bg-[#151926]/20 md:w-36 lg:w-44"
+                className="relative h-[2px] w-24 shrink-0 overflow-hidden rounded-full bg-[#0D2D40]/20 md:w-36 lg:w-44"
                 title="Auto-play progress"
               >
                 <motion.div
                   key={progressKey}
-                  className="h-full origin-left bg-[#151926]"
+                  className="h-full origin-left bg-[#0D2D40]"
                   initial={{ scaleX: 0 }}
                   animate={{ scaleX: 1 }}
                   transition={{
@@ -815,7 +815,7 @@ export function SixthSection() {
                     {activeSlide.highlights}
                   </p>
                   <p
-                    className={`text-xs leading-relaxed font-light text-[#0D2D40]/85 lg:text-[13px] ${inter.className}`}
+                    className={`text-xs leading-relaxed font-normal text-[#0D2D40]/85 lg:text-[13px] ${inter.className}`}
                   >
                     {activeSlide.description}
                   </p>

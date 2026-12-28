@@ -62,7 +62,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'gal-02',
     category: 'amenities',
     image:
-      'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=85&w=1400',
+      'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&q=85&w=1400',
     title: 'Hồ bơi vô cực chân mây tầng 39',
     description:
       'Tầm nhìn 360 độ ôm trọn bãi biển Mỹ Khê và bán đảo Sơn Trà từ độ cao 140m trên mực nước biển.',

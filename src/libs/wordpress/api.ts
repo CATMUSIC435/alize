@@ -670,6 +670,19 @@ export async function getWpSalesKitItems(locale: string): Promise<SalesKitItem[]
   return items.map((item) => mapWpSalesKitItem(item, locale));
 }
 
+const INFINITY_POOL_FALLBACK =
+  'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&q=85&w=1400';
+
+function sanitizeRooftopPoolImage(url: string, identifier: string): string {
+  if (
+    url.includes('photo-1540555700478-4be289fbecef') &&
+    (identifier === 'gal-02' || identifier === 'floor-rooftop')
+  ) {
+    return INFINITY_POOL_FALLBACK;
+  }
+  return url;
+}
+
 function mapWpGalleryItem(item: WpBasePost, locale: string): GalleryItem {
   const meta = getPostMeta(item);
   const tr = getNonDefaultTranslation(meta, locale);
@@ -680,11 +693,14 @@ function mapWpGalleryItem(item: WpBasePost, locale: string): GalleryItem {
   if (category === 'video' && !videoUrl) {
     videoUrl = '/Continuum-South-Tower.mp4';
   }
+  const id = getNonEmptyString(meta, 'id') ?? String(item.id);
+  const rawImage =
+    getNonEmptyString(meta, 'image') ?? getFeaturedImageUrl(item, DEFAULT_COVER_IMAGE);
 
   return {
-    id: getNonEmptyString(meta, 'id') ?? String(item.id),
+    id,
     category,
-    image: getNonEmptyString(meta, 'image') ?? getFeaturedImageUrl(item, DEFAULT_COVER_IMAGE),
+    image: sanitizeRooftopPoolImage(rawImage, id),
     title: pickLocalizedString(tr, meta, 'title', stripHtml(item.title?.rendered)),
     description: pickLocalizedString(tr, meta, 'description', stripHtml(item.excerpt?.rendered)),
     categoryLabel: pickLocalizedString(tr, meta, 'categoryLabel', 'Kiến trúc'),
@@ -717,9 +733,12 @@ export async function getWpGalleryItems(locale: string): Promise<GalleryItem[]> 
 function mapWpFloorLevel(item: WpBasePost, locale: string): FloorLevel {
   const meta = getPostMeta(item);
   const tr = getNonDefaultTranslation(meta, locale);
+  const id = getNonEmptyString(meta, 'id') ?? String(item.id);
+  const rawPlateImage =
+    getNonEmptyString(meta, 'floorPlateImage') ?? getFeaturedImageUrl(item, DEFAULT_COVER_IMAGE);
 
   return {
-    id: getNonEmptyString(meta, 'id') ?? String(item.id),
+    id,
     levelNumber: getString(meta, 'levelNumber') ?? '',
     range: pickLocalizedString(tr, meta, 'range'),
     zone: pickEnum(meta.zone, FLOOR_ZONES, 'condotel_typical'),
@@ -728,8 +747,7 @@ function mapWpFloorLevel(item: WpBasePost, locale: string): FloorLevel {
     description: pickLocalizedString(tr, meta, 'description', stripHtml(item.excerpt?.rendered)),
     unitsCount: getNumber(meta, 'unitsCount') ?? 0,
     ceilingHeight: getString(meta, 'ceilingHeight') ?? '3.4m',
-    floorPlateImage:
-      getNonEmptyString(meta, 'floorPlateImage') ?? getFeaturedImageUrl(item, DEFAULT_COVER_IMAGE),
+    floorPlateImage: sanitizeRooftopPoolImage(rawPlateImage, id),
     elevationMeters: getNumber(meta, 'elevationMeters') ?? 0,
     viewOrientations: pickLocalizedStringArray(tr, meta, 'viewOrientations'),
     highlights: pickLocalizedStringArray(tr, meta, 'highlights'),

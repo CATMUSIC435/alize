@@ -215,7 +215,9 @@ export function InvestmentPolicyModal(props: {
           onClick={props.onClose}
           className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0D2D40]/72 p-4 backdrop-blur-md"
         >
-          <motion.div
+          <motion.dialog
+            open
+            aria-modal="true"
             initial={{ opacity: 0, y: 24, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.97 }}
@@ -224,13 +226,13 @@ export function InvestmentPolicyModal(props: {
               e.stopPropagation();
             }}
             aria-label={props.title}
-            className="relative w-full max-w-xl border border-[#B2D4CD]/35 bg-[#F0EBE1] p-6 text-[#0D2D40] shadow-2xl sm:p-8 md:p-10"
+            className="relative m-0 w-full max-w-xl border border-[#B2D4CD]/35 bg-[#F0EBE1] p-6 text-left text-[#0D2D40] shadow-2xl sm:p-8 md:p-10"
           >
             <button
               type="button"
               onClick={props.onClose}
               aria-label={props.closeLabel}
-              className="absolute top-5 right-5 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#0D2D40]/20 text-[#0D2D40] transition-colors hover:bg-[#0D2D40] hover:text-[#F0EBE1]"
+              className="absolute top-4 right-4 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#0D2D40]/20 text-[#0D2D40] transition-colors hover:bg-[#0D2D40] hover:text-[#F0EBE1]"
             >
               ✕
             </button>
@@ -307,19 +309,19 @@ export function InvestmentPolicyModal(props: {
               <Link
                 href="/contact"
                 onClick={props.onClose}
-                className={`inline-flex items-center justify-center rounded-full bg-[#0D2D40] px-6 py-3 text-[9.5px] font-semibold tracking-[0.14em] text-[#F0EBE1] uppercase transition-colors hover:bg-[#356963] ${lexendPeta.className}`}
+                className={`inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#0D2D40] px-6 py-3 text-[11px] font-semibold tracking-[0.14em] text-[#F0EBE1] uppercase transition-colors hover:bg-[#356963] ${inter.className}`}
               >
                 {props.ctaContact}
               </Link>
               <Link
                 href="/floorplans"
                 onClick={props.onClose}
-                className={`inline-flex items-center justify-center rounded-full border border-[#0D2D40]/35 px-5 py-3 text-[9.5px] font-semibold tracking-[0.14em] text-[#0D2D40] uppercase transition-colors hover:border-[#0D2D40] hover:bg-[#0D2D40]/8 ${lexendPeta.className}`}
+                className={`inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#0D2D40]/35 px-5 py-3 text-[11px] font-semibold tracking-[0.14em] text-[#0D2D40] uppercase transition-colors hover:border-[#0D2D40] hover:bg-[#0D2D40]/8 ${inter.className}`}
               >
                 {props.ctaFloorplans}
               </Link>
             </div>
-          </motion.div>
+          </motion.dialog>
         </motion.div>
       )}
     </AnimatePresence>

@@ -25,6 +25,25 @@ describe(mapHomeResponse, () => {
         concept_desc: 'Thiết kế bởi Aedas cho Alizé Residence.',
       });
     });
+
+    it('strips duplicate trailing ownership suffix from the_coast_wanted heading', () => {
+      const result = mapHomeResponse(
+        {
+          copy: {
+            vi: {
+              the_coast_wanted: 'ỐC ĐẢO TRONG MƠ CỦA BẠN',
+              yours: 'của bạn',
+            },
+          },
+        },
+        'vi',
+      );
+
+      expect(result.copy).toStrictEqual({
+        the_coast_wanted: 'ỐC ĐẢO TRONG MƠ',
+        yours: 'của bạn',
+      });
+    });
   });
 
   describe('legacy template filtering', () => {

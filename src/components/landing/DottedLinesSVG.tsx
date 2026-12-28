@@ -1,6 +1,6 @@
 export function DottedLinesSVG({
   className = '',
-  strokeColor = '#151926',
+  strokeColor = '#0D2D40',
 }: {
   className?: string;
   strokeColor?: string;

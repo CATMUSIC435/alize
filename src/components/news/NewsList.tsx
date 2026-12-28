@@ -105,28 +105,29 @@ export function NewsList(props: { articles: NewsArticle[]; featuredArticleId?: s
         <div className="relative z-30 mb-12 w-full">
           {/* Background Chamfer Frame */}
           <div
-            className="absolute inset-0 z-0 bg-[#D6D3C8] p-[1px]"
+            className="absolute inset-0 z-0 bg-[#0D2D40]/14 p-[1px]"
             style={{ clipPath: clipPathPolygon }}
           >
-            <div className="h-full w-full bg-[#F4F3ED]" style={{ clipPath: clipPathPolygon }} />
+            <div className="h-full w-full bg-[#F8F5EE]" style={{ clipPath: clipPathPolygon }} />
           </div>
 
           {/* Filter Bar Content */}
-          <div className="relative z-10 flex w-full flex-col items-start justify-between gap-6 px-6 py-6 md:flex-row md:items-center md:gap-8 md:px-10 md:py-8">
+          <div className="relative z-10 flex w-full flex-col items-start justify-between gap-4 px-6 py-5 md:flex-row md:items-center md:gap-8 md:px-10 md:py-7">
             <div
-              className={`flex flex-wrap items-center gap-6 text-[10px] font-bold tracking-[0.2em] text-[#151926] uppercase md:gap-12 md:text-xs ${inter.className}`}
+              className={`flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] font-bold tracking-[0.16em] text-[#0D2D40] uppercase md:gap-10 md:text-xs ${inter.className}`}
               ref={dropdownRef}
             >
               {/* Category Dropdown */}
               <div className="relative">
                 <button
+                  type="button"
                   onClick={() => {
                     toggleDropdown('category');
                   }}
-                  className="flex items-center gap-2 transition-opacity hover:opacity-70 focus:outline-none"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-sm px-1 transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#356963]"
                 >
-                  <span className="opacity-60">{tNews('filter_topic')}</span>
-                  <span className="text-[#8B7043]">{activeCategoryLabel}</span>
+                  <span className="text-[#0D2D40]/70">{tNews('filter_topic')}</span>
+                  <span className="text-[#356963]">{activeCategoryLabel}</span>
                   <svg
                     width="10"
                     height="6"
@@ -145,24 +146,25 @@ export function NewsList(props: { articles: NewsArticle[]; featuredArticleId?: s
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
                       transition={{ duration: 0.2 }}
-                      className="absolute top-full left-0 z-50 mt-6 min-w-[220px] bg-[#D6D3C8] p-[1px]"
+                      className="absolute top-full left-0 z-50 mt-3 min-w-[220px] bg-[#0D2D40]/18 p-[1px]"
                       style={{
                         clipPath: dropdownClip,
-                        filter: 'drop-shadow(0 10px 25px rgba(0,0,0,0.1))',
+                        filter: 'drop-shadow(0 10px 25px rgba(13,45,64,0.12))',
                       }}
                     >
                       <div
-                        className="flex h-full w-full flex-col bg-[#F4F3ED] py-2"
+                        className="flex h-full w-full flex-col bg-[#F8F5EE] py-2"
                         style={{ clipPath: dropdownClip }}
                       >
                         {categories.map((cat) => (
                           <button
                             key={cat.id}
+                            type="button"
                             onClick={() => {
                               setSelectedCategory(cat.id);
                               setActiveDropdown(null);
                             }}
-                            className={`w-full px-5 py-3 text-left text-[10px] font-bold tracking-[0.15em] transition-colors hover:bg-[#D6D3C8]/40 focus:outline-none ${selectedCategory === cat.id ? 'text-[#8B7043]' : 'text-[#151926]/70'}`}
+                            className={`min-h-[44px] w-full cursor-pointer px-5 py-3 text-left text-[11px] font-bold tracking-[0.14em] transition-colors hover:bg-[#B2D4CD]/25 focus-visible:bg-[#B2D4CD]/35 ${selectedCategory === cat.id ? 'text-[#356963]' : 'text-[#0D2D40]/75'}`}
                           >
                             {cat.label}
                           </button>
@@ -176,12 +178,13 @@ export function NewsList(props: { articles: NewsArticle[]; featuredArticleId?: s
               {/* Sort Dropdown */}
               <div className="relative">
                 <button
+                  type="button"
                   onClick={() => {
                     toggleDropdown('sort');
                   }}
-                  className="flex items-center gap-2 transition-opacity hover:opacity-70 focus:outline-none"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-sm px-1 transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#356963]"
                 >
-                  <span className="opacity-60">{tNews('filter_sort')}</span>
+                  <span className="text-[#0D2D40]/70">{tNews('filter_sort')}</span>
                   <span>{activeSortLabel}</span>
                   <svg
                     width="10"
@@ -201,24 +204,25 @@ export function NewsList(props: { articles: NewsArticle[]; featuredArticleId?: s
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
                       transition={{ duration: 0.2 }}
-                      className="absolute top-full left-0 z-50 mt-6 min-w-[200px] bg-[#D6D3C8] p-[1px]"
+                      className="absolute top-full left-0 z-50 mt-3 min-w-[200px] bg-[#0D2D40]/18 p-[1px]"
                       style={{
                         clipPath: dropdownClip,
-                        filter: 'drop-shadow(0 10px 25px rgba(0,0,0,0.1))',
+                        filter: 'drop-shadow(0 10px 25px rgba(13,45,64,0.12))',
                       }}
                     >
                       <div
-                        className="flex h-full w-full flex-col bg-[#F4F3ED] py-2"
+                        className="flex h-full w-full flex-col bg-[#F8F5EE] py-2"
                         style={{ clipPath: dropdownClip }}
                       >
                         {sorts.map((s) => (
                           <button
                             key={s.id}
+                            type="button"
                             onClick={() => {
                               setSortBy(s.id);
                               setActiveDropdown(null);
                             }}
-                            className={`w-full px-5 py-3 text-left text-[10px] font-bold tracking-[0.15em] transition-colors hover:bg-[#D6D3C8]/40 focus:outline-none ${sortBy === s.id ? 'text-[#151926]' : 'text-[#151926]/70'}`}
+                            className={`min-h-[44px] w-full cursor-pointer px-5 py-3 text-left text-[11px] font-bold tracking-[0.14em] transition-colors hover:bg-[#B2D4CD]/25 focus-visible:bg-[#B2D4CD]/35 ${sortBy === s.id ? 'text-[#0D2D40]' : 'text-[#0D2D40]/75'}`}
                           >
                             {s.label}
                           </button>
@@ -230,15 +234,15 @@ export function NewsList(props: { articles: NewsArticle[]; featuredArticleId?: s
               </div>
 
               {/* Search Bar Input */}
-              <div className="flex items-center gap-2 border-b border-[#151926]/20 pb-1">
+              <div className="flex items-center gap-2 border-b border-[#0D2D40]/25 pb-1">
                 <svg
-                  width="12"
-                  height="12"
+                  width="14"
+                  height="14"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2"
-                  className="opacity-40"
+                  className="text-[#356963]"
                 >
                   <circle cx="11" cy="11" r="8" />
                   <path d="m21 21-4.35-4.35" />
@@ -251,15 +255,16 @@ export function NewsList(props: { articles: NewsArticle[]; featuredArticleId?: s
                     setSearchQuery(e.target.value);
                   }}
                   placeholder={tNews('search_placeholder')}
-                  className="w-32 bg-transparent text-[10px] tracking-[0.15em] text-[#151926] uppercase placeholder-[#151926]/40 transition-all duration-300 focus:w-44 focus:outline-none md:text-xs"
+                  className="min-h-[36px] w-36 bg-transparent text-xs tracking-[0.06em] text-[#0D2D40] placeholder-[#0D2D40]/55 transition-all duration-300 focus:w-48 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#356963]"
                 />
               </div>
             </div>
 
             {/* Reset Button */}
             <button
+              type="button"
               onClick={handleReset}
-              className={`text-[10px] font-bold tracking-[0.2em] text-[#151926]/50 uppercase transition-colors hover:text-[#151926] focus:outline-none md:text-xs ${inter.className}`}
+              className={`inline-flex min-h-[44px] cursor-pointer items-center px-1 text-[11px] font-bold tracking-[0.16em] text-[#0D2D40]/75 uppercase transition-colors hover:text-[#356963] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#356963] md:text-xs ${inter.className}`}
             >
               {tNews('reset')}
             </button>
@@ -291,7 +296,7 @@ export function NewsList(props: { articles: NewsArticle[]; featuredArticleId?: s
               <div className="relative z-10 flex h-full flex-col justify-between p-8 text-white md:p-12">
                 <div className="flex items-center justify-between">
                   <span
-                    className={`text-[9px] font-bold tracking-[0.25em] text-[#E0AC87] uppercase md:text-[10px] ${inter.className}`}
+                    className={`text-[11px] font-bold tracking-[0.2em] text-[#B2D4CD] uppercase ${inter.className}`}
                   >
                     {tNews('editorial_journal')}
                   </span>
@@ -304,12 +309,14 @@ export function NewsList(props: { articles: NewsArticle[]; featuredArticleId?: s
                   >
                     {tNews('promo_title')}
                   </h4>
-                  <p className={`mb-8 text-xs leading-relaxed text-white/80 ${inter.className}`}>
+                  <p
+                    className={`mb-8 text-xs leading-relaxed text-[#F0EBE1]/85 ${inter.className}`}
+                  >
                     {tNews('promo_desc')}
                   </p>
                   <Link
                     href="/apartments"
-                    className={`inline-flex items-center gap-3 text-[10px] font-bold tracking-[0.2em] text-[#E0AC87] uppercase transition-colors hover:text-white ${inter.className}`}
+                    className={`inline-flex min-h-[44px] items-center gap-3 text-[11px] font-bold tracking-[0.18em] text-[#B2D4CD] uppercase transition-colors hover:text-white ${inter.className}`}
                   >
                     <span>{tNews('promo_explore')}</span>
                     <svg
@@ -330,13 +337,14 @@ export function NewsList(props: { articles: NewsArticle[]; featuredArticleId?: s
         ) : (
           <div className="flex flex-col items-center justify-center py-24 text-center">
             <p
-              className={`text-sm tracking-[0.2em] text-[#151926]/50 uppercase ${inter.className}`}
+              className={`text-sm tracking-[0.16em] text-[#0D2D40]/75 uppercase ${inter.className}`}
             >
               {tNews('no_articles')}
             </p>
             <button
+              type="button"
               onClick={handleReset}
-              className={`mt-4 text-xs font-bold tracking-[0.2em] text-[#8B7043] uppercase underline underline-offset-4 hover:opacity-70 ${inter.className}`}
+              className={`mt-4 min-h-[44px] cursor-pointer px-4 text-xs font-bold tracking-[0.18em] text-[#356963] uppercase underline underline-offset-4 hover:text-[#0D2D40] ${inter.className}`}
             >
               {tNews('clear_filters')}
             </button>

@@ -813,7 +813,7 @@ export function BookSlider3D() {
             handlePrevPage();
           }
         }}
-        className="absolute inset-0 z-0 m-0 h-full w-full border-0 bg-transparent p-0 focus:outline-none"
+        className="absolute inset-0 z-0 m-0 h-full w-full border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#356963]"
         title={t('book_title_attr')}
       >
         <canvas
@@ -834,7 +834,7 @@ export function BookSlider3D() {
             aria-label={t('book_prev_label')}
             disabled={page === 0}
             onClick={handlePrevPage}
-            className="flex h-8 w-8 cursor-pointer items-center justify-center border border-[#8B7043]/30 bg-transparent text-[#8B7043] transition-all hover:border-[#8B7043] hover:bg-[#8B7043] hover:text-white disabled:cursor-not-allowed disabled:opacity-20 sm:h-9 sm:w-9"
+            className="flex h-11 w-11 cursor-pointer items-center justify-center border border-[#356963]/35 bg-transparent text-[#356963] transition-all hover:border-[#356963] hover:bg-[#356963] hover:text-white disabled:cursor-not-allowed disabled:opacity-25"
           >
             <svg
               width="14"
@@ -860,10 +860,10 @@ export function BookSlider3D() {
                 onClick={() => {
                   setPage(idx);
                 }}
-                className={`cursor-pointer px-2 py-1.5 text-[9px] font-bold tracking-[0.18em] uppercase transition-all duration-300 sm:px-3 sm:text-[10.5px] ${
+                className={`min-h-[40px] cursor-pointer px-2.5 py-2 text-[11px] font-bold tracking-[0.14em] uppercase transition-all duration-300 sm:px-3 ${
                   isActive
-                    ? 'border-b-2 border-[#8B7043] text-[#8B7043]'
-                    : 'border-b-2 border-transparent text-[#151926]/60 hover:border-[#8B7043]/40 hover:text-[#151926]'
+                    ? 'border-b-2 border-[#356963] text-[#356963]'
+                    : 'border-b-2 border-transparent text-[#0D2D40]/75 hover:border-[#356963]/40 hover:text-[#0D2D40]'
                 } ${inter.className}`}
               >
                 {item.tabLabel}
@@ -877,7 +877,7 @@ export function BookSlider3D() {
             aria-label={t('book_next_label')}
             disabled={page === totalPages}
             onClick={handleNextPage}
-            className="flex h-8 w-8 cursor-pointer items-center justify-center border border-[#8B7043]/30 bg-transparent text-[#8B7043] transition-all hover:border-[#8B7043] hover:bg-[#8B7043] hover:text-white disabled:cursor-not-allowed disabled:opacity-20 sm:h-9 sm:w-9"
+            className="flex h-11 w-11 cursor-pointer items-center justify-center border border-[#356963]/35 bg-transparent text-[#356963] transition-all hover:border-[#356963] hover:bg-[#356963] hover:text-white disabled:cursor-not-allowed disabled:opacity-25"
           >
             <svg
               width="14"

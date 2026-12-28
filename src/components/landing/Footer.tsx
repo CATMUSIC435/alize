@@ -185,7 +185,7 @@ export function Footer() {
               type="button"
               onClick={handleScrollTop}
               aria-label="Back to top"
-              className="group mb-2 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#B2D4CD]/40 text-[#B2D4CD] transition-all duration-500 hover:-translate-y-1 hover:border-[#B2D4CD] hover:bg-[#B2D4CD] hover:text-[#0D2D40] focus:outline-none"
+              className="group mb-2 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#B2D4CD]/40 text-[#B2D4CD] transition-all duration-500 hover:-translate-y-1 hover:border-[#B2D4CD] hover:bg-[#B2D4CD] hover:text-[#0D2D40] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B2D4CD]"
             >
               <svg
                 width="16"

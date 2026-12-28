@@ -42,9 +42,9 @@ export function FaqHero(props: FaqHeroProps) {
 
       <motion.div
         variants={containerVariants}
-        initial="hidden"
+        initial={false}
         animate="visible"
-        className="relative z-10 mx-auto mt-[4vh] flex w-full max-w-[1400px] flex-col justify-between px-6 md:px-12"
+        className="relative z-10 mx-auto mt-4 flex w-full max-w-[1400px] flex-col justify-between px-6 md:px-12"
       >
         {/* Breadcrumb Navigation */}
         <motion.div
@@ -96,7 +96,7 @@ export function FaqHero(props: FaqHeroProps) {
           className="mt-4 flex flex-col items-start gap-4 border-t border-[#0D2D40]/15 pt-6 md:flex-row md:items-center md:justify-between"
         >
           <p
-            className={`max-w-2xl text-[10px] leading-relaxed font-medium tracking-[0.14em] text-[#0D2D40]/75 uppercase sm:text-[11px] md:text-xs ${inter.className}`}
+            className={`max-w-2xl text-xs leading-relaxed text-[#0D2D40]/80 sm:text-sm ${inter.className}`}
           >
             {t('hero_description')}
           </p>

@@ -37,19 +37,19 @@ export function SimilarApartments({
   const similarApts = source.filter((apt) => apt.id !== currentId).slice(0, 4);
 
   return (
-    <section className="bg-textured-sand relative z-20 w-full [border-top-left-radius:50vw] [border-top-right-radius:50vw] pt-[15vh] pb-32 text-[#151926] md:pt-[15vw] md:pb-48">
+    <section className="bg-textured-sand relative z-20 w-full [border-top-left-radius:50vw] [border-top-right-radius:50vw] pt-[15vh] pb-32 text-[#0D2D40] md:pt-[15vw] md:pb-48">
       {/* SIMILAR OPTIONS Title */}
       <div className="mb-24 flex w-full flex-col items-center px-6 text-center md:mb-32">
         <h2
-          className={`flex flex-col items-center text-[8vw] leading-[1.14] font-normal tracking-[0.02em] text-[#151926] uppercase md:text-[6.2vw] ${playfair.className}`}
+          className={`flex flex-col items-center text-[8vw] leading-[1.14] font-normal tracking-[0.02em] text-[#0D2D40] uppercase md:text-[6.2vw] ${playfair.className}`}
         >
           {t('similar_options')}
         </h2>
 
-        <div className="mt-16 h-24 w-[1px] bg-[#151926]/30 md:mt-24 md:h-32"></div>
+        <div className="mt-16 h-24 w-[1px] bg-[#0D2D40]/25 md:mt-24 md:h-32"></div>
 
         <p
-          className={`mt-16 max-w-sm text-[10px] font-bold tracking-widest text-[#151926] uppercase md:mt-24 md:text-xs ${inter.className}`}
+          className={`mt-16 max-w-sm text-[11px] font-bold tracking-widest text-[#0D2D40]/85 uppercase md:mt-24 md:text-xs ${inter.className}`}
         >
           {t('other_apartments_suit')
             .split('\n')
@@ -74,7 +74,7 @@ export function SimilarApartments({
         <div className="mt-24 flex justify-center">
           <Link
             href="/apartments"
-            className={`rounded-full border border-[#151926] px-12 py-4 text-[10px] font-bold tracking-[0.2em] uppercase transition-colors duration-300 hover:bg-[#151926] hover:text-[#F4F3ED] md:text-[11px] ${inter.className}`}
+            className={`inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#0D2D40] px-12 py-4 text-[11px] font-bold tracking-[0.18em] text-[#0D2D40] uppercase transition-colors duration-300 hover:bg-[#0D2D40] hover:text-[#F0EBE1] md:text-xs ${inter.className}`}
           >
             {t('view_all')}
           </Link>

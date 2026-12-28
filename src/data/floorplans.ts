@@ -499,7 +499,7 @@ export const FLOOR_LEVELS: FloorLevel[] = [
     unitsCount: 0,
     ceilingHeight: '4.2m',
     floorPlateImage:
-      'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=1200',
+      'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&q=80&w=1200',
     elevationMeters: 145,
     viewOrientations: ['Toàn cảnh 360° Đà Nẵng & Biển Đông'],
     highlights: [

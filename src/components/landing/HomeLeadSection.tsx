@@ -212,7 +212,7 @@ export function HomeLeadSection() {
                       <label
                         id="home-lead-name-label"
                         htmlFor="home-lead-name"
-                        className={`text-[9px] font-bold tracking-[0.18em] text-[#0D2D40]/70 uppercase sm:text-[10px] ${inter.className}`}
+                        className={`text-[11px] font-bold tracking-[0.14em] text-[#0D2D40]/80 uppercase ${inter.className}`}
                       >
                         {tContact('full_name_label')} <span className="text-[#356963]">*</span>
                       </label>
@@ -227,7 +227,7 @@ export function HomeLeadSection() {
                           setFormData({ ...formData, fullName: e.target.value });
                         }}
                         placeholder={tContact('full_name_placeholder')}
-                        className={`border-0 border-b border-[#0D2D40]/22 bg-transparent px-0 py-2.5 text-sm text-[#0D2D40] transition-colors placeholder:font-light placeholder:text-[#0D2D40]/38 focus:border-[#356963] focus:outline-none ${inter.className}`}
+                        className={`border-0 border-b border-[#0D2D40]/25 bg-transparent px-1 py-2.5 text-sm text-[#0D2D40] transition-colors placeholder:text-[#0D2D40]/55 focus:border-[#356963] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#356963] ${inter.className}`}
                       />
                     </div>
 
@@ -235,7 +235,7 @@ export function HomeLeadSection() {
                       <label
                         id="home-lead-phone-label"
                         htmlFor="home-lead-phone"
-                        className={`text-[9px] font-bold tracking-[0.18em] text-[#0D2D40]/70 uppercase sm:text-[10px] ${inter.className}`}
+                        className={`text-[11px] font-bold tracking-[0.14em] text-[#0D2D40]/80 uppercase ${inter.className}`}
                       >
                         {tContact('phone_label')} <span className="text-[#356963]">*</span>
                       </label>
@@ -250,7 +250,7 @@ export function HomeLeadSection() {
                           setFormData({ ...formData, phone: e.target.value });
                         }}
                         placeholder={tContact('phone_placeholder')}
-                        className={`border-0 border-b border-[#0D2D40]/22 bg-transparent px-0 py-2.5 text-sm text-[#0D2D40] transition-colors placeholder:font-light placeholder:text-[#0D2D40]/38 focus:border-[#356963] focus:outline-none ${inter.className}`}
+                        className={`border-0 border-b border-[#0D2D40]/25 bg-transparent px-1 py-2.5 text-sm text-[#0D2D40] transition-colors placeholder:text-[#0D2D40]/55 focus:border-[#356963] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#356963] ${inter.className}`}
                       />
                     </div>
                   </div>
@@ -259,7 +259,7 @@ export function HomeLeadSection() {
                     <label
                       id="home-lead-email-label"
                       htmlFor="home-lead-email"
-                      className={`text-[9px] font-bold tracking-[0.18em] text-[#0D2D40]/70 uppercase sm:text-[10px] ${inter.className}`}
+                      className={`text-[11px] font-bold tracking-[0.14em] text-[#0D2D40]/80 uppercase ${inter.className}`}
                     >
                       {t('home_lead_email_optional')}
                     </label>
@@ -272,14 +272,14 @@ export function HomeLeadSection() {
                         setFormData({ ...formData, email: e.target.value });
                       }}
                       placeholder={tContact('email_placeholder')}
-                      className={`border-0 border-b border-[#0D2D40]/22 bg-transparent px-0 py-2.5 text-sm text-[#0D2D40] transition-colors placeholder:font-light placeholder:text-[#0D2D40]/38 focus:border-[#356963] focus:outline-none ${inter.className}`}
+                      className={`border-0 border-b border-[#0D2D40]/25 bg-transparent px-1 py-2.5 text-sm text-[#0D2D40] transition-colors placeholder:text-[#0D2D40]/55 focus:border-[#356963] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#356963] ${inter.className}`}
                     />
                   </div>
 
                   {/* Typology Quick Select */}
                   <div className="flex flex-col space-y-2.5">
                     <span
-                      className={`text-[9px] font-bold tracking-[0.18em] text-[#0D2D40]/70 uppercase sm:text-[10px] ${inter.className}`}
+                      className={`text-[11px] font-bold tracking-[0.14em] text-[#0D2D40]/80 uppercase ${inter.className}`}
                     >
                       {tContact('interest_label')}
                     </span>
@@ -293,10 +293,10 @@ export function HomeLeadSection() {
                             onClick={() => {
                               setTypology(item.id);
                             }}
-                            className={`cursor-pointer border px-3 py-2.5 text-center text-[9.5px] font-semibold tracking-[0.08em] uppercase transition-all duration-300 active:scale-95 ${
+                            className={`flex min-h-[44px] cursor-pointer items-center justify-center border px-3 py-2.5 text-center text-[11px] font-semibold tracking-[0.06em] uppercase transition-all duration-300 active:scale-95 ${
                               isSelected
                                 ? 'border-[#0D2D40] bg-[#0D2D40] text-[#F0EBE1]'
-                                : 'border-[#0D2D40]/18 bg-white/70 text-[#0D2D40]/75 hover:border-[#356963] hover:bg-white'
+                                : 'border-[#0D2D40]/20 bg-white/80 text-[#0D2D40]/80 hover:border-[#356963] hover:bg-white'
                             } ${inter.className}`}
                           >
                             {item.label}
@@ -324,9 +324,16 @@ export function HomeLeadSection() {
                       {isSubmitting ? tContact('submitting_button') : t('home_lead_submit')}
                     </button>
                     <p
-                      className={`mt-3 text-center text-[10.5px] leading-relaxed text-[#0D2D40]/55 ${inter.className}`}
+                      className={`mt-3 text-center text-xs leading-relaxed text-[#0D2D40]/75 ${inter.className}`}
                     >
-                      {tContact('privacy_note')}
+                      {tContact('privacy_note')}{' '}
+                      <Link
+                        href="/privacy"
+                        prefetch={false}
+                        className="font-semibold text-[#356963] underline decoration-[#356963]/50 underline-offset-4 transition-colors hover:text-[#0D2D40]"
+                      >
+                        {t('privacy_policy')}
+                      </Link>
                     </p>
                   </div>
                 </motion.form>

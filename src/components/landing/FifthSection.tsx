@@ -268,7 +268,7 @@ export function FifthSection() {
                 }}
                 title="Bấm để chuyển cảnh"
                 aria-label={`Chuyển sang ${landmark.title}`}
-                className="group relative flex cursor-pointer items-center gap-2.5 text-left focus:outline-none"
+                className="group relative flex min-h-[40px] cursor-pointer items-center gap-2.5 rounded-sm text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B2D4CD]"
               >
                 <span className="relative flex h-2 w-2 shrink-0 items-center justify-center">
                   <span

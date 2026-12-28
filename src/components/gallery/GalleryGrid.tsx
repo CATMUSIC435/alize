@@ -93,13 +93,13 @@ export function GalleryGrid(props: { items: GalleryItem[] }) {
                   setSelectedItemIndex(index);
                 }}
               >
-                {/* Gold Outer Border with Chamfered Wave Mask */}
+                {/* Outer Border with Chamfered Wave Mask */}
                 <div
-                  className="bg-[#D6D3C8] p-[1px] transition-colors duration-500 group-hover:bg-[#8B7043]"
+                  className="bg-[#0D2D40]/16 p-[1px] transition-colors duration-500 group-hover:bg-[#356963]"
                   style={{ clipPath: cardPolygon }}
                 >
                   <div
-                    className="relative overflow-hidden bg-[#151926]"
+                    className="relative overflow-hidden bg-[#0D2D40]"
                     style={{ clipPath: cardPolygon }}
                   >
                     {/* Aspect Ratio Container */}
@@ -130,7 +130,7 @@ export function GalleryGrid(props: { items: GalleryItem[] }) {
                       {/* Category Badge Top Left */}
                       <div className="absolute top-4 left-4 z-10">
                         <span
-                          className={`rounded-full border border-white/20 bg-[#151926]/80 px-3 py-1 text-[8px] font-bold tracking-[0.2em] text-[#E0AC87] uppercase backdrop-blur-md md:text-[9px] ${inter.className}`}
+                          className={`rounded-full border border-white/25 bg-[#0D2D40]/85 px-3 py-1 text-[10px] font-bold tracking-[0.16em] text-[#B2D4CD] uppercase backdrop-blur-md ${inter.className}`}
                         >
                           {item.categoryLabel}
                         </span>
@@ -139,7 +139,7 @@ export function GalleryGrid(props: { items: GalleryItem[] }) {
                       {/* Prominent Centered Video Play Indicator */}
                       {isVideo && (
                         <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
-                          <div className="relative flex h-16 w-16 items-center justify-center rounded-full border-2 border-white/85 bg-[#0D2D40]/72 shadow-[0_12px_32px_rgba(0,0,0,0.48)] backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:border-[#E0AC87] group-hover:bg-[#8B7043]/90">
+                          <div className="relative flex h-16 w-16 items-center justify-center rounded-full border-2 border-white/85 bg-[#0D2D40]/75 shadow-[0_12px_32px_rgba(0,0,0,0.48)] backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:border-[#B2D4CD] group-hover:bg-[#356963]/90">
                             <span
                               aria-hidden="true"
                               className="absolute inset-0 animate-ping rounded-full border border-white/40 opacity-45"
@@ -161,7 +161,7 @@ export function GalleryGrid(props: { items: GalleryItem[] }) {
                       {/* Title & Location Bottom Caption */}
                       <div className="absolute right-4 bottom-4 left-4 z-10 transform transition-transform duration-300 group-hover:-translate-y-1">
                         <span
-                          className={`block text-[9px] font-bold tracking-[0.2em] text-[#E0AC87] uppercase [text-shadow:0_1px_8px_rgba(0,0,0,0.7)] md:text-[10px] ${inter.className}`}
+                          className={`block text-[11px] font-bold tracking-[0.16em] text-[#B2D4CD] uppercase [text-shadow:0_1px_8px_rgba(0,0,0,0.75)] ${inter.className}`}
                         >
                           {item.location}
                         </span>

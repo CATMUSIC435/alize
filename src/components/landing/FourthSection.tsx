@@ -317,21 +317,25 @@ export function FourthSection() {
                   : 'text-[7vw] sm:text-[5vw] lg:text-[60px]'
               } ${playfair.className}`}
             />
-            {Boolean(t('yours')) && (
-              <motion.span
-                initial={{ opacity: 0, y: 20, rotate: -4 }}
-                whileInView={{ opacity: 1, y: 0, rotate: -2 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.9, delay: 0.18, ease: ALIZE_EASE }}
-                className={`mt-2 block leading-[1.15] tracking-normal text-[#0D2D40]/90 will-change-transform md:mt-1 ${
-                  isCjk
-                    ? 'text-2xl tracking-[0.14em] md:text-3xl'
-                    : `text-[13vw] lowercase md:text-[7vw] lg:text-[92px] ${cursive.className}`
-                }`}
-              >
-                {t('yours')}
-              </motion.span>
-            )}
+            {Boolean(t('yours')) &&
+              !t('the_coast_wanted')
+                .trim()
+                .toLocaleLowerCase()
+                .endsWith(t('yours').trim().toLocaleLowerCase()) && (
+                <motion.span
+                  initial={{ opacity: 0, y: 20, rotate: -4 }}
+                  whileInView={{ opacity: 1, y: 0, rotate: -2 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.9, delay: 0.18, ease: ALIZE_EASE }}
+                  className={`mt-2 block leading-[1.15] tracking-normal text-[#0D2D40]/90 will-change-transform md:mt-1 ${
+                    isCjk
+                      ? 'text-2xl tracking-[0.14em] md:text-3xl'
+                      : `text-[13vw] lowercase md:text-[7vw] lg:text-[92px] ${cursive.className}`
+                  }`}
+                >
+                  {t('yours')}
+                </motion.span>
+              )}
             <RevealParagraph
               text={t('this_year')}
               delay={0.24}

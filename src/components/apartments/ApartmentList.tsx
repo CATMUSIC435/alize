@@ -133,27 +133,28 @@ export function ApartmentList(props: { apartments?: ApartmentData[] }) {
         <div className="relative z-20 mb-8 w-full">
           {/* Background Layer with Clip Path */}
           <div
-            className="absolute inset-0 z-0 bg-[#D6D3C8] p-[1px]"
+            className="absolute inset-0 z-0 bg-[#0D2D40]/14 p-[1px]"
             style={{ clipPath: clipPathPolygon }}
           >
-            <div className="h-full w-full bg-[#F4F3ED]" style={{ clipPath: clipPathPolygon }} />
+            <div className="h-full w-full bg-[#F8F5EE]" style={{ clipPath: clipPathPolygon }} />
           </div>
 
           {/* Content Layer (Not clipped) */}
-          <div className="relative z-10 flex w-full flex-col items-start justify-between gap-6 px-8 py-6 md:flex-row md:items-center md:gap-0 md:py-8">
+          <div className="relative z-10 flex w-full flex-col items-start justify-between gap-4 px-6 py-5 sm:px-8 sm:py-6 md:flex-row md:items-center md:gap-0 md:py-7">
             <div
-              className={`flex flex-wrap items-center gap-8 text-[10px] font-bold tracking-[0.2em] text-[#151926] uppercase md:gap-16 md:text-xs ${inter.className}`}
+              className={`flex flex-wrap items-center gap-x-8 gap-y-2 text-[11px] font-bold tracking-[0.16em] text-[#0D2D40] uppercase md:gap-14 md:text-xs ${inter.className}`}
               ref={dropdownRef}
             >
               {/* Typology Filter */}
               <div className="relative">
                 <button
+                  type="button"
                   onClick={() => {
                     toggleDropdown('typology');
                   }}
-                  className="flex items-center gap-2 transition-opacity hover:opacity-70 focus:outline-none"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-sm px-1 transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#356963]"
                 >
-                  <span className="opacity-60">{t('typology')}</span>
+                  <span className="text-[#0D2D40]/70">{t('typology')}</span>
                   <span>{getTypologyLabel(filterTypology)}</span>
                   <svg
                     width="10"
@@ -172,24 +173,25 @@ export function ApartmentList(props: { apartments?: ApartmentData[] }) {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
                       transition={{ duration: 0.2 }}
-                      className="absolute top-full left-0 z-50 mt-6 min-w-[260px] bg-[#D6D3C8] p-[1px]"
+                      className="absolute top-full left-0 z-50 mt-3 min-w-[260px] bg-[#0D2D40]/18 p-[1px]"
                       style={{
                         clipPath: dropdownClip,
-                        filter: 'drop-shadow(0 10px 25px rgba(0,0,0,0.1))',
+                        filter: 'drop-shadow(0 10px 25px rgba(13,45,64,0.12))',
                       }}
                     >
                       <div
-                        className="flex h-full w-full flex-col bg-[#F4F3ED] py-2"
+                        className="flex h-full w-full flex-col bg-[#F8F5EE] py-2"
                         style={{ clipPath: dropdownClip }}
                       >
                         {TYPOLOGIES.map((typ) => (
                           <button
                             key={typ}
+                            type="button"
                             onClick={() => {
                               setFilterTypology(typ);
                               setActiveDropdown(null);
                             }}
-                            className={`w-full px-5 py-3 text-left transition-colors hover:bg-[#D6D3C8]/40 focus:outline-none ${filterTypology === typ ? 'text-[#151926]' : 'text-[#151926]/60'}`}
+                            className={`min-h-[44px] w-full cursor-pointer px-5 py-3 text-left transition-colors hover:bg-[#B2D4CD]/25 focus-visible:bg-[#B2D4CD]/35 ${filterTypology === typ ? 'text-[#0D2D40]' : 'text-[#0D2D40]/75'}`}
                           >
                             {getTypologyLabel(typ)}
                           </button>
@@ -203,12 +205,13 @@ export function ApartmentList(props: { apartments?: ApartmentData[] }) {
               {/* Bedrooms Filter */}
               <div className="relative">
                 <button
+                  type="button"
                   onClick={() => {
                     toggleDropdown('bedrooms');
                   }}
-                  className="flex items-center gap-2 transition-opacity hover:opacity-70 focus:outline-none"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-sm px-1 transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#356963]"
                 >
-                  <span className="opacity-60">{t('bedrooms')}</span>
+                  <span className="text-[#0D2D40]/70">{t('bedrooms')}</span>
                   <span>{filterBedrooms === 'ALL' ? t('all') : filterBedrooms}</span>
                   <svg
                     width="10"
@@ -227,24 +230,25 @@ export function ApartmentList(props: { apartments?: ApartmentData[] }) {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
                       transition={{ duration: 0.2 }}
-                      className="absolute top-full left-0 z-50 mt-6 min-w-[150px] bg-[#D6D3C8] p-[1px]"
+                      className="absolute top-full left-0 z-50 mt-3 min-w-[160px] bg-[#0D2D40]/18 p-[1px]"
                       style={{
                         clipPath: dropdownClip,
-                        filter: 'drop-shadow(0 10px 25px rgba(0,0,0,0.1))',
+                        filter: 'drop-shadow(0 10px 25px rgba(13,45,64,0.12))',
                       }}
                     >
                       <div
-                        className="flex h-full w-full flex-col bg-[#F4F3ED] py-2"
+                        className="flex h-full w-full flex-col bg-[#F8F5EE] py-2"
                         style={{ clipPath: dropdownClip }}
                       >
                         {BEDROOMS.map((bed) => (
                           <button
                             key={bed}
+                            type="button"
                             onClick={() => {
                               setFilterBedrooms(bed);
                               setActiveDropdown(null);
                             }}
-                            className={`w-full px-5 py-3 text-left transition-colors hover:bg-[#D6D3C8]/40 focus:outline-none ${filterBedrooms === bed ? 'text-[#151926]' : 'text-[#151926]/60'}`}
+                            className={`min-h-[44px] w-full cursor-pointer px-5 py-3 text-left transition-colors hover:bg-[#B2D4CD]/25 focus-visible:bg-[#B2D4CD]/35 ${filterBedrooms === bed ? 'text-[#0D2D40]' : 'text-[#0D2D40]/75'}`}
                           >
                             {bed === 'ALL' ? t('all') : bed}
                           </button>
@@ -258,12 +262,13 @@ export function ApartmentList(props: { apartments?: ApartmentData[] }) {
               {/* Sort By */}
               <div className="relative">
                 <button
+                  type="button"
                   onClick={() => {
                     toggleDropdown('sort');
                   }}
-                  className="flex items-center gap-2 transition-opacity hover:opacity-70 focus:outline-none"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-sm px-1 transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#356963]"
                 >
-                  <span className="opacity-60">{t('sort_by')}</span>
+                  <span className="text-[#0D2D40]/70">{t('sort_by')}</span>
                   <span>{getSortLabel(sortBy)}</span>
                   <svg
                     width="10"
@@ -282,24 +287,25 @@ export function ApartmentList(props: { apartments?: ApartmentData[] }) {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
                       transition={{ duration: 0.2 }}
-                      className="absolute top-full left-0 z-50 mt-6 min-w-[260px] bg-[#D6D3C8] p-[1px]"
+                      className="absolute top-full left-0 z-50 mt-3 min-w-[260px] bg-[#0D2D40]/18 p-[1px]"
                       style={{
                         clipPath: dropdownClip,
-                        filter: 'drop-shadow(0 10px 25px rgba(0,0,0,0.1))',
+                        filter: 'drop-shadow(0 10px 25px rgba(13,45,64,0.12))',
                       }}
                     >
                       <div
-                        className="flex h-full w-full flex-col bg-[#F4F3ED] py-2"
+                        className="flex h-full w-full flex-col bg-[#F8F5EE] py-2"
                         style={{ clipPath: dropdownClip }}
                       >
                         {SORTS.map((s) => (
                           <button
                             key={s}
+                            type="button"
                             onClick={() => {
                               setSortBy(s);
                               setActiveDropdown(null);
                             }}
-                            className={`w-full px-5 py-3 text-left transition-colors hover:bg-[#D6D3C8]/40 focus:outline-none ${sortBy === s ? 'text-[#151926]' : 'text-[#151926]/60'}`}
+                            className={`min-h-[44px] w-full cursor-pointer px-5 py-3 text-left transition-colors hover:bg-[#B2D4CD]/25 focus-visible:bg-[#B2D4CD]/35 ${sortBy === s ? 'text-[#0D2D40]' : 'text-[#0D2D40]/75'}`}
                           >
                             {getSortLabel(s)}
                           </button>
@@ -312,8 +318,9 @@ export function ApartmentList(props: { apartments?: ApartmentData[] }) {
             </div>
 
             <button
+              type="button"
               onClick={handleReset}
-              className={`mt-6 text-[10px] font-bold tracking-[0.2em] text-[#151926]/50 uppercase transition-colors hover:text-[#151926] focus:outline-none md:mt-0 md:text-xs ${inter.className}`}
+              className={`mt-2 inline-flex min-h-[44px] cursor-pointer items-center px-1 text-[11px] font-bold tracking-[0.16em] text-[#0D2D40]/75 uppercase transition-colors hover:text-[#356963] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#356963] md:mt-0 md:text-xs ${inter.className}`}
             >
               {t('reset')}
             </button>
@@ -374,7 +381,7 @@ export function ApartmentList(props: { apartments?: ApartmentData[] }) {
                   className="flex flex-col border-l border-[#0D2D40]/12 pl-4 first:border-l-0 first:pl-0 sm:odd:border-l-0 sm:odd:pl-0 lg:first:border-l-0 lg:first:pl-0 lg:odd:border-l lg:odd:pl-4"
                 >
                   <dt
-                    className={`text-[9.5px] font-bold tracking-[0.16em] text-[#0D2D40]/55 uppercase ${inter.className}`}
+                    className={`text-[11px] font-bold tracking-[0.14em] text-[#0D2D40]/75 uppercase ${inter.className}`}
                   >
                     {item.label}
                   </dt>

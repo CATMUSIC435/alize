@@ -522,7 +522,9 @@
     "book_page_interior_title": "Luxury penthouse & ocean-facing master suite",
     "book_page_lifestyle_title": "Sky Lounge, breezy wave terraces & Son Tra sunset",
     "book_page_back_cover_title": "Location map & A&T Group signature imprint",
-    "book_cover_subtitle": "Coastal condotel masterpiece at My Khe Beach"
+    "book_cover_subtitle": "Coastal condotel masterpiece at My Khe Beach",
+    "carousel_pause": "Pause motion",
+    "carousel_play": "Play motion"
   },
   "FloorplansPage": {
     "meta_title": "Master Plan & Perspectives | Alizé Residence Da Nang",

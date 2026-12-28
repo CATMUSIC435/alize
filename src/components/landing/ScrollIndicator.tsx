@@ -63,7 +63,7 @@ export function ScrollIndicator() {
   const isCjk = locale === 'zh';
   const isIntroComplete = useUIStore((state) => state.isIntroComplete);
   const isMenuOpen = useUIStore((state) => state.isMenuOpen);
-  const headerTheme = useUIStore((state) => state.headerTheme);
+  const scrollIndicatorTheme = useUIStore((state) => state.scrollIndicatorTheme);
   const [isAtBottom, setIsAtBottom] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -94,7 +94,7 @@ export function ScrollIndicator() {
   const topHeight = useMotionTemplate`calc(${percentage}% - ${percentage} * 0.48px)`;
 
   const isVisible = isIntroComplete && !isMenuOpen;
-  const isDarkInk = headerTheme === 'dark';
+  const isDarkInk = scrollIndicatorTheme === 'dark';
   const fillClass = isDarkInk ? 'bg-[#0D2D40]' : 'bg-white';
   const trackClass = isDarkInk ? 'bg-[#0D2D40]/20' : 'bg-white/30';
   const textClass = isDarkInk ? 'text-[#0D2D40]' : 'text-white drop-shadow-md';
@@ -194,7 +194,7 @@ export function ScrollIndicator() {
         onPointerCancel={endDrag}
         onLostPointerCapture={endDrag}
         onKeyDown={handleKeyDown}
-        className={`group/rail mb-4 flex h-[200px] w-10 touch-none flex-col items-center select-none focus:outline-none md:h-[300px] ${
+        className={`group/rail mb-4 flex h-[200px] w-10 touch-none flex-col items-center rounded-full select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#356963] md:h-[300px] ${
           isVisible ? 'pointer-events-auto' : 'pointer-events-none'
         } ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
       >
@@ -225,7 +225,7 @@ export function ScrollIndicator() {
         type="button"
         onClick={handleClick}
         aria-label={t('scroll')}
-        className={`flex cursor-pointer flex-col items-center transition-opacity hover:opacity-75 focus:outline-none active:scale-95 ${
+        className={`flex cursor-pointer flex-col items-center rounded-md p-1 transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#356963] active:scale-95 ${
           isVisible ? 'pointer-events-auto' : 'pointer-events-none'
         }`}
       >
